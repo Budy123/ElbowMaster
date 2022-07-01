@@ -13,12 +13,10 @@ public enum DeviceType
 [System.Serializable]
 public class XRDevice
 {
-
     [Tooltip("구분용")] public string name;
     [Tooltip("할당 필요")] public Transform transform;
     [HideInInspector] public InputDevice device;
     [Tooltip("설정 필요")] public DeviceType deviceType;
-
     public XRDevice(Transform t, InputDevice d)
     {
         device = d;
@@ -78,15 +76,12 @@ public class XRDevice
 }
 public class XRControlManager : MonoBehaviour
 {
-    private Dictionary<int, XRDevice> devices;
-    private InputDevice targetDevice;
-    public DeviceType[] deviceOrder; // 디바이스를 관리할 순서
+    [SerializeField]private XRDevice[] devices;
+
     private void Start()
     {
-        // 특정 컨트롤러하나만 가져오는 방법
-        
-        InputDeviceCharacteristics rightControllerCharacteristics =
-            InputDeviceCharacteristics.Right | InputDeviceCharacteristics.Controller;
+        ConnectDevices();
+        Debug.Log("기기 연결 상태 : " + isPresent());
     }
 
     /// <summary>
@@ -109,73 +104,86 @@ public class XRControlManager : MonoBehaviour
 
     private void ConnectDevices()
     {
-        for (int i = 0; i < deviceOrder.Length; i++)
+        for (int i = 0; i < devices.Length; i++)
         {
-            XRDevice device;
-            if(!devices.TryGetValue(i, out device){
-                device = new XRDevice()
+            if(!devices[i].SetDevice()){ // 디바이스 연결이 실패했을 경우
+                Debug.LogError("Device is Missing");
             }
         }
     }
 
     void Update()
     {
-        if (!isPresent())
+        /*if (!isPresent())
         {
             Debug.LogError("Device is not Detected!");
             Debug.LogError("Try to Reconnecting...");
+            ConnectDevices();
             return;
-        }
-            
+        }*/
+
         /**
          * Boolean: 버튼 누른 여부
          * Float: Axis Range 0 ~ 1
          * Vector2: Touchpad 움직임 -1 ~ 1
          */
-        targetDevice.TryGetFeatureValue(CommonUsages.primaryButton, out bool primaryButtonValue);
-        if (primaryButtonValue)
-            Debug.Log("Pressing primary button");
+        //targetDevice.TryGetFeatureValue(CommonUsages.primaryButton, out bool primaryButtonValue);
+        //if (primaryButtonValue)
+        //   Debug.Log("Pressing primary button");
 
-        targetDevice.TryGetFeatureValue(CommonUsages.trigger, out float triggerValue);
-        if (triggerValue > 0.1F)
-            Debug.Log("Trigger pressed " + triggerValue);
+        //targetDevice.TryGetFeatureValue(CommonUsages.trigger, out float triggerValue);
+        //if (triggerValue > 0.1F)
+        //   Debug.Log("Trigger pressed " + triggerValue);
 
 
-        targetDevice.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 primary2DAxisValue);
-        if (primary2DAxisValue != Vector2.zero)
-            Debug.Log("Primary Touchpad " + primary2DAxisValue);
+        //targetDevice.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 primary2DAxisValue);
+        //if (primary2DAxisValue != Vector2.zero)
+        //    Debug.Log("Primary Touchpad " + primary2DAxisValue);
+
+        /*for (int i = 0; i < devices.Length; i++)
+        {
+            InputDevice device = devices[i].device;
+            if (device.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 devicePosition))
+            {
+                devices[i].transform.localPosition = devicePosition;
+            }
+            if (device.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion deviceRotation))
+            {
+                devices[i].transform.localRotation = deviceRotation;
+            }
+        }*/
 
         //HMD의 정보
         InputDevice headMountDisplay = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.Head);
         if (headMountDisplay.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 headMountDisplayPosition))
         {
-            cameraTransform.localPosition = headMountDisplayPosition;
+            //cameraTransform.localPosition = headMountDisplayPosition;
         }
         if (headMountDisplay.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion headMountDisplayRotation))
         {
-            cameraTransform.localRotation = headMountDisplayRotation;
+            //cameraTransform.localRotation = headMountDisplayRotation;
         }
 
         // Right Hand
         InputDevice rightHandController = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.RightHand);
         if (rightHandController.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 rightHandControllerPosition))
         {
-            rightHandControllerTransform.localPosition = rightHandControllerPosition;
+            //rightHandControllerTransform.localPosition = rightHandControllerPosition;
         }
         if (rightHandController.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion rightHandControllerRotation))
         {
-            rightHandControllerTransform.localRotation = rightHandControllerRotation;
+            //rightHandControllerTransform.localRotation = rightHandControllerRotation;
         }
 
         // Left Hand
         InputDevice leftHandController = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.LeftHand);
         if (leftHandController.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 leftHandControllerPosition))
         {
-            leftHandControllerTransform.localPosition = leftHandControllerPosition;
+            //leftHandControllerTransform.localPosition = leftHandControllerPosition;
         }
         if (leftHandController.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion leftHandControllerRotation))
         {
-            leftHandControllerTransform.localRotation = leftHandControllerRotation;
+            //leftHandControllerTransform.localRotation = leftHandControllerRotation;
         }
     }
 

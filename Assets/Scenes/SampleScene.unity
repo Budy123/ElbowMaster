@@ -1553,9 +1553,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ddfa71af4d279e459cfec069ca749a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cameraTransform: {fileID: 183881456}
-  rightHandControllerTransform: {fileID: 1046211907}
-  leftHandControllerTransform: {fileID: 1136889890}
+  devices: []
 --- !u!4 &1562471438 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8270855663187062767, guid: 5b158b94c373d4b4f9e98cdb92789343,
@@ -2553,3 +2551,72 @@ MonoBehaviour:
   m_PlayHapticsOnHoverCanceled: 0
   m_HapticHoverCancelIntensity: 0
   m_HapticHoverCancelDuration: 0
+--- !u!1001 &5770461670715882497
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5770461670763067779, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_Name
+      value: XR
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 52a82f6e937198549941754dbdc447e4, type: 3}
