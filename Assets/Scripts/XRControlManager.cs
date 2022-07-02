@@ -76,7 +76,7 @@ public class XRDevice
 }
 public class XRControlManager : MonoBehaviour
 {
-    [SerializeField] private XRDevice[] devices;
+    public XRDevice[] devices { get; }
     [SerializeField] private GameObject cameraOffset;
     [SerializeField] private Vector3 cameraOffsetValue;
 

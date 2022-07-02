@@ -4,15 +4,29 @@ using UnityEngine;
 
 public class XRControllerManager : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private XRControlManager controlManager;
+    [SerializeField] private DeviceType deviceType;
+    private XRDevice device;
+
+    private void Start()
     {
-        
+        if (!FindDevice())
+        {
+            Debug.LogError("Cannot Find Device");
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private bool FindDevice()
     {
-        
+        XRDevice[] xrDevices = controlManager.devices;
+        for(int i = 0; i < xrDevices.Length; i++)
+        {
+            if(xrDevices[i].deviceType == deviceType)
+            {
+                device = xrDevices[i];
+                return true;
+            }
+        }
+        return false;
     }
 }
