@@ -29,17 +29,17 @@ public class XRDevice
     /// <param name="device"></param>
     /// <param name="value"></param>
     /// <returns></returns>
-    private bool TryGetDeviceProc(InputDeviceCharacteristics device, out InputDevice value)
+    private bool TryGetDeviceProc(XRNode device, out InputDevice value)
     {
-        List<InputDevice> devices = new List<InputDevice>();
+        InputDevice devices = new InputDevice();
 
-        InputDevices.GetDevicesWithCharacteristics(device, devices);
+        devices = InputDevices.GetDeviceAtXRNode(device);
 
-        if (devices.Count > 0)
+        if(devices != null)
         {
-            value = devices[0];
+            value = devices;
             return true;
-        }
+        }  
 
         // 값이 없으면 쓰레기 값을 넘겨줌
         value = new InputDevice();
@@ -48,20 +48,20 @@ public class XRDevice
 
     public bool SetDevice()
     {
-        InputDeviceCharacteristics input;
+        XRNode input = XRNode.Head;
         switch (deviceType)
         {
             case DeviceType.HMD:
-                input = InputDeviceCharacteristics.HeadMounted;
+                input = XRNode.Head;
                 break;
             case DeviceType.R_HAND:
-                input = InputDeviceCharacteristics.Right | InputDeviceCharacteristics.Controller;
+                input = XRNode.RightHand;
                 break;
             case DeviceType.L_HAND:
-                input = InputDeviceCharacteristics.Left | InputDeviceCharacteristics.Controller;
+                input = XRNode.LeftHand;
                 break;
             default:
-                input = InputDeviceCharacteristics.None;
+                Debug.Log("DeviceType is NULL");
                 break;
         }
 
@@ -76,26 +76,40 @@ public class XRDevice
 }
 public class XRControlManager : MonoBehaviour
 {
-    [SerializeField]private XRDevice[] devices;
+    [SerializeField] private XRDevice[] devices;
+    [SerializeField] private GameObject cameraOffset;
+    [SerializeField] private Vector3 cameraOffsetValue;
 
     private void Start()
     {
         ConnectDevices();
         Debug.Log("기기 연결 상태 : " + isPresent());
+        SetOffset(cameraOffset, cameraOffsetValue);
     }
+
+    private void SetOffset(GameObject target, Vector3 vec)
+    {
+        target.transform.position = vec;
+    }
+
 
     /// <summary>
     /// 기기가 연결되어 있는지 체크하는 함수. from Unity.
     /// </summary>
     /// <returns></returns>
-    public static bool isPresent()
+    public bool isPresent()
     {
         var xrDisplaySubsystems = new List<XRDisplaySubsystem>();
         SubsystemManager.GetInstances<XRDisplaySubsystem>(xrDisplaySubsystems);
         foreach (var xrDisplay in xrDisplaySubsystems)
         {
-            if (xrDisplay.running)
+            if (xrDisplay.running) // 기기가 잘 돌아가고 있다면
             {
+                for(int i = 0; i < devices.Length; i++) // 모든 디바이스가 잘 연결되었는지 체크
+                {
+                    if (!devices[i].device.isValid)
+                        return false;
+                }
                 return true;
             }
         }
@@ -114,13 +128,12 @@ public class XRControlManager : MonoBehaviour
 
     void Update()
     {
-        /*if (!isPresent())
+        if (!isPresent())
         {
-            Debug.LogError("Device is not Detected!");
-            Debug.LogError("Try to Reconnecting...");
+            Debug.LogWarning("Device is not Detected! Try to Reconnecting...");
             ConnectDevices();
             return;
-        }*/
+        }
 
         /**
          * Boolean: 버튼 누른 여부
@@ -140,7 +153,7 @@ public class XRControlManager : MonoBehaviour
         //if (primary2DAxisValue != Vector2.zero)
         //    Debug.Log("Primary Touchpad " + primary2DAxisValue);
 
-        /*for (int i = 0; i < devices.Length; i++)
+        for (int i = 0; i < devices.Length; i++)
         {
             InputDevice device = devices[i].device;
             if (device.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 devicePosition))
@@ -151,41 +164,6 @@ public class XRControlManager : MonoBehaviour
             {
                 devices[i].transform.localRotation = deviceRotation;
             }
-        }*/
-
-        //HMD의 정보
-        InputDevice headMountDisplay = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.Head);
-        if (headMountDisplay.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 headMountDisplayPosition))
-        {
-            //cameraTransform.localPosition = headMountDisplayPosition;
-        }
-        if (headMountDisplay.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion headMountDisplayRotation))
-        {
-            //cameraTransform.localRotation = headMountDisplayRotation;
-        }
-
-        // Right Hand
-        InputDevice rightHandController = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.RightHand);
-        if (rightHandController.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 rightHandControllerPosition))
-        {
-            //rightHandControllerTransform.localPosition = rightHandControllerPosition;
-        }
-        if (rightHandController.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion rightHandControllerRotation))
-        {
-            //rightHandControllerTransform.localRotation = rightHandControllerRotation;
-        }
-
-        // Left Hand
-        InputDevice leftHandController = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.LeftHand);
-        if (leftHandController.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 leftHandControllerPosition))
-        {
-            //leftHandControllerTransform.localPosition = leftHandControllerPosition;
-        }
-        if (leftHandController.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion leftHandControllerRotation))
-        {
-            //leftHandControllerTransform.localRotation = leftHandControllerRotation;
         }
     }
-
-
 }
