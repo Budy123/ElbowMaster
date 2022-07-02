@@ -61,13 +61,13 @@ public class XRDevice
                 input = XRNode.LeftHand;
                 break;
             default:
-                Debug.Log("DeviceType is NULL");
+                DebugLogs.GameLog("DeviceType is NULL");
                 break;
         }
 
         if (!TryGetDeviceProc(input, out device))
         {
-            Debug.LogError("Device is not Detected : " + deviceType);
+            DebugLogs.GameError("Device is not Detected : " + deviceType);
             return false;
         }
 
@@ -76,14 +76,15 @@ public class XRDevice
 }
 public class XRControlManager : MonoBehaviour
 {
-    public XRDevice[] devices { get; }
+    [SerializeField] private XRDevice[] devices;
+    public XRDevice[] Devices { get { return devices; } }
     [SerializeField] private GameObject cameraOffset;
     [SerializeField] private Vector3 cameraOffsetValue;
 
     private void Start()
     {
         ConnectDevices();
-        Debug.Log("기기 연결 상태 : " + isPresent());
+        DebugLogs.GameLog("기기 연결 상태 : " + isPresent());
         SetOffset(cameraOffset, cameraOffsetValue);
     }
 
@@ -121,7 +122,7 @@ public class XRControlManager : MonoBehaviour
         for (int i = 0; i < devices.Length; i++)
         {
             if(!devices[i].SetDevice()){ // 디바이스 연결이 실패했을 경우
-                Debug.LogError("Device is Missing");
+                DebugLogs.GameError("Device is Missing");
             }
         }
     }
@@ -130,7 +131,7 @@ public class XRControlManager : MonoBehaviour
     {
         if (!isPresent())
         {
-            Debug.LogWarning("Device is not Detected! Try to Reconnecting...");
+            DebugLogs.GameWarning("Device is not Detected! Try to Reconnecting...");
             ConnectDevices();
             return;
         }
@@ -140,18 +141,18 @@ public class XRControlManager : MonoBehaviour
          * Float: Axis Range 0 ~ 1
          * Vector2: Touchpad 움직임 -1 ~ 1
          */
-        //targetDevice.TryGetFeatureValue(CommonUsages.primaryButton, out bool primaryButtonValue);
-        //if (primaryButtonValue)
-        //   Debug.Log("Pressing primary button");
+        /*targetDevice.TryGetFeatureValue(CommonUsages.primaryButton, out bool primaryButtonValue);
+        if (primaryButtonValue)
+           Debug.Log("Pressing primary button");
 
-        //targetDevice.TryGetFeatureValue(CommonUsages.trigger, out float triggerValue);
-        //if (triggerValue > 0.1F)
-        //   Debug.Log("Trigger pressed " + triggerValue);
+        targetDevice.TryGetFeatureValue(CommonUsages.trigger, out float triggerValue);
+        if (triggerValue > 0.1F)
+           Debug.Log("Trigger pressed " + triggerValue);
 
 
-        //targetDevice.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 primary2DAxisValue);
-        //if (primary2DAxisValue != Vector2.zero)
-        //    Debug.Log("Primary Touchpad " + primary2DAxisValue);
+        targetDevice.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 primary2DAxisValue);
+        if (primary2DAxisValue != Vector2.zero)
+            Debug.Log("Primary Touchpad " + primary2DAxisValue);*/
 
         for (int i = 0; i < devices.Length; i++)
         {

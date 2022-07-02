@@ -141,7 +141,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &954226
 Transform:
   m_ObjectHideFlags: 0
@@ -1554,6 +1554,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   devices: []
+  cameraOffset: {fileID: 0}
+  cameraOffsetValue: {x: 0, y: 0, z: 0}
 --- !u!4 &1562471438 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8270855663187062767, guid: 5b158b94c373d4b4f9e98cdb92789343,
@@ -2558,6 +2560,36 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2616704215665309773, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078490860207375680, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3212669532886449073, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: xRDevices.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3212669532886449073, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: xRbuttons.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4855762914635497929, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5109685486272357311, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5770461670763067779, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
       propertyPath: m_Name
@@ -2566,7 +2598,7 @@ PrefabInstance:
     - target: {fileID: 5770461670763067779, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
@@ -2621,6 +2653,16 @@ PrefabInstance:
     - target: {fileID: 5770461670763067781, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6527918312908325350, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700193086377799408, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

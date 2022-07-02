@@ -44,6 +44,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77abdf47e42c8e4db80333b3bd60216, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  controlManager: {fileID: 5770461670763067778}
+  deviceType: 2
+  devicePrefab: {fileID: 8530021757498985386, guid: 87a680e6d80fbfd4f99f4a380a0e0da5,
+    type: 3}
 --- !u!1 &5541158111763048074
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,13 +128,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   devices:
-  - name: HMS
+  - name: HMD
     transform: {fileID: 2616704215665309773}
     deviceType: 1
-  - name: LHand
+  - name: LCON
     transform: {fileID: 6700193086377799408}
     deviceType: 3
-  - name: RHand
+  - name: RCON
     transform: {fileID: 5109685486272357311}
     deviceType: 2
   cameraOffset: {fileID: 5541158111763048074}
@@ -263,3 +267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77abdf47e42c8e4db80333b3bd60216, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  controlManager: {fileID: 5770461670763067778}
+  deviceType: 3
+  devicePrefab: {fileID: 8530021757498985386, guid: 87a680e6d80fbfd4f99f4a380a0e0da5,
+    type: 3}
