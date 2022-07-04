@@ -202,6 +202,11 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8810898548956853705, guid: 0b871b345d1153942bb0074470661c7f,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8810898548984803041, guid: 0b871b345d1153942bb0074470661c7f,
         type: 3}
       propertyPath: m_IsTrigger

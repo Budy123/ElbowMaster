@@ -27,10 +27,10 @@ public class BowGrab : MonoBehaviour
 				transform.parent.gameObject.transform.rotation = controller.transform.rotation;
 				transform.parent.GetChild(1).GetComponent<SphereCollider>().enabled = true;
 			}
-			else
-			{
-				transform.parent.GetChild(1).GetComponent<SphereCollider>().enabled = false;
-			}
+		}
+		else
+		{
+			transform.parent.GetChild(1).GetComponent<SphereCollider>().enabled = false;
 		}
 	}
 
