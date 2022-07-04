@@ -31,7 +31,7 @@ public class StringGrab : MonoBehaviour
 		if (controller != null)
 		{
 			//StringGrab에 닿아있는 컨트롤러의 Grab 버튼이 눌려있다면
-			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton] == true)
+			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
 				transform.position = controller.transform.position;
 			

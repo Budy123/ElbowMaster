@@ -187,6 +187,26 @@ PrefabInstance:
       propertyPath: m_IsKinematic
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8810898548168552419, guid: 0b871b345d1153942bb0074470661c7f,
+        type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810898548398220929, guid: 0b871b345d1153942bb0074470661c7f,
+        type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810898548482487951, guid: 0b871b345d1153942bb0074470661c7f,
+        type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8810898548984803041, guid: 0b871b345d1153942bb0074470661c7f,
+        type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8810898549580421902, guid: 0b871b345d1153942bb0074470661c7f,
         type: 3}
       propertyPath: m_RootOrder
