@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5109685486272357311}
   - component: {fileID: 950937088372576176}
+  - component: {fileID: 3562356689777100005}
   m_Layer: 0
   m_Name: RHand
   m_TagString: Untagged
@@ -48,6 +49,19 @@ MonoBehaviour:
   deviceType: 2
   devicePrefab: {fileID: 8530021757498985386, guid: 87a680e6d80fbfd4f99f4a380a0e0da5,
     type: 3}
+--- !u!135 &3562356689777100005
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3666924737150506012}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5541158111763048074
 GameObject:
   m_ObjectHideFlags: 0
@@ -233,6 +247,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6700193086377799408}
   - component: {fileID: 3212669532886449073}
+  - component: {fileID: 3418300059886455327}
   m_Layer: 0
   m_Name: LHand
   m_TagString: Untagged
@@ -271,3 +286,16 @@ MonoBehaviour:
   deviceType: 3
   devicePrefab: {fileID: 8530021757498985386, guid: 87a680e6d80fbfd4f99f4a380a0e0da5,
     type: 3}
+--- !u!135 &3418300059886455327
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7242923831680490676}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.1
+  m_Center: {x: 0, y: 0, z: 0}

@@ -39,7 +39,7 @@ public class BowGrab : MonoBehaviour
 		//충돌한 오브젝트가 Controller라면
 		if (other.CompareTag("GameController"))
 		{
-			controller = other.GetComponent<XRControllerManager>();
+			controller = other.gameObject.GetComponent<XRControllerManager>();
 		}
 	}
 	private void OnTriggerExit(Collider other)
