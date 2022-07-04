@@ -124,6 +124,11 @@ public class XRControlManager : MonoBehaviour
             if(!devices[i].SetDevice()){ // 디바이스 연결이 실패했을 경우
                 DebugLogs.GameError("Device is Missing");
             }
+            else
+            {
+                if (devices[i].deviceType.Equals(DeviceType.L_HAND) || devices[i].deviceType.Equals(DeviceType.R_HAND))
+                    devices[i].transform.gameObject.GetComponent<XRControllerManager>().SetInput();
+            }
         }
     }
 

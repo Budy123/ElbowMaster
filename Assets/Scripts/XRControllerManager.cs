@@ -14,7 +14,7 @@ public class XRControllerManager : MonoBehaviour
         protected InputFeatureUsage<T> usages;
         protected InputDevice device;
 
-        public void Set(InputFeatureUsage<T> _usage, InputDevice _device)
+        virtual public void Set(InputFeatureUsage<T> _usage, InputDevice _device)
         {
             usages = _usage;
             device = _device;
@@ -26,9 +26,17 @@ public class XRControllerManager : MonoBehaviour
     {
         public bool isActive;
 
+        public override void Set(InputFeatureUsage<bool> _usage, InputDevice _device)
+        {
+            base.Set(_usage, _device);
+        }
         override protected void Update()
         {
             device.TryGetFeatureValue(usages, out bool buttonValue);
+            if (buttonValue)
+            {
+                isActive = true;
+            }
             isActive = buttonValue;
         }
     }
@@ -64,12 +72,6 @@ public class XRControllerManager : MonoBehaviour
     private Dictionary<InputFeatureUsage<float>, XRAxisInput> xRAxies;
     public Dictionary<InputFeatureUsage<Vector2>, XRAxis2DInput> XR2DAxies { get { return xR2DAxies; } }
     private Dictionary<InputFeatureUsage<Vector2>, XRAxis2DInput> xR2DAxies;
-    
-
-    private void Awake()
-    {
-        Initialize();
-    }
 
     private void Start()
     {
@@ -77,6 +79,7 @@ public class XRControllerManager : MonoBehaviour
         {
             DebugLogs.GameError("Cannot Find Device");
         }
+        Initialize();
     }
 
     private bool FindDevice()
@@ -97,6 +100,11 @@ public class XRControllerManager : MonoBehaviour
     {
         Instantiate(devicePrefab, transform);
 
+        SetInput();
+    }
+
+    public void SetInput()
+    {
         xRButtons = new Dictionary<InputFeatureUsage<bool>, XRButtonInput>();
         xRButtons.Add(CommonUsages.triggerButton, AddInput(CommonUsages.triggerButton));
         xRButtons.Add(CommonUsages.gripButton, AddInput(CommonUsages.gripButton));
@@ -115,7 +123,7 @@ public class XRControllerManager : MonoBehaviour
 
     private XRButtonInput AddInput(InputFeatureUsage<bool> input)
     {
-        XRButtonInput i = new XRButtonInput();
+        XRButtonInput i = device.transform.gameObject.AddComponent<XRButtonInput>();
         i.Set(input, device.device);
 
         return i;
@@ -123,7 +131,7 @@ public class XRControllerManager : MonoBehaviour
 
     private XRAxisInput AddInput(InputFeatureUsage<float> input)
     {
-        XRAxisInput i = new XRAxisInput();
+        XRAxisInput i = device.transform.gameObject.AddComponent<XRAxisInput>();
         i.Set(input, device.device);
 
         return i;
@@ -131,9 +139,17 @@ public class XRControllerManager : MonoBehaviour
 
     private XRAxis2DInput AddInput(InputFeatureUsage<Vector2> input)
     {
-        XRAxis2DInput i = new XRAxis2DInput();
+        XRAxis2DInput i = device.transform.gameObject.AddComponent<XRAxis2DInput>();
         i.Set(input, device.device);
 
         return i;
     }
+
+   /* private void Update()
+    {
+        foreach(XRButtonInput i in xRButtons.Values)
+        {
+
+        }
+    }*/
 }
