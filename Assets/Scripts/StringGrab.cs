@@ -81,7 +81,7 @@ public class StringGrab : MonoBehaviour
 	private void OnTriggerEnter(Collider other)
 	{
 		//충돌한 오브젝트가 Controller라면
-		if (other.CompareTag("Controller") == true)
+		if (other.CompareTag("GameController") == true)
 		{
 			controller = other.GetComponent<XRControllerManager>();
 		}
@@ -89,7 +89,7 @@ public class StringGrab : MonoBehaviour
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
-		if (other.CompareTag("Controller") == true)
+		if (other.CompareTag("GameController") == true)
 		{
 			controller = null;
 		}
