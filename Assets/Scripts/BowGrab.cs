@@ -20,7 +20,7 @@ public class BowGrab : MonoBehaviour
 		if (controller != null)
 		{
 			//BowGrab에 닿아있는 컨트롤러의 Grab 버튼이 눌려있다면
-			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton] == true)
+			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
 				//BowGrab의 부모 오브젝트인 Bow의 위치를 컨트롤러의 위치와 같게 함
 				transform.parent.gameObject.transform.position = controller.transform.position;

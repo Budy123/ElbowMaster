@@ -33,10 +33,6 @@ public class XRControllerManager : MonoBehaviour
         override protected void Update()
         {
             device.TryGetFeatureValue(usages, out bool buttonValue);
-            if (buttonValue)
-            {
-                isActive = true;
-            }
             isActive = buttonValue;
         }
     }
@@ -65,6 +61,7 @@ public class XRControllerManager : MonoBehaviour
     [SerializeField] private DeviceType deviceType;
     private XRDevice device;
     [SerializeField] private GameObject devicePrefab;
+    [HideInInspector] public GameObject controllerObject;
 
     public Dictionary<InputFeatureUsage<bool>, XRButtonInput> XRButtons { get { return xRButtons; } }
     private Dictionary<InputFeatureUsage<bool>, XRButtonInput> xRButtons;
@@ -98,7 +95,7 @@ public class XRControllerManager : MonoBehaviour
 
     private void Initialize()
     {
-        Instantiate(devicePrefab, transform);
+        controllerObject = Instantiate(devicePrefab, transform);
 
         SetInput();
     }
