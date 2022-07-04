@@ -22,14 +22,21 @@ public class BowGrab : MonoBehaviour
 			//BowGrab에 닿아있는 컨트롤러의 Grab 버튼이 눌려있다면
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
+				gameObject.GetComponent<SphereCollider>().enabled = false;
+
 				//BowGrab의 부모 오브젝트인 Bow의 위치를 컨트롤러의 위치와 같게 함
 				transform.parent.gameObject.transform.position = controller.transform.position;
 				transform.parent.gameObject.transform.rotation = controller.transform.rotation;
 				transform.parent.GetChild(1).GetComponent<SphereCollider>().enabled = true;
 			}
+			else
+			{
+				controller = null;
+			}
 		}
 		else
 		{
+			gameObject.GetComponent<SphereCollider>().enabled = true;
 			transform.parent.GetChild(1).GetComponent<SphereCollider>().enabled = false;
 		}
 	}

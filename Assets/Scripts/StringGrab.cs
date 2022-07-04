@@ -33,8 +33,10 @@ public class StringGrab : MonoBehaviour
 			//StringGrab에 닿아있는 컨트롤러의 Grab 버튼이 눌려있다면
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
+				gameObject.GetComponent<SphereCollider>().enabled = false;
+
 				this.transform.position = controller.transform.position;
-			
+
 				if (Arrow == null)
 				{
 					Arrow = Instantiate(ArrowPrefab);
@@ -47,8 +49,10 @@ public class StringGrab : MonoBehaviour
 			}
 			else
 			{
+				controller = null;
+
 				transform.localPosition = OriginPosition;
-			
+
 				if (Arrow != null)
 				{
 					Arrow.GetComponent<Rigidbody>().isKinematic = false;
@@ -57,6 +61,10 @@ public class StringGrab : MonoBehaviour
 					Arrow = null;
 				}
 			}
+		}
+		else
+		{
+			gameObject.GetComponent<SphereCollider>().enabled = true;
 		}
 
 		//StringTop의 위치 지정
@@ -73,10 +81,10 @@ public class StringGrab : MonoBehaviour
 		//StringBottom의 길이 조절
 		this.transform.GetChild(2).localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringBottom.position, StringGrabBottom.position));
 
-		if (transform.localPosition.z > OriginPosition.z)
-		{
-			this.transform.localPosition = OriginPosition;
-		}
+		//if (transform.localPosition.z > OriginPosition.z)
+		//{
+		//	this.transform.localPosition = OriginPosition;
+		//}
 	}
 
 	private void OnTriggerEnter(Collider other)
