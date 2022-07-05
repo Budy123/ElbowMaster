@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 847248992651915651}
   - component: {fileID: 1362184698429460734}
   - component: {fileID: 524135841477164167}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ControllerHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109,7 +109,7 @@ GameObject:
   - component: {fileID: 3878875761684712511}
   - component: {fileID: 7590682951880202358}
   - component: {fileID: 7272307378939093841}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ControllerBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}

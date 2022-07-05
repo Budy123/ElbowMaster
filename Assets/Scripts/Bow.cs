@@ -26,7 +26,7 @@ public class Bow : MonoBehaviour
 				transform.position = controller.transform.GetChild(0).GetChild(0).transform.position;
 				transform.rotation = controller.transform.GetChild(0).GetChild(0).transform.rotation;
 			}
-			else if (controller == null)
+			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 			{
 				bowRigidbody.isKinematic = false;
 				bowRigidbody.useGravity = true;

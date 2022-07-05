@@ -38,10 +38,10 @@ public class StringGrab : MonoBehaviour
 				if (Arrow == null)
 				{
 					Arrow = Instantiate(ArrowPrefab);
+					Arrow.GetComponent<Rigidbody>().useGravity = false;
 				}
 				if (Arrow != null)
 				{
-					Arrow.GetComponent<Rigidbody>().isKinematic = true;
 					Arrow.transform.position = transform.position;
 					Arrow.transform.LookAt(transform.parent.position);
 				}
@@ -50,9 +50,7 @@ public class StringGrab : MonoBehaviour
 			{
 				if (Arrow != null)
 				{
-					Arrow.GetComponent<Rigidbody>().isKinematic = false;
 					Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
-					Arrow.GetComponent<Rigidbody>().isKinematic = true;
 					Arrow.GetComponent<Rigidbody>().useGravity = true;
 					Destroy(Arrow, 10.0f);
 					Arrow = null;
@@ -65,9 +63,7 @@ public class StringGrab : MonoBehaviour
 		{
 			if (Arrow != null)
 			{
-				Arrow.GetComponent<Rigidbody>().isKinematic = false;
 				Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
-				Arrow.GetComponent<Rigidbody>().isKinematic = true;
 				Arrow.GetComponent<Rigidbody>().useGravity = true;
 				Destroy(Arrow, 10.0f);
 				Arrow = null;
