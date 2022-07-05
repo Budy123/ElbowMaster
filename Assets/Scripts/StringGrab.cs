@@ -18,8 +18,6 @@ public class StringGrab : MonoBehaviour
 	public GameObject ArrowPrefab;
 	private GameObject Arrow;
 
-	public bool bowEnabled = false;
-
 	// Start is called before the first frame update
 	void Start()
 	{
@@ -33,7 +31,7 @@ public class StringGrab : MonoBehaviour
 		if (controller != null)
 		{
 			//StringGrab에 닿아있는 컨트롤러의 Grab 버튼이 눌려있다면
-			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true || bowEnabled == true)
+			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
 				this.transform.position = controller.transform.position;
 			
