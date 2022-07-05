@@ -43,7 +43,7 @@ public class StringGrab : MonoBehaviour
 				}
 				if (Arrow != null)
 				{
-					Arrow.GetComponent<Rigidbody>().isKinematic = true;
+					Arrow.gameObject.GetComponent<Rigidbody>().isKinematic = true;
 					Arrow.transform.position = transform.position;
 					Arrow.transform.LookAt(transform.parent.position);
 				}
@@ -53,8 +53,8 @@ public class StringGrab : MonoBehaviour
 				if (Arrow != null)
 				{
 					Destroy(Arrow, 10.0f);
-					Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 10000.0f);
-					Arrow.GetComponent<Rigidbody>().useGravity = true;
+					Arrow.gameObject.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 10000.0f);
+					Arrow.gameObject.GetComponent<Rigidbody>().useGravity = true;
 					Arrow = null;
 				}
 
@@ -66,8 +66,8 @@ public class StringGrab : MonoBehaviour
 			if (Arrow != null)
 			{
 				Destroy(Arrow, 10.0f);
-				Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 10000.0f);
-				Arrow.GetComponent<Rigidbody>().useGravity = true;
+				Arrow.gameObject.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 10000.0f);
+				Arrow.gameObject.GetComponent<Rigidbody>().useGravity = true;
 				Arrow = null;
 			}
 
