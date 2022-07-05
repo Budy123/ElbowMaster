@@ -7,6 +7,7 @@ public class Bow : MonoBehaviour
 	private XRControllerManager controller;
 
 	private Rigidbody bowRigidbody;
+	public bool bowEnabled = false;
 
 	// Start is called before the first frame update
 	void Start()
@@ -19,7 +20,7 @@ public class Bow : MonoBehaviour
 	{
 		if (controller != null)
 		{
-			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true || bowEnabled == true)
 			{
 				bowRigidbody.isKinematic = true;
 				bowRigidbody.useGravity = false;
@@ -30,6 +31,7 @@ public class Bow : MonoBehaviour
 		else if (controller == null)
 		{
 			bowRigidbody.isKinematic = false;
+			bowRigidbody.useGravity = true;
 		}
 	}
 
@@ -49,9 +51,12 @@ public class Bow : MonoBehaviour
 		//벗어난 오브젝트가 Controller라면
 		if (other.CompareTag("GameController") == true)
 		{
-			if (other.gameObject == controller.gameObject)
+			if(controller != null)
 			{
-				controller = null;
+				if (other.gameObject == controller.gameObject)
+				{
+					controller = null;
+				}
 			}
 		}
 	}
