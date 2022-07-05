@@ -10,8 +10,10 @@ public class StringGrab : MonoBehaviour
 	private Vector3 OriginPosition;
 	public Transform StringTop;
 	public Transform StringBottom;
-	private Transform StringGrabTop;
-	private Transform StringGrabBottom;
+	public Transform StringGripTop;
+	public Transform StringGripBottom;
+	public Transform StringMiddleTop;
+	public Transform StringMiddleBottom;
 
 	public GameObject ArrowPrefab;
 	private GameObject Arrow;
@@ -20,8 +22,6 @@ public class StringGrab : MonoBehaviour
 	void Start()
 	{
 		OriginPosition = this.transform.localPosition;
-		StringGrabTop = this.transform.GetChild(1).GetChild(0);
-		StringGrabBottom = this.transform.GetChild(1).GetChild(1);
 	}
 
 	// Update is called once per frame
@@ -41,37 +41,44 @@ public class StringGrab : MonoBehaviour
 				}
 				if (Arrow != null)
 				{
+					Arrow.GetComponent<Rigidbody>().isKinematic = true;
 					Arrow.transform.position = transform.position;
-					Arrow.transform.LookAt(transform.parent.GetChild(0).position);
+					Arrow.transform.LookAt(transform.parent.position);
 				}
 			}
-			else
+			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 			{
-				transform.localPosition = OriginPosition;
-			
 				if (Arrow != null)
 				{
-					Arrow.GetComponent<Rigidbody>().isKinematic = false;
-					Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.GetChild(0).position - transform.position) * 100.0f * Time.deltaTime);
+					Destroy(Arrow, 10.0f);
+					Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 10000.0f);
 					Arrow.GetComponent<Rigidbody>().useGravity = true;
 					Arrow = null;
 				}
+
+				transform.localPosition = OriginPosition;
 			}
 		}
+		else if (controller == null)
+		{
+			if (Arrow != null)
+			{
+				Destroy(Arrow, 10.0f);
+				Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 10000.0f);
+				Arrow.GetComponent<Rigidbody>().useGravity = true;
+				Arrow = null;
+			}
 
-		//StringTop의 위치 지정
-		this.transform.GetChild(0).position = (StringTop.position + StringGrabTop.position) / 2;
-		//StringTop의 각도 조절
-		this.transform.GetChild(0).LookAt(StringTop);
-		//StringTop의 길이 조절
-		this.transform.GetChild(0).localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringTop.position, StringGrabTop.position));
+			transform.localPosition = OriginPosition;
+		}
 
-		//StringBottom의 위치 지정
-		this.transform.GetChild(2).position = (StringBottom.position + StringGrabBottom.position) / 2;
-		//StringBottom의 각도 조절
-		this.transform.GetChild(2).LookAt(StringBottom);
-		//StringBottom의 길이 조절
-		this.transform.GetChild(2).localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringBottom.position, StringGrabBottom.position));
+		StringGripTop.position = (StringTop.position + StringMiddleTop.position) / 2;
+		StringGripTop.LookAt(StringTop);
+		StringGripTop.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringTop.position, StringMiddleTop.position));
+
+		StringGripBottom.position = (StringBottom.position + StringMiddleBottom.position) / 2;
+		StringGripBottom.LookAt(StringBottom);
+		StringGripBottom.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringBottom.position, StringMiddleBottom.position));
 
 		//if (transform.localPosition.z > OriginPosition.z)
 		//{
@@ -84,7 +91,10 @@ public class StringGrab : MonoBehaviour
 		//충돌한 오브젝트가 Controller라면
 		if (other.CompareTag("GameController") == true)
 		{
-			controller = other.GetComponent<XRControllerManager>();
+			if (controller == null)
+			{
+				controller = other.GetComponent<XRControllerManager>();
+			}
 		}
 	}
 	private void OnTriggerExit(Collider other)
@@ -92,7 +102,10 @@ public class StringGrab : MonoBehaviour
 		//벗어난 오브젝트가 Controller라면
 		if (other.CompareTag("GameController") == true)
 		{
-			controller = null;
+			if (other.gameObject == controller.gameObject)
+			{
+				controller = null;
+			}
 		}
 	}
 }
