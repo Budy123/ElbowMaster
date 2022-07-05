@@ -25,7 +25,9 @@ public class Bow : MonoBehaviour
 				bowRigidbody.isKinematic = true;
 				bowRigidbody.useGravity = false;
 				transform.position = controller.transform.position;
-				transform.rotation = controller.transform.rotation;
+
+				transform.rotation = Quaternion.Euler(new Vector3(controller.transform.rotation.x + 90, controller.transform.rotation.y, controller.transform.rotation.z));
+				//transform.rotation = controller.transform.rotation;
 			}
 		}
 		else if (controller == null)

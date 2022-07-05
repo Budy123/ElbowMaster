@@ -396,6 +396,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3937618240268807938, guid: 0b871b345d1153942bb0074470661c7f,
+        type: 3}
+      propertyPath: bowEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5758593282282655898, guid: 0b871b345d1153942bb0074470661c7f,
+        type: 3}
+      propertyPath: bowEnabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8810898549580421902, guid: 0b871b345d1153942bb0074470661c7f,
         type: 3}
       propertyPath: m_RootOrder
