@@ -110,7 +110,7 @@ GameObject:
   - component: {fileID: -9022766674744525546}
   m_Layer: 6
   m_Name: Arrow
-  m_TagString: Untagged
+  m_TagString: Finish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -161,6 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 295ad5beefdbe3d43a80fd8f8d271fa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ElementType: 0
 --- !u!1 &3851105372739362993
 GameObject:
   m_ObjectHideFlags: 0
