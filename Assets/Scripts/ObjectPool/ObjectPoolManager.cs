@@ -43,7 +43,10 @@ public class ObjectPoolManager : MonoBehaviour
 
     public ObjectPool GetObjectPool(string key)
     {
-        return objectPools[key];
+        ObjectPool pool = null;
+        if(objectPools.ContainsKey(key))
+            pool = objectPools[key];
+        return pool;
     }
 
     public bool AddObjectPool(string key)
