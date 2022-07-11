@@ -27,7 +27,6 @@ public class Arrow : MonoBehaviour
 				gameObject.GetComponent<Rigidbody>().velocity = Vector3.zero;
 				gameObject.GetComponent<Rigidbody>().useGravity = false;
 				gameObject.GetComponent<Rigidbody>().isKinematic = true;
-				transform.parent = other.transform;
 			}
 		}
 	}

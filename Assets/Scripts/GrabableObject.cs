@@ -34,8 +34,8 @@ public class GrabableObject : MonoBehaviour
 		}
 		else if (controller == null)
 		{
-			//_rigidbody.isKinematic = false;
-			//_rigidbody.useGravity = true;
+			_rigidbody.isKinematic = false;
+			_rigidbody.useGravity = true;
 		}
 	}
 

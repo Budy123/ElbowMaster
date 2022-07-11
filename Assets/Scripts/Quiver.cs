@@ -20,25 +20,6 @@ public class Quiver : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		if (arrow == null)
-		{
-			arrow = Instantiate(arrowPrefab);
-			arrow.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-			arrow.transform.parent = transform;
-			arrow.transform.localPosition = new Vector3(0, 0.6f, 0);
-		}
-		if (arrow != null)
-		{
-			if(arrow.GetComponent<GrabableObject>().controller != null)
-			{
-				if (arrow.GetComponent<GrabableObject>().controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
-				{
-					arrow.transform.parent = null;
-					arrow = null;
-				}
-			}
-		}
-
 		if (controller != null)
 		{
 			arrowSelectionUI.SetActive(true);
@@ -77,6 +58,8 @@ public class Quiver : MonoBehaviour
 						arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "thunder";
 						arrow.GetComponent<Arrow>().ElementType = WeakPointType.thunder;
 					}
+
+					DebugLogs.GameLog(range);
 				}
 			}
 		}
