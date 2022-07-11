@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3629288805629218293}
   - component: {fileID: 3629288805629218297}
   - component: {fileID: 3629288805629218294}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Quiver
   m_TagString: Untagged
   m_Icon: {fileID: 0}

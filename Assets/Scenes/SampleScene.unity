@@ -192,6 +192,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Quiver
       objectReference: {fileID: 0}
+    - target: {fileID: 3629288805629218295, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218298, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
       propertyPath: m_RootOrder
@@ -205,7 +210,7 @@ PrefabInstance:
     - target: {fileID: 3629288805629218298, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.4
+      value: 0.433
       objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218298, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
