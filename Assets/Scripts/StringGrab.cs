@@ -15,8 +15,8 @@ public class StringGrab : MonoBehaviour
 	public Transform StringMiddleTop;
 	public Transform StringMiddleBottom;
 
-	public GameObject ArrowPrefab;
-	private GameObject Arrow;
+	public GameObject arrowPrefab;
+	private GameObject arrow;
 
 	// Start is called before the first frame update
 	void Start()
@@ -35,25 +35,25 @@ public class StringGrab : MonoBehaviour
 			{
 				this.transform.position = controller.transform.position;
 			
-				if (Arrow == null)
+				if (arrow == null)
 				{
-					Arrow = Instantiate(ArrowPrefab);
-					Arrow.GetComponent<Rigidbody>().useGravity = false;
+					arrow = Instantiate(arrowPrefab);
+					arrow.GetComponent<Rigidbody>().useGravity = false;
 				}
-				if (Arrow != null)
+				if (arrow != null)
 				{
-					Arrow.transform.position = transform.position;
-					Arrow.transform.LookAt(transform.parent.position);
+					arrow.transform.position = transform.position;
+					arrow.transform.LookAt(transform.parent.position);
 				}
 			}
 			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 			{
-				if (Arrow != null)
+				if (arrow != null)
 				{
-					Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
-					Arrow.GetComponent<Rigidbody>().useGravity = true;
-					Destroy(Arrow, 10.0f);
-					Arrow = null;
+					arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
+					arrow.GetComponent<Rigidbody>().useGravity = true;
+					Destroy(arrow, 10.0f);
+					arrow = null;
 				}
 
 				transform.localPosition = OriginPosition;
@@ -61,12 +61,12 @@ public class StringGrab : MonoBehaviour
 		}
 		else if (controller == null)
 		{
-			if (Arrow != null)
+			if (arrow != null)
 			{
-				Arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
-				Arrow.GetComponent<Rigidbody>().useGravity = true;
-				Destroy(Arrow, 10.0f);
-				Arrow = null;
+				arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
+				arrow.GetComponent<Rigidbody>().useGravity = true;
+				Destroy(arrow, 10.0f);
+				arrow = null;
 			}
 
 			transform.localPosition = OriginPosition;

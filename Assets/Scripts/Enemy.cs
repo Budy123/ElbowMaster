@@ -5,8 +5,9 @@ using UnityEngine;
 public enum WeakPointType
 {
 	normal,
-	ice,
-	fire
+	fire,
+	water,
+	thunder
 }
 
 [System.Serializable]

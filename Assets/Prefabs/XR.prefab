@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5109685486272357311}
   - component: {fileID: 950937088372576176}
   - component: {fileID: 7696285933631954733}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: RHand
   m_TagString: GameController
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4855762914635497929}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: CameraOffset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5770461670763067781}
   - component: {fileID: 5770461670763067778}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: XR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -165,7 +165,7 @@ GameObject:
   - component: {fileID: 2616704215665309773}
   - component: {fileID: 1643348876136766697}
   - component: {fileID: 3704417833349187412}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: HMDCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -249,7 +249,7 @@ GameObject:
   - component: {fileID: 6700193086377799408}
   - component: {fileID: 3212669532886449073}
   - component: {fileID: 7291898118576578117}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: LHand
   m_TagString: GameController
   m_Icon: {fileID: 0}
@@ -285,7 +285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controlManager: {fileID: 5770461670763067778}
   deviceType: 3
-  devicePrefab: {fileID: 8530021757498985386, guid: 87a680e6d80fbfd4f99f4a380a0e0da5,
+  devicePrefab: {fileID: 8810898549580421903, guid: 0b871b345d1153942bb0074470661c7f,
     type: 3}
   controllerObject: {fileID: 0}
 --- !u!65 &7291898118576578117

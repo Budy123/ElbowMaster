@@ -20,6 +20,7 @@ public class WeakPoint : MonoBehaviour
 			multiplyDamage = 2.0f;
 		}
 
+		//normal
 		if (weakType == WeakPointType.normal && elementType == WeakPointType.normal)
 		{
 			multiplyDamage = damageSetup.normalAndNormalDamage * multiplyDamage;
@@ -28,22 +29,15 @@ public class WeakPoint : MonoBehaviour
 		{
 			multiplyDamage = damageSetup.normalAndFireDamage * multiplyDamage;
 		}
-		else if (weakType == WeakPointType.normal && elementType == WeakPointType.ice)
+		else if (weakType == WeakPointType.normal && elementType == WeakPointType.water)
 		{
-			multiplyDamage = damageSetup.normalAndIceDamage * multiplyDamage;
+			multiplyDamage = damageSetup.normalAndWaterDamage * multiplyDamage;
 		}
-		else if (weakType == WeakPointType.ice && elementType == WeakPointType.normal)
+		else if (weakType == WeakPointType.normal && elementType == WeakPointType.thunder)
 		{
-			multiplyDamage = damageSetup.iceAndNormalDamage * multiplyDamage;
+			multiplyDamage = damageSetup.normalAndThunderDamage * multiplyDamage;
 		}
-		else if (weakType == WeakPointType.ice && elementType == WeakPointType.fire)
-		{
-			multiplyDamage = damageSetup.iceAndFireDamage * multiplyDamage;
-		}
-		else if (weakType == WeakPointType.ice && elementType == WeakPointType.ice)
-		{
-			multiplyDamage = damageSetup.iceAndIceDamage * multiplyDamage;
-		}
+		//fire
 		else if (weakType == WeakPointType.fire && elementType == WeakPointType.normal)
 		{
 			multiplyDamage = damageSetup.fireAndNormalDamage * multiplyDamage;
@@ -52,9 +46,47 @@ public class WeakPoint : MonoBehaviour
 		{
 			multiplyDamage = damageSetup.fireAndFireDamage * multiplyDamage;
 		}
-		else if (weakType == WeakPointType.fire && elementType == WeakPointType.ice)
+		else if (weakType == WeakPointType.fire && elementType == WeakPointType.water)
 		{
-			multiplyDamage = damageSetup.fireAndIceDamage * multiplyDamage;
+			multiplyDamage = damageSetup.fireAndWaterDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.fire && elementType == WeakPointType.thunder)
+		{
+			multiplyDamage = damageSetup.fireAndThunderDamage * multiplyDamage;
+		}
+		//water
+		else if (weakType == WeakPointType.water && elementType == WeakPointType.normal)
+		{
+			multiplyDamage = damageSetup.waterAndNormalDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.water && elementType == WeakPointType.fire)
+		{
+			multiplyDamage = damageSetup.waterAndFireDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.water && elementType == WeakPointType.water)
+		{
+			multiplyDamage = damageSetup.waterAndWaterDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.water && elementType == WeakPointType.thunder)
+		{
+			multiplyDamage = damageSetup.waterAndThunderDamage * multiplyDamage;
+		}
+		//thunder
+		else if (weakType == WeakPointType.thunder && elementType == WeakPointType.normal)
+		{
+			multiplyDamage = damageSetup.thunderAndNormalDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.thunder && elementType == WeakPointType.fire)
+		{
+			multiplyDamage = damageSetup.thunderAndFireDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.thunder && elementType == WeakPointType.water)
+		{
+			multiplyDamage = damageSetup.thunderAndWaterDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.thunder && elementType == WeakPointType.thunder)
+		{
+			multiplyDamage = damageSetup.thunderAndThunderDamage * multiplyDamage;
 		}
 
 		return multiplyDamage;
@@ -62,7 +94,7 @@ public class WeakPoint : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if (other.CompareTag("Finish") == true)
+		if (other.CompareTag("Arrow") == true)
 		{
 			Enemy parentObject = transform.parent.GetComponent<Enemy>();
 			parentObject.currentHealth = parentObject.currentHealth - (50 * WeakPointSystem(weakPointType, other.GetComponent<Arrow>().ElementType));

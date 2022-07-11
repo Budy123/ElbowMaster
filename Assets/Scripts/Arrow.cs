@@ -22,11 +22,12 @@ public class Arrow : MonoBehaviour
 	{
 		if (gameObject.GetComponent<Rigidbody>().useGravity == true)
 		{
-			if (other.CompareTag("GameController") == false && other.name != "Bow" && other.name != "BowTop" && other.name != "BowMiddle" && other.name != "BowBottom" && other.name != "StringGripMiddle")
+			if (other.CompareTag("GameController") == false)
 			{
-				this.gameObject.GetComponent<Rigidbody>().velocity = Vector3.zero;
-				this.gameObject.GetComponent<Rigidbody>().useGravity = false;
-				this.gameObject.GetComponent<Rigidbody>().isKinematic = true;
+				gameObject.GetComponent<Rigidbody>().velocity = Vector3.zero;
+				gameObject.GetComponent<Rigidbody>().useGravity = false;
+				gameObject.GetComponent<Rigidbody>().isKinematic = true;
+				transform.parent = other.transform;
 			}
 		}
 	}

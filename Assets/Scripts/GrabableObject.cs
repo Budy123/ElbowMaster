@@ -2,16 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Bow : MonoBehaviour
+public class GrabableObject : MonoBehaviour
 {
-	private XRControllerManager controller;
-
-	private Rigidbody bowRigidbody;
+	[HideInInspector]
+	public XRControllerManager controller;
+	private Rigidbody _rigidbody;
 
 	// Start is called before the first frame update
 	void Start()
 	{
-		bowRigidbody = GetComponent<Rigidbody>();
+		_rigidbody = GetComponent<Rigidbody>();
 	}
 
     // Update is called once per frame
@@ -21,21 +21,21 @@ public class Bow : MonoBehaviour
 		{
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
-				bowRigidbody.isKinematic = true;
-				bowRigidbody.useGravity = false;
-				transform.position = controller.transform.GetChild(0).GetChild(0).transform.position;
-				transform.rotation = controller.transform.GetChild(0).GetChild(0).transform.rotation;
+				_rigidbody.isKinematic = true;
+				_rigidbody.useGravity = false;
+				transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
+				transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 			}
 			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 			{
-				bowRigidbody.isKinematic = false;
-				bowRigidbody.useGravity = true;
+				_rigidbody.isKinematic = false;
+				_rigidbody.useGravity = true;
 			}
 		}
 		else if (controller == null)
 		{
-			bowRigidbody.isKinematic = false;
-			bowRigidbody.useGravity = true;
+			_rigidbody.isKinematic = false;
+			_rigidbody.useGravity = true;
 		}
 	}
 
