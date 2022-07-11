@@ -29,6 +29,7 @@ public class Quiver : MonoBehaviour
 
 			int segment = 4;
 			Vector2 joyStickVector = controller.XR2DAxies[UnityEngine.XR.CommonUsages.primary2DAxis].value;
+			DebugLogs.GameLog(joyStickVector);
 			if (joyStickVector == Vector2.zero)
 			{
 

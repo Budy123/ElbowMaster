@@ -33,6 +33,7 @@ public class XRControllerManager : MonoBehaviour
         override public void CheckValue()
         {
             device.TryGetFeatureValue(usages, out bool buttonValue);
+            DebugLogs.GameLog(device.name + "_" + buttonValue);
             isActive = buttonValue;
         }
     }
@@ -43,6 +44,7 @@ public class XRControllerManager : MonoBehaviour
         override public void CheckValue()
         {
             device.TryGetFeatureValue(usages, out float axisValue);
+            DebugLogs.GameLog(device.name + "_" + axisValue);
             value = axisValue;
         }
     }
@@ -53,6 +55,7 @@ public class XRControllerManager : MonoBehaviour
         override public void CheckValue()
         {
             device.TryGetFeatureValue(usages, out Vector2 axis2DValue);
+            DebugLogs.GameLog(device.name + "_" + axis2DValue);
             value = axis2DValue;
         }
     }
@@ -145,6 +148,16 @@ public class XRControllerManager : MonoBehaviour
     private void Update()
     {
         foreach (XRButtonInput i in xRButtons.Values)
+        {
+            i.CheckValue();
+        }
+
+        foreach (XRAxisInput i in xRAxies.Values)
+        {
+            i.CheckValue();
+        }
+
+        foreach (XRAxis2DInput i in xR2DAxies.Values)
         {
             i.CheckValue();
         }
