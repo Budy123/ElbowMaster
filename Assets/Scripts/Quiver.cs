@@ -8,6 +8,7 @@ public class Quiver : MonoBehaviour
 
 	private XRControllerManager controller;
 	public GameObject arrowSelectionUI;
+	private WeakPointType arrowElement = WeakPointType.normal;
 	public GameObject arrowPrefab;
 	private GameObject arrow;
 
@@ -20,53 +21,78 @@ public class Quiver : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
+		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{
+			//화살 종류 표시해주는 UI
 			arrowSelectionUI.SetActive(true);
-
 			arrowSelectionUI.GetComponent<RectTransform>().anchoredPosition3D = controller.transform.parent.GetChild(0).position + UIPosition;
 			arrowSelectionUI.GetComponent<RectTransform>().rotation = Quaternion.LookRotation(arrowSelectionUI.GetComponent<RectTransform>().position - controller.transform.parent.GetChild(0).position);
 
-			int segment = 4;
+			//화살 종류 선택
+			int segment = 4; //선택지 갯수
 			Vector2 joyStickVector = controller.XR2DAxies[UnityEngine.XR.CommonUsages.primary2DAxis].value;
-			DebugLogs.GameLog(joyStickVector);
-			if (joyStickVector == Vector2.zero)
+			//스틱을 조작중이라면
+			if (joyStickVector != Vector2.zero)
 			{
+				float range = (Mathf.Atan2(joyStickVector.x, joyStickVector.y) / Mathf.PI) / 2; //[-pi, pi]를 [-0.5, 0.5]범위로 변환
+				range = range < 0 ? 1 - range : range; //[-0.5, 0.5]를 [0, 1]범위로 변환 //if(range < 0) { range = 1 - range; }
+				range = range * segment; //[0, 1]를 [0, segment]범위로 변환
+				range = range + 0.5f; //0도 기준점을 반시계방향으로 일정 각도만큼 회전
+				range = range >= segment ? range - segment : range; //range가 segment 값을 초과하면 보정해줌 //if (range >= segment) { range = range - segment; }
 
+				//조이스틱이 앞쪽으로 향해있다면
+				if (range < 1)
+				{
+					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "normal";
+					arrowElement = WeakPointType.normal;
+				}
+				//조이스틱이 오른쪽으로 향해있다면
+				else if (range < 2)
+				{
+					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "fire";
+					arrowElement = WeakPointType.fire;
+				}
+				//조이스틱이 아래쪽으로 향해있다면
+				else if (range < 3)
+				{
+					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "water";
+					arrowElement = WeakPointType.water;
+				}
+				//조이스틱이 왼쪽으로 향해있다면
+				else if (range < 4)
+				{
+					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "thunder";
+					arrowElement = WeakPointType.thunder;
+				}
 			}
-			else if (joyStickVector != Vector2.zero)
+
+			//화살 꺼내기
+			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+			{
+				if (arrow == null)
+				{
+					arrow = Instantiate(arrowPrefab);
+					arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
+					arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+					arrow.GetComponent<Arrow>().ElementType = arrowElement;
+				}
+			}
+			//화살 꺼내기 취소
+			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 			{
 				if (arrow != null)
 				{
-					float range = (Mathf.Atan2(joyStickVector.y, joyStickVector.x) / (2 * Mathf.PI) * segment) - (1 / segment);
-					if (range < 1)
-					{
-						arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "normal";
-						arrow.GetComponent<Arrow>().ElementType = WeakPointType.normal;
-					}
-					else if (range < 2)
-					{
-						arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "fire";
-						arrow.GetComponent<Arrow>().ElementType = WeakPointType.fire;
-					}
-					else if (range < 3)
-					{
-						arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "water";
-						arrow.GetComponent<Arrow>().ElementType = WeakPointType.water;
-					}
-					else if (range < 4)
-					{
-						arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "thunder";
-						arrow.GetComponent<Arrow>().ElementType = WeakPointType.thunder;
-					}
-
-					DebugLogs.GameLog(range);
+					Destroy(arrow);
+					arrow = null;
 				}
 			}
 		}
+		//히트박스에 컨트롤러가 없다면
 		else if (controller == null)
 		{
 			arrowSelectionUI.SetActive(false);
+			arrow = null;
 		}
 	}
 
@@ -80,6 +106,15 @@ public class Quiver : MonoBehaviour
 				controller = other.GetComponent<XRControllerManager>();
 			}
 		}
+
+		//충돌한 오브젝트가 Arrow라면
+		if (other.CompareTag("Arrow") == true)
+		{
+			if (arrow == null)
+			{
+				arrow = other.gameObject;
+			}
+		}
 	}
 	private void OnTriggerExit(Collider other)
 	{
@@ -91,6 +126,18 @@ public class Quiver : MonoBehaviour
 				if (other.gameObject == controller.gameObject)
 				{
 					controller = null;
+				}
+			}
+		}
+
+		//벗어난 오브젝트가 Arrow라면
+		if (other.CompareTag("Arrow") == true)
+		{
+			if (arrow != null)
+			{
+				if (other.gameObject == arrow.gameObject)
+				{
+					arrow = null;
 				}
 			}
 		}

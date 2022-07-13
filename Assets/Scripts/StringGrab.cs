@@ -21,49 +21,36 @@ public class StringGrab : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
+		//컨트롤러가 접촉하지 않았거나 그립버튼이 눌리지 않은 경우 활 시위를 원위치 시키기 위한 좌표
 		OriginPosition = this.transform.localPosition;
 	}
 
 	// Update is called once per frame
 	void Update()
 	{
-		//StringGrab에 컨트롤러가 닿았다면
-		if (controller != null)
+		//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
+		if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 		{
-			//StringGrab에 닿아있는 컨트롤러의 Grab 버튼이 눌려있다면
-			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
-			{
-				this.transform.position = controller.transform.position;
+			//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
+			this.transform.position = controller.transform.position;
 			
-				if (arrow == null)
-				{
-					arrow = Instantiate(arrowPrefab);
-					arrow.GetComponent<Rigidbody>().useGravity = false;
-				}
-				if (arrow != null)
-				{
-					arrow.transform.position = transform.position;
-					arrow.transform.LookAt(transform.parent.position);
-				}
-			}
-			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
-			{
-				if (arrow != null)
-				{
-					arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
-					arrow.GetComponent<Rigidbody>().useGravity = true;
-					Destroy(arrow, 10.0f);
-					arrow = null;
-				}
-
-				transform.localPosition = OriginPosition;
-			}
-		}
-		else if (controller == null)
-		{
+			//활 시위에 화살이 접촉했다면
 			if (arrow != null)
 			{
-				arrow.GetComponent<Rigidbody>().AddForce((transform.parent.position - transform.position) * 1000.0f);
+				//활 시위에 화살이 걸리게 만듬
+				arrow.transform.position = transform.position;
+				arrow.transform.LookAt(transform.parent.position);
+			}
+			
+		}
+		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
+		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
+		{
+			//활 시위에 화살이 걸려있다면
+			if (arrow != null)
+			{
+				arrow.GetComponent<GrabableObject>().isHolding = false;
+				arrow.GetComponent<Rigidbody>().AddForce((OriginPosition - transform.position) * 1000.0f);
 				arrow.GetComponent<Rigidbody>().useGravity = true;
 				Destroy(arrow, 10.0f);
 				arrow = null;
@@ -79,11 +66,6 @@ public class StringGrab : MonoBehaviour
 		StringGripBottom.position = (StringBottom.position + StringMiddleBottom.position) / 2;
 		StringGripBottom.LookAt(StringBottom);
 		StringGripBottom.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringBottom.position, StringMiddleBottom.position));
-
-		//if (transform.localPosition.z > OriginPosition.z)
-		//{
-		//	this.transform.localPosition = OriginPosition;
-		//}
 	}
 
 	private void OnTriggerEnter(Collider other)
@@ -96,15 +78,43 @@ public class StringGrab : MonoBehaviour
 				controller = other.GetComponent<XRControllerManager>();
 			}
 		}
+
+		//충돌한 오브젝트가 Arrow라면
+		if (other.CompareTag("Arrow") == true)
+		{
+			if (arrow == null)
+			{
+				arrow = other.gameObject;
+				arrow.GetComponent<GrabableObject>().isHolding = true;
+				arrow.GetComponent<Rigidbody>().isKinematic = false;
+				arrow.GetComponent<Rigidbody>().useGravity = false;
+			}
+		}
 	}
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
 		if (other.CompareTag("GameController") == true)
 		{
-			if (other.gameObject == controller.gameObject)
+			if (controller != null)
 			{
-				controller = null;
+				if (other.gameObject == controller.gameObject)
+				{
+					controller = null;
+				}
+			}
+		}
+
+		//벗어난 오브젝트가 Arrow라면
+		if (other.CompareTag("Arrow") == true)
+		{
+			if (arrow != null)
+			{
+				if (other.gameObject == arrow.gameObject)
+				{
+					arrow.GetComponent<GrabableObject>().isHolding = false;
+					arrow = null;
+				}
 			}
 		}
 	}

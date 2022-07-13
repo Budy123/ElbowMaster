@@ -22,7 +22,7 @@ public class Arrow : MonoBehaviour
 	{
 		if (gameObject.GetComponent<Rigidbody>().useGravity == true)
 		{
-			if (other.CompareTag("GameController") == false)
+			if (other.CompareTag("GameController") == false && other.CompareTag("Bow") == false)
 			{
 				gameObject.GetComponent<Rigidbody>().velocity = Vector3.zero;
 				gameObject.GetComponent<Rigidbody>().useGravity = false;

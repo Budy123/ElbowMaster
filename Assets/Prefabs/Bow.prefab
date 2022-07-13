@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7204997575185663573}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: BowModeling
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43,9 +43,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8810898547574532882}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: BottomPoint
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74,9 +74,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8810898547879139897}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: StringBottom
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 8810898548168552416}
   - component: {fileID: 8810898548168552421}
   - component: {fileID: 8810898548168552418}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: BowTop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -190,7 +190,7 @@ GameObject:
   - component: {fileID: 8810898548398220930}
   - component: {fileID: 8810898548398220931}
   - component: {fileID: 8810898548398220928}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: BowMiddle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -276,9 +276,9 @@ GameObject:
   - component: {fileID: 6412221112550978075}
   - component: {fileID: 1285885608832800797}
   - component: {fileID: 5758593282282655898}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: StringGripMiddle
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -410,9 +410,9 @@ GameObject:
   - component: {fileID: 8810898548742303400}
   - component: {fileID: 8810898548742303405}
   - component: {fileID: 8810898548742303402}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: StringGripTop
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -491,9 +491,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8810898548806684713}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: TopPoint
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -522,9 +522,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8810898548858466193}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: StringTop
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -555,9 +555,9 @@ GameObject:
   - component: {fileID: 8810898548933098161}
   - component: {fileID: 8810898548933098162}
   - component: {fileID: 8810898548933098163}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: StringGripBottom
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -638,7 +638,7 @@ GameObject:
   - component: {fileID: 8810898548984802846}
   - component: {fileID: 8810898548984803043}
   - component: {fileID: 8810898548984803040}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: BowBottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -719,9 +719,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8810898549580421902}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Bow
-  m_TagString: Untagged
+  m_TagString: Bow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
