@@ -5,28 +5,22 @@ using UnityEngine;
 public class Arrow : MonoBehaviour
 {
 	public WeakPointType ElementType = WeakPointType.normal;
+	private Rigidbody rb;
 
-	// Start is called before the first frame update
-	void Start()
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    private void OnTriggerEnter(Collider other)
 	{
-
-	}
-
-	// Update is called once per frame
-	void Update()
-	{
-		
-	}
-
-	private void OnTriggerEnter(Collider other)
-	{
-		if (gameObject.GetComponent<Rigidbody>().useGravity == true)
+		if (rb.useGravity == true)
 		{
 			if (other.CompareTag("GameController") == false && other.CompareTag("Bow") == false)
 			{
-				gameObject.GetComponent<Rigidbody>().velocity = Vector3.zero;
-				gameObject.GetComponent<Rigidbody>().useGravity = false;
-				gameObject.GetComponent<Rigidbody>().isKinematic = true;
+				rb.velocity = Vector3.zero;
+				rb.useGravity = false;
+				rb.isKinematic = true;
 			}
 		}
 	}

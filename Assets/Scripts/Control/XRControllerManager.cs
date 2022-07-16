@@ -64,7 +64,7 @@ public class XRControllerManager : MonoBehaviour
     [SerializeField] private DeviceType deviceType;
     private XRDevice device;
     [SerializeField] private GameObject devicePrefab;
-    [HideInInspector] public GameObject controllerObject;
+    [HideInInspector] public ControllerObject controllerObject;
 
     public Dictionary<InputFeatureUsage<bool>, XRButtonInput> XRButtons { get { return xRButtons; } }
     private Dictionary<InputFeatureUsage<bool>, XRButtonInput> xRButtons;
@@ -98,7 +98,9 @@ public class XRControllerManager : MonoBehaviour
 
     private void Initialize()
     {
-        controllerObject = Instantiate(devicePrefab, transform);
+        controllerObject = Instantiate(devicePrefab, transform).GetComponent<ControllerObject>();
+        if (controllerObject == null)
+            DebugLogs.GameError("Controller Object Script is Null");
 
         SetInput();
     }

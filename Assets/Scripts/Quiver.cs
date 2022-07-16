@@ -5,20 +5,19 @@ using UnityEngine;
 public class Quiver : MonoBehaviour
 {
 	public Vector3 UIPosition;
-
+	[SerializeField] private Transform hmdObject;
 	private XRControllerManager controller;
 	public GameObject arrowSelectionUI;
+	private RectTransform asUITransform;
 	private WeakPointType arrowElement = WeakPointType.normal;
 	public GameObject arrowPrefab;
 	private GameObject arrow;
 
-	// Start is called before the first frame update
 	void Start()
 	{
-
+		asUITransform = arrowSelectionUI.GetComponent<RectTransform>();
 	}
 
-	// Update is called once per frame
 	void Update()
 	{
 		//히트박스에 컨트롤러가 닿아있다면
@@ -26,8 +25,8 @@ public class Quiver : MonoBehaviour
 		{
 			//화살 종류 표시해주는 UI
 			arrowSelectionUI.SetActive(true);
-			arrowSelectionUI.GetComponent<RectTransform>().anchoredPosition3D = controller.transform.parent.GetChild(0).position + UIPosition;
-			arrowSelectionUI.GetComponent<RectTransform>().rotation = Quaternion.LookRotation(arrowSelectionUI.GetComponent<RectTransform>().position - controller.transform.parent.GetChild(0).position);
+			asUITransform.anchoredPosition3D = hmdObject.position + UIPosition;
+			asUITransform.rotation = Quaternion.LookRotation(asUITransform.position - hmdObject.position);
 
 			//화살 종류 선택
 			int segment = 4; //선택지 갯수

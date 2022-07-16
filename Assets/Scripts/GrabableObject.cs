@@ -27,8 +27,8 @@ public class GrabableObject : MonoBehaviour
 			{
 				if (_rigidbody.isKinematic == false) { _rigidbody.isKinematic = true; }
 				if (_rigidbody.useGravity == true) { _rigidbody.useGravity = false; }
-				transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
-				transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+				transform.position = controller.controllerObject.interactPos.position;
+				transform.rotation = controller.controllerObject.interactPos.rotation;
 			}
 			//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 			if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
