@@ -189,6 +189,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
+      propertyPath: hmdObject
+      value: 
+      objectReference: {fileID: 323018752}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
       propertyPath: arrowSelectionUI
       value: 
       objectReference: {fileID: 1289939564}
@@ -806,6 +811,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b158b94c373d4b4f9e98cdb92789343, type: 3}
+--- !u!4 &323018752 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2616704215665309773, guid: 52a82f6e937198549941754dbdc447e4,
+    type: 3}
+  m_PrefabInstance: {fileID: 503465709}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &359791027
 GameObject:
   m_ObjectHideFlags: 0
@@ -2075,7 +2086,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1354642619
 Transform:
   m_ObjectHideFlags: 0
