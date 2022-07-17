@@ -43,25 +43,25 @@ public class Quiver : MonoBehaviour
 				//조이스틱이 앞쪽으로 향해있다면
 				if (range < 1)
 				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "normal";
+					arrowSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "normal";
 					arrowElement = WeakPointType.normal;
 				}
 				//조이스틱이 오른쪽으로 향해있다면
 				else if (range < 2)
 				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "fire";
+					arrowSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "fire";
 					arrowElement = WeakPointType.fire;
 				}
 				//조이스틱이 아래쪽으로 향해있다면
 				else if (range < 3)
 				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "water";
+					arrowSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "water";
 					arrowElement = WeakPointType.water;
 				}
 				//조이스틱이 왼쪽으로 향해있다면
 				else if (range < 4)
 				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>().text = "thunder";
+					arrowSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "thunder";
 					arrowElement = WeakPointType.thunder;
 				}
 			}
