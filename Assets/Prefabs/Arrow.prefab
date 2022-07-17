@@ -65,6 +65,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ElementType: 0
   isShooting: 0
+  isChanged: 0
   elementPrefabs:
   - {fileID: 960203246884462135, guid: c57aa686a8181cf45913a3073dac9d7f, type: 3}
   - {fileID: 5719031193383429789, guid: c39cfe9187363fe47b0fb387edadffef, type: 3}

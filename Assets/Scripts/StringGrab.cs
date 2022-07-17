@@ -90,14 +90,13 @@ public class StringGrab : MonoBehaviour
 			if (arrow == null)
 			{
 				//화살의 관리를 시작
-				arrow = other.gameObject;
+				arrow = other.transform.parent.parent.gameObject;
 				arrow.GetComponent<GrabableObject>().isHolding = true; //거치 상태로 변경함
 			}
-
 			//관리중인 화살이 있다면
-			if (arrow != null)
+			else if (arrow != null)
 			{
-				if(arrow != other.gameObject)
+				if(arrow != other.transform.parent.parent.gameObject)
 				{
 					if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
 					{

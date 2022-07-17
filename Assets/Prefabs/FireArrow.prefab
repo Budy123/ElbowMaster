@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5719031192160883503}
   m_Layer: 6
   m_Name: ArrowBody
-  m_TagString: Untagged
+  m_TagString: Arrow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -111,7 +111,7 @@ GameObject:
   - component: {fileID: 5719031192948411001}
   m_Layer: 6
   m_Name: ArrowTail
-  m_TagString: Untagged
+  m_TagString: Arrow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
