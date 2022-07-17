@@ -5,17 +5,17 @@ using UnityEngine;
 public class Quiver : MonoBehaviour
 {
 	public Vector3 UIPosition;
-	[SerializeField] private Transform hmdObject;
+	//[SerializeField] private Transform hmdObject;
 	private XRControllerManager controller;
 	public GameObject arrowSelectionUI;
-	private RectTransform asUITransform;
+	//private RectTransform asUITransform;
 	private WeakPointType arrowElement = WeakPointType.normal;
 	public GameObject arrowPrefab;
 	private GameObject arrow;
 
 	void Start()
 	{
-		asUITransform = arrowSelectionUI.GetComponent<RectTransform>();
+		//asUITransform = arrowSelectionUI.GetComponent<RectTransform>();
 	}
 
 	void Update()
@@ -25,8 +25,8 @@ public class Quiver : MonoBehaviour
 		{
 			//화살 종류 표시해주는 UI
 			arrowSelectionUI.SetActive(true);
-			asUITransform.anchoredPosition3D = hmdObject.position + UIPosition;
-			asUITransform.rotation = Quaternion.LookRotation(asUITransform.position - hmdObject.position);
+			//asUITransform.anchoredPosition3D = hmdObject.position + UIPosition;
+			//asUITransform.rotation = Quaternion.LookRotation(asUITransform.position - hmdObject.position);
 
 			//화살 종류 선택
 			int segment = 4; //선택지 갯수
@@ -75,6 +75,7 @@ public class Quiver : MonoBehaviour
 					arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 					arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 					arrow.GetComponent<Arrow>().ElementType = arrowElement;
+					arrow.GetComponent<Arrow>().isChanged = true;
 				}
 			}
 			//화살 꺼내기 취소

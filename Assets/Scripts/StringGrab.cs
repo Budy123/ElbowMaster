@@ -28,34 +28,38 @@ public class StringGrab : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
+		//활 시위에 화살이 접촉했다면
+		if (arrow != null)
+		{
+			//활 시위에 화살이 걸리게 만듬
+			arrow.transform.position = transform.position;
+			arrow.transform.LookAt(transform.parent.position);
+		}
+
 		//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
 		if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 		{
 			//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
 			this.transform.position = controller.transform.position;
-			
-			//활 시위에 화살이 접촉했다면
-			if (arrow != null)
-			{
-				//활 시위에 화살이 걸리게 만듬
-				arrow.transform.position = transform.position;
-				arrow.transform.LookAt(transform.parent.position);
-			}
-			
 		}
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 		{
-			//활 시위에 화살이 걸려있다면
-			if (arrow != null)
+			//활 시위가 당겨진 상태라면
+			if(Vector3.Distance(StringTop.position, StringMiddleTop.position) != 0.0f)
 			{
-				arrow.GetComponent<GrabableObject>().isHolding = false;
-				arrow.GetComponent<Rigidbody>().AddForce((OriginPosition - transform.position) * 1000.0f);
-				arrow.GetComponent<Rigidbody>().useGravity = true;
-				Destroy(arrow, 10.0f);
-				arrow = null;
+				//활 시위에 화살이 걸려있다면
+				if (arrow != null)
+				{
+					arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
+					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
+					arrow.GetComponent<Rigidbody>().AddForce((OriginPosition - transform.position) * 1000.0f); //화살을 날려보냄
+					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
+					arrow = null; //화살의 관리를 종료함
+				}
 			}
 
+			//활 시위를 원위치 시킴
 			transform.localPosition = OriginPosition;
 		}
 
@@ -82,15 +86,42 @@ public class StringGrab : MonoBehaviour
 		//충돌한 오브젝트가 Arrow라면
 		if (other.CompareTag("Arrow") == true)
 		{
+			//관리중인 화살이 없다면
 			if (arrow == null)
 			{
+				//화살의 관리를 시작
 				arrow = other.gameObject;
-				arrow.GetComponent<GrabableObject>().isHolding = true;
-				arrow.GetComponent<Rigidbody>().isKinematic = false;
-				arrow.GetComponent<Rigidbody>().useGravity = false;
+				arrow.GetComponent<GrabableObject>().isHolding = true; //거치 상태로 변경함
+			}
+
+			//관리중인 화살이 있다면
+			if (arrow != null)
+			{
+				if(arrow != other.gameObject)
+				{
+					if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+					{
+						arrow.GetComponent<Arrow>().ElementType = WeakPointType.explosion;
+						arrow.GetComponent<Arrow>().isChanged = true;
+						Destroy(other.gameObject);
+					}
+					else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.water)
+					{
+						arrow.GetComponent<Arrow>().ElementType = WeakPointType.steam;
+						arrow.GetComponent<Arrow>().isChanged = true;
+						Destroy(other.gameObject);
+					}
+					else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+					{
+						arrow.GetComponent<Arrow>().ElementType = WeakPointType.lightningStorm;
+						arrow.GetComponent<Arrow>().isChanged = true;
+						Destroy(other.gameObject);
+					}
+				}
 			}
 		}
 	}
+
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
@@ -101,19 +132,6 @@ public class StringGrab : MonoBehaviour
 				if (other.gameObject == controller.gameObject)
 				{
 					controller = null;
-				}
-			}
-		}
-
-		//벗어난 오브젝트가 Arrow라면
-		if (other.CompareTag("Arrow") == true)
-		{
-			if (arrow != null)
-			{
-				if (other.gameObject == arrow.gameObject)
-				{
-					arrow.GetComponent<GrabableObject>().isHolding = false;
-					arrow = null;
 				}
 			}
 		}

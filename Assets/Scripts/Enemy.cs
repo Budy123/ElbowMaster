@@ -7,7 +7,10 @@ public enum WeakPointType
 	normal,
 	fire,
 	water,
-	thunder
+	thunder,
+	explosion,
+	steam,
+	lightningStorm
 }
 
 [System.Serializable]
