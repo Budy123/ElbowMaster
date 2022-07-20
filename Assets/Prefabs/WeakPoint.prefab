@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4260452666941678617}
   m_Layer: 0
   m_Name: WeakPoint
-  m_TagString: Untagged
+  m_TagString: WeakPoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58,7 +58,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5220ae2406b596a4c96171d659aaae13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  parentObject: {fileID: 0}
+  weakPointType: 0
   isCriticalPoint: 0
-  weakPointType: normal
   damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}

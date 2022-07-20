@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Quiver : MonoBehaviour
 {
-	public Vector3 UIPosition;
+	//public Vector3 UIPosition;
 	//[SerializeField] private Transform hmdObject;
 	private XRControllerManager controller;
 	public GameObject arrowSelectionUI;
@@ -35,7 +35,7 @@ public class Quiver : MonoBehaviour
 			if (joyStickVector != Vector2.zero)
 			{
 				float range = (Mathf.Atan2(joyStickVector.x, joyStickVector.y) / Mathf.PI) / 2; //[-pi, pi]를 [-0.5, 0.5]범위로 변환
-				range = range < 0 ? 1 - range : range; //[-0.5, 0.5]를 [0, 1]범위로 변환 //if(range < 0) { range = 1 - range; }
+				range = range < 0 ? 1 + range : range; //[-0.5, 0.5]를 [0, 1]범위로 변환 //if(range < 0) { range = 1 - range; }
 				range = range * segment; //[0, 1]를 [0, segment]범위로 변환
 				range = range + 0.5f; //0도 기준점을 반시계방향으로 일정 각도만큼 회전
 				range = range >= segment ? range - segment : range; //range가 segment 값을 초과하면 보정해줌 //if (range >= segment) { range = range - segment; }

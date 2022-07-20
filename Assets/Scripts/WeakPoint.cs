@@ -11,8 +11,11 @@ public class WeakPoint : MonoBehaviour
 	public bool isCriticalPoint = false;
 	[HideInInspector]
 	public DamageSetup damageSetup;
+	private int BurnCount = 0;
+	private int SlowCount = 0;
+	private int StunCount = 0;
 
-	private float WeakPointSystem(WeakPointType weakType, WeakPointType elementType)
+	public float WeakPointSystem(WeakPointType weakType, WeakPointType elementType)
 	{
 		float multiplyDamage = 1.0f;
 		if (isCriticalPoint == true)
@@ -88,22 +91,54 @@ public class WeakPoint : MonoBehaviour
 		{
 			multiplyDamage = damageSetup.thunderAndThunderDamage * multiplyDamage;
 		}
+		//default
+		else
+		{
+			multiplyDamage = damageSetup.defaultDamage * multiplyDamage;
+		}
 
 		return multiplyDamage;
 	}
 
-	private void OnTriggerEnter(Collider other)
+	public void Burn()
 	{
-		if (other.CompareTag("Arrow") == true)
+		Enemy parentObject = transform.parent.GetComponent<Enemy>();
+		parentObject.currentHealth = parentObject.currentHealth - (50 * WeakPointSystem(weakPointType, WeakPointType.fire));
+		
+		if (parentObject.currentHealth < 0.0f)
 		{
-			Enemy parentObject = transform.parent.GetComponent<Enemy>();
-			parentObject.currentHealth = parentObject.currentHealth - (50 * WeakPointSystem(weakPointType, other.GetComponent<Arrow>().ElementType));
+			parentObject.currentHealth = 0.0f;
+			Destroy(parentObject.gameObject);
+		}
 
-			if (parentObject.currentHealth < 0.0f)
-			{
-				parentObject.currentHealth = 0.0f;
-				Destroy(parentObject.gameObject);
-			}
+		if (BurnCount < 5)
+		{
+			BurnCount = BurnCount + 1;
+			Invoke("Burn", 1.0f);
 		}
 	}
+
+	public void Slow()
+	{
+	}
+
+	public void Stun()
+	{
+
+	}
+
+	//private void OnTriggerEnter(Collider other)
+	//{
+	//	if (other.CompareTag("Arrow") == true)
+	//	{
+	//		Enemy parentObject = transform.parent.GetComponent<Enemy>();
+	//		parentObject.currentHealth = parentObject.currentHealth - (50 * WeakPointSystem(weakPointType, other.transform.parent.parent.GetComponent<Arrow>().ElementType));
+	//		
+	//		if (parentObject.currentHealth < 0.0f)
+	//		{
+	//			parentObject.currentHealth = 0.0f;
+	//			Destroy(parentObject.gameObject);
+	//		}
+	//	}
+	//}
 }

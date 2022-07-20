@@ -38,15 +38,6 @@ public class Enemy : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
-		for (int i = 0; i < weakPointList.Count; i = i + 1)
-		{
-			WeakPoint temp = Instantiate(weakPointPrefab, transform);
-			temp.transform.localPosition = weakPointList[i].weakPos;
-			temp.weakPointType = weakPointList[i].weakType;
-			temp.isCriticalPoint = weakPointList[i].critical;
-			temp.damageSetup = damageSetup;
-		}
-
 		currentHealth = maxHealth;
 	}
 

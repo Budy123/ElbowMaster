@@ -46,7 +46,7 @@ public class StringGrab : MonoBehaviour
 		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 		{
 			//활 시위가 당겨진 상태라면
-			if(Vector3.Distance(StringTop.position, StringMiddleTop.position) != 0.0f)
+			if(Vector3.Distance(OriginPosition, transform.position) > 0.01f)
 			{
 				//활 시위에 화살이 걸려있다면
 				if (arrow != null)

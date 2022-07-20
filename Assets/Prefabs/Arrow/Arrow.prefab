@@ -74,6 +74,10 @@ MonoBehaviour:
   - {fileID: 7343508741907887432, guid: 351752842e144914591bb8fb1c36d49b, type: 3}
   - {fileID: 7922324159412513094, guid: 3da794840cbbd534e82e208bc99bddec, type: 3}
   - {fileID: 6007512158418986106, guid: 59b7452258f44af4bb9719724396b9be, type: 3}
+  visibleFusionArrowRangePrefabs:
+  - {fileID: 2142488871657769676, guid: 1767e2c72a566b649a24e462da55ac7d, type: 3}
+  - {fileID: 7805474607189533121, guid: 07b47e8b56c19a144ac29d4edffaeabc, type: 3}
+  - {fileID: 5141347999587731872, guid: 96d884c262a3bb341bd9326f12067a71, type: 3}
 --- !u!114 &-442786219566569679
 MonoBehaviour:
   m_ObjectHideFlags: 0
