@@ -8,6 +8,9 @@ TagManager:
   - Bow
   - Quiver
   - WeakPoint
+  - ArrowSkill
+  - Enemy
+  - Item
   layers:
   - Default
   - TransparentFX

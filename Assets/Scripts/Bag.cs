@@ -60,17 +60,21 @@ public class Bag : MonoBehaviour
 				}
 			}
 
-			//화살 꺼내기
+			//아이템 꺼내기
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
 				if (item == null)
 				{
-					item = Instantiate(itemPrefab[itemNumber]);
-					item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
-					item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+					try
+					{
+						item = Instantiate(itemPrefab[itemNumber]);
+						item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
+						item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+					}
+					catch { }
 				}
 			}
-			//화살 꺼내기 취소
+			//아이템 꺼내기 취소
 			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 			{
 				if (item != null)

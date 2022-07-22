@@ -5,7 +5,8 @@ using UnityEngine;
 public class Arrow : MonoBehaviour
 {
 	public WeakPointType ElementType = WeakPointType.normal;
-	//[HideInInspector]
+	public int damage;
+	[HideInInspector]
 	public bool isShooting = false;
 	[HideInInspector]
 	public bool isChanged = false;
@@ -89,18 +90,6 @@ public class Arrow : MonoBehaviour
 						isSkillActivate = true;
 					}
 				}
-
-				if (collision.gameObject.CompareTag("WeakPoint") == true)
-				{
-					Enemy parentObject = collision.gameObject.transform.parent.GetComponent<Enemy>();
-					parentObject.currentHealth = parentObject.currentHealth - (50 * collision.gameObject.GetComponent<WeakPoint>().WeakPointSystem(collision.gameObject.GetComponent<WeakPoint>().weakPointType, ElementType));
-
-					if (parentObject.currentHealth < 0.0f)
-					{
-						parentObject.currentHealth = 0.0f;
-						Destroy(parentObject.gameObject);
-					}
-				}
 			}
 		}
 	}
@@ -118,7 +107,7 @@ public class Arrow : MonoBehaviour
 				}
 				else if (ElementType == WeakPointType.fire)
 				{
-					other.GetComponent<WeakPoint>().Burn();
+					//other.GetComponent<WeakPoint>().Burn();
 				}
 				else if (ElementType == WeakPointType.water)
 				{
@@ -130,14 +119,7 @@ public class Arrow : MonoBehaviour
 				}
 				else if (ElementType == WeakPointType.explosion)
 				{
-					Enemy parentObject = other.transform.parent.GetComponent<Enemy>();
-					parentObject.currentHealth = parentObject.currentHealth - 50 * other.GetComponent<WeakPoint>().WeakPointSystem(other.GetComponent<WeakPoint>().weakPointType, ElementType);
-
-					if (parentObject.currentHealth < 0.0f)
-					{
-						parentObject.currentHealth = 0.0f;
-						Destroy(parentObject.gameObject);
-					}
+					
 				}
 				else if (ElementType == WeakPointType.steam)
 				{

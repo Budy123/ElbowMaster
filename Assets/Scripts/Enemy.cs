@@ -2,82 +2,77 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum WeakPointType
-{
-	normal,
-	fire,
-	water,
-	thunder,
-	explosion,
-	steam,
-	lightningStorm
-}
-
-[System.Serializable]
-public class EnemyWeakPoint
-{
-	[SerializeField]
-	public Vector3 weakPos = Vector3.zero;
-	[SerializeField]
-	public WeakPointType weakType = WeakPointType.normal;
-	[SerializeField]
-	public bool critical = false;
-}
-
-[ExecuteInEditMode]
 public class Enemy : MonoBehaviour
 {
-	public WeakPoint weakPointPrefab;
 	public DamageSetup damageSetup;
-	[SerializeField]
-	public List<EnemyWeakPoint> weakPointList;
-	public float maxHealth = 100.0f;
-	[HideInInspector]
-	public float currentHealth;
+	public int maxHealthPoint = 100;
+	private int currentHealthPoint;
+	public int CurrentHealthPoint
+	{
+		get { return currentHealthPoint; }
+		set
+		{
+			if (value > maxHealthPoint)
+			{
+				currentHealthPoint = maxHealthPoint; //현재 생명력이 최대 생명력을 넘지 못하도록 만듬
+			}
+			else if (value < 0)
+			{
+				currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
+			}
+			else
+			{
+				currentHealthPoint = value;
+			}
+		}
+	}
+	public WeakPointType weakPointType;
+	private Transform playerCharacterPosition;
 
 	// Start is called before the first frame update
 	void Start()
 	{
-		currentHealth = maxHealth;
+		currentHealthPoint = maxHealthPoint;
+		playerCharacterPosition = FindObjectOfType<Player>().transform;
 	}
 
 	// Update is called once per frame
 	void Update()
 	{
-		int Count = weakPointList.Count >= transform.childCount ? weakPointList.Count : transform.childCount;
+		
+	}
 
-		for (int i = 0; i < Count; i = i + 1)
+	private void OnTriggerEnter(Collider other)
+	{
+		if (other.CompareTag("Arrow") == true)
 		{
-			try
+			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
+			CurrentHealthPoint = CurrentHealthPoint - (arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+			
+			if (CurrentHealthPoint <= 0)
 			{
-				if(transform.GetChild(i) == null)
-				{
+				Destroy(gameObject);
+			}
+		}
+		else if (other.CompareTag("ArrowSkill") == true)
+		{
+			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
 
-				}
-			}
-			catch
+			if (arrow.ElementType == WeakPointType.explosion)
 			{
-				if (weakPointList.Count > i)
-				{
-					Instantiate(weakPointPrefab, transform);
-				}
+				CurrentHealthPoint = CurrentHealthPoint - (arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
 			}
-
-			if(weakPointList.Count <= i)
+			else if (arrow.ElementType == WeakPointType.steam)
 			{
-				DestroyImmediate(this.transform.GetChild(0).gameObject);
 			}
-
-			try
-			{
-				transform.GetChild(i).transform.localPosition = weakPointList[i].weakPos;
-				transform.GetChild(i).GetComponent<WeakPoint>().weakPointType = weakPointList[i].weakType;
-				transform.GetChild(i).GetComponent<WeakPoint>().isCriticalPoint = weakPointList[i].critical;
-				transform.GetChild(i).GetComponent<WeakPoint>().damageSetup = damageSetup;
-			}
-			catch
+			else if (arrow.ElementType == WeakPointType.lightningStorm)
 			{
 
+			}
+
+			if (CurrentHealthPoint <= 0)
+			{
+				Destroy(gameObject);
 			}
 		}
 	}

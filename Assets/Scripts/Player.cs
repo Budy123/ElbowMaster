@@ -1,0 +1,127 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+	//레벨
+	public int maxLevel = 100000; //최대 레벨
+	private int currentLevel = 0; //현재 레벨
+	public int CurrentLevel
+	{
+		get { return currentLevel; }
+		set
+		{
+			if (value > maxLevel)
+			{
+				currentLevel = maxLevel; //현재 레벨이 최대 생명력을 넘지 못하도록 만듬
+			}
+			else if (value < 0)
+			{
+				currentLevel = 0; //현재 레벨이 0 아래로 내려가지 않도록 만듬
+			}
+			else
+			{
+				currentLevel = value;
+			}
+		}
+	}
+	//생명력
+	public int maxHealthPoint = 100; //최대 생명력
+	private int currentHealthPoint = 0; //현재 생명력
+	public int CurrentHealthPoint
+	{
+		get { return currentHealthPoint; }
+		set
+		{
+			if (value > maxHealthPoint)
+			{
+				currentHealthPoint = maxHealthPoint; //현재 생명력이 최대 생명력을 넘지 못하도록 만듬
+			}
+			else if (value < 0)
+			{
+				currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
+			}
+			else
+			{
+				currentHealthPoint = value;
+			}
+		}
+	}
+	//경험치
+	public int maxExperiencePoint = 100; //최대 경험치
+	private int currentExperiencePoint = 0; //현재 경험치
+	public int CurrentExperiencePoint
+	{
+		get { return currentExperiencePoint; }
+		set 
+		{
+			if (value >= maxExperiencePoint) //현재 경험치가 최대 경험치를 넘었다면
+			{
+				CurrentLevel = CurrentLevel + 1; //레벨을 1 올림
+				currentExperiencePoint = currentExperiencePoint - maxExperiencePoint; //현재 경험치에서 최대 경험치만큼 빼줌
+				/*
+				 * maxExperiencePoint = maxExperiencePoint * 1.1f; //경험치의 최대치를 늘림
+				 * maxHealthPoint = maxHealthPoint * 1.1f; //생명력의 최대치를 늘림
+				*/
+			}
+			else if (value < 0)
+			{
+				currentExperiencePoint = 0; //현재 경험치가 0 아래로 내려가지 않도록 만듬
+			}
+			else
+			{
+				currentExperiencePoint = value;
+			}
+		}
+	}
+	//소지금
+	public int maxMoney = 10000; //최대 소지금
+	private int currentMoney = 0; //현재 소지금
+	public int CurrentMoney
+	{
+		get { return currentMoney; }
+		set 
+		{
+			if (value > maxMoney)
+			{ 
+				currentMoney = maxMoney; //현재 소지금이 최대 돈을 넘지 못하도록 만듬
+			}
+			else if (value < 0)
+			{ 
+				currentMoney = 0; //현재 소지금이 0 아래로 내려가지 않도록 만듬
+			}
+			else
+			{
+				currentMoney = value;
+			}
+		}
+	}
+	//UI
+	public GameObject healthPointBar; //HP바 이미지
+	public TMPro.TextMeshPro healthPointText; //HP바 텍스트
+
+	private float originalHealthPointBarScaleY;
+	private float originalHealthPointBarPositionY;
+
+	// Start is called before the first frame update
+	void Start()
+	{
+		currentHealthPoint = maxHealthPoint;
+		originalHealthPointBarScaleY = healthPointBar.transform.localScale.y;
+		originalHealthPointBarPositionY = healthPointBar.transform.localPosition.y;
+	}
+
+	// Update is called once per frame
+	void Update()
+	{
+		healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x, originalHealthPointBarScaleY * (currentHealthPoint / maxHealthPoint), healthPointBar.transform.localScale.z);
+		healthPointBar.transform.localPosition = new Vector3
+			(
+			healthPointBar.transform.localPosition.x,
+			((((currentHealthPoint / maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY,
+			healthPointBar.transform.localPosition.z
+			);
+		healthPointText.text = "" + currentHealthPoint;
+	}
+}
