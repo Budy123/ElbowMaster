@@ -5,6 +5,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
 	public DamageSetup damageSetup;
+	public WeakPointType weakPointType;
 	public int maxHealthPoint = 100;
 	private int currentHealthPoint;
 	public int CurrentHealthPoint
@@ -26,20 +27,80 @@ public class Enemy : MonoBehaviour
 			}
 		}
 	}
-	public WeakPointType weakPointType;
+	public int damage = 1;
+	public float walkSpeed = 0.3f;
+	public float runSpeed = 3.75f;
+	public float attackDistance = 1.0f;
+	public float runDistance = 10.0f;
+	private float walkAnimationSpeed;
+
+	public GameObject[] attackCollider;
 	private Transform playerCharacterPosition;
+	private Animator thisGameObjectAnimator;
 
 	// Start is called before the first frame update
 	void Start()
 	{
 		currentHealthPoint = maxHealthPoint;
+		walkAnimationSpeed = walkSpeed;
 		playerCharacterPosition = FindObjectOfType<Player>().transform;
+		thisGameObjectAnimator = transform.GetChild(0).GetComponent<Animator>();
 	}
 
 	// Update is called once per frame
-	void Update()
+	void FixedUpdate()
 	{
-		
+		EnemyArtificialIntelligence();
+	}
+
+	private void EnemyArtificialIntelligence()
+	{
+		float moveSpeed = walkSpeed;
+
+		if (CurrentHealthPoint > 0)
+		{
+			transform.LookAt(new Vector3(playerCharacterPosition.position.x, transform.position.y, playerCharacterPosition.position.z));
+			for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "Enemy"; }
+
+			if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= attackDistance) //플레이어가 몬스터의 공격 범위 안에 들어와있다면
+			{
+				thisGameObjectAnimator.SetBool("isAttack", true);
+				thisGameObjectAnimator.SetBool("isDead", false);
+				thisGameObjectAnimator.SetBool("isWalk", false);
+				thisGameObjectAnimator.SetBool("isRun", false);
+
+				for(int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "EnemyAttack"; }
+			}
+			else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > attackDistance) //플레이어가 몬스터의 공격 범위 바깥에 있다면
+			{
+				if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= runDistance || CurrentHealthPoint != maxHealthPoint) //플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
+				{
+					thisGameObjectAnimator.SetBool("isRun", true);
+					thisGameObjectAnimator.SetBool("isWalk", false);
+					thisGameObjectAnimator.SetBool("isAttack", false);
+					thisGameObjectAnimator.SetBool("isDead", false);
+					moveSpeed = runSpeed;
+					thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 12.5f));
+				}
+				else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > runDistance) //플레이어가 달리기 범위 바깥에 있다면
+				{
+					thisGameObjectAnimator.SetBool("isWalk", true);
+					thisGameObjectAnimator.SetBool("isAttack", false);
+					thisGameObjectAnimator.SetBool("isDead", false);
+					thisGameObjectAnimator.SetBool("isRun", false);
+					thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / walkAnimationSpeed);
+				}
+
+				transform.Translate(Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+			}
+		}
+		else if (CurrentHealthPoint <= 0)
+		{
+			thisGameObjectAnimator.SetBool("isDead", true);
+			thisGameObjectAnimator.SetBool("isAttack", false);
+			thisGameObjectAnimator.SetBool("isWalk", false);
+			thisGameObjectAnimator.SetBool("isRun", false);
+		}
 	}
 
 	private void OnTriggerEnter(Collider other)
@@ -64,6 +125,7 @@ public class Enemy : MonoBehaviour
 			}
 			else if (arrow.ElementType == WeakPointType.steam)
 			{
+				transform.GetComponent<Rigidbody>().AddForce((transform.position - arrow.transform.position) * 1000.0f);
 			}
 			else if (arrow.ElementType == WeakPointType.lightningStorm)
 			{

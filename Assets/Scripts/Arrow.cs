@@ -123,7 +123,7 @@ public class Arrow : MonoBehaviour
 				}
 				else if (ElementType == WeakPointType.steam)
 				{
-					other.transform.parent.GetComponent<Rigidbody>().AddForce((other.transform.parent.position - transform.position) * 1000.0f);
+					
 				}
 				else if (ElementType == WeakPointType.lightningStorm)
 				{

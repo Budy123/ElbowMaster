@@ -11,6 +11,7 @@ TagManager:
   - ArrowSkill
   - Enemy
   - Item
+  - EnemyAttack
   layers:
   - Default
   - TransparentFX

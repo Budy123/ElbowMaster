@@ -48,8 +48,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}
-  maxHealthPoint: 100
   weakPointType: 0
+  maxHealthPoint: 100
+  damage: 1
+  walkSpeed: 0.3
+  runSpeed: 2
+  attackDistance: 1
+  runDistance: 10
+  attackCollider:
+  - {fileID: 8683142355482929565}
+  - {fileID: 5206465464464333843}
 --- !u!136 &4028776773841131747
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1416,6 +1424,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zombie1
       objectReference: {fileID: 0}
+    - target: {fileID: 7389507112651452681, guid: 6dc4cf4496348884d8ee27743ae38562,
+        type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6dc4cf4496348884d8ee27743ae38562, type: 3}
 --- !u!4 &633150656160892383 stripped
@@ -1590,7 +1603,7 @@ PrefabInstance:
     - target: {fileID: 6366198983351285266, guid: 017af2cbf5573be4997adf93689bfe45,
         type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: EnemyAttack
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 017af2cbf5573be4997adf93689bfe45, type: 3}
@@ -1797,7 +1810,7 @@ PrefabInstance:
     - target: {fileID: 6366198983351285266, guid: 017af2cbf5573be4997adf93689bfe45,
         type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: EnemyAttack
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 017af2cbf5573be4997adf93689bfe45, type: 3}

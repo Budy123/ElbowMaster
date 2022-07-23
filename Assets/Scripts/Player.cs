@@ -124,4 +124,18 @@ public class Player : MonoBehaviour
 			);
 		healthPointText.text = "" + currentHealthPoint;
 	}
+
+	private void OnTriggerEnter(Collider other)
+	{
+		if (other.CompareTag("EnemyAttack") == true)
+		{
+			Transform enemy = other.transform.parent;
+			while (enemy.parent != null)
+			{
+				enemy = enemy.parent;
+			}
+
+			CurrentHealthPoint = CurrentHealthPoint - enemy.GetComponent<Enemy>().damage;
+		}
+	}
 }
