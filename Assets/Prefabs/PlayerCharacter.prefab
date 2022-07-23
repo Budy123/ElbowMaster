@@ -46,13 +46,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxLevel: 10
-  currentLevel: 0
   maxHealthPoint: 100
-  currentHealthPoint: 0
   maxExperiencePoint: 100
-  currentExperiencePoint: 0
   maxMoney: 10000
-  currentMoney: 0
   healthPointBar: {fileID: 7200539697208612455}
   healthPointText: {fileID: 1258312721615963167}
 --- !u!1001 &1258312721585671050
@@ -62,6 +58,35 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1218693123106903722}
     m_Modifications:
+    - target: {fileID: 3839859301592255120, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: itemPrefab.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3839859301592255120, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: itemPrefab.Array.data[0]
+      value: 
+      objectReference: {fileID: 7093530103826666425, guid: 4b7489f53512d9c49be4c534218ab34f,
+        type: 3}
+    - target: {fileID: 3839859301592255120, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: itemPrefab.Array.data[1]
+      value: 
+      objectReference: {fileID: 2140472137865652442, guid: a4418e80b5217cd409df1d4c966279ca,
+        type: 3}
+    - target: {fileID: 3839859301592255120, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: itemPrefab.Array.data[2]
+      value: 
+      objectReference: {fileID: 1280341639371203410, guid: c17702878f66dd445a0a14cb888334ee,
+        type: 3}
+    - target: {fileID: 3839859301592255120, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: itemPrefab.Array.data[3]
+      value: 
+      objectReference: {fileID: 2364881806896006505, guid: 87444b0cd0e7d1b45b838c47f1871210,
+        type: 3}
     - target: {fileID: 5770461670763067779, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
       propertyPath: m_Name

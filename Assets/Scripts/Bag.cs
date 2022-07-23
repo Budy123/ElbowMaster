@@ -43,13 +43,13 @@ public class Bag : MonoBehaviour
 				//조이스틱이 오른쪽으로 향해있다면
 				else if (range < 2)
 				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "Holy";
+					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "holy";
 					itemNumber = 1;
 				}
 				//조이스틱이 아래쪽으로 향해있다면
 				else if (range < 3)
 				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "bait";
+					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "decoy";
 					itemNumber = 2;
 				}
 				//조이스틱이 왼쪽으로 향해있다면
