@@ -6,12 +6,13 @@ public class Bag : MonoBehaviour
 {
 	private XRControllerManager controller;
 	public GameObject itemSelectionUI;
-	private int itemNumber = 0;
+	private int itemNumber = -1;
 	public GameObject[] itemPrefab;
 	private GameObject item;
 
 	void Start()
 	{
+		itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "null";
 	}
 
 	void Update()
@@ -37,7 +38,7 @@ public class Bag : MonoBehaviour
 				//조이스틱이 앞쪽으로 향해있다면
 				if (range < 1)
 				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "posion";
+					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "potion";
 					itemNumber = 0;
 				}
 				//조이스틱이 오른쪽으로 향해있다면
@@ -63,15 +64,17 @@ public class Bag : MonoBehaviour
 			//아이템 꺼내기
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
-				if (item == null)
+				if (item == null && controller.GetComponent<TouchObject>().touchObject == null)
 				{
-					try
+					if(itemNumber >= 0)
 					{
 						item = Instantiate(itemPrefab[itemNumber]);
 						item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 						item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+
+						itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "null";
+						itemNumber = -1;
 					}
-					catch { }
 				}
 			}
 			//아이템 꺼내기 취소
@@ -106,9 +109,12 @@ public class Bag : MonoBehaviour
 		//충돌한 오브젝트가 Item라면
 		if (other.CompareTag("Item") == true)
 		{
+			Transform temp = other.transform.parent;
+			while (temp.parent != null) { temp = temp.parent; }
+
 			if (item == null)
 			{
-				item = other.gameObject;
+				item = temp.gameObject;
 			}
 		}
 	}
@@ -129,9 +135,12 @@ public class Bag : MonoBehaviour
 		//벗어난 오브젝트가 Item라면
 		if (other.CompareTag("Item") == true)
 		{
+			Transform temp = other.transform.parent;
+			while (temp.parent != null) { temp = temp.parent; }
+
 			if (item != null)
 			{
-				if (other.gameObject == item.gameObject)
+				if (temp.gameObject == item.gameObject)
 				{
 					item = null;
 				}

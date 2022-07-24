@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+	[HideInInspector]
+	public bool isInvincible = false;
 	//레벨
 	public int maxLevel = 100000; //최대 레벨
 	private int currentLevel = 0; //현재 레벨
@@ -34,6 +36,20 @@ public class Player : MonoBehaviour
 		get { return currentHealthPoint; }
 		set
 		{
+			if(isInvincible == true)
+			{
+				if(value > currentHealthPoint)
+				{
+					currentHealthPoint = value;
+					if (value > maxHealthPoint)
+					{
+						currentHealthPoint = maxHealthPoint;
+					}
+				}
+
+				return;
+			}
+
 			if (value > maxHealthPoint)
 			{
 				currentHealthPoint = maxHealthPoint; //현재 생명력이 최대 생명력을 넘지 못하도록 만듬
@@ -107,7 +123,7 @@ public class Player : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
-		currentHealthPoint = maxHealthPoint;
+		CurrentHealthPoint = maxHealthPoint;
 		originalHealthPointBarScaleY = healthPointBar.transform.localScale.y;
 		originalHealthPointBarPositionY = healthPointBar.transform.localPosition.y;
 	}
@@ -115,14 +131,14 @@ public class Player : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x, originalHealthPointBarScaleY * (currentHealthPoint / maxHealthPoint), healthPointBar.transform.localScale.z);
+		healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x, originalHealthPointBarScaleY * (currentHealthPoint / (float)maxHealthPoint), healthPointBar.transform.localScale.z);
 		healthPointBar.transform.localPosition = new Vector3
 			(
 			healthPointBar.transform.localPosition.x,
-			((((currentHealthPoint / maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY,
+			((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY,
 			healthPointBar.transform.localPosition.z
 			);
-		healthPointText.text = "" + currentHealthPoint;
+		healthPointText.text = "" + CurrentHealthPoint;
 	}
 
 	private void OnTriggerEnter(Collider other)

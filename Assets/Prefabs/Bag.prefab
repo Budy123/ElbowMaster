@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 5820321617946756769}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalScale: {x: 0.19999999, y: 0.19999999, z: 0.19999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -76,4 +76,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemSelectionUI: {fileID: 0}
-  itemPrefab: []
+  itemPrefab:
+  - {fileID: 7093530103826666425, guid: 4b7489f53512d9c49be4c534218ab34f, type: 3}
+  - {fileID: 2140472137865652442, guid: a4418e80b5217cd409df1d4c966279ca, type: 3}
+  - {fileID: 1280341639371203410, guid: c17702878f66dd445a0a14cb888334ee, type: 3}
+  - {fileID: 2364881806896006505, guid: 87444b0cd0e7d1b45b838c47f1871210, type: 3}

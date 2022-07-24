@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 906974610000079961}
   - component: {fileID: 885545038812999498}
   - component: {fileID: 960682112431416193}
+  - component: {fileID: -1014379101725931929}
   m_Layer: 0
   m_Name: Decoy
   m_TagString: Item
@@ -64,6 +65,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controller: {fileID: 0}
   isHolding: 0
+--- !u!114 &-1014379101725931929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280341639371203410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6799b3ea9b61514cb752537349923dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemType: 0
+  restoreHealthPoint: 10
+  invincibleTime: 5
+  aggroTime: 5
+  aggroRange: 5
+  damage: 10
 --- !u!1 &2852452846861983691
 GameObject:
   m_ObjectHideFlags: 0
@@ -78,7 +97,7 @@ GameObject:
   - component: {fileID: 8591319562626016121}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: Item
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173,7 +192,7 @@ GameObject:
   - component: {fileID: 7493131027769037421}
   m_Layer: 0
   m_Name: Model
-  m_TagString: Untagged
+  m_TagString: Item
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -187,7 +206,7 @@ Transform:
   m_GameObject: {fileID: 2910534009294869171}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6028574398200024731}
@@ -209,7 +228,7 @@ GameObject:
   - component: {fileID: 5866290318546541953}
   m_Layer: 0
   m_Name: Sphere
-  m_TagString: Untagged
+  m_TagString: Item
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

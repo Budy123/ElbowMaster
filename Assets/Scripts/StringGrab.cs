@@ -53,6 +53,8 @@ public class StringGrab : MonoBehaviour
 				{
 					arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
 					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
+					arrow.GetComponent<Rigidbody>().isKinematic = false;
+					arrow.GetComponent<Rigidbody>().useGravity = true;
 					arrow.GetComponent<Rigidbody>().AddForce((OriginPosition - transform.position) * 1000.0f); //화살을 날려보냄
 					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 					arrow = null; //화살의 관리를 종료함

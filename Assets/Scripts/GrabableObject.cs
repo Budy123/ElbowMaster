@@ -9,7 +9,8 @@ public class GrabableObject : MonoBehaviour
 	[HideInInspector]
 	public bool isHolding = false;
 	private Rigidbody rb;
-	private Vector3 pos;
+	[HideInInspector]
+	public Vector3 pos = Vector3.zero;
 	// Start is called before the first frame update
 	void Start()
 	{
@@ -29,7 +30,7 @@ public class GrabableObject : MonoBehaviour
 				if (rb.useGravity == true) { rb.useGravity = false; } //중력을 적용하지 않음
 				transform.position = controller.controllerObject.interactPos.position;
 				transform.rotation = controller.controllerObject.interactPos.rotation;
-
+		
 				pos = transform.position;
 			}
 			//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
@@ -37,10 +38,10 @@ public class GrabableObject : MonoBehaviour
 			{
 				if (rb.isKinematic == true) { rb.isKinematic = false; } //물리적인 충돌을 함
 				if (rb.useGravity == false) { rb.useGravity = true; } //중력을 적용함
-
+		
 				if(pos != Vector3.zero)
 				{
-					rb.AddForce((transform.position - pos) * 10.0f);
+					rb.AddForce((transform.position - pos) * 100.0f);
 					pos = Vector3.zero;
 				}
 			}

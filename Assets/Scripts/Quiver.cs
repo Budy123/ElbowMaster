@@ -69,7 +69,7 @@ public class Quiver : MonoBehaviour
 			//화살 꺼내기
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
-				if (arrow == null)
+				if (arrow == null && controller.GetComponent<TouchObject>().touchObject == null)
 				{
 					arrow = Instantiate(arrowPrefab);
 					arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
@@ -110,12 +110,16 @@ public class Quiver : MonoBehaviour
 		//충돌한 오브젝트가 Arrow라면
 		if (other.CompareTag("Arrow") == true)
 		{
+			Transform temp = other.transform.parent;
+			while (temp.parent != null) { temp = temp.parent; }
+
 			if (arrow == null)
 			{
-				arrow = other.gameObject;
+				arrow = temp.gameObject;
 			}
 		}
 	}
+
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
@@ -133,9 +137,12 @@ public class Quiver : MonoBehaviour
 		//벗어난 오브젝트가 Arrow라면
 		if (other.CompareTag("Arrow") == true)
 		{
+			Transform temp = other.transform.parent;
+			while (temp.parent != null) { temp = temp.parent; }
+
 			if (arrow != null)
 			{
-				if (other.gameObject == arrow.gameObject)
+				if (temp.gameObject == arrow.gameObject)
 				{
 					arrow = null;
 				}
