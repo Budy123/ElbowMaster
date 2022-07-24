@@ -16,31 +16,35 @@ public enum WeakPointType
 public class DamageSetup : ScriptableObject
 {
 	//normal
-	public int normalAndNormalDamage = 1;
-	public int normalAndFireDamage = 1;
-	public int normalAndWaterDamage = 1;
-	public int normalAndThunderDamage = 1;
+	public float normalAndNormalDamage = 1;
+	public float normalAndFireDamage = 1;
+	public float normalAndWaterDamage = 1;
+	public float normalAndThunderDamage = 1;
 	//fire
-	public int fireAndNormalDamage = 1;
-	public int fireAndFireDamage = 1;
-	public int fireAndWaterDamage = 1;
-	public int fireAndThunderDamage = 1;
+	public float fireAndNormalDamage = 1;
+	public float fireAndFireDamage = 1;
+	public float fireAndWaterDamage = 1;
+	public float fireAndThunderDamage = 1;
 	//water
-	public int waterAndNormalDamage = 1;
-	public int waterAndFireDamage = 1;
-	public int waterAndWaterDamage = 1;
-	public int waterAndThunderDamage = 1;
+	public float waterAndNormalDamage = 1;
+	public float waterAndFireDamage = 1;
+	public float waterAndWaterDamage = 1;
+	public float waterAndThunderDamage = 1;
 	//thunder
-	public int thunderAndNormalDamage = 1;
-	public int thunderAndFireDamage = 1;
-	public int thunderAndWaterDamage = 1;
-	public int thunderAndThunderDamage = 1;
+	public float thunderAndNormalDamage = 1;
+	public float thunderAndFireDamage = 1;
+	public float thunderAndWaterDamage = 1;
+	public float thunderAndThunderDamage = 1;
+	//special
+	public float explosionDamage = 1;
+	public float steamDamage = 1;
+	public float lightningStormDamage = 1;
 	//default
-	public int defaultDamage = 1;
+	public float defaultDamage = 1;
 
-	public int WeakPointSystem(WeakPointType weakType, WeakPointType elementType)
+	public float WeakPointSystem(WeakPointType weakType, WeakPointType elementType)
 	{
-		int multiplyDamage = 1;
+		float multiplyDamage = 1;
 
 		//normal
 		if (weakType == WeakPointType.normal && elementType == WeakPointType.normal)
@@ -109,6 +113,19 @@ public class DamageSetup : ScriptableObject
 		else if (weakType == WeakPointType.thunder && elementType == WeakPointType.thunder)
 		{
 			multiplyDamage = thunderAndThunderDamage * multiplyDamage;
+		}
+		//special
+		else if (weakType == WeakPointType.explosion || elementType == WeakPointType.explosion)
+		{
+			multiplyDamage = explosionDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.steam || elementType == WeakPointType.steam)
+		{
+			multiplyDamage = steamDamage * multiplyDamage;
+		}
+		else if (weakType == WeakPointType.lightningStorm || elementType == WeakPointType.lightningStorm)
+		{
+			multiplyDamage = lightningStormDamage * multiplyDamage;
 		}
 		//default
 		else

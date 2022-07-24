@@ -6,6 +6,10 @@ public class Arrow : MonoBehaviour
 {
 	public WeakPointType ElementType = WeakPointType.normal;
 	public int damage;
+	public float burnTime;
+	public float slowTime;
+	public float slowSpeed;
+	public float stunTime;
 	[HideInInspector]
 	public bool isShooting = false;
 	[HideInInspector]

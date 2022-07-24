@@ -30,9 +30,11 @@ public class Enemy : MonoBehaviour
 	public int damage = 1;
 	public float walkSpeed = 0.3f;
 	public float runSpeed = 3.75f;
+	public float slowSpeed = 0;
 	public float attackDistance = 1.0f;
 	public float runDistance = 10.0f;
 	private float walkAnimationSpeed;
+	private bool isStun = false;
 
 	public GameObject[] attackCollider;
 	private Transform playerCharacterPosition;
@@ -57,41 +59,49 @@ public class Enemy : MonoBehaviour
 	{
 		float moveSpeed = walkSpeed;
 
+		if (slowSpeed != 0)
+		{
+			moveSpeed = slowSpeed;
+		}
+
 		if (CurrentHealthPoint > 0)
 		{
-			transform.LookAt(new Vector3(playerCharacterPosition.position.x, transform.position.y, playerCharacterPosition.position.z));
-			for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "Enemy"; }
-
-			if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= attackDistance) //플레이어가 몬스터의 공격 범위 안에 들어와있다면
+			if (isStun == false)
 			{
-				thisGameObjectAnimator.SetBool("isAttack", true);
-				thisGameObjectAnimator.SetBool("isDead", false);
-				thisGameObjectAnimator.SetBool("isWalk", false);
-				thisGameObjectAnimator.SetBool("isRun", false);
+				transform.LookAt(new Vector3(playerCharacterPosition.position.x, transform.position.y, playerCharacterPosition.position.z));
+				for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "Enemy"; }
 
-				for(int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "EnemyAttack"; }
-			}
-			else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > attackDistance) //플레이어가 몬스터의 공격 범위 바깥에 있다면
-			{
-				if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= runDistance || CurrentHealthPoint != maxHealthPoint) //플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
+				if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= attackDistance) //플레이어가 몬스터의 공격 범위 안에 들어와있다면
 				{
-					thisGameObjectAnimator.SetBool("isRun", true);
+					thisGameObjectAnimator.SetBool("isAttack", true);
+					thisGameObjectAnimator.SetBool("isDead", false);
 					thisGameObjectAnimator.SetBool("isWalk", false);
-					thisGameObjectAnimator.SetBool("isAttack", false);
-					thisGameObjectAnimator.SetBool("isDead", false);
-					moveSpeed = runSpeed;
-					thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 12.5f));
-				}
-				else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > runDistance) //플레이어가 달리기 범위 바깥에 있다면
-				{
-					thisGameObjectAnimator.SetBool("isWalk", true);
-					thisGameObjectAnimator.SetBool("isAttack", false);
-					thisGameObjectAnimator.SetBool("isDead", false);
 					thisGameObjectAnimator.SetBool("isRun", false);
-					thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / walkAnimationSpeed);
-				}
 
-				transform.Translate(Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+					for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "EnemyAttack"; }
+				}
+				else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > attackDistance) //플레이어가 몬스터의 공격 범위 바깥에 있다면
+				{
+					if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= runDistance || CurrentHealthPoint != maxHealthPoint) //플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
+					{
+						thisGameObjectAnimator.SetBool("isRun", true);
+						thisGameObjectAnimator.SetBool("isWalk", false);
+						thisGameObjectAnimator.SetBool("isAttack", false);
+						thisGameObjectAnimator.SetBool("isDead", false);
+						moveSpeed = moveSpeed * runSpeed;
+						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 12.5f));
+					}
+					else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > runDistance) //플레이어가 달리기 범위 바깥에 있다면
+					{
+						thisGameObjectAnimator.SetBool("isWalk", true);
+						thisGameObjectAnimator.SetBool("isAttack", false);
+						thisGameObjectAnimator.SetBool("isDead", false);
+						thisGameObjectAnimator.SetBool("isRun", false);
+						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / walkAnimationSpeed);
+					}
+
+					transform.Translate(Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+				}
 			}
 		}
 		else if (CurrentHealthPoint <= 0)
@@ -103,13 +113,49 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
+	IEnumerator Burn(Arrow arrow, float time)
+	{
+		yield return new WaitForSeconds(time);
+		CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+	}
+
+	IEnumerator SlowTimeOver(float time)
+	{
+		yield return new WaitForSeconds(time);
+		slowSpeed = 0;
+	}
+
+	IEnumerator StunTimeOver(float time)
+	{
+		yield return new WaitForSeconds(time);
+		isStun = false;
+	}
+
 	private void OnTriggerEnter(Collider other)
 	{
 		if (other.CompareTag("Arrow") == true)
 		{
 			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
-			CurrentHealthPoint = CurrentHealthPoint - (arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
-			
+			CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+
+			if (arrow.ElementType == WeakPointType.fire)
+			{
+				for(int i = 0; i < arrow.burnTime; i = i + 1)
+				{
+					StartCoroutine(Burn(arrow, i));
+				}
+			}
+			else if (arrow.ElementType == WeakPointType.water)
+			{
+				slowSpeed = arrow.slowSpeed;
+				StartCoroutine(SlowTimeOver(arrow.slowTime));
+			}
+			else if (arrow.ElementType == WeakPointType.thunder)
+			{
+				isStun = true;
+				StartCoroutine(StunTimeOver(arrow.stunTime));
+			}
+
 			if (CurrentHealthPoint <= 0)
 			{
 				Destroy(gameObject);
@@ -121,15 +167,18 @@ public class Enemy : MonoBehaviour
 
 			if (arrow.ElementType == WeakPointType.explosion)
 			{
-				CurrentHealthPoint = CurrentHealthPoint - (arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
 			}
 			else if (arrow.ElementType == WeakPointType.steam)
 			{
+				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
 				transform.GetComponent<Rigidbody>().AddForce((transform.position - arrow.transform.position) * 1000.0f);
 			}
 			else if (arrow.ElementType == WeakPointType.lightningStorm)
 			{
-
+				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+				isStun = true;
+				StartCoroutine(StunTimeOver(arrow.stunTime));
 			}
 
 			if (CurrentHealthPoint <= 0)
