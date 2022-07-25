@@ -12,6 +12,7 @@ TagManager:
   - Enemy
   - Item
   - EnemyAttack
+  - Button
   layers:
   - Default
   - TransparentFX

@@ -1,0 +1,40 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class XRUIInteractor : MonoBehaviour
+{
+	private XRControllerManager controller;
+	private LineRenderer line;
+	[SerializeField]
+	private Material mater;
+
+	// Start is called before the first frame update
+	void Start()
+	{
+		controller = GetComponent<XRControllerManager>();
+		if (GetComponent<LineRenderer>() == null) { gameObject.AddComponent<LineRenderer>(); }
+		line = GetComponent<LineRenderer>();
+		line.startWidth = 0.01f;
+		line.material = mater;
+	}
+
+	// Update is called once per frame
+	void Update()
+	{
+		line.SetPosition(0, transform.position);
+		line.SetPosition(1, -transform.up * 10.0f);
+
+		if (Physics.Raycast(transform.position, -transform.up, out RaycastHit hit, 10.0f))
+		{
+			line.SetPosition(1, hit.point);
+			if (hit.transform.CompareTag("Button") == true)
+			{
+				if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+				{
+					hit.transform.GetComponent<XRUIButton>().OnClick();
+				}
+			}
+		}
+	}
+}

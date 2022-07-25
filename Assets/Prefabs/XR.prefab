@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5109685486272357311}
   - component: {fileID: 950937088372576176}
   - component: {fileID: 4260671286051352382}
+  - component: {fileID: 7037255987241076781}
   - component: {fileID: 7696285933631954733}
   m_Layer: 0
   m_Name: RHand
@@ -64,6 +65,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   touchObject: {fileID: 0}
+--- !u!114 &7037255987241076781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3666924737150506012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 303c900195784c747a39a59b231adb4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mater: {fileID: 2100000, guid: 390e97736fb786742b550ad52f0380b2, type: 2}
 --- !u!65 &7696285933631954733
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -263,6 +277,7 @@ GameObject:
   - component: {fileID: 6700193086377799408}
   - component: {fileID: 3212669532886449073}
   - component: {fileID: 8846282485573774416}
+  - component: {fileID: 294263568472987014}
   - component: {fileID: 7291898118576578117}
   m_Layer: 0
   m_Name: LHand
@@ -316,6 +331,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   touchObject: {fileID: 0}
+--- !u!114 &294263568472987014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7242923831680490676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 303c900195784c747a39a59b231adb4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mater: {fileID: 2100000, guid: 390e97736fb786742b550ad52f0380b2, type: 2}
 --- !u!65 &7291898118576578117
 BoxCollider:
   m_ObjectHideFlags: 0
