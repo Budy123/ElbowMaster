@@ -10,11 +10,6 @@ public class Bag : MonoBehaviour
 	public GameObject[] itemPrefab;
 	private GameObject item;
 
-	void Start()
-	{
-		itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "null";
-	}
-
 	void Update()
 	{
 		//히트박스에 컨트롤러가 닿아있다면
@@ -22,6 +17,7 @@ public class Bag : MonoBehaviour
 		{
 			//화살 종류 표시해주는 UI
 			itemSelectionUI.SetActive(true);
+			itemSelectionUI.transform.localRotation = Quaternion.LookRotation(itemSelectionUI.transform.localPosition - Vector3.zero);
 
 			//화살 종류 선택
 			int segment = 4; //선택지 갯수
@@ -38,25 +34,41 @@ public class Bag : MonoBehaviour
 				//조이스틱이 앞쪽으로 향해있다면
 				if (range < 1)
 				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "potion";
+					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 192);
+					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 255, 255, 64);
+					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 64);
+					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(192, 192, 192, 64);
+					itemSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "potion";
 					itemNumber = 0;
 				}
 				//조이스틱이 오른쪽으로 향해있다면
 				else if (range < 2)
 				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "holy";
+					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 64);
+					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 255, 255, 192);
+					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 64);
+					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(192, 192, 192, 64);
+					itemSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "holy";
 					itemNumber = 1;
 				}
 				//조이스틱이 아래쪽으로 향해있다면
 				else if (range < 3)
 				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "decoy";
+					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 64);
+					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 255, 255, 64);
+					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 192);
+					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(192, 192, 192, 64);
+					itemSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "decoy";
 					itemNumber = 2;
 				}
 				//조이스틱이 왼쪽으로 향해있다면
 				else if (range < 4)
 				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "dagger";
+					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 64);
+					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 255, 255, 64);
+					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 64);
+					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(192, 192, 192, 192);
+					itemSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "dagger";
 					itemNumber = 3;
 				}
 			}
@@ -72,7 +84,11 @@ public class Bag : MonoBehaviour
 						item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 						item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 
-						itemSelectionUI.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "null";
+						itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 192);
+						itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 255, 255, 192);
+						itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 192);
+						itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(192, 192, 192, 192);
+						itemSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "Item";
 						itemNumber = -1;
 					}
 				}

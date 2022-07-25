@@ -66,6 +66,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controller: {fileID: 0}
   isHolding: 0
+  isThrowing: 0
   pos: {x: 0, y: 0, z: 0}
 --- !u!114 &-1014379101725931929
 MonoBehaviour:
@@ -232,7 +233,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1733334635885486296
 Transform:
   m_ObjectHideFlags: 0

@@ -63,7 +63,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbbb6b997525109478c25a4f9e768a6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grabObject: {fileID: 0}
+  touchObject: {fileID: 0}
 --- !u!65 &7696285933631954733
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -300,7 +300,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controlManager: {fileID: 5770461670763067778}
   deviceType: 3
-  devicePrefab: {fileID: 8810898549580421903, guid: 0b871b345d1153942bb0074470661c7f,
+  devicePrefab: {fileID: 8530021757498985386, guid: 87a680e6d80fbfd4f99f4a380a0e0da5,
     type: 3}
   controllerObject: {fileID: 0}
 --- !u!114 &8846282485573774416
@@ -315,7 +315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbbb6b997525109478c25a4f9e768a6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grabObject: {fileID: 0}
+  touchObject: {fileID: 0}
 --- !u!65 &7291898118576578117
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -97,42 +97,4 @@ public class Arrow : MonoBehaviour
 			}
 		}
 	}
-
-	private void OnTriggerEnter(Collider other)
-	{
-		//화살이 발사된 상태라면
-		if (isShooting == true)
-		{
-			//화살과 충돌한 물체가 Enemy의 HitBox 였다면
-			if (other.CompareTag("WeakPoint"))
-			{
-				if (ElementType == WeakPointType.normal)
-				{
-				}
-				else if (ElementType == WeakPointType.fire)
-				{
-					//other.GetComponent<WeakPoint>().Burn();
-				}
-				else if (ElementType == WeakPointType.water)
-				{
-					
-				}
-				else if (ElementType == WeakPointType.thunder)
-				{
-					
-				}
-				else if (ElementType == WeakPointType.explosion)
-				{
-					
-				}
-				else if (ElementType == WeakPointType.steam)
-				{
-					
-				}
-				else if (ElementType == WeakPointType.lightningStorm)
-				{
-				}
-			}
-		}
-	}
 }

@@ -74,9 +74,9 @@ public class Item : MonoBehaviour
 						rb.useGravity = false; //중력을 적용하지 않음
 						rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
 
-						transform.GetChild(1).gameObject.SetActive(true);
-						transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange);
-						Destroy(gameObject, aggroTime);
+						transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
+						transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
+						Destroy(gameObject, aggroTime); //일정 시간 후 효과가 끝남
 					}
 				}
 			}

@@ -30,6 +30,7 @@ public class Enemy : MonoBehaviour
 	public int damage = 1;
 	public float walkSpeed = 0.3f;
 	public float runSpeed = 3.75f;
+	[HideInInspector]
 	public float slowSpeed = 0;
 	public float attackDistance = 1.0f;
 	public float runDistance = 10.0f;
@@ -56,6 +57,7 @@ public class Enemy : MonoBehaviour
 		EnemyArtificialIntelligence();
 	}
 
+	//몬스터 AI
 	private void EnemyArtificialIntelligence()
 	{
 		float moveSpeed = walkSpeed;
@@ -110,6 +112,13 @@ public class Enemy : MonoBehaviour
 					transform.Translate(Vector3.forward * moveSpeed * Time.fixedDeltaTime);
 				}
 			}
+			else if(isStun == true)
+			{
+				thisGameObjectAnimator.SetBool("isAttack", false);
+				thisGameObjectAnimator.SetBool("isDead", false);
+				thisGameObjectAnimator.SetBool("isWalk", false);
+				thisGameObjectAnimator.SetBool("isRun", false);
+			}
 		}
 		else if (CurrentHealthPoint <= 0)
 		{
@@ -120,18 +129,21 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
+	//불화살 데미지
 	IEnumerator Burn(Arrow arrow, float time)
 	{
 		yield return new WaitForSeconds(time);
 		CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
 	}
 
+	//물화살 디버프 해제
 	IEnumerator SlowTimeOver(float time)
 	{
 		yield return new WaitForSeconds(time);
 		slowSpeed = 0;
 	}
 
+	//전기화살, 전기폭풍화살 디버프 해제
 	IEnumerator StunTimeOver(float time)
 	{
 		yield return new WaitForSeconds(time);
@@ -140,60 +152,58 @@ public class Enemy : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
+		//충돌한 오브젝트가 화살이었다면
 		if (other.CompareTag("Arrow") == true)
 		{
 			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
-			CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+			CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
 
+			//화살이 불화살이었다면
 			if (arrow.ElementType == WeakPointType.fire)
 			{
 				for(int i = 0; i < arrow.burnTime; i = i + 1)
 				{
-					StartCoroutine(Burn(arrow, i));
+					StartCoroutine(Burn(arrow, i)); //1초에 한 번씩 데미지를 줌
 				}
 			}
+			//화살이 물화살이었다면
 			else if (arrow.ElementType == WeakPointType.water)
 			{
-				slowSpeed = arrow.slowSpeed;
-				StartCoroutine(SlowTimeOver(arrow.slowTime));
+				slowSpeed = arrow.slowSpeed; //이동 속도를 느리게 만듬
+				StartCoroutine(SlowTimeOver(arrow.slowTime)); //일정 시간 후 디버프 해제
 			}
+			//화살이 전기화살이었다면
 			else if (arrow.ElementType == WeakPointType.thunder)
 			{
-				isStun = true;
-				StartCoroutine(StunTimeOver(arrow.stunTime));
-			}
-
-			if (CurrentHealthPoint <= 0)
-			{
-				Destroy(gameObject);
+				isStun = true; //AI를 정지시킴
+				StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
 			}
 		}
+		//화살의 스킬 범위에 충돌했다면
 		else if (other.CompareTag("ArrowSkill") == true)
 		{
 			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
-
+			
+			//화살이 폭발화살이었다면
 			if (arrow.ElementType == WeakPointType.explosion)
 			{
-				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
 			}
+			//화살이 증기화살이었다면
 			else if (arrow.ElementType == WeakPointType.steam)
 			{
-				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
-				transform.GetComponent<Rigidbody>().AddForce((transform.position - arrow.transform.position) * 1000.0f);
+				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
+				transform.GetComponent<Rigidbody>().AddForce((transform.position - arrow.transform.position) * 1000.0f); //스킬 범위의 중심을 기준으로 일정 거리만큼 밀쳐짐
 			}
+			//화살이 전기폭풍화살이었다면
 			else if (arrow.ElementType == WeakPointType.lightningStorm)
 			{
-				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
-				isStun = true;
-				StartCoroutine(StunTimeOver(arrow.stunTime));
-			}
-
-			if (CurrentHealthPoint <= 0)
-			{
-				Destroy(gameObject);
+				CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
+				isStun = true; //AI를 정지시킴
+				StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
 			}
 		}
-
+		//충돌한 오브젝트가 아이템이었다면
 		if(other.CompareTag("Item") == true)
 		{
 			Transform temp = other.transform.parent;
@@ -201,16 +211,18 @@ public class Enemy : MonoBehaviour
 
 			Item item = temp.GetComponent<Item>();
 
+			//아이템이 미끼였다면
 			if (item.itemType == ItemType.decoy)
 			{
 				decoy = item;
 			}
+			//아이템이 단검이었다면
 			else if (item.itemType == ItemType.dagger)
 			{
-				CurrentHealthPoint = CurrentHealthPoint - item.damage;
-				if(item.GetComponent<GrabableObject>().isThrowing == true)
+				CurrentHealthPoint = CurrentHealthPoint - item.damage; //단검의 데미지를 입음
+				if (item.GetComponent<GrabableObject>().isThrowing == true) //단검이 던져진 상태였다면
 				{
-					Destroy(item.gameObject);
+					Destroy(item.gameObject); //단검을 소멸시킴
 				}
 			}
 		}
