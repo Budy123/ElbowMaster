@@ -35,6 +35,7 @@ public class Enemy : MonoBehaviour
 	public float runDistance = 10.0f;
 	private float walkAnimationSpeed;
 	private bool isStun = false;
+	private Item decoy = null;
 
 	public GameObject[] attackCollider;
 	private Transform playerCharacterPosition;
@@ -68,10 +69,16 @@ public class Enemy : MonoBehaviour
 		{
 			if (isStun == false)
 			{
-				transform.LookAt(new Vector3(playerCharacterPosition.position.x, transform.position.y, playerCharacterPosition.position.z));
+				Transform target = playerCharacterPosition;
+				if (decoy != null)
+				{
+					target = decoy.transform;
+				}
+
+				transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
 				for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "Enemy"; }
 
-				if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= attackDistance) //플레이어가 몬스터의 공격 범위 안에 들어와있다면
+				if (Vector3.Distance(target.position, transform.position) <= attackDistance) //플레이어가 몬스터의 공격 범위 안에 들어와있다면
 				{
 					thisGameObjectAnimator.SetBool("isAttack", true);
 					thisGameObjectAnimator.SetBool("isDead", false);
@@ -80,9 +87,9 @@ public class Enemy : MonoBehaviour
 
 					for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "EnemyAttack"; }
 				}
-				else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > attackDistance) //플레이어가 몬스터의 공격 범위 바깥에 있다면
+				else if (Vector3.Distance(target.position, transform.position) > attackDistance) //플레이어가 몬스터의 공격 범위 바깥에 있다면
 				{
-					if (Vector3.Distance(playerCharacterPosition.position, transform.position) <= runDistance || CurrentHealthPoint != maxHealthPoint) //플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
+					if (Vector3.Distance(target.position, transform.position) <= runDistance || CurrentHealthPoint != maxHealthPoint) //플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
 					{
 						thisGameObjectAnimator.SetBool("isRun", true);
 						thisGameObjectAnimator.SetBool("isWalk", false);
@@ -91,7 +98,7 @@ public class Enemy : MonoBehaviour
 						moveSpeed = moveSpeed * runSpeed;
 						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 12.5f));
 					}
-					else if (Vector3.Distance(playerCharacterPosition.position, transform.position) > runDistance) //플레이어가 달리기 범위 바깥에 있다면
+					else if (Vector3.Distance(target.position, transform.position) > runDistance) //플레이어가 달리기 범위 바깥에 있다면
 					{
 						thisGameObjectAnimator.SetBool("isWalk", true);
 						thisGameObjectAnimator.SetBool("isAttack", false);
@@ -184,6 +191,27 @@ public class Enemy : MonoBehaviour
 			if (CurrentHealthPoint <= 0)
 			{
 				Destroy(gameObject);
+			}
+		}
+
+		if(other.CompareTag("Item") == true)
+		{
+			Transform temp = other.transform.parent;
+			while (temp.parent != null) { temp = temp.parent; }
+
+			Item item = temp.GetComponent<Item>();
+
+			if (item.itemType == ItemType.decoy)
+			{
+				decoy = item;
+			}
+			else if (item.itemType == ItemType.dagger)
+			{
+				CurrentHealthPoint = CurrentHealthPoint - item.damage;
+				if(item.GetComponent<GrabableObject>().isThrowing == true)
+				{
+					Destroy(item.gameObject);
+				}
 			}
 		}
 	}

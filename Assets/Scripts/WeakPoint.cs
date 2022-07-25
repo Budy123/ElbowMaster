@@ -14,19 +14,11 @@ public class WeakPoint : MonoBehaviour
 		{
 			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
 
-			Transform enemy = transform.parent;
-			while (enemy.parent != null)
-			{
-				enemy = enemy.parent;
-			}
+			Transform temp = transform.parent;
+			while (temp.parent != null) { temp = temp.parent; }
 
-
-			enemy.GetComponent<Enemy>().CurrentHealthPoint = enemy.GetComponent<Enemy>().CurrentHealthPoint - (criticalDamage * arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
-
-			if (enemy.GetComponent<Enemy>().CurrentHealthPoint <= 0)
-			{
-				Destroy(enemy);
-			}
+			Enemy enemy = temp.GetComponent<Enemy>();
+			enemy.CurrentHealthPoint = enemy.CurrentHealthPoint - (int)(criticalDamage * arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
 		}
 	}
 }

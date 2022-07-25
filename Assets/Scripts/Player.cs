@@ -131,13 +131,14 @@ public class Player : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x, originalHealthPointBarScaleY * (currentHealthPoint / (float)maxHealthPoint), healthPointBar.transform.localScale.z);
-		healthPointBar.transform.localPosition = new Vector3
-			(
+		healthPointBar.transform.localScale = new Vector3(
+			healthPointBar.transform.localScale.x,
+			originalHealthPointBarScaleY * (currentHealthPoint / (float)maxHealthPoint),
+			healthPointBar.transform.localScale.z);
+		healthPointBar.transform.localPosition = new Vector3(
 			healthPointBar.transform.localPosition.x,
 			((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY,
-			healthPointBar.transform.localPosition.z
-			);
+			healthPointBar.transform.localPosition.z);
 		healthPointText.text = "" + CurrentHealthPoint;
 	}
 

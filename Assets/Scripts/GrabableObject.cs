@@ -8,9 +8,13 @@ public class GrabableObject : MonoBehaviour
 	public XRControllerManager controller;
 	[HideInInspector]
 	public bool isHolding = false;
-	private Rigidbody rb;
+	[HideInInspector]
+	public bool isThrowing = false;
 	[HideInInspector]
 	public Vector3 pos = Vector3.zero;
+	
+	private Rigidbody rb;
+
 	// Start is called before the first frame update
 	void Start()
 	{
@@ -20,37 +24,42 @@ public class GrabableObject : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		//활에 거치되어있지 않다면
-		if (isHolding == false)
+		//던져진 상태가 아니라면
+		if(isThrowing == false)
 		{
-			//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
-			if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+			//활에 거치되어있지 않다면
+			if (isHolding == false)
+			{
+				//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
+				if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+				{
+					if (rb.isKinematic == false) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
+					if (rb.useGravity == true) { rb.useGravity = false; } //중력을 적용하지 않음
+					transform.position = controller.controllerObject.interactPos.position;
+					transform.rotation = controller.controllerObject.interactPos.rotation;
+			
+					pos = transform.position;
+				}
+				//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
+				if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
+				{
+					if (rb.isKinematic == true) { rb.isKinematic = false; } //물리적인 충돌을 함
+					if (rb.useGravity == false) { rb.useGravity = true; } //중력을 적용함
+			
+					if(pos != Vector3.zero)
+					{
+						rb.AddForce((transform.position - pos) * 100.0f);
+						pos = Vector3.zero;
+						isThrowing = true;
+					}
+				}
+			}
+			//활에 거치되어있다면
+			if (isHolding == true)
 			{
 				if (rb.isKinematic == false) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
 				if (rb.useGravity == true) { rb.useGravity = false; } //중력을 적용하지 않음
-				transform.position = controller.controllerObject.interactPos.position;
-				transform.rotation = controller.controllerObject.interactPos.rotation;
-		
-				pos = transform.position;
 			}
-			//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
-			if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
-			{
-				if (rb.isKinematic == true) { rb.isKinematic = false; } //물리적인 충돌을 함
-				if (rb.useGravity == false) { rb.useGravity = true; } //중력을 적용함
-		
-				if(pos != Vector3.zero)
-				{
-					rb.AddForce((transform.position - pos) * 100.0f);
-					pos = Vector3.zero;
-				}
-			}
-		}
-		//활에 거치되어있다면
-		if (isHolding == true)
-		{
-			if (rb.isKinematic == false) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
-			if (rb.useGravity == true) { rb.useGravity = false; } //중력을 적용하지 않음
 		}
 	}
 

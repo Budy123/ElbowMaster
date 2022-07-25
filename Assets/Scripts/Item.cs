@@ -55,15 +55,31 @@ public class Item : MonoBehaviour
 		}
 	}
 
-	// Start is called before the first frame update
-	void Start()
+	private void OnCollisionEnter(Collision collision)
 	{
-		
-	}
+		//현재 아이템이 미끼이고
+		if (itemType == ItemType.decoy)
+		{
+			//던져진 상태이고
+			if (GetComponent<GrabableObject>().isThrowing == true)
+			{
+				//효과가 발동하지 않은 상태이고
+				if (transform.GetChild(1).gameObject.activeSelf == false)
+				{
+					//화살과 충돌한 물체가 컨트롤러가 아니라면 or 활이 아니라면
+					if (collision.gameObject.CompareTag("GameController") == false && collision.gameObject.CompareTag("Bow") == false)
+					{
+						Rigidbody rb = GetComponent<Rigidbody>();
+						rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
+						rb.useGravity = false; //중력을 적용하지 않음
+						rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
 
-	// Update is called once per frame
-	void Update()
-	{
-		
+						transform.GetChild(1).gameObject.SetActive(true);
+						transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange);
+						Destroy(gameObject, aggroTime);
+					}
+				}
+			}
+		}
 	}
 }
