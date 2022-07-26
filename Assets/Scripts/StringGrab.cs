@@ -60,7 +60,7 @@ public class StringGrab : MonoBehaviour
 					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
 					arrow.GetComponent<Rigidbody>().isKinematic = false;
 					arrow.GetComponent<Rigidbody>().useGravity = true;
-					arrow.GetComponent<Rigidbody>().AddForce((OriginPosition.position - transform.position) * 100.0f); //화살을 날려보냄
+					arrow.GetComponent<Rigidbody>().AddForce((OriginPosition.position - transform.position) * 1000.0f); //화살을 날려보냄
 					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 					arrow = null; //화살의 관리를 종료함
 				}
@@ -93,35 +93,38 @@ public class StringGrab : MonoBehaviour
 		//충돌한 오브젝트가 Arrow라면
 		if (other.CompareTag("Arrow") == true)
 		{
-			//관리중인 화살이 없다면
-			if (arrow == null)
+			if(arrow.GetComponent<GrabableObject>().isHolding == false)
 			{
-				//화살의 관리를 시작
-				arrow = other.transform.parent.parent.gameObject;
-				arrow.GetComponent<GrabableObject>().isHolding = true; //거치 상태로 변경함
-			}
-			//관리중인 화살이 있다면
-			else if (arrow != null)
-			{
-				if(arrow != other.transform.parent.parent.gameObject)
+				//관리중인 화살이 없다면
+				if (arrow == null)
 				{
-					if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+					//화살의 관리를 시작
+					arrow = other.transform.parent.parent.gameObject;
+					arrow.GetComponent<GrabableObject>().isHolding = true; //거치 상태로 변경함
+				}
+				//관리중인 화살이 있다면
+				else if (arrow != null)
+				{
+					if (arrow != other.transform.parent.parent.gameObject)
 					{
-						arrow.GetComponent<Arrow>().ElementType = WeakPointType.explosion;
-						arrow.GetComponent<Arrow>().isChanged = true;
-						Destroy(other.gameObject);
-					}
-					else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.water)
-					{
-						arrow.GetComponent<Arrow>().ElementType = WeakPointType.steam;
-						arrow.GetComponent<Arrow>().isChanged = true;
-						Destroy(other.gameObject);
-					}
-					else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
-					{
-						arrow.GetComponent<Arrow>().ElementType = WeakPointType.lightningStorm;
-						arrow.GetComponent<Arrow>().isChanged = true;
-						Destroy(other.gameObject);
+						if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+						{
+							arrow.GetComponent<Arrow>().ElementType = WeakPointType.explosion;
+							arrow.GetComponent<Arrow>().isChanged = true;
+							Destroy(other.gameObject);
+						}
+						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.water)
+						{
+							arrow.GetComponent<Arrow>().ElementType = WeakPointType.steam;
+							arrow.GetComponent<Arrow>().isChanged = true;
+							Destroy(other.gameObject);
+						}
+						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+						{
+							arrow.GetComponent<Arrow>().ElementType = WeakPointType.lightningStorm;
+							arrow.GetComponent<Arrow>().isChanged = true;
+							Destroy(other.gameObject);
+						}
 					}
 				}
 			}

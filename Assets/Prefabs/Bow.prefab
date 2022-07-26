@@ -422,6 +422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4a91b34f3613dd45ba3e903ac515293, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OriginPosition: {fileID: 847513750360528308}
   StringTop: {fileID: 8810898548858466193}
   StringBottom: {fileID: 8810898547879139897}
   StringGripTop: {fileID: 8810898548742303400}
