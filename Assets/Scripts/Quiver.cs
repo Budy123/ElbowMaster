@@ -38,7 +38,7 @@ public class Quiver : MonoBehaviour
 					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 64);
 					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(64, 128, 255, 64);
 					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 64);
-					arrowSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "normal";
+					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "normal";
 					arrowElement = WeakPointType.normal;
 				}
 				//조이스틱이 오른쪽으로 향해있다면
@@ -48,7 +48,7 @@ public class Quiver : MonoBehaviour
 					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 192);
 					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(64, 128, 255, 64);
 					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 64);
-					arrowSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "fire";
+					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "fire";
 					arrowElement = WeakPointType.fire;
 				}
 				//조이스틱이 아래쪽으로 향해있다면
@@ -58,7 +58,7 @@ public class Quiver : MonoBehaviour
 					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 64);
 					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(64, 128, 255, 192);
 					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 64);
-					arrowSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "water";
+					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "water";
 					arrowElement = WeakPointType.water;
 				}
 				//조이스틱이 왼쪽으로 향해있다면
@@ -68,7 +68,7 @@ public class Quiver : MonoBehaviour
 					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(255, 64, 64, 64);
 					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(64, 128, 255, 64);
 					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(128, 255, 64, 192);
-					arrowSelectionUI.transform.GetChild(4).GetComponent<TMPro.TextMeshPro>().text = "thunder";
+					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "thunder";
 					arrowElement = WeakPointType.thunder;
 				}
 			}
@@ -91,8 +91,8 @@ public class Quiver : MonoBehaviour
 			//화살통에 닿아있는 컨트롤러의 그립버튼이 떼어졌다면
 			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 			{
-				//화살통에 화살이 닿아있다면
-				if (arrow != null)
+				//화살통에 화살이 닿아있고 발사된 상태가 아니라면
+				if (arrow != null && arrow.GetComponent<Arrow>().isShooting == false)
 				{
 					Destroy(arrow);
 					arrow = null;

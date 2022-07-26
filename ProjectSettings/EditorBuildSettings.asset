@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/PreScene.unity
+    path: Assets/Scenes/PrevScene.unity
     guid: 4ea3e9aa64d20c0489753509036331ca
   - enabled: 1
     path: Assets/Scenes/LobbyScene.unity
