@@ -95,6 +95,18 @@ public class XRControlManager : MonoBehaviour
         target.transform.position = vec;
     }
 
+    public XRDevice FindDevice(DeviceType type)
+    {
+        for(int i = 0; i < devices.Length; i++)
+        {
+            if (devices[i].deviceType.Equals(type))
+            {
+                return devices[i];
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>
     /// 기기가 연결되어 있는지 체크하는 함수. from Unity.
