@@ -37,8 +37,12 @@ public class GrabableObject : MonoBehaviour
 					if (rb.useGravity == true) { rb.useGravity = false; } //중력을 적용하지 않음
 					transform.position = controller.controllerObject.interactPos.position;
 					transform.rotation = controller.controllerObject.interactPos.rotation;
-			
-					pos = transform.position;
+
+					pos = controller.XR3DAxies[UnityEngine.XR.CommonUsages.deviceVelocity].value;
+					if (controller.GetComponent<TouchObject>().touchBow != null)
+					{
+						pos = Vector3.zero;
+					}
 				}
 				//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 				if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
@@ -48,7 +52,7 @@ public class GrabableObject : MonoBehaviour
 			
 					if(pos != Vector3.zero)
 					{
-						rb.AddForce((transform.position - pos) * 1000.0f);
+						rb.AddForce((pos) * 100.0f);
 						pos = Vector3.zero;
 						isThrowing = true;
 					}

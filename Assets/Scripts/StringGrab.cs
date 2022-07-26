@@ -7,6 +7,7 @@ public class StringGrab : MonoBehaviour
 	//컨트롤러의 정보를 받아오기 위한 변수
 	private XRControllerManager controller;
 
+	private GameObject bow;
 	[SerializeField]
 	private Transform OriginPosition;
 	[SerializeField]
@@ -24,10 +25,15 @@ public class StringGrab : MonoBehaviour
 
 	public GameObject arrowPrefab;
 	private GameObject arrow;
+	[SerializeField]
+	private float arrowSize;
 
 	// Start is called before the first frame update
 	void Start()
 	{
+		Transform temp = transform.parent;
+		while (temp.parent != null) { temp = temp.parent; }
+		bow = temp.gameObject;
 	}
 
 	// Update is called once per frame
@@ -44,8 +50,13 @@ public class StringGrab : MonoBehaviour
 		//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
 		if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 		{
-			//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
-			this.transform.position = controller.transform.position;
+			bow.transform.rotation = Quaternion.LookRotation(bow.transform.position, transform.position);
+
+			if(Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
+			{
+				//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
+				this.transform.position = controller.transform.position;
+			}
 		}
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
@@ -70,7 +81,7 @@ public class StringGrab : MonoBehaviour
 						arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
 						arrow.GetComponent<Rigidbody>().isKinematic = false;
 						arrow.GetComponent<Rigidbody>().useGravity = true;
-						arrow.GetComponent<Rigidbody>().AddForce((OriginPosition.position - transform.position) * 1000.0f); //화살을 날려보냄
+						arrow.GetComponent<Rigidbody>().AddForce((bow.transform.position - transform.position) * 1000.0f); //화살을 날려보냄
 						Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 						arrow = null; //화살의 관리를 종료함
 					}
