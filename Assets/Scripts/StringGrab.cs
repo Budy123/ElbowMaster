@@ -50,19 +50,30 @@ public class StringGrab : MonoBehaviour
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 		{
-			//활 시위가 당겨진 상태라면
-			if(Vector3.Distance(OriginPosition.position, transform.position) > 0.0f)
+			if((OriginPosition.localPosition - transform.localPosition).z < 0)
 			{
-				//활 시위에 화살이 걸려있다면
-				if (arrow != null)
+				if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.1f)
 				{
-					arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
+
+				}
+				else if(Vector3.Distance(OriginPosition.position, transform.position) <= 0.2f)
+				{
 					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
-					arrow.GetComponent<Rigidbody>().isKinematic = false;
-					arrow.GetComponent<Rigidbody>().useGravity = true;
-					arrow.GetComponent<Rigidbody>().AddForce((OriginPosition.position - transform.position) * 1000.0f); //화살을 날려보냄
-					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
-					arrow = null; //화살의 관리를 종료함
+				}
+				//활 시위가 당겨진 상태라면
+				else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.2f)
+				{
+					//활 시위에 화살이 걸려있다면
+					if (arrow != null)
+					{
+						arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
+						arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
+						arrow.GetComponent<Rigidbody>().isKinematic = false;
+						arrow.GetComponent<Rigidbody>().useGravity = true;
+						arrow.GetComponent<Rigidbody>().AddForce((OriginPosition.position - transform.position) * 1000.0f); //화살을 날려보냄
+						Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
+						arrow = null; //화살의 관리를 종료함
+					}
 				}
 			}
 

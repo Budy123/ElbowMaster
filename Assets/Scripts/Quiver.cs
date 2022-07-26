@@ -15,8 +15,11 @@ public class Quiver : MonoBehaviour
 		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{
-			//화살 종류 표시해주는 UI
-			arrowSelectionUI.SetActive(true);
+			if (arrow != null && arrow.GetComponent<Arrow>().isShooting == false && arrow.GetComponent<GrabableObject>().isHolding == false)
+			{
+				//화살 종류 표시해주는 UI
+				arrowSelectionUI.SetActive(true);
+			}
 			arrowSelectionUI.transform.localRotation = Quaternion.LookRotation(arrowSelectionUI.transform.localPosition - Vector3.zero);
 
 			//화살 종류 선택

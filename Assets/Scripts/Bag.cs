@@ -15,11 +15,14 @@ public class Bag : MonoBehaviour
 		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{
-			//화살 종류 표시해주는 UI
-			itemSelectionUI.SetActive(true);
+			if (item != null && item.GetComponent<GrabableObject>().isThrowing == false && item.GetComponent<GrabableObject>().isHolding == false)
+			{
+				//아이템 종류 표시해주는 UI
+				itemSelectionUI.SetActive(true);
+			}
 			itemSelectionUI.transform.localRotation = Quaternion.LookRotation(itemSelectionUI.transform.localPosition - Vector3.zero);
 
-			//화살 종류 선택
+			//아이템 종류 선택
 			int segment = 4; //선택지 갯수
 			Vector2 joyStickVector = controller.XR2DAxies[UnityEngine.XR.CommonUsages.primary2DAxis].value;
 			//스틱을 조작중이라면
