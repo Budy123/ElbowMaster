@@ -22,6 +22,15 @@ public class XRUIInteractor : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
+		{
+			line.enabled = false;
+		}
+		else
+		{
+			line.enabled = true;
+		}
+
 		line.SetPosition(0, transform.position);
 		line.SetPosition(1, -transform.up * 10.0f);
 

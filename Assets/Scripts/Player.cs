@@ -161,6 +161,7 @@ public class Player : MonoBehaviour
 				enemy = enemy.parent;
 			}
 
+			Debug.Log(enemy.name);
 			CurrentHealthPoint = CurrentHealthPoint - enemy.GetComponent<Enemy>().damage;
 		}
 	}

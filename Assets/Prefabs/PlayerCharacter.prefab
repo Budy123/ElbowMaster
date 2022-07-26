@@ -617,7 +617,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2002536871}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.25, y: 0.1, z: 0.5}
+  m_LocalPosition: {x: 0.1, y: 0.1, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -653,7 +653,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 398195962606979507}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.25, y: 0.1, z: 0.5}
+  m_LocalPosition: {x: -0.1, y: 0.1, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -759,6 +759,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1218693123106903722}
   - component: {fileID: 3721900066386203744}
+  - component: {fileID: 126029558}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -803,6 +804,22 @@ MonoBehaviour:
   healthPointText: {fileID: 8015149154253553457}
   experiencePointBar: {fileID: 664998634215441412}
   experiencePointText: {fileID: 7806267048838904385}
+--- !u!54 &126029558
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733981431587442318}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &841623915957312726
 GameObject:
   m_ObjectHideFlags: 0
@@ -995,16 +1012,16 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1895168276909897067}
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.051, y: 0.1, z: 0}
-  m_LocalScale: {x: 0.03, y: 0.099999994, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.1, y: -0.02, z: 0}
+  m_LocalScale: {x: 0.03, y: 0.09999998, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2227760132120574235}
   - {fileID: 7239432548761039580}
-  m_Father: {fileID: 5588319370774029690}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 180, y: -90, z: -180}
+  m_Father: {fileID: 8403340722718297208}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!212 &5511071090074375164
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1678,16 +1695,16 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5474907087330619223}
-  m_LocalRotation: {x: 0.7071068, y: 0, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: 0.051, y: 0.1, z: 0}
-  m_LocalScale: {x: 0.03, y: 0.1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.1, y: 0.02, z: -0}
+  m_LocalScale: {x: 0.029999992, y: 0.09999999, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8522847391807631589}
   - {fileID: 8842262542546615832}
-  m_Father: {fileID: 6313856600595736629}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 180, y: 90, z: 0}
+  m_Father: {fileID: 8403340722718297208}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 90}
 --- !u!212 &6000141728417690292
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2006,7 +2023,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8514023043732377954}
   - component: {fileID: 1974183205750679381}
-  - component: {fileID: 2271625113173334823}
   m_Layer: 0
   m_Name: PlayerCharacterHitBox
   m_TagString: Untagged
@@ -2043,22 +2059,6 @@ CapsuleCollider:
   m_Height: 1.4
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &2271625113173334823
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7918779789636715733}
-  serializedVersion: 2
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &8104344782696713403
 GameObject:
   m_ObjectHideFlags: 0
@@ -2186,6 +2186,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b871b345d1153942bb0074470661c7f, type: 3}
+--- !u!4 &8403340722718297208 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8810898549580421902, guid: 0b871b345d1153942bb0074470661c7f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1069658036614469494}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1258312721585671050
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2299,12 +2305,6 @@ Transform:
 --- !u!4 &5588319370774029690 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6700193086377799408, guid: 52a82f6e937198549941754dbdc447e4,
-    type: 3}
-  m_PrefabInstance: {fileID: 1258312721585671050}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &6313856600595736629 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5109685486272357311, guid: 52a82f6e937198549941754dbdc447e4,
     type: 3}
   m_PrefabInstance: {fileID: 1258312721585671050}
   m_PrefabAsset: {fileID: 0}

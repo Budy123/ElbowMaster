@@ -61,6 +61,11 @@ public class Arrow : MonoBehaviour
 			}
 			isChanged = false;
 		}
+
+		if(isShooting == true)
+		{
+			Debug.Log(transform.position);
+		}
 	}
 
 	private void OnCollisionEnter(Collision collision)
