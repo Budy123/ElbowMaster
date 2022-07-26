@@ -15,13 +15,9 @@ public class Bag : MonoBehaviour
 		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{
-			if (item != null && (item.GetComponent<GrabableObject>().isThrowing == true || item.GetComponent<GrabableObject>().isHolding == true))
+			if (controller.GetComponent<TouchObject>().touchBow == null)
 			{
 				//아이템 종류 표시해주는 UI
-				itemSelectionUI.SetActive(true);
-			}
-			else
-			{
 				itemSelectionUI.SetActive(true);
 			}
 			itemSelectionUI.transform.localRotation = Quaternion.LookRotation(itemSelectionUI.transform.localPosition - Vector3.zero);

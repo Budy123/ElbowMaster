@@ -107,7 +107,7 @@ public class StringGrab : MonoBehaviour
 			Transform temp = other.transform.parent;
 			while (temp.parent != null) { temp = temp.parent; }
 
-			if (temp.GetComponent<GrabableObject>().isHolding == false)
+			if (temp.GetComponent<Arrow>().isShooting == false)
 			{
 				//관리중인 화살이 없다면
 				if (arrow == null)

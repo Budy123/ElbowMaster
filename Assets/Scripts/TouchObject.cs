@@ -6,6 +6,8 @@ public class TouchObject : MonoBehaviour
 {
 	[HideInInspector]
 	public GrabableObject touchObject = null;
+	[HideInInspector]
+	public StringGrab touchBow = null;
 
 	private void OnTriggerEnter(Collider other)
 	{
@@ -17,6 +19,13 @@ public class TouchObject : MonoBehaviour
 			if (touchObject == null)
 			{
 				touchObject = temp.GetComponent<GrabableObject>();
+			}
+		}
+		else if(other.CompareTag("Bow") == true)
+		{
+			if (touchBow == null)
+			{
+				touchBow = other.GetComponent<StringGrab>();
 			}
 		}
 	}
@@ -33,6 +42,16 @@ public class TouchObject : MonoBehaviour
 				if (touchObject.gameObject == temp.gameObject)
 				{
 					touchObject = null;
+				}
+			}
+		}
+		else if(other.CompareTag("Bow") == true)
+		{
+			if (touchBow != null)
+			{
+				if (touchBow.gameObject == other.gameObject)
+				{
+					touchBow = null;
 				}
 			}
 		}
