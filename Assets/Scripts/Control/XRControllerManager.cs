@@ -59,6 +59,18 @@ public class XRControllerManager : MonoBehaviour
             value = axis2DValue;
         }
     }
+
+    public class XRAxis3DInput : XRInput<Vector3>
+    {
+        public Vector3 value;
+
+        override public void CheckValue()
+        {
+            device.TryGetFeatureValue(usages, out Vector3 axis3DValue);
+            //DebugLogs.GameLog(device.name + "_" + axis2DValue);
+            value = axis3DValue;
+        }
+    }
     #endregion
     [SerializeField] private XRControlManager controlManager;
     [SerializeField] private DeviceType deviceType;
@@ -72,6 +84,8 @@ public class XRControllerManager : MonoBehaviour
     private Dictionary<InputFeatureUsage<float>, XRAxisInput> xRAxies;
     public Dictionary<InputFeatureUsage<Vector2>, XRAxis2DInput> XR2DAxies { get { return xR2DAxies; } }
     private Dictionary<InputFeatureUsage<Vector2>, XRAxis2DInput> xR2DAxies;
+    public Dictionary<InputFeatureUsage<Vector3>, XRAxis3DInput> XR3DAxies { get { return xR3DAxies; } }
+    private Dictionary<InputFeatureUsage<Vector3>, XRAxis3DInput> xR3DAxies;
 
     private void Start()
     {
@@ -121,6 +135,9 @@ public class XRControllerManager : MonoBehaviour
 
         xR2DAxies = new Dictionary<InputFeatureUsage<Vector2>, XRAxis2DInput>();
         xR2DAxies.Add(CommonUsages.primary2DAxis, AddInput(CommonUsages.primary2DAxis));
+
+        xR3DAxies = new Dictionary<InputFeatureUsage<Vector3>, XRAxis3DInput>();
+        xR3DAxies.Add(CommonUsages.deviceVelocity, AddInput(CommonUsages.deviceVelocity));
     }
 
     private XRButtonInput AddInput(InputFeatureUsage<bool> input)
@@ -147,6 +164,14 @@ public class XRControllerManager : MonoBehaviour
         return i;
     }
 
+    private XRAxis3DInput AddInput(InputFeatureUsage<Vector3> input)
+    {
+        XRAxis3DInput i = new XRAxis3DInput();
+        i.Set(input, device.device);
+
+        return i;
+    }
+
     private void Update()
     {
         foreach (XRButtonInput i in xRButtons.Values)
@@ -160,6 +185,11 @@ public class XRControllerManager : MonoBehaviour
         }
 
         foreach (XRAxis2DInput i in xR2DAxies.Values)
+        {
+            i.CheckValue();
+        }
+
+        foreach (XRAxis3DInput i in xR3DAxies.Values)
         {
             i.CheckValue();
         }

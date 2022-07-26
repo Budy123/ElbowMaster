@@ -17,7 +17,6 @@ public class XRDevice
     [Tooltip("할당 필요")] public Transform transform;
     [HideInInspector] public InputDevice device;
     [Tooltip("설정 필요")] public DeviceType deviceType;
-    [HideInInspector] public Vector3 velocity;
 
     public XRDevice(Transform t, InputDevice d)
     {
@@ -76,6 +75,7 @@ public class XRDevice
         return true;
     }
 }
+
 public class XRControlManager : MonoBehaviour
 {
     [SerializeField] private XRDevice[] devices;
@@ -183,10 +183,6 @@ public class XRControlManager : MonoBehaviour
             if (device.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion deviceRotation))
             {
                 devices[i].transform.localRotation = deviceRotation;
-            }
-            if (device.TryGetFeatureValue(CommonUsages.deviceVelocity, out Vector3 deviceVelocity))
-            {
-                devices[i].velocity = deviceVelocity;
             }
         }
     }
