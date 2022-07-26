@@ -50,18 +50,18 @@ public class StringGrab : MonoBehaviour
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 		{
-			if((OriginPosition.localPosition - transform.localPosition).z < 0)
+			if((OriginPosition.localPosition - transform.localPosition).z > 0)
 			{
-				if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.01f)
+				if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.1f)
 				{
 
 				}
-				else if(Vector3.Distance(OriginPosition.position, transform.position) <= 0.02f)
+				else if(Vector3.Distance(OriginPosition.position, transform.position) <= 0.2f)
 				{
 					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
 				}
 				//활 시위가 당겨진 상태라면
-				else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.02f)
+				else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.2f)
 				{
 					//활 시위에 화살이 걸려있다면
 					if (arrow != null)
