@@ -52,16 +52,16 @@ public class StringGrab : MonoBehaviour
 		{
 			if((OriginPosition.localPosition - transform.localPosition).z < 0)
 			{
-				if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.1f)
+				if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.01f)
 				{
 
 				}
-				else if(Vector3.Distance(OriginPosition.position, transform.position) <= 0.2f)
+				else if(Vector3.Distance(OriginPosition.position, transform.position) <= 0.02f)
 				{
 					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
 				}
 				//활 시위가 당겨진 상태라면
-				else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.2f)
+				else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.02f)
 				{
 					//활 시위에 화살이 걸려있다면
 					if (arrow != null)

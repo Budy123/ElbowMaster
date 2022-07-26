@@ -48,7 +48,7 @@ public class GrabableObject : MonoBehaviour
 			
 					if(pos != Vector3.zero)
 					{
-						rb.AddForce((transform.position - pos) * 100.0f);
+						rb.AddForce((transform.position - pos) * 100000.0f);
 						pos = Vector3.zero;
 						isThrowing = true;
 					}

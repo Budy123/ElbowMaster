@@ -62,7 +62,10 @@ public class Arrow : MonoBehaviour
 			isChanged = false;
 		}
 
-		transform.LookAt(rb.velocity);
+		if(isShooting == true)
+		{
+			transform.LookAt(rb.velocity);
+		}
 	}
 
 	private void OnCollisionEnter(Collision collision)
