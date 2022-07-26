@@ -93,37 +93,40 @@ public class StringGrab : MonoBehaviour
 		//충돌한 오브젝트가 Arrow라면
 		if (other.CompareTag("Arrow") == true)
 		{
-			if(arrow.GetComponent<GrabableObject>().isHolding == false)
+			Transform temp = other.transform.parent;
+			while (temp.parent != null) { temp = temp.parent; }
+
+			if (temp.GetComponent<GrabableObject>().isHolding == false)
 			{
 				//관리중인 화살이 없다면
 				if (arrow == null)
 				{
 					//화살의 관리를 시작
-					arrow = other.transform.parent.parent.gameObject;
+					arrow = temp.gameObject;
 					arrow.GetComponent<GrabableObject>().isHolding = true; //거치 상태로 변경함
 				}
 				//관리중인 화살이 있다면
 				else if (arrow != null)
 				{
-					if (arrow != other.transform.parent.parent.gameObject)
+					if (arrow != temp.gameObject)
 					{
-						if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+						if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
 						{
 							arrow.GetComponent<Arrow>().ElementType = WeakPointType.explosion;
 							arrow.GetComponent<Arrow>().isChanged = true;
-							Destroy(other.gameObject);
+							Destroy(temp.gameObject);
 						}
-						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.water)
+						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.water)
 						{
 							arrow.GetComponent<Arrow>().ElementType = WeakPointType.steam;
 							arrow.GetComponent<Arrow>().isChanged = true;
-							Destroy(other.gameObject);
+							Destroy(temp.gameObject);
 						}
-						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && other.gameObject.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
 						{
 							arrow.GetComponent<Arrow>().ElementType = WeakPointType.lightningStorm;
 							arrow.GetComponent<Arrow>().isChanged = true;
-							Destroy(other.gameObject);
+							Destroy(temp.gameObject);
 						}
 					}
 				}
