@@ -23,7 +23,7 @@ public class Bag : MonoBehaviour
 			int segment = 4; //선택지 갯수
 			Vector2 joyStickVector = controller.XR2DAxies[UnityEngine.XR.CommonUsages.primary2DAxis].value;
 			//스틱을 조작중이라면
-			if (joyStickVector != Vector2.zero)
+			if (joyStickVector != Vector2.zero && joyStickVector.magnitude > 0.5f)
 			{
 				float range = (Mathf.Atan2(joyStickVector.x, joyStickVector.y) / Mathf.PI) / 2; //[-pi, pi]를 [-0.5, 0.5]범위로 변환
 				range = range < 0 ? 1 + range : range; //[-0.5, 0.5]를 [0, 1]범위로 변환 //if(range < 0) { range = 1 - range; }
@@ -46,7 +46,7 @@ public class Bag : MonoBehaviour
 				{
 					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.25f);
 					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.75f);
-					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 64, 0.25f);
+					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.25f);
 					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 0.75f, 0.25f);
 					itemSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "holy";
 					itemNumber = 1;

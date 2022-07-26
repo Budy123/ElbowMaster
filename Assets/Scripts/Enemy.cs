@@ -158,25 +158,29 @@ public class Enemy : MonoBehaviour
 			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
 			CurrentHealthPoint = CurrentHealthPoint - (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
 
-			//화살이 불화살이었다면
-			if (arrow.ElementType == WeakPointType.fire)
+			//화살이 발사된 상태라면
+			if(arrow.isShooting == true)
 			{
-				for(int i = 0; i < arrow.burnTime; i = i + 1)
+				//화살이 불화살이었다면
+				if (arrow.ElementType == WeakPointType.fire)
 				{
-					StartCoroutine(Burn(arrow, i)); //1초에 한 번씩 데미지를 줌
+					for (int i = 0; i < arrow.burnTime; i = i + 1)
+					{
+						StartCoroutine(Burn(arrow, i)); //1초에 한 번씩 데미지를 줌
+					}
 				}
-			}
-			//화살이 물화살이었다면
-			else if (arrow.ElementType == WeakPointType.water)
-			{
-				slowSpeed = arrow.slowSpeed; //이동 속도를 느리게 만듬
-				StartCoroutine(SlowTimeOver(arrow.slowTime)); //일정 시간 후 디버프 해제
-			}
-			//화살이 전기화살이었다면
-			else if (arrow.ElementType == WeakPointType.thunder)
-			{
-				isStun = true; //AI를 정지시킴
-				StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
+				//화살이 물화살이었다면
+				else if (arrow.ElementType == WeakPointType.water)
+				{
+					slowSpeed = arrow.slowSpeed; //이동 속도를 느리게 만듬
+					StartCoroutine(SlowTimeOver(arrow.slowTime)); //일정 시간 후 디버프 해제
+				}
+				//화살이 전기화살이었다면
+				else if (arrow.ElementType == WeakPointType.thunder)
+				{
+					isStun = true; //AI를 정지시킴
+					StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
+				}
 			}
 		}
 		//화살의 스킬 범위에 충돌했다면

@@ -7,13 +7,20 @@ public class StringGrab : MonoBehaviour
 	//컨트롤러의 정보를 받아오기 위한 변수
 	private XRControllerManager controller;
 
-	private Vector3 OriginPosition;
-	public Transform StringTop;
-	public Transform StringBottom;
-	public Transform StringGripTop;
-	public Transform StringGripBottom;
-	public Transform StringMiddleTop;
-	public Transform StringMiddleBottom;
+	[SerializeField]
+	private Transform OriginPosition;
+	[SerializeField]
+	private Transform StringTop;
+	[SerializeField]
+	private Transform StringBottom;
+	[SerializeField]
+	private Transform StringGripTop;
+	[SerializeField]
+	private Transform StringGripBottom;
+	[SerializeField]
+	private Transform StringMiddleTop;
+	[SerializeField]
+	private Transform StringMiddleBottom;
 
 	public GameObject arrowPrefab;
 	private GameObject arrow;
@@ -21,8 +28,6 @@ public class StringGrab : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
-		//컨트롤러가 접촉하지 않았거나 그립버튼이 눌리지 않은 경우 활 시위를 원위치 시키기 위한 좌표
-		OriginPosition = this.transform.localPosition;
 	}
 
 	// Update is called once per frame
@@ -46,7 +51,7 @@ public class StringGrab : MonoBehaviour
 		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 		{
 			//활 시위가 당겨진 상태라면
-			if(Vector3.Distance(OriginPosition, transform.position) > 0.0f)
+			if(Vector3.Distance(OriginPosition.position, transform.position) > 0.0f)
 			{
 				//활 시위에 화살이 걸려있다면
 				if (arrow != null)
@@ -55,14 +60,14 @@ public class StringGrab : MonoBehaviour
 					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
 					arrow.GetComponent<Rigidbody>().isKinematic = false;
 					arrow.GetComponent<Rigidbody>().useGravity = true;
-					arrow.GetComponent<Rigidbody>().AddForce((OriginPosition - transform.position) * 100.0f); //화살을 날려보냄
+					arrow.GetComponent<Rigidbody>().AddForce((OriginPosition.position - transform.position) * 100.0f); //화살을 날려보냄
 					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 					arrow = null; //화살의 관리를 종료함
 				}
 			}
 
 			//활 시위를 원위치 시킴
-			transform.localPosition = OriginPosition;
+			transform.position = OriginPosition.position;
 		}
 
 		StringGripTop.position = (StringTop.position + StringMiddleTop.position) / 2;

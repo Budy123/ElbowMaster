@@ -23,7 +23,7 @@ public class Quiver : MonoBehaviour
 			int segment = 4; //선택지 갯수
 			Vector2 joyStickVector = controller.XR2DAxies[UnityEngine.XR.CommonUsages.primary2DAxis].value;
 			//스틱을 조작중이라면
-			if (joyStickVector != Vector2.zero)
+			if (joyStickVector != Vector2.zero && joyStickVector.magnitude > 0.5f)
 			{
 				float range = (Mathf.Atan2(joyStickVector.x, joyStickVector.y) / Mathf.PI) / 2; //[-pi, pi]를 [-0.5, 0.5]범위로 변환
 				range = range < 0 ? 1 + range : range; //[-0.5, 0.5]를 [0, 1]범위로 변환 //if(range < 0) { range = 1 - range; }
