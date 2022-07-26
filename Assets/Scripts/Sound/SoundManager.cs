@@ -1,9 +1,53 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Text;
+using System;
 
 public class SoundManager : MonoBehaviour
 {
+    #region SINGLETONE
+    private static SoundManager instance;
+    public static SoundManager Instance
+    {
+        get
+        {
+            if (instance == null)
+            {
+                var obj = FindObjectOfType<SoundManager>();
+                if (obj == null)
+                {
+                    var newObj = new GameObject().AddComponent<SoundManager>();
+                    instance = newObj;
+                }
+                else instance = obj;
+            }
+            var objs = FindObjectsOfType<SoundManager>();
+            return instance;
+        }
+    }
+
+    private void Awake()
+    {
+        var objs = FindObjectsOfType<SoundManager>();
+        if (objs.Length != 1)
+        {
+#if UNITY_EDITOR
+            Destroy(gameObject);
+#endif
+            DebugLogs.GameError("DuplicatedCreation_SingleTone_SoundManager");
+            return;
+        }
+        DontDestroyOnLoad(gameObject);
+
+        sources = new List<AudioSource>();
+        bgsounds = new Dictionary<string, BGSoundData>();
+        mgeControl = new Dictionary<string, MGESoundData>();
+    }
+    #endregion
+    /// <summary>
+    /// 재생할 사운드 정보
+    /// </summary>
     public class SoundData
     {
         public string name;
@@ -12,10 +56,20 @@ public class SoundManager : MonoBehaviour
         public bool loop;
     }
 
-    public struct Range<T>
+    /// <summary>
+    /// 값의 범위 정보(생성자 존재)
+    /// </summary>
+    /// <typeparam name="T">데이터 타입</typeparam>
+    public class Range<T>
     {
         public T min;
         public T max;
+
+        public Range(T m, T M)
+        {
+            min = m;
+            max = M;
+        }
     }
 
     public struct Timer
@@ -23,34 +77,40 @@ public class SoundManager : MonoBehaviour
         public float curTime;
         public float targetTime;
     }
-    public class CycleData
-    {
-        public SoundData sound;
-        public bool isRange;
-        public Range<float> range;
 
+    public class BGSoundData
+    {
+        // 공통
+        public List<SoundData> sounds;
         public Timer timer;
+        public Range<float> delayRange;
+        
+        // machineGunEffect 전용
+        public int prevValue; // 이전 랜덤 선택 값
+        public Range<int> randRange;
+
+        public BGSoundData()
+        {
+            sounds = new List<SoundData>();
+        }
     }
 
-    public class RandomData
+    public class MGESoundData
     {
         public List<SoundData> sounds;
-        public Range<int> range;
-        public int prevValue = -1; // 이전 랜덤 선택 값
-        public Timer timer;
+        public int prevValue; // 이전 랜덤 선택 값
     }
     
     private List<AudioSource> sources;
-    private List<CycleData> cycles;
-    private List<RandomData> randoms;
+    private Dictionary<string, BGSoundData> bgsounds;
+    private Dictionary<string, MGESoundData> mgeControl;
     [SerializeField] private GameObject audioSourceObj;
 
-    private void Start()
-    {
-        sources = new List<AudioSource>();
-        cycles = new List<CycleData>();
-    }
-
+    /// <summary>
+    /// 사운드 파일 재생
+    /// </summary>
+    /// <param name="source">재생할 사운드의 정보</param>
+    /// <returns>재생 성공 여부</returns>
     public bool Play(SoundData source)
     {
         AudioSource usingSource = null;
@@ -83,6 +143,11 @@ public class SoundManager : MonoBehaviour
         }
         return false;
     }
+    /// <summary>
+    /// 아직 재생중인 사운드 파일 정지
+    /// </summary>
+    /// <param name="source">정지할 사운드의 정보</param>
+    /// <returns>정지 성공 여부</returns>
     public bool Stop(SoundData source)
     {
         AudioSource usingSource = null;
@@ -109,84 +174,159 @@ public class SoundManager : MonoBehaviour
         return false;
     }
 
-    public void CyclePlay(SoundData source, float minSec, float maxSec = 0)
-    {
-        source.loop = false;
-
-        CycleData cycleData = new CycleData();
-        cycleData.sound = source;
-        cycleData.isRange = maxSec.Equals(0) ? false : true;
-        cycleData.range.min = minSec;
-        cycleData.range.max = maxSec;
-        cycleData.timer.curTime = 0;
-
-        cycles.Add(cycleData);
-    }
-
-    public bool CycleStop(SoundData source)
-    {
-        for(int i = 0; i < cycles.Count; i++)
-        {
-            if (cycles[i].sound.Equals(source))
-            {
-                cycles.RemoveAt(i);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private int RandomSelect(Range<int> range, int preValue)
+    private int ExclusiveRandomSelect(Range<int> range, int preValue)
     {
         int value;
+
+        if(range.min.Equals(range.max))
+            return range.min;
+
         do
         {
-            value = Random.Range(range.min, range.max);
+            value = UnityEngine.Random.Range(range.min, range.max);
         }
         while (value == preValue);
 
         return value; 
     }
 
-    public void RandomPlay(List<SoundData> sounds)
+    /// <summary>
+    /// 사운드 리스트 중 아무 사운드를 중복없이 재생
+    /// <para>무한 재생이기에 정지 필요</para>
+    /// </summary>
+    /// <param name="sounds">재생할 사운드 리스트(단일 사운드 가능)</param>
+    /// <param name="delay">재생 간격. 범위 지정 가능.</param>
+    /// <returns>정지용 Key값</returns>
+    public string RandomCyclePlay(List<SoundData> sounds, Range<float> delay)
     {
         for(int i = 0; i < sounds.Count; i++)
             sounds[i].loop = false;
 
-        RandomData rndData = new RandomData();
+        BGSoundData rndData = new BGSoundData();
         rndData.sounds = sounds;
         rndData.timer.curTime = 0;
-        rndData.range.min = 0;
-        rndData.range.max = sounds.Count - 1;
+        rndData.randRange = new Range<int>(0, sounds.Count - 1);
+        rndData.delayRange = delay;
 
-        randoms.Add(rndData);
+        string key = GenerateKey(sounds, "RandomCyclePlay");
+        bgsounds.Add(key, rndData);
+
+        return key;
+    }
+
+    /// <summary>
+    /// RandomCyclePlay를 사용한 사운드를 더이상 재생되지 않게 함
+    /// </summary>
+    /// <param name="key">정지할 사운드 Key값</param>
+    /// <returns>정지 성공 여부</returns>
+    public bool RandomCycleStop(string key)
+    {
+        for (int i = 0; i < bgsounds.Count; i++)
+        {
+            if (bgsounds.ContainsKey(key))
+            {
+                bgsounds.Remove(key);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private string GenerateKey(List<SoundData> data, string methodName)
+    {
+        string key = "<" + methodName + ">";
+        for (int i = 0; i < data.Count; i++)
+        {
+            key += i + "_" + data[i].name + "|";
+        }
+        key += "<SoundManager>";
+
+        byte[] keyBytes = Encoding.ASCII.GetBytes(key);
+        
+        return Convert.ToBase64String(keyBytes);
+    }
+    /// <summary>
+    /// 머신건 이펙트 컨트롤에 사운드 목록을 등록
+    /// <para>
+    /// 사운드를 등록하고 MGEPlay함수를 통해 재생시 이전에 사용한 사운드는 재생되지 않음
+    /// </para>
+    /// </summary>
+    /// <param name="sounds">등록할 사운드 리스트</param>
+    /// <returns>등록된 사운드의 Key값</returns>
+    public string RegisterMGEControl(List<SoundData> sounds)
+    {
+        MGESoundData mge = new MGESoundData();
+        mge.sounds = sounds;
+        mge.prevValue = -1;
+
+        string key = GenerateKey(sounds, "RegisterMGEControl");
+        mgeControl.Add(key, mge);
+
+        return key;
+    }
+
+    /// <summary>
+    /// 머신건 이펙트 컨트롤 등록 해제
+    /// </summary>
+    /// <param name="key">등록된 사운드의 Key값</param>
+    /// <returns>등록 해제 성공 여부</returns>
+    public bool UnregisterationMGEControl(string key)
+    {
+        if (mgeControl.ContainsKey(key))
+        {
+            mgeControl.Remove(key);
+            return true;
+        }
+        return false;
+    }
+    /// <summary>
+    /// 등록된 사운드를 재생
+    /// <para>*이전에 재생된 사운드는 재생되지 않음</para>
+    /// </summary>
+    /// <param name="key">MGEControl 등록시 반환된 Key값</param>
+    /// <returns>키값 존재 여부(등록 여부)</returns>
+    public bool MGEPlay(string key)
+    {
+        if (mgeControl.ContainsKey(key))
+        {
+            Range<int> range = new Range<int>(0, mgeControl[key].sounds.Count);
+            int rand = ExclusiveRandomSelect(range, mgeControl[key].prevValue);
+
+            Play(mgeControl[key].sounds[rand]);
+            mgeControl[key].prevValue = rand;
+
+            return true;
+        }
+        return false;
+    }
+
+    
+
+    private void BGSoundProc(float deltaTime)
+    {
+        foreach(KeyValuePair<string, BGSoundData> data in bgsounds)
+        {
+            if (data.Value.timer.curTime >= data.Value.timer.targetTime)
+            {
+                data.Value.timer.curTime = 0;
+
+                int rnd;
+                Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
+
+                rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
+
+                data.Value.prevValue = rnd;
+
+                data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
+                Play(data.Value.sounds[rnd]);
+            }
+
+            data.Value.timer.curTime += deltaTime;
+        }
     }
 
     private void Update()
     {
-        for(int i = 0; i < cycles.Count; i++)
-        {
-            if(cycles[i].timer.curTime >= cycles[i].timer.targetTime)
-            {
-                cycles[i].timer.curTime = 0;
-                cycles[i].timer.targetTime = Random.Range(cycles[i].range.min, cycles[i].range.max);
-                Play(cycles[i].sound);
-            }
-
-            cycles[i].timer.curTime += Time.deltaTime;
-        }
-
-        for (int i = 0; i < randoms.Count; i++)
-        {
-            if (randoms[i].timer.curTime >= randoms[i].timer.targetTime)
-            {
-                randoms[i].timer.curTime = 0;
-                int rnd = RandomSelect(randoms[i].range, randoms[i].prevValue);
-                Play(randoms[i].sounds[rnd]);
-                randoms[i].prevValue = rnd;
-            }
-
-            cycles[i].timer.curTime += Time.deltaTime;
-        }
+        BGSoundProc(Time.deltaTime);
     }
 }
