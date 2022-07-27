@@ -1,0 +1,44 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SoundPlayer : MonoBehaviour
+{
+    [SerializeField] private AudioClip[] audioClipList;
+
+    /// <summary>
+    /// Clip To Sound Data
+    /// </summary>
+    /// <param name="clip">사용할 클립</param>
+    /// <param name="volumn">설정할 볼륨</param>
+    /// <param name="loop">반복 여부</param>
+    /// <param name="name">클립 이름</param>
+    /// <returns>Sound Data</returns>
+    public SoundManager.SoundData ClipToSD(AudioClip clip, float volumn = 1, bool loop = false, string name = "")
+    {
+        SoundManager.SoundData soundData = new SoundManager.SoundData();
+        if (name.Equals(""))
+        {
+            soundData.name = clip.name;
+        }
+        else
+        {
+            soundData.name = name;
+        }
+        soundData.volume = volumn;
+        soundData.loop = loop;
+
+        return soundData;
+    }
+    /// <summary>
+    /// RandomCyclePlay()를 단일 Sound Data로 사용하기 위해 단일 SoundData를 리스트로 바꿔주는 함수
+    /// </summary>
+    /// <param name="data">단일 Sound Data</param>
+    /// <returns>리스트</returns>
+    public List<SoundManager.SoundData> SingleSDToList(SoundManager.SoundData data)
+    {
+        List<SoundManager.SoundData> list = new List<SoundManager.SoundData>();
+        list.Add(data);
+        return list;
+    }
+}
