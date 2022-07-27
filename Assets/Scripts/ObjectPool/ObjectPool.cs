@@ -5,14 +5,85 @@ using UnityEngine;
 public class ObjectPool : MonoBehaviour
 {
     public List<GameObject> Objects { get { return objects; } }
+    public string objectsName;
     private List<GameObject> objects;
+    private GameObject parent;
+    public GameObject prefab;
 
-    public void ActiveObject(GameObject obj)
+    public ObjectPool(string name, GameObject pf)
     {
-        if (objects.Contains(obj))
-            obj.SetActive(true);
+        objectsName = name;
+        parent = new GameObject(objectsName);
+        prefab = pf;
+    }
+
+    /// <summary>
+    /// 오브젝트풀 내의 원하는 오브젝트 탐색
+    /// </summary>
+    /// <param name="activeCondition">희망 활성 여부</param>
+    /// <returns>찾은 오브젝트(없을시 NULL)</returns>
+    public GameObject FindObject(bool activeCondition)
+    {
+        if (objects.Count > 0)
+        {
+            for (int i = 0; i < objects.Count; i++)
+            {
+                if (activeCondition.Equals(objects[i].activeSelf))
+                {
+                    return objects[i];
+                }
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 오브젝트풀 내의 원하는 오브젝트 탐색
+    /// </summary>
+    /// <param name="obj">찾으려는 오브젝트</param>
+    /// <returns>찾은 오브젝트(없을시 NULL)</returns>
+    public GameObject FindObject(GameObject obj)
+    {
+        if (objects.Count > 0)
+        {
+            for (int i = 0; i < objects.Count; i++)
+            {
+                if (obj.Equals(objects[i]))
+                {
+                    return objects[i];
+                }
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 오브젝트가 존재하면 활성화, 없으면 생성하는 함수
+    /// </summary>
+    /// <returns>생성 또는 활성화된 오브젝트</returns>
+    public GameObject ActiveObject()
+    {
+        GameObject obj;
+        if (objects.Count > 0)
+        {
+            obj = FindObject(false);
+            if(obj != null)
+            {
+                obj.SetActive(true);
+            }
+            else
+            {
+                obj = Instantiate(prefab, parent.transform);
+                objects.Add(obj);
+            }
+        }
         else
+        {
+            obj = Instantiate(prefab, parent.transform);
             objects.Add(obj);
+        }
+
+        return obj;
     }
 
     public void DeactiveObject(GameObject obj)

@@ -105,6 +105,7 @@ public class SoundManager : MonoBehaviour
     private Dictionary<string, BGSoundData> bgsounds;
     private Dictionary<string, MGESoundData> mgeControl;
     [SerializeField] private GameObject audioSourceObj;
+    private KeyCertifiedSystem<SoundData> keygen;
 
     /// <summary>
     /// 사운드 파일 재생
@@ -208,7 +209,7 @@ public class SoundManager : MonoBehaviour
         rndData.randRange = new Range<int>(0, sounds.Count - 1);
         rndData.delayRange = delay;
 
-        string key = GenerateKey(sounds, "RandomCyclePlay");
+        string key = keygen.GenerateKey(sounds, "RandomCyclePlay", "SoundManager");
         bgsounds.Add(key, rndData);
 
         return key;
@@ -232,19 +233,6 @@ public class SoundManager : MonoBehaviour
         return false;
     }
 
-    private string GenerateKey(List<SoundData> data, string methodName)
-    {
-        string key = "<" + methodName + ">";
-        for (int i = 0; i < data.Count; i++)
-        {
-            key += i + "_" + data[i].name + "|";
-        }
-        key += "<SoundManager>";
-
-        byte[] keyBytes = Encoding.ASCII.GetBytes(key);
-        
-        return Convert.ToBase64String(keyBytes);
-    }
     /// <summary>
     /// 머신건 이펙트 컨트롤에 사운드 목록을 등록
     /// <para>
@@ -259,7 +247,7 @@ public class SoundManager : MonoBehaviour
         mge.sounds = sounds;
         mge.prevValue = -1;
 
-        string key = GenerateKey(sounds, "RegisterMGEControl");
+        string key = keygen.GenerateKey(sounds, "RegisterMGEControl", "SoundManager");
         mgeControl.Add(key, mge);
 
         return key;

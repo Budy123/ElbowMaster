@@ -40,6 +40,7 @@ public class ObjectPoolManager : MonoBehaviour
     }
     #endregion
     private Dictionary<string, ObjectPool> objectPools = new Dictionary<string, ObjectPool>();
+    private KeyCertifiedSystem<ObjectPool> keyGen;
 
     public ObjectPool GetObjectPool(string key)
     {
@@ -49,12 +50,12 @@ public class ObjectPoolManager : MonoBehaviour
         return pool;
     }
 
-    public bool AddObjectPool(string key)
+    public string AddObjectPool(string objectsName, GameObject prefab)
     {
-        if (objectPools.ContainsKey(key))
-            return false;
-
-        objectPools.Add(key, new ObjectPool());
-        return true;
+        List<ObjectPool> data = new List<ObjectPool>();
+        data.Add(new ObjectPool(keyGen.keys.Count + "_" + objectsName, prefab));
+        string key = keyGen.GenerateKey(data, "AddObjectPool", "ObjectPoolManager");
+        objectPools.Add(key, data[0]);
+        return key;
     }
 }
