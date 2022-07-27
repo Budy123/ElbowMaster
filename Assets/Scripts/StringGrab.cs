@@ -48,8 +48,6 @@ public class StringGrab : MonoBehaviour
 		//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
 		if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 		{
-			bow.transform.rotation = Quaternion.LookRotation(bow.transform.position, transform.position);
-
 			if(Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
 			{
 				//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
@@ -59,31 +57,26 @@ public class StringGrab : MonoBehaviour
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
 		{
-			if((OriginPosition.localPosition - transform.localPosition).z > 0)
+			if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.1f)
 			{
-				if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.1f)
+				if ((OriginPosition.localPosition - transform.localPosition).z < 0)
 				{
-
+					Destroy(arrow);
 				}
-				else if(Vector3.Distance(OriginPosition.position, transform.position) <= 0.2f)
+			}
+			else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.1f)
+			{
+				//활 시위에 화살이 걸려있다면
+				if (arrow != null)
 				{
+					arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
 					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
-				}
-				//활 시위가 당겨진 상태라면
-				else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.2f)
-				{
-					//활 시위에 화살이 걸려있다면
-					if (arrow != null)
-					{
-						arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
-						arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
-						arrow.GetComponent<GrabableObject>().isThrowing = true;
-						arrow.GetComponent<Rigidbody>().isKinematic = false;
-						arrow.GetComponent<Rigidbody>().useGravity = true;
-						arrow.GetComponent<Rigidbody>().AddForce((bow.transform.position - transform.position) * 1000.0f); //화살을 날려보냄
-						Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
-						arrow = null; //화살의 관리를 종료함
-					}
+					arrow.GetComponent<GrabableObject>().isThrowing = true;
+					arrow.GetComponent<Rigidbody>().isKinematic = false;
+					arrow.GetComponent<Rigidbody>().useGravity = true;
+					arrow.GetComponent<Rigidbody>().AddForce((bow.transform.position - transform.position) * 1000.0f); //화살을 날려보냄
+					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
+					arrow = null; //화살의 관리를 종료함
 				}
 			}
 
@@ -131,19 +124,22 @@ public class StringGrab : MonoBehaviour
 				{
 					if (arrow != temp.gameObject)
 					{
-						if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+						if ((arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder) ||
+							(arrow.GetComponent<Arrow>().ElementType == WeakPointType.thunder && temp.GetComponent<Arrow>().ElementType == WeakPointType.fire))
 						{
 							arrow.GetComponent<Arrow>().ElementType = WeakPointType.explosion;
 							arrow.GetComponent<Arrow>().isChanged = true;
 							Destroy(temp.gameObject);
 						}
-						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.water)
+						else if ((arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.water) ||
+							(arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && temp.GetComponent<Arrow>().ElementType == WeakPointType.fire))
 						{
 							arrow.GetComponent<Arrow>().ElementType = WeakPointType.steam;
 							arrow.GetComponent<Arrow>().isChanged = true;
 							Destroy(temp.gameObject);
 						}
-						else if (arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder)
+						else if ((arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder) ||
+							(arrow.GetComponent<Arrow>().ElementType == WeakPointType.thunder && temp.GetComponent<Arrow>().ElementType == WeakPointType.water))
 						{
 							arrow.GetComponent<Arrow>().ElementType = WeakPointType.lightningStorm;
 							arrow.GetComponent<Arrow>().isChanged = true;
