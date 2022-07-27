@@ -82,6 +82,7 @@ public class XRControlManager : MonoBehaviour
     public XRDevice[] Devices { get { return devices; } }
     [SerializeField] private GameObject cameraOffset;
     [SerializeField] private Vector3 cameraOffsetValue;
+    public float moveRadius;
 
     private void Start()
     {
@@ -178,7 +179,8 @@ public class XRControlManager : MonoBehaviour
             InputDevice device = devices[i].device;
             if (device.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 devicePosition))
             {
-                devices[i].transform.localPosition = devicePosition;
+                if(moveRadius > devicePosition.magnitude)
+                    devices[i].transform.localPosition = devicePosition;
             }
             if (device.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion deviceRotation))
             {

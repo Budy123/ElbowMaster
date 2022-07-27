@@ -12,12 +12,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b50963b8fe357e44bd1cdd4f1fdf9e2, type: 3}
   m_Name: Damage Setup
   m_EditorClassIdentifier: 
-  normalAndNormalDamage: 1
-  normalAndFireDamage: 1
-  normalAndIceDamage: 1
-  iceAndNormalDamage: 1
-  iceAndFireDamage: 1
-  iceAndIceDamage: 1
-  fireAndNormalDamage: 1
-  fireAndFireDamage: 1
-  fireAndIceDamage: 1
+  explosionDamage: 1
+  steamDamage: 1
+  lightningStormDamage: 1
+  defaultDamage: 1
+  typeMD:
+  - attacker: 0
+    factors:
+    - preyer: 0
+      factor: 1
+    - preyer: 1
+      factor: 1
+    - preyer: 2
+      factor: 1
+    - preyer: 3
+      factor: 1
+  - attacker: 1
+    factors:
+    - preyer: 0
+      factor: 1
+    - preyer: 1
+      factor: 1
+    - preyer: 2
+      factor: 1
+    - preyer: 3
+      factor: 1
+  - attacker: 2
+    factors:
+    - preyer: 0
+      factor: 1
+    - preyer: 1
+      factor: 1
+    - preyer: 2
+      factor: 1
+    - preyer: 3
+      factor: 1
+  - attacker: 3
+    factors:
+    - preyer: 0
+      factor: 1
+    - preyer: 1
+      factor: 1
+    - preyer: 2
+      factor: 1
+    - preyer: 3
+      factor: 1

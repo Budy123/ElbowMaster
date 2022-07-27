@@ -418,6 +418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab68ce6587aab0146b8dabefbd806791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
   m_ClickSpeed: 0.3
   m_MoveDeadzone: 0.6
   m_RepeatDelay: 0.5
@@ -1064,6 +1065,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b158b94c373d4b4f9e98cdb92789343, type: 3}
+--- !u!4 &337236884 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3829759932681909191, guid: dc6a7f94dff33474fb5dd11434629e12,
+    type: 3}
+  m_PrefabInstance: {fileID: 2081074235}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &431878391
 GameObject:
   m_ObjectHideFlags: 0
@@ -1528,6 +1535,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 596929356}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &613824512 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4711504700949590536, guid: dc6a7f94dff33474fb5dd11434629e12,
+    type: 3}
+  m_PrefabInstance: {fileID: 2081074235}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ddfa71af4d279e459cfec069ca749a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &695959791
 GameObject:
   m_ObjectHideFlags: 0
@@ -4919,6 +4938,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1867666377}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1923992687 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4459651236304695355, guid: dc6a7f94dff33474fb5dd11434629e12,
+    type: 3}
+  m_PrefabInstance: {fileID: 2081074235}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b77abdf47e42c8e4db80333b3bd60216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1949593302
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5569,6 +5600,31 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: hmd
+      value: 
+      objectReference: {fileID: 337236884}
+    - target: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: controller
+      value: 
+      objectReference: {fileID: 1923992687}
+    - target: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: controlManager
+      value: 
+      objectReference: {fileID: 613824512}
+    - target: {fileID: 4711504700949590536, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: moveRadius
+      value: 19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6a7f94dff33474fb5dd11434629e12, type: 3}

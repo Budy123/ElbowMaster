@@ -4,26 +4,56 @@ using UnityEngine;
 
 public class Bag : MonoBehaviour
 {
+	[System.Serializable]
+	public class Item
+    {
+		public string name;
+		public SpriteRenderer slectionUISlot;
+		public Color slotColor;
+		public GameObject prefab;
+	}
 	private XRControllerManager controller;
+	private TouchObject controllerTouch;
 	public GameObject itemSelectionUI;
+	[SerializeField] private TMPro.TextMeshPro nameText;
+	[SerializeField] Item[] items;
 	private int itemNumber = -1;
-	public GameObject[] itemPrefab;
 	private GameObject item;
+	private GrabableObject itemGO;
+	//아이템 종류 선택
+	const int segment = 4; //선택지 갯수
+
+	private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
+    {
+		for(int i = 0; i < items.Length; i++)
+        {
+            if (target.Equals(i) || target.Equals(-1))
+            {
+				items[i].slotColor.a = targetAlpha;
+			}
+			else
+            {
+				items[i].slotColor.a = defaultAlpha;
+            }
+
+			items[i].slectionUISlot.color = items[i].slotColor;
+
+		}
+	}
 
 	void Update()
 	{
 		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{
-			if (controller.GetComponent<TouchObject>().touchBow == null)
+			if (controllerTouch.touchBow == null)
 			{
 				//아이템 종류 표시해주는 UI
 				itemSelectionUI.SetActive(true);
 			}
 			itemSelectionUI.transform.localRotation = Quaternion.LookRotation(itemSelectionUI.transform.localPosition - Vector3.zero);
 
-			//아이템 종류 선택
-			int segment = 4; //선택지 갯수
+			
 			Vector2 joyStickVector = controller.XR2DAxies[UnityEngine.XR.CommonUsages.primary2DAxis].value;
 			//스틱을 조작중이라면
 			if (joyStickVector != Vector2.zero && joyStickVector.magnitude > 0.5f)
@@ -34,72 +64,35 @@ public class Bag : MonoBehaviour
 				range = range + 0.5f; //0도 기준점을 반시계방향으로 일정 각도만큼 회전
 				range = range >= segment ? range - segment : range; //range가 segment 값을 초과하면 보정해줌 //if (range >= segment) { range = range - segment; }
 
-				//조이스틱이 앞쪽으로 향해있다면
-				if (range < 1)
-				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.75f);
-					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.25f);
-					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.25f);
-					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 0.75f, 0.25f);
-					itemSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "potion";
-					itemNumber = 0;
-				}
-				//조이스틱이 오른쪽으로 향해있다면
-				else if (range < 2)
-				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.25f);
-					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.75f);
-					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.25f);
-					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 0.75f, 0.25f);
-					itemSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "holy";
-					itemNumber = 1;
-				}
-				//조이스틱이 아래쪽으로 향해있다면
-				else if (range < 3)
-				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.25f);
-					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.25f);
-					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.75f);
-					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 0.75f, 0.25f);
-					itemSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "decoy";
-					itemNumber = 2;
-				}
-				//조이스틱이 왼쪽으로 향해있다면
-				else if (range < 4)
-				{
-					itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.25f);
-					itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.25f);
-					itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.25f);
-					itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 0.75f, 0.75f);
-					itemSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "dagger";
-					itemNumber = 3;
-				}
+				int rangeCase = (int)range;
+
+				nameText.text = items[rangeCase].name;
+				ColorChange(0.75f, 0.25f, rangeCase);
+				itemNumber = rangeCase;
 			}
 
 			//아이템 꺼내기
-			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			{
-				if (item == null && controller.GetComponent<TouchObject>().touchObject == null)
+				if (item == null && controllerTouch.touchObject == null)
 				{
 					if(itemNumber >= 0)
 					{
-						item = Instantiate(itemPrefab[itemNumber]);
+						item = Instantiate(items[itemNumber].prefab);
+						itemGO = item.GetComponent<GrabableObject>();
 						item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 						item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 
-						itemSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.75f);
-						itemSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.75f);
-						itemSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.75f);
-						itemSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 0.75f, 0.75f);
-						itemSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "Item";
+						ColorChange(0.75f);
+						nameText.text = "Item";
 						itemNumber = -1;
 					}
 				}
 			}
 			//아이템 꺼내기 취소
-			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
+			else if (!controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			{
-				if (item != null && item.GetComponent<GrabableObject>().isThrowing == false && item.GetComponent<GrabableObject>().isHolding == false)
+				if (item != null && !itemGO.isThrowing && !itemGO.isHolding)
 				{
 					Destroy(item);
 					item = null;
@@ -117,16 +110,17 @@ public class Bag : MonoBehaviour
 	private void OnTriggerEnter(Collider other)
 	{
 		//충돌한 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller == null)
 			{
 				controller = other.GetComponent<XRControllerManager>();
+				controllerTouch = controller.GetComponent<TouchObject>();
 			}
 		}
 
 		//충돌한 오브젝트가 Item라면
-		if (other.CompareTag("Item") == true)
+		if (other.CompareTag("Item"))
 		{
 			Transform temp = other.transform.parent;
 			while (temp.parent != null) { temp = temp.parent; }
@@ -140,28 +134,30 @@ public class Bag : MonoBehaviour
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller != null)
 			{
-				if (other.gameObject == controller.gameObject)
+				if (other.gameObject.Equals(controller.gameObject))
 				{
 					controller = null;
+					controllerTouch = null;
 				}
 			}
 		}
 
 		//벗어난 오브젝트가 Item라면
-		if (other.CompareTag("Item") == true)
+		if (other.CompareTag("Item"))
 		{
 			Transform temp = other.transform.parent;
 			while (temp.parent != null) { temp = temp.parent; }
 
 			if (item != null)
 			{
-				if (temp.gameObject == item.gameObject)
+				if (temp.gameObject.Equals(item.gameObject))
 				{
 					item = null;
+					itemGO = null;
 				}
 			}
 		}

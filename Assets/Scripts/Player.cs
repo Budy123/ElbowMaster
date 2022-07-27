@@ -124,7 +124,11 @@ public class Player : MonoBehaviour
 	private float originalExperiencePointBarScaleY;
 	private float originalExperiencePointBarPositionY;
 
-	// Start is called before the first frame update
+	public XRControllerManager controller;
+	public XRControlManager controlManager;
+	public Transform hmd;
+	public float speed;
+
 	void Start()
 	{
 		CurrentHealthPoint = maxHealthPoint;
@@ -134,7 +138,6 @@ public class Player : MonoBehaviour
 		originalExperiencePointBarPositionY = experiencePointBar.transform.localPosition.y;
 	}
 
-	// Update is called once per frame
 	void Update()
 	{
 		//HP¹Ù
@@ -149,11 +152,32 @@ public class Player : MonoBehaviour
 		experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
 			((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
 		experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
+
+		Vector3 vec = hmd.forward;
+		vec = new Vector3(vec.x, 0, vec.z);
+		Vector3 moveVec = Time.deltaTime * speed * vec;
+
+		if (controller.XRButtons[UnityEngine.XR.CommonUsages.primaryButton].isActive)
+		{
+			moveVec *= -1;
+
+			if ((transform.position + moveVec).magnitude < controlManager.moveRadius)
+			{
+				transform.Translate(moveVec);
+			}
+		}
+		else if (controller.XRButtons[UnityEngine.XR.CommonUsages.secondaryButton].isActive)
+		{
+			if ((transform.position + moveVec).magnitude < controlManager.moveRadius)
+            {
+				transform.Translate(moveVec);
+			}
+		}			
 	}
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if (other.CompareTag("EnemyAttack") == true)
+		if (other.CompareTag("EnemyAttack"))
 		{
 			Transform enemy = other.transform.parent;
 			while (enemy.parent != null)

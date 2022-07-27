@@ -2411,9 +2411,143 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
         type: 3}
+      propertyPath: nameText
+      value: 
+      objectReference: {fileID: 9055713500410317139}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
       propertyPath: itemSelectionUI
       value: 
       objectReference: {fileID: 398195962606979507}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[0].name
+      value: Potion
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[1].name
+      value: Holy
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[2].name
+      value: Decoy
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[3].name
+      value: Dagger
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[0].prefab
+      value: 
+      objectReference: {fileID: 7093530103826666425, guid: 4b7489f53512d9c49be4c534218ab34f,
+        type: 3}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[1].prefab
+      value: 
+      objectReference: {fileID: 2140472137865652442, guid: a4418e80b5217cd409df1d4c966279ca,
+        type: 3}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[2].prefab
+      value: 
+      objectReference: {fileID: 1280341639371203410, guid: c17702878f66dd445a0a14cb888334ee,
+        type: 3}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[3].prefab
+      value: 
+      objectReference: {fileID: 2364881806896006505, guid: 87444b0cd0e7d1b45b838c47f1871210,
+        type: 3}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[0].slotColor.b
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[0].slotColor.g
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[0].slotColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[1].slotColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[1].slotColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[1].slotColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[2].slotColor.b
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[2].slotColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[2].slotColor.r
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[3].slotColor.b
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[3].slotColor.g
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[3].slotColor.r
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[0].slectionUISlot
+      value: 
+      objectReference: {fileID: 8360137894720418959}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[1].slectionUISlot
+      value: 
+      objectReference: {fileID: 1910438138014187447}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[2].slectionUISlot
+      value: 
+      objectReference: {fileID: 8334964467322559045}
+    - target: {fileID: 3893553836131437165, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: items.Array.data[3].slectionUISlot
+      value: 
+      objectReference: {fileID: 3268492490393702233}
     - target: {fileID: 5820321617946756769, guid: 4fb1a63f2a676224e8c919dbf41f702a,
         type: 3}
       propertyPath: m_Name
