@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider))]
 public class XRUIButton : MonoBehaviour
 {
 	public enum ButtonType { startButton, optionButton, exitButton, returnButton }
