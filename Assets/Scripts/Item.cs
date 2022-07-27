@@ -18,6 +18,7 @@ public class Item : MonoBehaviour
 	public float aggroRange = 5.0f;
 	[HideInInspector]
 	public int damage = 10;
+	[HideInInspector] public ObjectPool pool;
 
 	[UnityEditor.CustomEditor(typeof(Item))]
 	private class ItemInspector : UnityEditor.Editor
@@ -71,7 +72,7 @@ public class Item : MonoBehaviour
 
 			transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
 			transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
-			Destroy(gameObject, aggroTime); //일정 시간 후 효과가 끝남
+			pool.DeactiveObject(gameObject, aggroTime); //일정 시간 후 효과가 끝남
 		}
 	}
 }

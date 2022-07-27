@@ -20,10 +20,22 @@ public class Bag : MonoBehaviour
 	private int itemNumber = -1;
 	private GameObject item;
 	private GrabableObject itemGO;
-	//아이템 종류 선택
+
+	private ObjectPool[] itemObjPools = new ObjectPool[segment];
+
 	const int segment = 4; //선택지 갯수
 
-	private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
+    private void Start()
+    {
+		for(int i = 0; i < items.Length; i++)
+        {
+			string key = ObjectPoolManager.Instance.AddObjectPool(items[i].name, items[i].prefab);
+			itemObjPools[i] = ObjectPoolManager.Instance.GetObjectPool(key);
+		}
+        
+    }
+
+    private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
     {
 		for(int i = 0; i < items.Length; i++)
         {
@@ -78,8 +90,9 @@ public class Bag : MonoBehaviour
 				{
 					if(itemNumber >= 0)
 					{
-						item = Instantiate(items[itemNumber].prefab);
+						item = itemObjPools[itemNumber].ActiveObject();
 						itemGO = item.GetComponent<GrabableObject>();
+						item.GetComponent<Item>().pool = itemObjPools[itemNumber];
 						item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 						item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 
@@ -94,7 +107,7 @@ public class Bag : MonoBehaviour
 			{
 				if (item != null && !itemGO.isThrowing && !itemGO.isHolding)
 				{
-					Destroy(item);
+					itemObjPools[itemNumber].DeactiveObject(item);
 					item = null;
 				}
 			}

@@ -86,8 +86,14 @@ public class ObjectPool : MonoBehaviour
         return obj;
     }
 
-    public void DeactiveObject(GameObject obj)
+    public void DeactiveObject(GameObject obj, float time = 0f)
     {
+       StartCoroutine(DeactiveTimer(obj, time));
+    }
+
+    private IEnumerator DeactiveTimer(GameObject obj, float time)
+    {
+        yield return new WaitForSeconds(time);
         obj.SetActive(false);
     }
 }

@@ -30,14 +30,14 @@ public class Mouth : MonoBehaviour
 						if (item.itemType.Equals(ItemType.HP_Potion))
 						{
 							playerCharacter.CurrentHealthPoint += item.restoreHealthPoint;
-							Destroy(item.gameObject);
+							item.pool.DeactiveObject(item.gameObject);
 							item = null;
 						}
 						else if (item.itemType.Equals(ItemType.holy_Water))
 						{
 							playerCharacter.isInvincible = true;
 							StartCoroutine(InvincibleTimeOver(playerCharacter, item.invincibleTime));
-							Destroy(item.gameObject);
+							item.pool.DeactiveObject(item.gameObject);
 							item = null;
 						}
 						drinkingTime = 0.0f;

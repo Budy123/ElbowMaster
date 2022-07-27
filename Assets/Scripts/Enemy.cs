@@ -222,7 +222,7 @@ public class Enemy : MonoBehaviour
 				CurrentHealthPoint -= item.damage; //단검의 데미지를 입음
 				if (item.GetComponent<GrabableObject>().isThrowing) //단검이 던져진 상태였다면
 				{
-					Destroy(item.gameObject); //단검을 소멸시킴
+					item.pool.DeactiveObject(item.gameObject); //단검을 소멸시킴
 				}
 			}
 		}
