@@ -20,6 +20,8 @@ public class Enemy : MonoBehaviour
 			else if (value < 0)
 			{
 				currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
+
+				Destroy(gameObject, 2.0f);
 			}
 			else
 			{
@@ -126,6 +128,8 @@ public class Enemy : MonoBehaviour
 			thisGameObjectAnimator.SetBool("isAttack", false);
 			thisGameObjectAnimator.SetBool("isWalk", false);
 			thisGameObjectAnimator.SetBool("isRun", false);
+
+
 		}
 	}
 

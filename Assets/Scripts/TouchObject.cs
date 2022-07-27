@@ -4,10 +4,41 @@ using UnityEngine;
 
 public class TouchObject : MonoBehaviour
 {
+	private XRControllerManager controller;
+
 	[HideInInspector]
 	public GrabableObject touchObject = null;
 	[HideInInspector]
 	public StringGrab touchBow = null;
+
+	void Start()
+	{
+		controller = GetComponent<XRControllerManager>();
+	}
+
+	private void Update()
+	{
+		if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true && touchObject != null)
+		{
+			for (int i = 0; i < transform.childCount; i = i + 1)
+			{
+				if (transform.GetChild(i).CompareTag("Bow") == true)
+				{
+					transform.GetChild(i).gameObject.SetActive(false);
+				}
+			}
+		}
+		else
+		{
+			for (int i = 0; i < transform.childCount; i = i + 1)
+			{
+				if (transform.GetChild(i).CompareTag("Bow") == true)
+				{
+					transform.GetChild(i).gameObject.SetActive(true);
+				}
+			}
+		}
+	}
 
 	private void OnTriggerEnter(Collider other)
 	{

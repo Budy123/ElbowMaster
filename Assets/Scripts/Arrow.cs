@@ -13,7 +13,7 @@ public class Arrow : MonoBehaviour
 	[HideInInspector]
 	public bool isShooting = false;
 	[HideInInspector]
-	public bool isCollision = false;
+	public Vector3 collisionPosition = Vector3.zero;
 	[HideInInspector]
 	public bool isChanged = false;
 	private bool isSkillActivate = false;
@@ -64,9 +64,16 @@ public class Arrow : MonoBehaviour
 			isChanged = false;
 		}
 
-		if(isShooting == true && isCollision == false)
+		if(isShooting == true)
 		{
-			transform.LookAt(rb.velocity);
+			if (collisionPosition != Vector3.zero)
+			{
+				transform.LookAt(collisionPosition);
+			}
+			else
+			{
+				transform.LookAt(rb.velocity);
+			}
 		}
 	}
 
@@ -78,8 +85,7 @@ public class Arrow : MonoBehaviour
 			//화살과 충돌한 물체가 컨트롤러가 아니라면 or 활이 아니라면
 			if (collision.gameObject.CompareTag("GameController") == false && collision.gameObject.CompareTag("Bow") == false)
 			{
-				transform.LookAt(rb.velocity);
-				isCollision = true;
+				collisionPosition = rb.velocity;
 				rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
 				rb.useGravity = false; //중력을 적용하지 않음
 				rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
