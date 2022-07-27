@@ -35,20 +35,20 @@ public class Item : MonoBehaviour
 
 			item.itemType = (ItemType)UnityEditor.EditorGUILayout.EnumPopup("Item Type", item.itemType);
 
-			if (item.itemType == ItemType.HP_Potion)
+			if (item.itemType.Equals(ItemType.HP_Potion))
 			{
 				item.restoreHealthPoint = UnityEditor.EditorGUILayout.IntField("restore Health Point", item.restoreHealthPoint);
 			}
-			else if (item.itemType == ItemType.holy_Water)
+			else if (item.itemType.Equals(ItemType.holy_Water))
 			{
 				item.invincibleTime = UnityEditor.EditorGUILayout.FloatField("invincible Time", item.invincibleTime);
 			}
-			else if (item.itemType == ItemType.decoy)
+			else if (item.itemType.Equals(ItemType.decoy))
 			{
 				item.aggroTime = UnityEditor.EditorGUILayout.FloatField("aggro Time", item.aggroTime);
 				item.aggroRange = UnityEditor.EditorGUILayout.FloatField("aggro Range", item.aggroRange);
 			}
-			else if (item.itemType == ItemType.dagger)
+			else if (item.itemType.Equals(ItemType.dagger))
 			{
 				item.damage = UnityEditor.EditorGUILayout.IntField("damage", item.damage);
 			}
@@ -58,28 +58,20 @@ public class Item : MonoBehaviour
 	private void OnCollisionEnter(Collision collision)
 	{
 		//현재 아이템이 미끼이고
-		if (itemType == ItemType.decoy)
+		if (itemType == ItemType.decoy
+			&& GetComponent<GrabableObject>().isThrowing //던져진 상태이고
+			&& !transform.GetChild(1).gameObject.activeSelf //효과가 발동하지 않은 상태이고
+			&& !collision.gameObject.CompareTag("GameController") // 화살과 충돌한 물체가 컨트롤러가 아니라면
+			&& !collision.gameObject.CompareTag("Bow")) // 화살과 충돌한 물체가 활이 아니라면
 		{
-			//던져진 상태이고
-			if (GetComponent<GrabableObject>().isThrowing == true)
-			{
-				//효과가 발동하지 않은 상태이고
-				if (transform.GetChild(1).gameObject.activeSelf == false)
-				{
-					//화살과 충돌한 물체가 컨트롤러가 아니라면 or 활이 아니라면
-					if (collision.gameObject.CompareTag("GameController") == false && collision.gameObject.CompareTag("Bow") == false)
-					{
-						Rigidbody rb = GetComponent<Rigidbody>();
-						rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-						rb.useGravity = false; //중력을 적용하지 않음
-						rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
+			Rigidbody rb = GetComponent<Rigidbody>();
+			rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
+			rb.useGravity = false; //중력을 적용하지 않음
+			rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
 
-						transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
-						transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
-						Destroy(gameObject, aggroTime); //일정 시간 후 효과가 끝남
-					}
-				}
-			}
+			transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
+			transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
+			Destroy(gameObject, aggroTime); //일정 시간 후 효과가 끝남
 		}
 	}
 }

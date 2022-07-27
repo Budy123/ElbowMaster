@@ -23,17 +23,17 @@ public class Mouth : MonoBehaviour
 			{
 				if (Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) > Mathf.Cos(60.0f))
 				{
-					drinkingTime = drinkingTime + Time.deltaTime;
+					drinkingTime += Time.deltaTime;
 
 					if(drinkingTime >= 2.0)
 					{
-						if (item.itemType == ItemType.HP_Potion)
+						if (item.itemType.Equals(ItemType.HP_Potion))
 						{
-							playerCharacter.CurrentHealthPoint = playerCharacter.CurrentHealthPoint + item.restoreHealthPoint;
+							playerCharacter.CurrentHealthPoint += item.restoreHealthPoint;
 							Destroy(item.gameObject);
 							item = null;
 						}
-						else if (item.itemType == ItemType.holy_Water)
+						else if (item.itemType.Equals(ItemType.holy_Water))
 						{
 							playerCharacter.isInvincible = true;
 							StartCoroutine(InvincibleTimeOver(playerCharacter, item.invincibleTime));
@@ -75,14 +75,14 @@ public class Mouth : MonoBehaviour
 
 	private void OnTriggerExit(Collider other)
 	{
-		if (other.CompareTag("Item") == true)
+		if (other.CompareTag("Item"))
 		{
 			Transform temp = other.transform.parent;
 			while (temp.parent != null) { temp = temp.parent; }
 
 			if (item != null)
 			{
-				if (item.gameObject == temp.gameObject)
+				if (item.gameObject.Equals(temp.gameObject))
 				{
 					item = null;
 				}

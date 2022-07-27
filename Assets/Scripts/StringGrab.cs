@@ -25,6 +25,9 @@ public class StringGrab : MonoBehaviour
 
 	public GameObject arrowPrefab;
 	private GameObject arrow;
+	private Arrow arrowScript;
+	private GrabableObject arrowGO;
+	private Rigidbody arrowRigid;
 	[SerializeField]
 	private float arrowSize;
 
@@ -46,7 +49,7 @@ public class StringGrab : MonoBehaviour
 		}
 
 		//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
-		if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+		if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 		{
 			if(Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
 			{
@@ -55,26 +58,27 @@ public class StringGrab : MonoBehaviour
 			}
 		}
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
-		if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
+		else
 		{
-			if (Vector3.Distance(OriginPosition.position, transform.position) <= 0.1f)
+			float distance = Vector3.Distance(OriginPosition.position, transform.position);
+			if (distance <= 0.1f)
 			{
 				if ((OriginPosition.localPosition - transform.localPosition).z < 0)
 				{
 					Destroy(arrow);
 				}
 			}
-			else if (Vector3.Distance(OriginPosition.position, transform.position) > 0.1f)
+			else if (distance > 0.1f)
 			{
 				//활 시위에 화살이 걸려있다면
 				if (arrow != null)
 				{
-					arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
-					arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
-					arrow.GetComponent<GrabableObject>().isThrowing = true;
-					arrow.GetComponent<Rigidbody>().isKinematic = false;
-					arrow.GetComponent<Rigidbody>().useGravity = true;
-					arrow.GetComponent<Rigidbody>().AddForce((bow.transform.position - transform.position) * 1000.0f); //화살을 날려보냄
+					arrowScript.isShooting = true; //발사 상태로 변경
+					arrowGO.isHolding = false; //거치 상태를 해제함
+					arrowGO.isThrowing = true;
+					arrowRigid.isKinematic = false;
+					arrowRigid.useGravity = true;
+					arrowRigid.AddForce((bow.transform.position - transform.position) * 1000.0f); //화살을 날려보냄
 					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 					arrow = null; //화살의 관리를 종료함
 				}
@@ -84,11 +88,11 @@ public class StringGrab : MonoBehaviour
 			transform.position = OriginPosition.position;
 		}
 
-		StringGripTop.position = (StringTop.position + StringMiddleTop.position) / 2;
+		StringGripTop.position = (StringTop.position + StringMiddleTop.position) * 0.5f;
 		StringGripTop.LookAt(StringTop);
 		StringGripTop.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringTop.position, StringMiddleTop.position));
 
-		StringGripBottom.position = (StringBottom.position + StringMiddleBottom.position) / 2;
+		StringGripBottom.position = (StringBottom.position + StringMiddleBottom.position) * 0.5f;
 		StringGripBottom.LookAt(StringBottom);
 		StringGripBottom.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringBottom.position, StringMiddleBottom.position));
 	}
@@ -96,7 +100,7 @@ public class StringGrab : MonoBehaviour
 	private void OnTriggerEnter(Collider other)
 	{
 		//충돌한 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller == null)
 			{
@@ -105,18 +109,22 @@ public class StringGrab : MonoBehaviour
 		}
 
 		//충돌한 오브젝트가 Arrow라면
-		if (other.CompareTag("Arrow") == true)
+		if (other.CompareTag("Arrow"))
 		{
 			Transform temp = other.transform.parent;
 			while (temp.parent != null) { temp = temp.parent; }
 
-			if (temp.GetComponent<Arrow>().isShooting == false)
+			Arrow tempArrow = temp.GetComponent<Arrow>();
+			if (!tempArrow.isShooting)
 			{
 				//관리중인 화살이 없다면
 				if (arrow == null)
 				{
 					//화살의 관리를 시작
 					arrow = temp.gameObject;
+					arrowScript = arrow.GetComponent<Arrow>();
+					arrowGO = arrow.GetComponent<GrabableObject>();
+					arrowRigid = arrow.GetComponent<Rigidbody>();
 					arrow.GetComponent<GrabableObject>().isHolding = true; //거치 상태로 변경함
 				}
 				//관리중인 화살이 있다면
@@ -124,25 +132,25 @@ public class StringGrab : MonoBehaviour
 				{
 					if (arrow != temp.gameObject)
 					{
-						if ((arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder) ||
-							(arrow.GetComponent<Arrow>().ElementType == WeakPointType.thunder && temp.GetComponent<Arrow>().ElementType == WeakPointType.fire))
+						if ((arrowScript.ElementType.Equals(WeakPointType.fire) && tempArrow.ElementType.Equals(WeakPointType.thunder)) ||
+							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.fire)))
 						{
-							arrow.GetComponent<Arrow>().ElementType = WeakPointType.explosion;
-							arrow.GetComponent<Arrow>().isChanged = true;
+							arrowScript.ElementType = WeakPointType.explosion;
+							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 						}
-						else if ((arrow.GetComponent<Arrow>().ElementType == WeakPointType.fire && temp.GetComponent<Arrow>().ElementType == WeakPointType.water) ||
-							(arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && temp.GetComponent<Arrow>().ElementType == WeakPointType.fire))
+						else if ((arrowScript.ElementType.Equals(WeakPointType.fire) && tempArrow.ElementType.Equals(WeakPointType.water)) ||
+							(arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.fire)))
 						{
-							arrow.GetComponent<Arrow>().ElementType = WeakPointType.steam;
-							arrow.GetComponent<Arrow>().isChanged = true;
+							arrowScript.ElementType = WeakPointType.steam;
+							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 						}
-						else if ((arrow.GetComponent<Arrow>().ElementType == WeakPointType.water && temp.GetComponent<Arrow>().ElementType == WeakPointType.thunder) ||
-							(arrow.GetComponent<Arrow>().ElementType == WeakPointType.thunder && temp.GetComponent<Arrow>().ElementType == WeakPointType.water))
+						else if ((arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.thunder)) ||
+							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.water)))
 						{
-							arrow.GetComponent<Arrow>().ElementType = WeakPointType.lightningStorm;
-							arrow.GetComponent<Arrow>().isChanged = true;
+							arrowScript.ElementType = WeakPointType.lightningStorm;
+							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 						}
 					}
@@ -154,11 +162,11 @@ public class StringGrab : MonoBehaviour
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller != null)
 			{
-				if (other.gameObject == controller.gameObject)
+				if (other.gameObject.Equals(controller.gameObject))
 				{
 					controller = null;
 				}

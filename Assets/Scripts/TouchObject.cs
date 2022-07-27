@@ -70,7 +70,7 @@ public class TouchObject : MonoBehaviour
 
 			if (touchObject != null)
 			{
-				if (touchObject.gameObject == temp.gameObject)
+				if (touchObject.gameObject.Equals(temp.gameObject))
 				{
 					touchObject = null;
 				}
@@ -80,7 +80,7 @@ public class TouchObject : MonoBehaviour
 		{
 			if (touchBow != null)
 			{
-				if (touchBow.gameObject == other.gameObject)
+				if (touchBow.gameObject.Equals(other.gameObject))
 				{
 					touchBow = null;
 				}

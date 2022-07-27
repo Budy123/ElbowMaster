@@ -25,16 +25,16 @@ public class GrabableObject : MonoBehaviour
 	void Update()
 	{
 		//던져진 상태가 아니라면
-		if(isThrowing == false)
+		if(!isThrowing)
 		{
 			//활에 거치되어있지 않다면
-			if (isHolding == false)
+			if (!isHolding)
 			{
 				//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
-				if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+				if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 				{
-					if (rb.isKinematic == false) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
-					if (rb.useGravity == true) { rb.useGravity = false; } //중력을 적용하지 않음
+					if (!rb.isKinematic) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
+					if (rb.useGravity) { rb.useGravity = false; } //중력을 적용하지 않음
 					transform.position = controller.controllerObject.interactPos.position;
 					transform.rotation = controller.controllerObject.interactPos.rotation;
 
@@ -44,25 +44,24 @@ public class GrabableObject : MonoBehaviour
 						pos = Vector3.zero;
 					}
 				}
-				//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
-				if (controller == null || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
+				else //히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 				{
-					if (rb.isKinematic == true) { rb.isKinematic = false; } //물리적인 충돌을 함
-					if (rb.useGravity == false) { rb.useGravity = true; } //중력을 적용함
+					if (rb.isKinematic) { rb.isKinematic = false; } //물리적인 충돌을 함
+					if (!rb.useGravity) { rb.useGravity = true; } //중력을 적용함
 			
-					if(pos != Vector3.zero)
+					if(!pos.Equals(Vector3.zero))
 					{
-						rb.AddForce((pos) * 100.0f);
+						rb.AddForce(pos * 100.0f);
 						pos = Vector3.zero;
 						isThrowing = true;
 					}
 				}
 			}
 			//활에 거치되어있다면
-			if (isHolding == true)
+			else
 			{
-				if (rb.isKinematic == false) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
-				if (rb.useGravity == true) { rb.useGravity = false; } //중력을 적용하지 않음
+				if (!rb.isKinematic) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
+				if (rb.useGravity) { rb.useGravity = false; } //중력을 적용하지 않음
 			}
 		}
 	}
@@ -70,7 +69,7 @@ public class GrabableObject : MonoBehaviour
 	private void OnTriggerEnter(Collider other)
 	{
 		//충돌한 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller == null)
 			{
@@ -82,11 +81,11 @@ public class GrabableObject : MonoBehaviour
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller != null)
 			{
-				if (other.gameObject == controller.gameObject)
+				if (other.gameObject.Equals(controller.gameObject))
 				{
 					controller = null;
 				}

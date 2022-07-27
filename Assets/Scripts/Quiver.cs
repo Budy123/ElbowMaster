@@ -4,18 +4,46 @@ using UnityEngine;
 
 public class Quiver : MonoBehaviour
 {
+	[System.Serializable]
+	public class ArrowData : Bag.ItemData
+    {
+		public WeakPointType type;
+    }
+
 	private XRControllerManager controller;
+	private TouchObject controllerTouch;
 	public GameObject arrowSelectionUI;
 	private WeakPointType arrowElement = WeakPointType.normal;
 	public GameObject arrowPrefab;
 	private GameObject arrow;
+	private Arrow arrowScript;
+	private GrabableObject arrowGO;
+	[SerializeField] private TMPro.TextMeshPro nameText;
+	[SerializeField] private ArrowData[] arrows;
+
+	private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
+	{
+		for (int i = 0; i < arrows.Length; i++)
+		{
+			if (target.Equals(i) || target.Equals(-1))
+			{
+				arrows[i].slotColor.a = targetAlpha;
+			}
+			else
+			{
+				arrows[i].slotColor.a = defaultAlpha;
+			}
+
+			arrows[i].slectionUISlot.color = arrows[i].slotColor;
+		}
+	}
 
 	void Update()
 	{
 		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{
-			if (controller.GetComponent<TouchObject>().touchBow == null)
+			if (controllerTouch.touchBow == null)
 			{
 				//화살 종류 표시해주는 UI
 				arrowSelectionUI.SetActive(true);
@@ -34,46 +62,10 @@ public class Quiver : MonoBehaviour
 				range = range + 0.5f; //0도 기준점을 반시계방향으로 일정 각도만큼 회전
 				range = range >= segment ? range - segment : range; //range가 segment 값을 초과하면 보정해줌 //if (range >= segment) { range = range - segment; }
 
-				//조이스틱이 앞쪽으로 향해있다면
-				if (range < 1)
-				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.75f);
-					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.25f);
-					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.25f, 0.5f, 1, 0.25f);
-					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.25f);
-					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "normal";
-					arrowElement = WeakPointType.normal;
-				}
-				//조이스틱이 오른쪽으로 향해있다면
-				else if (range < 2)
-				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.25f);
-					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.75f);
-					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.25f, 0.5f, 1, 0.25f);
-					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.25f);
-					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "fire";
-					arrowElement = WeakPointType.fire;
-				}
-				//조이스틱이 아래쪽으로 향해있다면
-				else if (range < 3)
-				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.25f);
-					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.25f);
-					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.25f, 0.5f, 1, 0.75f);
-					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.25f);
-					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "water";
-					arrowElement = WeakPointType.water;
-				}
-				//조이스틱이 왼쪽으로 향해있다면
-				else if (range < 4)
-				{
-					arrowSelectionUI.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.25f);
-					arrowSelectionUI.transform.GetChild(1).GetComponent<SpriteRenderer>().color = new Color(1, 0.25f, 0.25f, 0.25f);
-					arrowSelectionUI.transform.GetChild(2).GetComponent<SpriteRenderer>().color = new Color(0.25f, 0.5f, 1, 0.25f);
-					arrowSelectionUI.transform.GetChild(3).GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.25f, 0.75f);
-					arrowSelectionUI.transform.GetChild(4).GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "thunder";
-					arrowElement = WeakPointType.thunder;
-				}
+				int rangeIndex = (int)range;
+				ColorChange(0.75f, 0.25f, rangeIndex);
+				arrowElement = arrows[rangeIndex].type;
+				nameText.text = arrows[rangeIndex].name;
 			}
 
 			//화살 꺼내기
@@ -81,21 +73,23 @@ public class Quiver : MonoBehaviour
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
 				//화살통에 화살이 접촉되어있지 않고, 손에 아무것도 닿아있지 않은 상황이라면
-				if (arrow == null && controller.GetComponent<TouchObject>().touchObject == null)
+				if (arrow == null && controllerTouch.touchObject == null)
 				{
 					arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
+					arrowScript = arrow.GetComponent<Arrow>();
+					arrowGO = arrow.GetComponent<GrabableObject>();
 					arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 					arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
-					arrow.GetComponent<Arrow>().ElementType = arrowElement; //화살의 속성을 설정함
-					arrow.GetComponent<Arrow>().isChanged = true;
+					arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
+					arrowScript.isChanged = true;
 				}
 			}
 			//화살 꺼내기 취소
 			//화살통에 닿아있는 컨트롤러의 그립버튼이 떼어졌다면
-			else if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == false)
+			else if (!controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			{
 				//화살통에 화살이 닿아있고 발사된 상태가 아니라면
-				if (arrow != null && arrow.GetComponent<Arrow>().isShooting == false && arrow.GetComponent<GrabableObject>().isHolding == false)
+				if (arrow != null && !arrowScript.isShooting&& !arrowGO.isHolding)
 				{
 					Destroy(arrow);
 					arrow = null;
@@ -107,22 +101,25 @@ public class Quiver : MonoBehaviour
 		{
 			arrowSelectionUI.SetActive(false);
 			arrow = null;
+			arrowGO = null;
+			arrowScript = null;
 		}
 	}
 
 	private void OnTriggerEnter(Collider other)
 	{
 		//충돌한 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller == null)
 			{
 				controller = other.GetComponent<XRControllerManager>();
+				controllerTouch = other.GetComponent<TouchObject>();
 			}
 		}
 
 		//충돌한 오브젝트가 Arrow라면
-		if (other.CompareTag("Arrow") == true)
+		if (other.CompareTag("Arrow"))
 		{
 			Transform temp = other.transform.parent;
 			while (temp.parent != null) { temp = temp.parent; }
@@ -130,6 +127,8 @@ public class Quiver : MonoBehaviour
 			if (arrow == null)
 			{
 				arrow = temp.gameObject;
+				arrowScript = arrow.GetComponent<Arrow>();
+				arrowGO = arrow.GetComponent<GrabableObject>();
 			}
 		}
 	}
@@ -137,28 +136,31 @@ public class Quiver : MonoBehaviour
 	private void OnTriggerExit(Collider other)
 	{
 		//벗어난 오브젝트가 Controller라면
-		if (other.CompareTag("GameController") == true)
+		if (other.CompareTag("GameController"))
 		{
 			if (controller != null)
 			{
-				if (other.gameObject == controller.gameObject)
+				if (other.gameObject.Equals(controller.gameObject))
 				{
 					controller = null;
+					controllerTouch = null;
 				}
 			}
 		}
 
 		//벗어난 오브젝트가 Arrow라면
-		if (other.CompareTag("Arrow") == true)
+		if (other.CompareTag("Arrow"))
 		{
 			Transform temp = other.transform.parent;
 			while (temp.parent != null) { temp = temp.parent; }
 
 			if (arrow != null)
 			{
-				if (temp.gameObject == arrow.gameObject)
+				if (temp.gameObject.Equals(arrow.gameObject))
 				{
 					arrow = null;
+					arrowGO = null;
+					arrowScript = null;
 				}
 			}
 		}

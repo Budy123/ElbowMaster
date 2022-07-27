@@ -5,7 +5,7 @@ using UnityEngine;
 public class Bag : MonoBehaviour
 {
 	[System.Serializable]
-	public class Item
+	public class ItemData
     {
 		public string name;
 		public SpriteRenderer slectionUISlot;
@@ -16,7 +16,7 @@ public class Bag : MonoBehaviour
 	private TouchObject controllerTouch;
 	public GameObject itemSelectionUI;
 	[SerializeField] private TMPro.TextMeshPro nameText;
-	[SerializeField] Item[] items;
+	[SerializeField] ItemData[] items;
 	private int itemNumber = -1;
 	private GameObject item;
 	private GrabableObject itemGO;
