@@ -31,9 +31,7 @@ public class StringGrab : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
-		Transform temp = transform.parent;
-		while (temp.parent != null) { temp = temp.parent; }
-		bow = temp.gameObject;
+		bow = transform.parent.gameObject;
 	}
 
 	// Update is called once per frame
@@ -79,6 +77,7 @@ public class StringGrab : MonoBehaviour
 					{
 						arrow.GetComponent<Arrow>().isShooting = true; //발사 상태로 변경
 						arrow.GetComponent<GrabableObject>().isHolding = false; //거치 상태를 해제함
+						arrow.GetComponent<GrabableObject>().isThrowing = true;
 						arrow.GetComponent<Rigidbody>().isKinematic = false;
 						arrow.GetComponent<Rigidbody>().useGravity = true;
 						arrow.GetComponent<Rigidbody>().AddForce((bow.transform.position - transform.position) * 1000.0f); //화살을 날려보냄
