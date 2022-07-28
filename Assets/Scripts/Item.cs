@@ -82,5 +82,12 @@ public class Item : MonoBehaviour
 			transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
 			RemoveItem(gameObject, aggroTime); //일정 시간 후 효과가 끝남
 		}
+		else
+		{
+			if(GetComponent<GrabableObject>().isThrowing && !collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Bow"))
+			{
+				RemoveItem(gameObject);
+			}
+		}
 	}
 }

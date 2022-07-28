@@ -24,6 +24,14 @@ public class GrabableObject : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
+		if(gameObject.CompareTag("Arrow"))
+		{
+			if(GetComponent<Arrow>().isShooting)
+			{
+				return;
+			}
+		}
+
 		//던져진 상태가 아니라면
 		if(!isThrowing)
 		{
@@ -53,11 +61,7 @@ public class GrabableObject : MonoBehaviour
 					{
 						rb.AddForce(pos * 100.0f);
 						pos = Vector3.zero;
-
-						if(gameObject.GetComponent<Arrow>() == null)
-						{
-							isThrowing = true;
-						}
+						isThrowing = true;
 					}
 				}
 			}

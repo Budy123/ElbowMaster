@@ -87,7 +87,6 @@ public class StringGrab : MonoBehaviour
 				{
 					arrowScript.isShooting = true; //발사 상태로 변경
 					arrowGO.isHolding = false; //거치 상태를 해제함
-					arrowGO.isThrowing = true; //화살이 던져진 상태로 변경
 					arrowRigid.isKinematic = false; //화살이 물리적인 충돌을 일으킴
 					arrowRigid.useGravity = true; //화살에 중력을 적용함
 					arrowRigid.AddForce((bow.transform.position - transform.position) * 40.0f, ForceMode.Impulse); //화살을 날려보냄

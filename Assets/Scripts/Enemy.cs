@@ -221,6 +221,8 @@ public class Enemy : MonoBehaviour
 			//아이템이 단검이었다면
 			else if (item.itemType.Equals(ItemType.dagger))
 			{
+				item.RemoveItem(item.gameObject, 1.0f);
+
 				CurrentHealthPoint -= item.damage; //단검의 데미지를 입음
 				if (item.GetComponent<GrabableObject>().isThrowing) //단검이 던져진 상태였다면
 				{

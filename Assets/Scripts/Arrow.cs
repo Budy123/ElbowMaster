@@ -102,6 +102,14 @@ public class Arrow : MonoBehaviour
 				}
 			}
 		}
+
+		if(GetComponent<GrabableObject>().isThrowing == true)
+		{
+			if(!collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Bow") && !collision.gameObject.CompareTag("Player"))
+			{
+				Destroy(gameObject);
+			}
+		}
 	}
 
 	private void OnTriggerEnter(Collider other)
