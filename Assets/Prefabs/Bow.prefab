@@ -431,7 +431,7 @@ MonoBehaviour:
   StringMiddleBottom: {fileID: 8810898547574532882}
   arrowPrefab: {fileID: 3297987500010491035, guid: 15022f10cb1b19345bec6193acd7cd71,
     type: 3}
-  arrowSize: 2
+  arrowSize: 1
 --- !u!1 &8810898548742303401
 GameObject:
   m_ObjectHideFlags: 0

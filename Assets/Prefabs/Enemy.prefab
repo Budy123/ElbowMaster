@@ -54,7 +54,7 @@ MonoBehaviour:
   walkSpeed: 0.3
   runSpeed: 5
   slowSpeed: 0
-  attackDistance: 1
+  attackDistance: 0.5
   runDistance: 10
   attackCollider:
   - {fileID: 8683142355482929565}
