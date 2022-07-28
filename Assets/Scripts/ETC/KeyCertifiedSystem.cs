@@ -8,6 +8,11 @@ public class KeyCertifiedSystem<T>
 {
     public List<string> keys;
 
+    public KeyCertifiedSystem()
+    {
+        keys = new List<string>();
+    }
+
     public string GenerateKey(List<T> data, string methodName, string className)
     {
         string key = "<" + methodName + ">";

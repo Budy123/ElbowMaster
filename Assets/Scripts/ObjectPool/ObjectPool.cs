@@ -4,17 +4,22 @@ using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
 {
-    public List<GameObject> Objects { get { return objects; } }
     public string objectsName;
+    public List<GameObject> Objects { get { return objects; } }
     private List<GameObject> objects;
     private GameObject parent;
     public GameObject prefab;
 
-    public ObjectPool(string name, GameObject pf)
+    private void Awake()
     {
-        objectsName = name;
-        parent = new GameObject(objectsName);
-        prefab = pf;
+        objects = new List<GameObject>();
+    }
+
+    public void SetPool(string _name, GameObject _prefab, GameObject _parent)
+    {
+        objectsName = _name;
+        parent = _parent;
+        prefab = _prefab;
     }
 
     /// <summary>

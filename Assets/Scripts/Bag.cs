@@ -141,6 +141,7 @@ public class Bag : MonoBehaviour
 			if (item == null)
 			{
 				item = temp.gameObject;
+				itemGO = item.GetComponent<GrabableObject>();
 			}
 		}
 	}

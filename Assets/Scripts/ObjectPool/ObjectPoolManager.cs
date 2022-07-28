@@ -37,10 +37,12 @@ public class ObjectPoolManager : MonoBehaviour
             return;
         }
         DontDestroyOnLoad(gameObject);
+
+        keyGen = new KeyCertifiedSystem<string>();
     }
     #endregion
     private Dictionary<string, ObjectPool> objectPools = new Dictionary<string, ObjectPool>();
-    private KeyCertifiedSystem<ObjectPool> keyGen;
+    private KeyCertifiedSystem<string> keyGen;
 
     public ObjectPool GetObjectPool(string key)
     {
@@ -52,10 +54,14 @@ public class ObjectPoolManager : MonoBehaviour
 
     public string AddObjectPool(string objectsName, GameObject prefab)
     {
-        List<ObjectPool> data = new List<ObjectPool>();
-        data.Add(new ObjectPool(keyGen.keys.Count + "_" + objectsName, prefab));
+        List<string> data = new List<string>();
+        string name = keyGen.keys.Count + "_" + objectsName;
+        GameObject obj = new GameObject(name);
+        ObjectPool pool = obj.AddComponent<ObjectPool>();
+        pool.SetPool(name, prefab, obj);
+        data.Add(pool.objectsName);
         string key = keyGen.GenerateKey(data, "AddObjectPool", "ObjectPoolManager");
-        objectPools.Add(key, data[0]);
+        objectPools.Add(key, pool);
         return key;
     }
 }
