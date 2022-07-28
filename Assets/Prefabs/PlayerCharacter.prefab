@@ -801,10 +801,14 @@ MonoBehaviour:
   maxHealthPoint: 100
   maxExperiencePoint: 100
   maxMoney: 10000
-  healthPointBar: {fileID: 7808471565346933209}
-  healthPointText: {fileID: 8015149154253553457}
-  experiencePointBar: {fileID: 664998634215441412}
-  experiencePointText: {fileID: 7806267048838904385}
+  leftHealthPointBar: {fileID: 7808471565346933209}
+  leftHealthPointText: {fileID: 8015149154253553457}
+  leftExperiencePointBar: {fileID: 664998634215441412}
+  leftExperiencePointText: {fileID: 7806267048838904385}
+  rightHealthPointBar: {fileID: 5016612869910921895}
+  rightHealthPointText: {fileID: 1919404458849442149}
+  rightExperiencePointBar: {fileID: 7878858707789602612}
+  rightExperiencePointText: {fileID: 7518446482733340799}
   quiver: {fileID: 8291428768760045885}
   bag: {fileID: 625023283751419199}
   leftBow: {fileID: 8403340722718297209}
@@ -841,22 +845,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87aff5eb24e18d64b94e70c60f5246a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  leftData:
-    bow: {fileID: 8403340722718297209}
-    toolUI: {fileID: 398195962606979507}
-    toolCollider: {fileID: 625023283751419199}
-    stateUI: {fileID: 0}
-    toolDefaultDirIsRight: 0
-    conTouch: {fileID: 7760304475265984474}
-    con: {fileID: 4459651236304695355}
-  rightData:
-    bow: {fileID: 1920269288027549503}
-    toolUI: {fileID: 2002536871}
-    toolCollider: {fileID: 8291428768760045885}
-    stateUI: {fileID: 0}
-    toolDefaultDirIsRight: 1
-    conTouch: {fileID: 3050798648812381364}
-    con: {fileID: 2036758423638967354}
   bowDatas:
   - bow: {fileID: 8403340722718297209}
     toolUI: {fileID: 398195962606979507}
