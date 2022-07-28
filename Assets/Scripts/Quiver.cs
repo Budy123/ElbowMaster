@@ -82,6 +82,8 @@ public class Quiver : MonoBehaviour
 					arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 					arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
 					arrowScript.isChanged = true;
+
+					arrowElement = WeakPointType.normal;
 				}
 			}
 			//화살 꺼내기 취소
