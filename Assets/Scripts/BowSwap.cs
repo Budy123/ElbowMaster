@@ -80,8 +80,9 @@ public class BowSwap:MonoBehaviour
 		bool isRight = Option.instance.IsRight;
 		int activeData = isRight ? 1 : 0;
 
-		if (bowDatas[activeData].conTouch.touchObject != null &&
-			(bowDatas[activeData].con.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || bowDatas[activeData].con.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
+		if (bowDatas[activeData].conTouch.touchObject != null
+			&& (bowDatas[activeData].con.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive 
+			|| bowDatas[activeData].con.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 		{
 			bowDatas[activeData].bow.SetActive(false);
 		}

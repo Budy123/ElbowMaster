@@ -21,11 +21,21 @@ public class GameManager : MonoBehaviour
 		}
 	}
 
+	[HideInInspector] public XRControlManager controlManager;
+
 	private void Update()
 	{
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "PrevScene")
 		{
 			UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
+		}
+		else
+		{
+			if (controlManager == null)
+            {
+				controlManager = FindObjectOfType<XRControlManager>();
+            }
+
 		}
 	}
 }

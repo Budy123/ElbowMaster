@@ -41,14 +41,13 @@ public class Enemy : MonoBehaviour
 	private Item decoy = null;
 
 	public GameObject[] attackCollider;
-	private Transform playerCharacterPosition;
+	//private Transform playerCharacterPosition;
 	private Animator thisGameObjectAnimator;
 
 	void Start()
 	{
 		currentHealthPoint = maxHealthPoint;
 		walkAnimationSpeed = walkSpeed;
-		playerCharacterPosition = FindObjectOfType<Player>().transform;
 		thisGameObjectAnimator = transform.GetChild(0).GetComponent<Animator>();
 	}
 
@@ -61,6 +60,8 @@ public class Enemy : MonoBehaviour
 	private void EnemyArtificialIntelligence()
 	{
 		float moveSpeed = walkSpeed;
+		if (GameManager.instance.controlManager == null)
+			return;
 
 		if (!slowSpeed.Equals(0))
 		{
@@ -70,8 +71,8 @@ public class Enemy : MonoBehaviour
 		if (CurrentHealthPoint > 0)
 		{
 			if (!isStun)
-			{
-				Transform target = playerCharacterPosition;
+			{ 
+				Transform target = GameManager.instance.controlManager.transform;
 				if (decoy != null)
 				{
 					target = decoy.transform;

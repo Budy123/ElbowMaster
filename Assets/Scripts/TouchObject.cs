@@ -17,7 +17,7 @@ public class TouchObject : MonoBehaviour
 
 	private void Update()
 	{
-		if(touchObject.gameObject.activeSelf == false)
+		if(touchObject != null && touchObject.gameObject.activeSelf == false)
 		{
 			touchObject = null;
 		}
@@ -40,6 +40,9 @@ public class TouchObject : MonoBehaviour
 			if (touchObject == null)
 			{
 				touchObject = temp.GetComponent<GrabableObject>();
+
+				if (touchObject.isHolding)
+					touchObject = null;
 			}
 		}
 		else if(other.CompareTag("Bow") == true)
