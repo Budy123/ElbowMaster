@@ -26,33 +26,33 @@ public class DamageSetup : ScriptableObject
 	public class MatchDamageConf
     {
 		[System.Serializable]
-		public struct WeakFactor
+		public struct WeakFactor //피격자
         {
-			public WeakPointType preyer;
-			public float factor;
+			public WeakPointType preyer; //피격자의 속성
+			public float factor; //피격자가 입는 데미지의 배수
         }
-		public WeakPointType attacker;
-		public WeakFactor[] factors;
+		public WeakPointType attacker; //공격자가 가질 수 있는 속성
+		public WeakFactor[] factors; //피격자의 속성과 데미지 배수들을 저장한 배열
     }
-	public MatchDamageConf[] typeMD;
+	public MatchDamageConf[] typeMD; //공격자와 피격자의 상성을 저장한 배열
 
-	public float WeakPointSystem(WeakPointType weakType, WeakPointType elementType)
+	public float WeakPointSystem(WeakPointType weakType, WeakPointType elementType) //데미지 배수 계산 시스템
 	{
 		float multiplyDamage = 1;
 
 		int attackerIndex = 0;
 		bool isExist = false;
-		for (attackerIndex = 0; attackerIndex < typeMD.Length; attackerIndex++)
-        {
-            if (typeMD[attackerIndex].attacker.Equals(elementType))
-            {
+		for (attackerIndex = 0; attackerIndex < typeMD.Length; attackerIndex++) //공격자와 피격자의 상성을 저장한 배열의 길이만큼 반복
+		{
+            if (typeMD[attackerIndex].attacker.Equals(elementType))//상성 배열에 화살의 속성이 있는지 검사
+			{
 				isExist = true;
 				break;
             }
         }
 
-        if (isExist)
-        {
+        if (isExist)//상성 배열에 화살의 속성이 있다면
+		{
 			for (int preyerIndex = 0; preyerIndex < typeMD[attackerIndex].factors.Length; preyerIndex++)
 			{
 				if (typeMD[attackerIndex].factors[preyerIndex].preyer.Equals(weakType))
@@ -62,8 +62,8 @@ public class DamageSetup : ScriptableObject
 				}
 			}
 		}
-        else
-        {
+		else//상성 배열에 화살의 속성이 없다면
+		{
 			// special
 			if (elementType.Equals(WeakPointType.explosion))
 			{
@@ -83,9 +83,8 @@ public class DamageSetup : ScriptableObject
 				multiplyDamage = defaultDamage * multiplyDamage;
 			}
 		}
-		
 
-		return multiplyDamage;
+		return multiplyDamage; //해당하는 데미지 배수를 반환
 	}
 }
 

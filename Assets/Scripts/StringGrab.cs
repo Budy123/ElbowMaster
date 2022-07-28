@@ -75,9 +75,9 @@ public class StringGrab : MonoBehaviour
 				{
 					arrowScript.isShooting = true; //발사 상태로 변경
 					arrowGO.isHolding = false; //거치 상태를 해제함
-					arrowGO.isThrowing = true;
-					arrowRigid.isKinematic = false;
-					arrowRigid.useGravity = true;
+					arrowGO.isThrowing = true; //화살이 던져진 상태로 변경
+					arrowRigid.isKinematic = false; //화살이 물리적인 충돌을 일으킴
+					arrowRigid.useGravity = true; //화살에 중력을 적용함
 					arrowRigid.AddForce((bow.transform.position - transform.position) * 1000.0f); //화살을 날려보냄
 					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 					arrow = null; //화살의 관리를 종료함
@@ -130,24 +130,24 @@ public class StringGrab : MonoBehaviour
 				//관리중인 화살이 있다면
 				else if (arrow != null)
 				{
-					if (arrow != temp.gameObject)
+					if (arrow != temp.gameObject)//충돌한 화살이 관리중인 화살과 다른 오브젝트라면
 					{
 						if ((arrowScript.ElementType.Equals(WeakPointType.fire) && tempArrow.ElementType.Equals(WeakPointType.thunder)) ||
-							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.fire)))
+							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.explosion;
 							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 						}
 						else if ((arrowScript.ElementType.Equals(WeakPointType.fire) && tempArrow.ElementType.Equals(WeakPointType.water)) ||
-							(arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.fire)))
+							(arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-물 이라면
 						{
 							arrowScript.ElementType = WeakPointType.steam;
 							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 						}
 						else if ((arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.thunder)) ||
-							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.water)))
+							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.water))) //두 화살간의 속성이 물-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.lightningStorm;
 							arrowScript.isChanged = true;

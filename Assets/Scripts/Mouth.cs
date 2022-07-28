@@ -78,7 +78,7 @@ public class Mouth : MonoBehaviour
 		if (other.CompareTag("Item"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null) { temp = temp.parent; }
+			while (temp.parent.parent != null) { temp = temp.parent; }
 
 			if (item != null)
 			{

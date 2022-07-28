@@ -26,6 +26,12 @@ public class Player : MonoBehaviour
 			{
 				currentLevel = value;
 			}
+
+			experiencePointBar.transform.localScale = new Vector3(experiencePointBar.transform.localScale.x,
+			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), experiencePointBar.transform.localScale.z);
+			experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
+				((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
+			experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
 		}
 	}
 	//생명력
@@ -49,19 +55,27 @@ public class Player : MonoBehaviour
 
 				return;
 			}
+			if (isInvincible == false)
+			{
+				if (value > maxHealthPoint)
+				{
+					currentHealthPoint = maxHealthPoint; //현재 생명력이 최대 생명력을 넘지 못하도록 만듬
+				}
+				else if (value < 0)
+				{
+					currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
+				}
+				else
+				{
+					currentHealthPoint = value;
+				}
+			}
 
-			if (value > maxHealthPoint)
-			{
-				currentHealthPoint = maxHealthPoint; //현재 생명력이 최대 생명력을 넘지 못하도록 만듬
-			}
-			else if (value < 0)
-			{
-				currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
-			}
-			else
-			{
-				currentHealthPoint = value;
-			}
+			healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x,
+			originalHealthPointBarScaleY * (CurrentHealthPoint / (float)maxHealthPoint), healthPointBar.transform.localScale.z);
+			healthPointBar.transform.localPosition = new Vector3(healthPointBar.transform.localPosition.x,
+				((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY, healthPointBar.transform.localPosition.z);
+			healthPointText.text = "" + CurrentHealthPoint;
 		}
 	}
 	//경험치
@@ -89,6 +103,12 @@ public class Player : MonoBehaviour
 			{
 				currentExperiencePoint = value;
 			}
+
+			experiencePointBar.transform.localScale = new Vector3(experiencePointBar.transform.localScale.x,
+			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), experiencePointBar.transform.localScale.z);
+			experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
+				((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
+			experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
 		}
 	}
 	//소지금
@@ -113,16 +133,28 @@ public class Player : MonoBehaviour
 			}
 		}
 	}
+
 	//UI
 	public GameObject healthPointBar; //HP바 이미지
 	public TMPro.TextMeshPro healthPointText; //HP바 텍스트
 	public GameObject experiencePointBar; //EXP바 이미지
 	public TMPro.TextMeshPro experiencePointText; //EXP바 텍스트
 
+	//HP바의 원래 Y축 크기와 좌표를 기억하는 변수
 	private float originalHealthPointBarScaleY;
 	private float originalHealthPointBarPositionY;
+	//EXP바의 원래 Y축 크기와 좌표를 기억하는 변수
 	private float originalExperiencePointBarScaleY;
 	private float originalExperiencePointBarPositionY;
+	
+	[SerializeField]
+	private GameObject quiver;
+	[SerializeField]
+	private GameObject bag;
+	[SerializeField]
+	private GameObject leftBow;
+	[SerializeField]
+	private GameObject rightBow;
 
 	public XRControllerManager controller;
 	public XRControlManager controlManager;
@@ -140,19 +172,6 @@ public class Player : MonoBehaviour
 
 	void Update()
 	{
-		//HP바
-		healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x,
-			originalHealthPointBarScaleY * (CurrentHealthPoint / (float)maxHealthPoint), healthPointBar.transform.localScale.z);
-		healthPointBar.transform.localPosition = new Vector3(healthPointBar.transform.localPosition.x,
-			((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY, healthPointBar.transform.localPosition.z);
-		healthPointText.text = "" + CurrentHealthPoint;
-		//EXP바
-		experiencePointBar.transform.localScale = new Vector3(experiencePointBar.transform.localScale.x,
-			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), experiencePointBar.transform.localScale.z);
-		experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
-			((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
-		experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
-
 		Vector3 vec = hmd.forward;
 		vec = new Vector3(vec.x, 0, vec.z);
 		Vector3 moveVec = Time.deltaTime * speed * vec;
@@ -169,10 +188,33 @@ public class Player : MonoBehaviour
 		else if (controller.XRButtons[UnityEngine.XR.CommonUsages.secondaryButton].isActive)
 		{
 			if ((transform.position + moveVec).magnitude < controlManager.moveRadius)
-            {
+			{
 				transform.Translate(moveVec);
 			}
-		}			
+		}
+
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
+		{
+			quiver.SetActive(true);
+			bag.SetActive(true);
+			if(Option.instance.IsRight == true)
+			{
+				leftBow.SetActive(true);
+				rightBow.SetActive(false);
+			}
+			else
+			{
+				leftBow.SetActive(false);
+				rightBow.SetActive(true);
+			}
+		}
+		else
+		{
+			quiver.SetActive(false);
+			bag.SetActive(false);
+			leftBow.SetActive(false);
+			rightBow.SetActive(false);
+		}
 	}
 
 	private void OnTriggerEnter(Collider other)

@@ -53,7 +53,11 @@ public class GrabableObject : MonoBehaviour
 					{
 						rb.AddForce(pos * 100.0f);
 						pos = Vector3.zero;
-						isThrowing = true;
+
+						if(gameObject.GetComponent<Arrow>() == null)
+						{
+							isThrowing = true;
+						}
 					}
 				}
 			}

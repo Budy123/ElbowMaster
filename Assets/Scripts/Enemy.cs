@@ -181,6 +181,8 @@ public class Enemy : MonoBehaviour
 					isStun = true; //AI를 정지시킴
 					StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
 				}
+
+				Destroy(arrow.gameObject);
 			}
 		}
 		//화살의 스킬 범위에 충돌했다면
