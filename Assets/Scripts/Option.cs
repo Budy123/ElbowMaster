@@ -78,14 +78,18 @@ public class Option : MonoBehaviour
 			}
 			else if (isLobby == false)
 			{
+				SoundUI.transform.SetParent(null);
+				HandSelectUI.transform.SetParent(null);
+				LobbyButton.transform.SetParent(null);
 				OptionMenu.transform.localPosition = new Vector3(0.75f, 1.1375f, 1.5f);
 				OptionMenu.transform.localScale = new Vector3(1.465f, 1.625f, 1);
 				ReturnButton.SetActive(true);
-				ReturnButton.transform.localPosition = new Vector3(0, 0.4076923f, ReturnButton.transform.localPosition.z);
+				SoundUI.transform.SetParent(OptionMenu.transform);
+				HandSelectUI.transform.SetParent(OptionMenu.transform);
+				LobbyButton.transform.SetParent(OptionMenu.transform);
 				SoundUI.transform.localPosition = new Vector3(0, 0.2153846f, 0);
 				HandSelectUI.transform.localPosition = new Vector3(0, -0.03846154f, HandSelectUI.transform.localPosition.z);
 				RestartButton.SetActive(true);
-				RestartButton.transform.localPosition = new Vector3(0, -0.2538462f, RestartButton.transform.localPosition.z);
 				LobbyButton.transform.localPosition = new Vector3(0, -0.4076923f, LobbyButton.transform.localPosition.z);
 				LobbyButton.GetComponent<SpriteRenderer>().color = new Color(1, 0.75f, 0, 0.75f);
 				LobbyButton.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "Go to Lobby";
