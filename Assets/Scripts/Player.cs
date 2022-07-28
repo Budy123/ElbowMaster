@@ -190,14 +190,14 @@ public class Player : MonoBehaviour
 		{
 			moveVec *= -1;
 
-			if ((transform.position + moveVec).magnitude < controlManager.moveRadius)
+			if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
 			{
 				transform.Translate(moveVec);
 			}
 		}
 		else if (controller.XRButtons[UnityEngine.XR.CommonUsages.secondaryButton].isActive)
 		{
-			if ((transform.position + moveVec).magnitude < controlManager.moveRadius)
+			if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
 			{
 				transform.Translate(moveVec);
 			}

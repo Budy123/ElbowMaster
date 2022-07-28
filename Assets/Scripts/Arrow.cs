@@ -20,7 +20,7 @@ public class Arrow : MonoBehaviour
 	[HideInInspector]
 	public bool isShooting = false;
 	[HideInInspector]
-	public Vector3 collisionPosition = Vector3.zero;
+	public bool isGround;
 	[HideInInspector]
 	public bool isChanged = false;
 	private bool isSkillActivate = false;
@@ -37,6 +37,7 @@ public class Arrow : MonoBehaviour
 		arrowRanges = new Dictionary<WeakPointType, GameObject>();
 
 		SetElementPrefabs();
+		isGround = false;
     }
 
 	private void SetElementPrefabs()//배열을 딕셔너리로 치환함
@@ -67,11 +68,7 @@ public class Arrow : MonoBehaviour
 		//화살이 발사 되었다면
 		if(isShooting)
 		{
-			if (collisionPosition != Vector3.zero)
-			{
-				transform.LookAt(collisionPosition);
-			}
-			else
+			if (!isGround)
 			{
 				transform.LookAt(rb.velocity);
 			}
@@ -86,7 +83,7 @@ public class Arrow : MonoBehaviour
 			//화살과 충돌한 물체가 컨트롤러가 아니라면 or 활이 아니라면
 			if (!collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Bow") && !collision.gameObject.CompareTag("Player"))
 			{
-				collisionPosition = rb.velocity;
+				isGround = true;
 				rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
 				rb.useGravity = false; //중력을 적용하지 않음
 				rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
@@ -120,7 +117,7 @@ public class Arrow : MonoBehaviour
 			//화살과 충돌한 물체가 컨트롤러가 아니라면 or 활이 아니라면
 			if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
 			{
-				collisionPosition = rb.velocity;
+				isGround = true;
 				rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
 				rb.useGravity = false; //중력을 적용하지 않음
 				rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
