@@ -20,6 +20,8 @@ public class Item : MonoBehaviour
 	public int damage = 10;
 	[HideInInspector] public ObjectPool pool;
 
+	[HideInInspector] public TouchObject controllerTouch;
+
 	[UnityEditor.CustomEditor(typeof(Item))]
 	private class ItemInspector : UnityEditor.Editor
 	{
@@ -56,6 +58,12 @@ public class Item : MonoBehaviour
 		}
 	}
 
+	public void RemoveItem(GameObject obj, float time = 0f)
+    {
+		pool.DeactiveObject(obj, time);
+		controllerTouch.GetComponent<TouchObject>().touchObject = null;
+    }
+
 	private void OnCollisionEnter(Collision collision)
 	{
 		//현재 아이템이 미끼이고
@@ -72,7 +80,7 @@ public class Item : MonoBehaviour
 
 			transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
 			transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
-			pool.DeactiveObject(gameObject, aggroTime); //일정 시간 후 효과가 끝남
+			RemoveItem(gameObject, aggroTime); //일정 시간 후 효과가 끝남
 		}
 	}
 }

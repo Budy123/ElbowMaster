@@ -92,7 +92,9 @@ public class Bag : MonoBehaviour
 					{
 						item = itemObjPools[itemNumber].ActiveObject();
 						itemGO = item.GetComponent<GrabableObject>();
-						item.GetComponent<Item>().pool = itemObjPools[itemNumber];
+						Item itemScript = item.GetComponent<Item>();
+						itemScript.pool = itemObjPools[itemNumber];
+						itemScript.controllerTouch = controllerTouch;
 						item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 						item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 
@@ -108,6 +110,7 @@ public class Bag : MonoBehaviour
 				if (item != null && !itemGO.isThrowing && !itemGO.isHolding)
 				{
 					itemObjPools[itemNumber].DeactiveObject(item);
+					controllerTouch.touchObject = null;
 					item = null;
 				}
 			}
