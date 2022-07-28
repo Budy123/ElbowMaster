@@ -79,9 +79,12 @@ public class GrabableObject : MonoBehaviour
 		//충돌한 오브젝트가 Controller라면
 		if (other.CompareTag("GameController"))
 		{
-			if (controller == null)
+			if (other.GetComponent<TouchObject>().touchObject == null || other.GetComponent<TouchObject>().touchObject.gameObject == gameObject)
 			{
-				controller = other.GetComponent<XRControllerManager>();
+				if (controller == null)
+				{
+					controller = other.GetComponent<XRControllerManager>();
+				}
 			}
 		}
 	}
