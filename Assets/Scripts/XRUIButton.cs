@@ -98,7 +98,8 @@ public class XRUIButton : MonoBehaviour
 		}
 		else if (type == ButtonType.soundSlider)
 		{
-			Option.instance.Volume = transform.GetChild(0).InverseTransformPoint(rayHitPosition).x + 0.5f;
+			Option.instance.Volume = transform.InverseTransformPoint(rayHitPosition).x + 0.5f;
+			DebugLogs.GameLog(transform.InverseTransformPoint(rayHitPosition));
 		}
 	}
 }
