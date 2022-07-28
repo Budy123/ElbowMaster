@@ -5,10 +5,10 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider))]
 public class XRUIButton : MonoBehaviour
 {
-	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton }
+	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider }
 	public ButtonType type;
 
-    public void OnClick()
+    public void OnClick(Vector3 rayHitPosition)
 	{
 		if (type == ButtonType.startButton)
 		{
@@ -25,7 +25,10 @@ public class XRUIButton : MonoBehaviour
 				}
 				Option.instance.menu.SetActive(false);
 			}
-			
+			else
+			{
+				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+			}
 		}
 		else if (type == ButtonType.exitButton)
 		{
@@ -37,6 +40,9 @@ public class XRUIButton : MonoBehaviour
 		}
 		else if (type == ButtonType.returnButton)
 		{
+			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
+			Option.instance.transform.GetChild(1).gameObject.SetActive(false);
+
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
 			{
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
@@ -44,7 +50,6 @@ public class XRUIButton : MonoBehaviour
 			else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "LobbyScene")
 			{
 				Option.instance.menu.SetActive(true);
-				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 			}
 		}
 		else if (type == ButtonType.volumeUpButton)
@@ -80,6 +85,8 @@ public class XRUIButton : MonoBehaviour
 		}
 		else if (type == ButtonType.lobbyButton)
 		{
+			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
+			Option.instance.transform.GetChild(1).gameObject.SetActive(false);
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
 			{
 				UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
@@ -87,8 +94,11 @@ public class XRUIButton : MonoBehaviour
 			else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
 			{
 				Option.instance.menu.SetActive(true);
-				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 			}
+		}
+		else if (type == ButtonType.soundSlider)
+		{
+			Option.instance.Volume = transform.GetChild(0).InverseTransformPoint(rayHitPosition).x + 0.5f;
 		}
 	}
 }

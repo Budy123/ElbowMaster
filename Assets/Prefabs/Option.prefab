@@ -1969,9 +1969,10 @@ GameObject:
   - component: {fileID: 2033513148562851687}
   - component: {fileID: 2033513148562851689}
   - component: {fileID: 2033513148562851686}
+  - component: {fileID: 6514558109578707735}
   m_Layer: 0
   m_Name: SoundControlBackGroundImage
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2057,6 +2058,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 0.001}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6514558109578707735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033513148562851684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 10
 --- !u!1 &2033513148575340670
 GameObject:
   m_ObjectHideFlags: 0

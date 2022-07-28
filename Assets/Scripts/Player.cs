@@ -6,6 +6,8 @@ public class Player : MonoBehaviour
 {
 	[HideInInspector]
 	public bool isInvincible = false;
+	[Space(5f)]
+	[Header("Status")]
 	//레벨
 	public int maxLevel = 100000; //최대 레벨
 	private int currentLevel = 1; //현재 레벨
@@ -118,11 +120,25 @@ public class Player : MonoBehaviour
 		}
 	}
 
+	[Space(5f)]
+	[Header("Need for Bar UI Resize")]
 	//UI
-	public GameObject healthPointBar; //HP바 이미지
-	public TMPro.TextMeshPro healthPointText; //HP바 텍스트
-	public GameObject experiencePointBar; //EXP바 이미지
-	public TMPro.TextMeshPro experiencePointText; //EXP바 텍스트
+	[SerializeField]
+	private GameObject leftHealthPointBar; //HP바 이미지
+	[SerializeField]
+	private TMPro.TextMeshPro leftHealthPointText; //HP바 텍스트
+	[SerializeField]
+	private GameObject leftExperiencePointBar; //EXP바 이미지
+	[SerializeField]
+	private TMPro.TextMeshPro leftExperiencePointText; //EXP바 텍스트
+	[SerializeField]
+	private GameObject rightHealthPointBar; //HP바 이미지
+	[SerializeField]
+	private TMPro.TextMeshPro rightHealthPointText; //HP바 텍스트
+	[SerializeField]
+	private GameObject rightExperiencePointBar; //EXP바 이미지
+	[SerializeField]
+	private TMPro.TextMeshPro rightExperiencePointText; //EXP바 텍스트
 
 	//HP바의 원래 Y축 크기와 좌표를 기억하는 변수
 	private float originalHealthPointBarScaleY;
@@ -130,7 +146,9 @@ public class Player : MonoBehaviour
 	//EXP바의 원래 Y축 크기와 좌표를 기억하는 변수
 	private float originalExperiencePointBarScaleY;
 	private float originalExperiencePointBarPositionY;
-	
+
+	[Space(5f)]
+	[Header("Need for Scene Changing")]
 	[SerializeField]
 	private GameObject quiver;
 	[SerializeField]
@@ -140,6 +158,8 @@ public class Player : MonoBehaviour
 	[SerializeField]
 	private GameObject rightBow;
 
+	[Space(5f)]
+	[Header("Need for Moving")]
 	public XRControllerManager controller;
 	public XRControlManager controlManager;
 	public Transform hmd;
@@ -148,25 +168,15 @@ public class Player : MonoBehaviour
 	void Start()
 	{
 		CurrentHealthPoint = maxHealthPoint;
-		originalHealthPointBarScaleY = healthPointBar.transform.localScale.y;
-		originalHealthPointBarPositionY = healthPointBar.transform.localPosition.y;
-		originalExperiencePointBarScaleY = experiencePointBar.transform.localScale.y;
-		originalExperiencePointBarPositionY = experiencePointBar.transform.localPosition.y;
+		originalHealthPointBarScaleY = leftHealthPointBar.transform.localScale.y;
+		originalHealthPointBarPositionY = leftHealthPointBar.transform.localPosition.y;
+		originalExperiencePointBarScaleY = leftExperiencePointBar.transform.localScale.y;
+		originalExperiencePointBarPositionY = leftExperiencePointBar.transform.localPosition.y;
 	}
 
 	void Update()
 	{
-		healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x,
-			originalHealthPointBarScaleY * (CurrentHealthPoint / (float)maxHealthPoint), healthPointBar.transform.localScale.z);
-		healthPointBar.transform.localPosition = new Vector3(healthPointBar.transform.localPosition.x,
-			((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY, healthPointBar.transform.localPosition.z);
-		healthPointText.text = "" + CurrentHealthPoint;
-
-		experiencePointBar.transform.localScale = new Vector3(experiencePointBar.transform.localScale.x,
-			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), experiencePointBar.transform.localScale.z);
-		experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
-			((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
-		experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
+		ChangeUIBarSize();
 
 		Vector3 vec = hmd.forward;
 		vec = new Vector3(vec.x, 0, vec.z);
@@ -227,6 +237,40 @@ public class Player : MonoBehaviour
 			leftBow.SetActive(false);
 			rightBow.SetActive(false);
 		}
+	}
+
+	private void ChangeUIBarSize()
+	{
+		GameObject tempHpBar;
+		TMPro.TextMeshPro tempHpText;
+		GameObject tempExpBar;
+		TMPro.TextMeshPro tempExpText;
+		if (!Option.instance.IsRight)
+		{
+			tempHpBar = leftHealthPointBar;
+			tempHpText = leftHealthPointText;
+			tempExpBar = leftExperiencePointBar;
+			tempExpText = leftExperiencePointText;
+		}
+		else
+		{
+			tempHpBar = rightHealthPointBar;
+			tempHpText = rightHealthPointText;
+			tempExpBar = rightExperiencePointBar;
+			tempExpText = rightExperiencePointText;
+		}
+
+		tempHpBar.transform.localScale = new Vector3(tempHpBar.transform.localScale.x,
+			originalHealthPointBarScaleY * (CurrentHealthPoint / (float)maxHealthPoint), tempHpBar.transform.localScale.z);
+		tempHpBar.transform.localPosition = new Vector3(tempHpBar.transform.localPosition.x,
+			((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY, tempHpBar.transform.localPosition.z);
+		tempHpText.text = "" + CurrentHealthPoint;
+
+		tempExpBar.transform.localScale = new Vector3(tempExpBar.transform.localScale.x,
+			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), tempExpBar.transform.localScale.z);
+		tempExpBar.transform.localPosition = new Vector3(tempExpBar.transform.localPosition.x,
+			((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, tempExpBar.transform.localPosition.z);
+		tempExpText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
 	}
 
 	private void OnTriggerEnter(Collider other)

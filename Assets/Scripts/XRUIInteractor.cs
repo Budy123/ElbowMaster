@@ -9,8 +9,6 @@ public class XRUIInteractor : MonoBehaviour
 	[SerializeField]
 	private Material mater;
 
-	private XRUIButton optionButton;
-
 	// Start is called before the first frame update
 	void Start()
 	{
@@ -19,11 +17,6 @@ public class XRUIInteractor : MonoBehaviour
 		line = GetComponent<LineRenderer>();
 		line.startWidth = 0.01f;
 		line.material = mater;
-
-
-		// 옵션 버튼을 누르면 옵션이 뜨도록 하는 임시 코드
-		optionButton = new XRUIButton();
-		optionButton.type = XRUIButton.ButtonType.optionButton;
 	}
 
 	// Update is called once per frame
@@ -49,14 +42,27 @@ public class XRUIInteractor : MonoBehaviour
 			{
 				if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 				{
-					hit.transform.GetComponent<XRUIButton>().OnClick();
+					hit.transform.GetComponent<XRUIButton>().OnClick(hit.point);
 				}
 			}
 		}
+
 		// 옵션 버튼을 누르면 옵션이 뜨도록 하는 임시 코드
 		if (controller.XRButtons[UnityEngine.XR.CommonUsages.menuButton].isActive)
         {
-			optionButton.OnClick();
-        }
+			Option.instance.transform.GetChild(0).gameObject.SetActive(true);
+			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
+			{
+				if (Option.instance.menu == null)
+				{
+					Option.instance.menu = GameObject.Find("Menu");
+				}
+				Option.instance.menu.SetActive(false);
+			}
+			else
+			{
+				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+			}
+		}
 	}
 }
