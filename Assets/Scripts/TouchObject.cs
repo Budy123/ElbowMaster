@@ -16,30 +16,6 @@ public class TouchObject : MonoBehaviour
 		controller = GetComponent<XRControllerManager>();
 	}
 
-	private void Update()
-	{
-		if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true && touchObject != null)
-		{
-			for (int i = 0; i < transform.childCount; i = i + 1)
-			{
-				if (transform.GetChild(i).CompareTag("Bow") == true)
-				{
-					transform.GetChild(i).gameObject.SetActive(false);
-				}
-			}
-		}
-		else
-		{
-			for (int i = 0; i < transform.childCount; i = i + 1)
-			{
-				if (transform.GetChild(i).CompareTag("Bow") == true)
-				{
-					transform.GetChild(i).gameObject.SetActive(true);
-				}
-			}
-		}
-	}
-
 	private void OnTriggerEnter(Collider other)
 	{
 		if (other.CompareTag("Arrow") == true || other.CompareTag("Item") == true)

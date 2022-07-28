@@ -73,7 +73,7 @@ public class Quiver : MonoBehaviour
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
 			{
 				//화살통에 화살이 접촉되어있지 않고, 손에 아무것도 닿아있지 않은 상황이라면
-				if (arrow == null && controllerTouch.touchObject == null)
+				if (arrow == null && controllerTouch.touchObject == null && controllerTouch.touchBow != null)
 				{
 					arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
 					arrowScript = arrow.GetComponent<Arrow>();

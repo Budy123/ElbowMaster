@@ -26,12 +26,6 @@ public class Player : MonoBehaviour
 			{
 				currentLevel = value;
 			}
-
-			experiencePointBar.transform.localScale = new Vector3(experiencePointBar.transform.localScale.x,
-			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), experiencePointBar.transform.localScale.z);
-			experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
-				((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
-			experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
 		}
 	}
 	//생명력
@@ -71,11 +65,7 @@ public class Player : MonoBehaviour
 				}
 			}
 
-			healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x,
-			originalHealthPointBarScaleY * (CurrentHealthPoint / (float)maxHealthPoint), healthPointBar.transform.localScale.z);
-			healthPointBar.transform.localPosition = new Vector3(healthPointBar.transform.localPosition.x,
-				((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY, healthPointBar.transform.localPosition.z);
-			healthPointText.text = "" + CurrentHealthPoint;
+			
 		}
 	}
 	//경험치
@@ -103,12 +93,6 @@ public class Player : MonoBehaviour
 			{
 				currentExperiencePoint = value;
 			}
-
-			experiencePointBar.transform.localScale = new Vector3(experiencePointBar.transform.localScale.x,
-			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), experiencePointBar.transform.localScale.z);
-			experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
-				((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
-			experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
 		}
 	}
 	//소지금
@@ -172,6 +156,18 @@ public class Player : MonoBehaviour
 
 	void Update()
 	{
+		healthPointBar.transform.localScale = new Vector3(healthPointBar.transform.localScale.x,
+			originalHealthPointBarScaleY * (CurrentHealthPoint / (float)maxHealthPoint), healthPointBar.transform.localScale.z);
+		healthPointBar.transform.localPosition = new Vector3(healthPointBar.transform.localPosition.x,
+			((((CurrentHealthPoint / (float)maxHealthPoint) / 2) - 0.5f) * originalHealthPointBarScaleY) + originalHealthPointBarPositionY, healthPointBar.transform.localPosition.z);
+		healthPointText.text = "" + CurrentHealthPoint;
+
+		experiencePointBar.transform.localScale = new Vector3(experiencePointBar.transform.localScale.x,
+			originalExperiencePointBarScaleY * (CurrentExperiencePoint / (float)maxExperiencePoint), experiencePointBar.transform.localScale.z);
+		experiencePointBar.transform.localPosition = new Vector3(experiencePointBar.transform.localPosition.x,
+			((((CurrentExperiencePoint / (float)maxExperiencePoint) / 2) - 0.5f) * originalExperiencePointBarScaleY) + originalExperiencePointBarPositionY, experiencePointBar.transform.localPosition.z);
+		experiencePointText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
+
 		Vector3 vec = hmd.forward;
 		vec = new Vector3(vec.x, 0, vec.z);
 		Vector3 moveVec = Time.deltaTime * speed * vec;
@@ -199,13 +195,29 @@ public class Player : MonoBehaviour
 			bag.SetActive(true);
 			if(Option.instance.IsRight == true)
 			{
-				leftBow.SetActive(true);
+				if (leftBow.transform.parent.GetComponent<TouchObject>().touchObject != null && 
+					leftBow.transform.parent.GetComponent<XRControllerManager>().XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+				{
+					leftBow.SetActive(false);
+				}
+				else
+				{
+					leftBow.SetActive(true);
+				}
 				rightBow.SetActive(false);
 			}
 			else
 			{
+				if (rightBow.transform.parent.GetComponent<TouchObject>().touchObject != null && 
+					rightBow.transform.parent.GetComponent<XRControllerManager>().XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+				{
+					rightBow.SetActive(false);
+				}
+				else
+				{
+					rightBow.SetActive(true);
+				}
 				leftBow.SetActive(false);
-				rightBow.SetActive(true);
 			}
 		}
 		else
