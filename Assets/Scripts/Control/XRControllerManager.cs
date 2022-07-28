@@ -128,6 +128,7 @@ public class XRControllerManager : MonoBehaviour
         xRButtons.Add(CommonUsages.secondaryButton, AddInput(CommonUsages.secondaryButton));
         xRButtons.Add(CommonUsages.primary2DAxisClick, AddInput(CommonUsages.primary2DAxisClick));
         xRButtons.Add(CommonUsages.primary2DAxisTouch, AddInput(CommonUsages.primary2DAxisTouch));
+        xRButtons.Add(CommonUsages.menuButton, AddInput(CommonUsages.menuButton));
 
         xRAxies = new Dictionary<InputFeatureUsage<float>, XRAxisInput>();
         xRAxies.Add(CommonUsages.trigger, AddInput(CommonUsages.trigger));

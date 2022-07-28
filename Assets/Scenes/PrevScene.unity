@@ -571,5 +571,35 @@ PrefabInstance:
       propertyPath: m_Name
       value: Option
       objectReference: {fileID: 0}
+    - target: {fileID: 2033513147895971187, guid: df7695bf3d6c33f4a87606cf3a329e0d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2033513148381166806, guid: df7695bf3d6c33f4a87606cf3a329e0d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2033513148575340673, guid: df7695bf3d6c33f4a87606cf3a329e0d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2033513148728143825, guid: df7695bf3d6c33f4a87606cf3a329e0d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2033513149254106598, guid: df7695bf3d6c33f4a87606cf3a329e0d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703969000238291702, guid: df7695bf3d6c33f4a87606cf3a329e0d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: df7695bf3d6c33f4a87606cf3a329e0d, type: 3}

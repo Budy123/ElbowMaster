@@ -9,6 +9,8 @@ public class XRUIInteractor : MonoBehaviour
 	[SerializeField]
 	private Material mater;
 
+	private XRUIButton optionButton;
+
 	// Start is called before the first frame update
 	void Start()
 	{
@@ -17,6 +19,11 @@ public class XRUIInteractor : MonoBehaviour
 		line = GetComponent<LineRenderer>();
 		line.startWidth = 0.01f;
 		line.material = mater;
+
+
+		// 옵션 버튼을 누르면 옵션이 뜨도록 하는 임시 코드
+		optionButton = new XRUIButton();
+		optionButton.type = XRUIButton.ButtonType.optionButton;
 	}
 
 	// Update is called once per frame
@@ -46,5 +53,10 @@ public class XRUIInteractor : MonoBehaviour
 				}
 			}
 		}
+		// 옵션 버튼을 누르면 옵션이 뜨도록 하는 임시 코드
+		if (controller.XRButtons[UnityEngine.XR.CommonUsages.menuButton].isActive)
+        {
+			optionButton.OnClick();
+        }
 	}
 }

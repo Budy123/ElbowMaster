@@ -23,8 +23,9 @@ public class XRUIButton : MonoBehaviour
 				{
 					Option.instance.menu = GameObject.Find("Menu");
 				}
+				Option.instance.menu.SetActive(false);
 			}
-			Option.instance.menu.SetActive(false);
+			
 		}
 		else if (type == ButtonType.exitButton)
 		{

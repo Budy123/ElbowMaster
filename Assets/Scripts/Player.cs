@@ -193,7 +193,7 @@ public class Player : MonoBehaviour
 		{
 			quiver.SetActive(true);
 			bag.SetActive(true);
-			if(Option.instance.IsRight == true)
+			if(!Option.instance.IsRight)
 			{
 				if (leftBow.transform.parent.GetComponent<TouchObject>().touchObject != null && 
 					leftBow.transform.parent.GetComponent<XRControllerManager>().XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
