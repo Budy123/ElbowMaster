@@ -9,6 +9,7 @@ public class ObjectPool : MonoBehaviour
     private List<GameObject> objects;
     private GameObject parent;
     public GameObject prefab;
+    public string SceneName;
 
     private void Awake()
     {
@@ -20,6 +21,7 @@ public class ObjectPool : MonoBehaviour
         objectsName = _name;
         parent = _parent;
         prefab = _prefab;
+        SceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
     }
 
     /// <summary>

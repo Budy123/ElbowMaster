@@ -61,7 +61,26 @@ public class ObjectPoolManager : MonoBehaviour
         pool.SetPool(name, prefab, obj);
         data.Add(pool.objectsName);
         string key = keyGen.GenerateKey(data, "AddObjectPool", "ObjectPoolManager");
+
+        if (objectPools.ContainsKey(key))
+        {
+            if (objectPools[key].SceneName.Equals(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
+            {
+                key = "";
+                return key;
+            }
+            else
+            {
+                RemoveObjectPool(key);
+            }
+        }
         objectPools.Add(key, pool);
         return key;
+    }
+
+    private void RemoveObjectPool(string key)
+    {
+        objectPools.Remove(key);
+        keyGen.keys.Remove(key);
     }
 }
