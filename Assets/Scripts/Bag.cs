@@ -84,7 +84,7 @@ public class Bag : MonoBehaviour
 			}
 
 			//아이템 꺼내기
-			if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
+			if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			{
 				if (item == null && controllerTouch.touchObject == null)
 				{
@@ -105,7 +105,7 @@ public class Bag : MonoBehaviour
 				}
 			}
 			//아이템 꺼내기 취소
-			else if (!controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
+			else if (!(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 			{
 				if (item != null && !itemGO.isThrowing && !itemGO.isHolding)
 				{

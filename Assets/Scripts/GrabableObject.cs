@@ -31,7 +31,7 @@ public class GrabableObject : MonoBehaviour
 			if (!isHolding)
 			{
 				//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
-				if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
+				if (controller != null && (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 				{
 					if (!rb.isKinematic) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
 					if (rb.useGravity) { rb.useGravity = false; } //중력을 적용하지 않음

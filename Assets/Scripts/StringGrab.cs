@@ -50,7 +50,8 @@ public class StringGrab : MonoBehaviour
 		}
 
 		//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
-		if (controller != null && controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
+		if (controller != null && 
+			(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 		{
 			if(Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
 			{

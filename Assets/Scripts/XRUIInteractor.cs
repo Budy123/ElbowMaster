@@ -40,7 +40,7 @@ public class XRUIInteractor : MonoBehaviour
 			line.SetPosition(1, hit.point);
 			if (hit.transform.CompareTag("Button") == true)
 			{
-				if (controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
+				if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 				{
 					hit.transform.GetComponent<XRUIButton>().OnClick(hit.point);
 				}
