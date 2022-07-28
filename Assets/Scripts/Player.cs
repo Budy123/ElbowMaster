@@ -145,6 +145,8 @@ public class Player : MonoBehaviour
 	public Transform hmd;
 	public float speed;
 
+	private BowSwap bowSwap;
+
 	void Start()
 	{
 		CurrentHealthPoint = maxHealthPoint;
@@ -152,6 +154,8 @@ public class Player : MonoBehaviour
 		originalHealthPointBarPositionY = healthPointBar.transform.localPosition.y;
 		originalExperiencePointBarScaleY = experiencePointBar.transform.localScale.y;
 		originalExperiencePointBarPositionY = experiencePointBar.transform.localPosition.y;
+
+		bowSwap = GetComponent<BowSwap>();
 	}
 
 	void Update()
@@ -193,37 +197,14 @@ public class Player : MonoBehaviour
 		{
 			quiver.SetActive(true);
 			bag.SetActive(true);
-			if(!Option.instance.IsRight)
-			{
-				if (leftBow.transform.parent.GetComponent<TouchObject>().touchObject != null && 
-					leftBow.transform.parent.GetComponent<XRControllerManager>().XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
-				{
-					leftBow.SetActive(false);
-				}
-				else
-				{
-					leftBow.SetActive(true);
-				}
-				rightBow.SetActive(false);
-			}
-			else
-			{
-				if (rightBow.transform.parent.GetComponent<TouchObject>().touchObject != null && 
-					rightBow.transform.parent.GetComponent<XRControllerManager>().XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive == true)
-				{
-					rightBow.SetActive(false);
-				}
-				else
-				{
-					rightBow.SetActive(true);
-				}
-				leftBow.SetActive(false);
-			}
+			bowSwap.SetBowDataPos(Option.instance.IsRight);
+			bowSwap.CheckHand();
 		}
 		else
 		{
 			quiver.SetActive(false);
 			bag.SetActive(false);
+			bowSwap.SetStateUI(false);
 			leftBow.SetActive(false);
 			rightBow.SetActive(false);
 		}
