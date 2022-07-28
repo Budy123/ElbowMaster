@@ -63,8 +63,14 @@ public class Item : MonoBehaviour
 	public void RemoveItem(GameObject obj, float time = 0f)
     {
 		pool.DeactiveObject(obj, time);
-		controllerTouch.GetComponent<TouchObject>().touchObject = null;
+		StartCoroutine(RemoveItem(time));
     }
+
+	IEnumerator RemoveItem(float time)
+    {
+		yield return new WaitForSeconds(time);
+		controllerTouch.GetComponent<TouchObject>().touchObject = null;
+	}
 
 	private void OnCollisionEnter(Collision collision)
 	{
