@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class StringGrab : MonoBehaviour
 {
@@ -60,10 +61,20 @@ public class StringGrab : MonoBehaviour
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		else
 		{
-			float distance = Vector3.Distance(OriginPosition.position, transform.position);
+			Vector3 origin = OriginPosition.localPosition;
+			Vector3 grab = transform.localPosition;
+
+			origin.x = (float)Math.Round(origin.x, 3);
+			origin.y = (float)Math.Round(origin.y, 3);
+			origin.z = (float)Math.Round(origin.z, 3);
+			grab.x = (float)Math.Round(grab.x, 3);
+			grab.y = (float)Math.Round(grab.y, 3);
+			grab.z = (float)Math.Round(grab.z, 3);
+
+			float distance = Vector3.Distance(origin, grab);
 			if (distance <= 0.1f)
 			{
-				if ((OriginPosition.localPosition - transform.localPosition).z < 0)
+				if (origin.z - grab.z < 0)
 				{
 					Destroy(arrow);
 				}
