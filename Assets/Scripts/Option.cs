@@ -6,7 +6,7 @@ public class Option : MonoBehaviour
 {
 	public static Option instance = null;
 
-	private float volume = 1.0f;
+	private float volume;
 	public float Volume
 	{
 		get { return volume; }
@@ -32,7 +32,7 @@ public class Option : MonoBehaviour
 		}
 
 	}
-	private bool isRight = true;
+	private bool isRight;
 	public bool IsRight
 	{
 		get { return isRight; }
@@ -52,7 +52,7 @@ public class Option : MonoBehaviour
 			}
 		}
 	}
-	private bool isLobby = false;
+	private bool isLobby;
 	public bool IsLobby
 	{
 		get { return isLobby; }
@@ -62,7 +62,7 @@ public class Option : MonoBehaviour
 
 			if (isLobby == true)
 			{
-				LobbyButton.transform.localPosition = new Vector3(0, -0.2538462f, 0);
+				LobbyButton.transform.localPosition = new Vector3(0, -0.2538462f, LobbyButton.transform.localPosition.z);
 				LobbyButton.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.75f);
 				LobbyButton.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "Return to Lobby";
 				SoundUI.transform.SetParent(null);
@@ -81,12 +81,12 @@ public class Option : MonoBehaviour
 				OptionMenu.transform.localPosition = new Vector3(0.75f, 1.1375f, 1.5f);
 				OptionMenu.transform.localScale = new Vector3(1.465f, 1.625f, 1);
 				ReturnButton.SetActive(true);
-				ReturnButton.transform.localPosition = new Vector3(0, 0.4076923f, 0);
+				ReturnButton.transform.localPosition = new Vector3(0, 0.4076923f, ReturnButton.transform.localPosition.z);
 				SoundUI.transform.localPosition = new Vector3(0, 0.2153846f, 0);
-				HandSelectUI.transform.localPosition = new Vector3(0, -0.03846154f, 0);
+				HandSelectUI.transform.localPosition = new Vector3(0, -0.03846154f, HandSelectUI.transform.localPosition.z);
 				RestartButton.SetActive(true);
-				RestartButton.transform.localPosition = new Vector3(0, -0.2538462f, 0);
-				LobbyButton.transform.localPosition = new Vector3(0, -0.4076923f, 0);
+				RestartButton.transform.localPosition = new Vector3(0, -0.2538462f, RestartButton.transform.localPosition.z);
+				LobbyButton.transform.localPosition = new Vector3(0, -0.4076923f, LobbyButton.transform.localPosition.z);
 				LobbyButton.GetComponent<SpriteRenderer>().color = new Color(1, 0.75f, 0, 0.75f);
 				LobbyButton.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = "Go to Lobby";
 			}
@@ -127,11 +127,15 @@ public class Option : MonoBehaviour
 				Destroy(this.gameObject);
 			}
 		}
+
+		IsRight = false;
+		Volume = 1.0f;
+		OptionMenu.SetActive(false);
 	}
 
 	private void Update()
 	{
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 		{
 			if(IsLobby == false)
 			{

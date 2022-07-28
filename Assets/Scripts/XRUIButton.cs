@@ -8,7 +8,7 @@ public class XRUIButton : MonoBehaviour
 	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton }
 	public ButtonType type;
 
-	public void OnClick()
+    public void OnClick()
 	{
 		if (type == ButtonType.startButton)
 		{
@@ -49,12 +49,12 @@ public class XRUIButton : MonoBehaviour
 		else if (type == ButtonType.volumeUpButton)
 		{
 			Option option = FindObjectOfType<Option>();
-			option.Volume = option.Volume + 1;
+			option.Volume += 0.05f;
 		}
 		else if (type == ButtonType.volumeDownButton)
 		{
 			Option option = FindObjectOfType<Option>();
-			option.Volume = option.Volume - 1;
+			option.Volume -= 0.05f;
 		}
 		else if (type == ButtonType.leftHandButton)
 		{

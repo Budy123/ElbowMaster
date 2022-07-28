@@ -6,7 +6,6 @@ public class TouchObject : MonoBehaviour
 {
 	private XRControllerManager controller;
 
-	[HideInInspector]
 	public GrabableObject touchObject = null;
 	[HideInInspector]
 	public StringGrab touchBow = null;

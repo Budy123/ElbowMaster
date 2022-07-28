@@ -34,6 +34,7 @@ public class XRUIInteractor : MonoBehaviour
 		line.SetPosition(0, transform.position);
 		line.SetPosition(1, -transform.up * 10.0f);
 
+		Debug.DrawRay(transform.position, -transform.up, Color.red, 10f);
 		if (Physics.Raycast(transform.position, -transform.up, out RaycastHit hit, 10.0f))
 		{
 			line.SetPosition(1, hit.point);
