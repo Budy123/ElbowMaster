@@ -15,6 +15,14 @@ public class TouchObject : MonoBehaviour
 		controller = GetComponent<XRControllerManager>();
 	}
 
+	private void Update()
+	{
+		if(touchObject.gameObject.activeSelf == false)
+		{
+			touchObject = null;
+		}
+	}
+
 	private void OnTriggerEnter(Collider other)
 	{
 		if (other.CompareTag("Arrow") == true || other.CompareTag("Item") == true)
