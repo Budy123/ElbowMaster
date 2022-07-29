@@ -763,7 +763,7 @@ GameObject:
   - component: {fileID: 4386423651919924817}
   m_Layer: 0
   m_Name: PlayerCharacter
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2862,7 +2862,7 @@ GameObject:
   - component: {fileID: 341435964}
   m_Layer: 0
   m_Name: Mouth
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3331,6 +3331,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Quiver
       objectReference: {fileID: 0}
+    - target: {fileID: 3629288805629218295, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218298, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
       propertyPath: m_RootOrder
@@ -3559,6 +3564,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Bag
+      objectReference: {fileID: 0}
+    - target: {fileID: 5820321617946756769, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5933387449968872700, guid: 4fb1a63f2a676224e8c919dbf41f702a,
         type: 3}

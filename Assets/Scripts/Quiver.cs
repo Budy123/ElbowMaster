@@ -124,7 +124,13 @@ public class Quiver : MonoBehaviour
 		if (other.CompareTag("Arrow"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null) { temp = temp.parent; }
+			while (temp.parent != null)
+			{
+				if (temp.parent.GetComponent<ObjectPool>() == null)
+				{
+					temp = temp.parent;
+				}
+			}
 
 			if (arrow == null)
 			{
@@ -154,7 +160,13 @@ public class Quiver : MonoBehaviour
 		if (other.CompareTag("Arrow"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null) { temp = temp.parent; }
+			while (temp.parent != null)
+			{
+				if (temp.parent.GetComponent<ObjectPool>() == null)
+				{
+					temp = temp.parent;
+				}
+			}
 
 			if (arrow != null)
 			{

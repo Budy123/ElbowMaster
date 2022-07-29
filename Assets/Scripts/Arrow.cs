@@ -114,7 +114,6 @@ public class Arrow : MonoBehaviour
 		//화살이 발사된 상태라면
 		if (isShooting)
 		{
-			//화살과 충돌한 물체가 컨트롤러가 아니라면 or 활이 아니라면
 			if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
 			{
 				isGround = true;

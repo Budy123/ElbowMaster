@@ -158,7 +158,9 @@ public class Enemy : MonoBehaviour
 	IEnumerator Burn(Arrow arrow, float time)
 	{
 		yield return new WaitForSeconds(time);
+		int previousHealthPoint = CurrentHealthPoint;
 		CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
+		Instantiate(damageTextPrefab, transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
 	}
 
 	//물화살 디버프 해제
@@ -180,15 +182,23 @@ public class Enemy : MonoBehaviour
 		//충돌한 오브젝트가 화살이었다면
 		if (other.CompareTag("Arrow"))
 		{
-			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
-			int previousHealthPoint = CurrentHealthPoint;
-			CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
-
-			Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
+			Transform temp = other.transform.parent;
+			while (temp.parent != null)
+			{
+				if (temp.parent.GetComponent<ObjectPool>() == null)
+				{
+					temp = temp.parent;
+				}
+			}
+			Arrow arrow = temp.GetComponent<Arrow>();
 
 			//화살이 발사된 상태라면
 			if (arrow.isShooting)
 			{
+				int previousHealthPoint = CurrentHealthPoint;
+				CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
+				Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
+
 				//화살이 불화살이었다면
 				if (arrow.ElementType.Equals(WeakPointType.fire))
 				{
@@ -216,9 +226,19 @@ public class Enemy : MonoBehaviour
 		//화살의 스킬 범위에 충돌했다면
 		else if (other.CompareTag("ArrowSkill"))
 		{
-			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
+			Transform temp = other.transform.parent;
+			while (temp.parent != null)
+			{
+				if (temp.parent.GetComponent<ObjectPool>() == null)
+				{
+					temp = temp.parent;
+				}
+			}
+			Arrow arrow = temp.GetComponent<Arrow>();
 
+			int previousHealthPoint = CurrentHealthPoint;
 			CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); // 화살의 데미지를 받음
+			Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
 
 			// 화살이 증기화살이었다면
 			if (arrow.ElementType.Equals(WeakPointType.steam))
@@ -237,8 +257,13 @@ public class Enemy : MonoBehaviour
 		if(other.CompareTag("Item"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent.parent != null) { temp = temp.parent; }
-
+			while (temp.parent != null)
+			{
+				if (temp.parent.GetComponent<ObjectPool>() == null)
+				{
+					temp = temp.parent;
+				}
+			}
 			Item item = temp.GetComponent<Item>();
 
 			//아이템이 미끼였다면

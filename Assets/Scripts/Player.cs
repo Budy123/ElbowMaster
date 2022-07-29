@@ -258,14 +258,16 @@ public class Player : MonoBehaviour
 	{
 		if (other.CompareTag("EnemyAttack"))
 		{
-			Transform enemy = other.transform.parent;
-			while (enemy.parent != null)
+			Transform temp = other.transform.parent;
+			while (temp.parent != null)
 			{
-				enemy = enemy.parent;
+				if (temp.parent.GetComponent<ObjectPool>() == null)
+				{
+					temp = temp.parent;
+				}
 			}
 
-			Debug.Log(enemy.name);
-			CurrentHealthPoint = CurrentHealthPoint - enemy.GetComponent<Enemy>().damage;
+			CurrentHealthPoint = CurrentHealthPoint - temp.GetComponent<Enemy>().damage;
 		}
 	}
 }
