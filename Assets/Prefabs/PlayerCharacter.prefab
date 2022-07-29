@@ -2986,7 +2986,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8514023043732377954}
   - component: {fileID: 1974183205750679381}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerCharacterHitBox
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -3018,7 +3018,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 1
   m_Enabled: 1
-  m_Radius: 0.5
+  m_Radius: 0.25
   m_Height: 3
   m_Direction: 1
   m_Center: {x: 0, y: 0.75, z: 0}
@@ -3033,9 +3033,10 @@ GameObject:
   - component: {fileID: 4064310671116917312}
   - component: {fileID: 2584696436304078626}
   - component: {fileID: 341435964}
-  m_Layer: 0
+  - component: {fileID: 353969952144366544}
+  m_Layer: 7
   m_Name: Mouth
-  m_TagString: Player
+  m_TagString: PlayerPart
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3081,6 +3082,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   EatText: {fileID: 13335699}
+--- !u!54 &353969952144366544
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8104344782696713403}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &1069658036614469494
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3513,8 +3530,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218295, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629288805629218295, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: PlayerPart
       objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218298, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
@@ -3747,8 +3769,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5820321617946756769, guid: 4fb1a63f2a676224e8c919dbf41f702a,
         type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5820321617946756769, guid: 4fb1a63f2a676224e8c919dbf41f702a,
+        type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: PlayerPart
       objectReference: {fileID: 0}
     - target: {fileID: 5933387449968872700, guid: 4fb1a63f2a676224e8c919dbf41f702a,
         type: 3}

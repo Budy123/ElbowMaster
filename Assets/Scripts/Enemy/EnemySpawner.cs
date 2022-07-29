@@ -4,16 +4,16 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-	public enum EnemyType { Normal, Special}
+	public enum EnemyType { Normal, Special }
 	[System.Serializable]
 	public class EnemyData
-    {
+	{
 		public string name;
 		public GameObject enemyPrefab;
 		public EnemyType type;
 
 		public bool CompareType(EnemyType _type) { return type.Equals(_type); }
-    }
+	}
 	[System.Serializable]
 	public struct WaveInformation
 	{
@@ -27,11 +27,11 @@ public class EnemySpawner : MonoBehaviour
 	[SerializeField] private Transform[] spawnPoint;
 
 	// wave
-	private int curWave;
+	private int curWave = 0;
 	private int CurWave
 	{
 		get { return curWave; }
-		set { curWave = Mathf.Clamp(curWave, 1, waveInformation.Length); }
+		set { curWave = Mathf.Clamp(value, 1, waveInformation.Length); }
 	} // 현재 웨이브
 	private bool isWaveEnd;
 	private bool waveCoroutineStart;
@@ -58,7 +58,7 @@ public class EnemySpawner : MonoBehaviour
 	public float EnemySpawnCycle
 	{
 		get { return enemySpawnCycle; }
-		set { enemySpawnCycle = Mathf.Clamp(enemySpawnCycle, minSpawnCycle, maxSpawnCycle); }
+		set { enemySpawnCycle = Mathf.Clamp(value, minSpawnCycle, maxSpawnCycle); }
 	}
 
 	// Reference
@@ -89,9 +89,9 @@ public class EnemySpawner : MonoBehaviour
 
 	// Wave
 	private bool CheckWaveClear()
-    {
-		return monsterDeathCount >= waveInformation[curWave-1].waveSpawnTotalAmount; 
-    }
+	{
+		return monsterDeathCount >= waveInformation[curWave - 1].waveSpawnTotalAmount;
+	}
 	public void WaveStart()
 	{
 		if (curWave + 1 > waveInformation.Length) // 준비한 웨이브가 모두 끝났다면
@@ -127,8 +127,15 @@ public class EnemySpawner : MonoBehaviour
 		return -1;
 	}
 	private void EnemySpawn(int enemyIndex)
-    {
+	{
 		GameObject obj = op[enemyIndex].ActiveObject(); // 몬스터 생성
+		Enemy enemy = obj.GetComponent<Enemy>();
+		if (enemy != null)
+		{
+			enemy.spawner = this;
+			enemy.type = monsters[enemyIndex].type;
+		}
+
 		int spawnPlace = Random.Range(0, spawnPoint.Length); // 스폰 위치 결정
 		obj.transform.position = spawnPoint[spawnPlace].position; // 스폰 위치로 이동
 
@@ -155,6 +162,13 @@ public class EnemySpawner : MonoBehaviour
 		{
 			EnemySpawn(GetEnemyIndex(EnemyType.Normal));
 		}
+	}
+	public void DeadEnemy(EnemyType type, GameObject enemy)
+	{
+		int index = GetEnemyIndex(type);
+		op[index].DeactiveObject(enemy);
+		monsterDeathCount++;
+		monsterLeftSpawnAmount--;
 	}
 
 	// 조건 체크

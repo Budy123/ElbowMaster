@@ -30,9 +30,12 @@ public class TouchObject : MonoBehaviour
 			Transform temp = other.transform.parent;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
-			if (touchObject == null && !touchObject.isHolding && touchObject.controller == null)
+			if (touchObject == null)
 			{
 				touchObject = temp.GetComponent<GrabableObject>();
+
+				if (touchObject.isHolding || touchObject.controller != null)
+					touchObject = null;
 			}
 		}
 		else if(other.CompareTag("Bow") == true)

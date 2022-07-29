@@ -64,7 +64,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ElementType: 0
-  damage: 5
+  damage: 3
   burnTime: 5
   slowTime: 5
   slowSpeed: 1

@@ -267,4 +267,11 @@ public class Player : MonoBehaviour
 			CurrentHealthPoint = CurrentHealthPoint - temp.GetComponent<Enemy>().damage;
 		}
 	}
+	private void OnTriggerStay(Collider other)
+	{
+		if (other.CompareTag("EnemyAttack"))
+		{
+			DebugLogs.GameLog("Enemy Hitting");
+		}
+	}
 }
