@@ -55,6 +55,11 @@ public class Bag : MonoBehaviour
 
 	void Update()
 	{
+		if (item != null && item.gameObject.activeSelf == false)
+		{
+			item = null;
+		}
+
 		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{
@@ -109,7 +114,10 @@ public class Bag : MonoBehaviour
 			{
 				if (item != null && !itemGO.isThrowing && !itemGO.isHolding)
 				{
-					itemObjPools[itemNumber].DeactiveObject(item);
+					if(itemNumber >= 0)
+					{
+						itemObjPools[itemNumber].DeactiveObject(item);
+					}
 					controllerTouch.touchObject = null;
 					item = null;
 				}

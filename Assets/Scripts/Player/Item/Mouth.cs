@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Mouth : MonoBehaviour
 {
+	[SerializeField]
+	private TMPro.TextMeshPro EatText;
 	private Player playerCharacter;
 	private Item item = null;
 	private float drinkingTime;
@@ -17,15 +19,21 @@ public class Mouth : MonoBehaviour
 
 	void Update()
 	{
-		if(item != null)
+		if (item != null && item.gameObject.activeSelf == false)
 		{
-			if(Vector3.Dot(Vector3.up, transform.forward) > -Mathf.Cos(45.0f)) //고개가 숙여저있지 않다면
+			item = null;
+		}
+
+		if (item != null)
+		{
+			EatText.gameObject.SetActive(true);
+			if (Vector3.Dot(Vector3.up, transform.forward) > -Mathf.Cos(45.0f)) //고개가 숙여저있지 않다면
 			{
 				if (Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) > Mathf.Cos(60.0f))
 				{
 					drinkingTime += Time.deltaTime;
-
-					if(drinkingTime >= 2.0)
+					EatText.text = "" + drinkingTime;
+					if (drinkingTime >= 2.0)
 					{
 						if (item.itemType.Equals(ItemType.HP_Potion))
 						{
@@ -45,12 +53,18 @@ public class Mouth : MonoBehaviour
 				}
 			}
 		}
+		else
+		{
+			EatText.gameObject.SetActive(false);
+		}
 
 		if(item == null || Vector3.Dot(Vector3.up, transform.forward) <= -Mathf.Cos(45.0f) ||
 			Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) <= Mathf.Cos(45.0f))
 		{
 			drinkingTime = 0.0f;
 		}
+
+
 	}
 
 	IEnumerator InvincibleTimeOver(Player player, float time)

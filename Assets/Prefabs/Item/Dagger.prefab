@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6236455686954174189}
   - component: {fileID: 699150916591047409}
   - component: {fileID: 6867733795745979306}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (2)
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -109,7 +109,7 @@ GameObject:
   - component: {fileID: -3830564824540802577}
   - component: {fileID: 3190873404112823257}
   - component: {fileID: 6707930604709226346}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Dagger
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -196,7 +196,7 @@ GameObject:
   - component: {fileID: 9146658504739309026}
   - component: {fileID: 7238774875375800326}
   - component: {fileID: 8794895002758975774}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (1)
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -290,7 +290,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6394383872010299045}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -327,7 +327,7 @@ GameObject:
   - component: {fileID: 4552521392503422599}
   - component: {fileID: 7504090704527933431}
   - component: {fileID: 1494777441310321791}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Item
   m_Icon: {fileID: 0}

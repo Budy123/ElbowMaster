@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 885545038812999498}
   - component: {fileID: 960682112431416193}
   - component: {fileID: -1014379101725931929}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Decoy
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 8805084822885766580}
   - component: {fileID: 2350259293295591486}
   - component: {fileID: 8591319562626016121}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7493131027769037421}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 2940936861963099121}
   - component: {fileID: 7593651597477080300}
   - component: {fileID: 1112853258216214470}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AggroRange
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -328,7 +328,7 @@ GameObject:
   - component: {fileID: 3742033857225741623}
   - component: {fileID: 390133466273532897}
   - component: {fileID: 5866290318546541953}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere
   m_TagString: Item
   m_Icon: {fileID: 0}

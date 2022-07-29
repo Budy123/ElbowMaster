@@ -40,6 +40,11 @@ public class Quiver : MonoBehaviour
 
 	void Update()
 	{
+		if (arrow != null && arrow.gameObject.activeSelf == false)
+		{
+			arrow = null;
+		}
+
 		//히트박스에 컨트롤러가 닿아있다면
 		if (controller != null)
 		{

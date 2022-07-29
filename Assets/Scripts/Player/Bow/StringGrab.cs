@@ -41,6 +41,11 @@ public class StringGrab : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
+		if (arrow != null && arrow.gameObject.activeSelf == false)
+		{
+			arrow = null;
+		}
+
 		//활 시위에 화살이 접촉했다면
 		if (arrow != null)
 		{

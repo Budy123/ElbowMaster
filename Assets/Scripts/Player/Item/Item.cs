@@ -68,7 +68,7 @@ public class Item : MonoBehaviour
 
 	IEnumerator RemoveItem(float time)
     {
-		yield return new WaitForSeconds(time);
+		yield return new WaitForSeconds(time * 0.99f);
 		controllerTouch.GetComponent<TouchObject>().touchObject = null;
 	}
 
@@ -79,7 +79,9 @@ public class Item : MonoBehaviour
 			&& GetComponent<GrabableObject>().isThrowing //던져진 상태이고
 			&& !transform.GetChild(1).gameObject.activeSelf //효과가 발동하지 않은 상태이고
 			&& !collision.gameObject.CompareTag("GameController") // 화살과 충돌한 물체가 컨트롤러가 아니라면
-			&& !collision.gameObject.CompareTag("Bow")) // 화살과 충돌한 물체가 활이 아니라면
+			&& !collision.gameObject.CompareTag("Bow") // 화살과 충돌한 물체가 활이 아니라면
+			&& !collision.gameObject.CompareTag("Player")
+			)
 		{
 			Rigidbody rb = GetComponent<Rigidbody>();
 			rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬

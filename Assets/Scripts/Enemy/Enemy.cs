@@ -75,7 +75,7 @@ public class Enemy : MonoBehaviour
 		if (!CurrentHealthPoint.Equals(maxHealthPoint))
 		{
 			healthPointBar.transform.parent.gameObject.SetActive(true);
-			healthPointBar.transform.parent.LookAt(GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform);
+			healthPointBar.transform.parent.rotation = Quaternion.LookRotation(GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.position - healthPointBar.transform.parent.position);
 		}
 
 		if (!slowSpeed.Equals(0))

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 62535843252272552}
   - component: {fileID: 3575275571643146965}
   - component: {fileID: 7251994284236462561}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -110,7 +110,7 @@ GameObject:
   - component: {fileID: 7058327608609985807}
   - component: {fileID: 2884662448114222794}
   - component: {fileID: 4956538450638779214}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -207,7 +207,7 @@ GameObject:
   - component: {fileID: 261677695855185550}
   - component: {fileID: 4582035307502176645}
   - component: {fileID: 7597270609328068136}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HealthPointRestorePotion
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -260,6 +260,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controller: {fileID: 0}
   isHolding: 0
+  isThrowing: 0
+  pos: {x: 0, y: 0, z: 0}
 --- !u!114 &7597270609328068136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,6 +280,8 @@ MonoBehaviour:
   aggroTime: 5
   aggroRange: 5
   damage: 10
+  pool: {fileID: 0}
+  controllerTouch: {fileID: 0}
 --- !u!1 &8091703687677112996
 GameObject:
   m_ObjectHideFlags: 0
@@ -287,7 +291,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5903296651460356510}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Item
   m_Icon: {fileID: 0}

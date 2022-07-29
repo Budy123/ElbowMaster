@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: -6654821643529855455}
   - component: {fileID: 5058684535750718060}
   - component: {fileID: 2299551793695314621}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HolyWater
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 753117634076713679}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 1320939273489452687}
   - component: {fileID: 4689733677357075028}
   - component: {fileID: 2248935118912122892}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -229,7 +229,7 @@ GameObject:
   - component: {fileID: 5846696606796418065}
   - component: {fileID: 8108285854693799064}
   - component: {fileID: 3938986482957709334}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder
   m_TagString: Item
   m_Icon: {fileID: 0}
