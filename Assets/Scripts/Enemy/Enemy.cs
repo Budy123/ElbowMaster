@@ -183,17 +183,7 @@ public class Enemy : MonoBehaviour
 		if (other.CompareTag("Arrow"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null)
-			{
-				if (temp.parent.GetComponent<ObjectPool>() != null)
-				{
-					break;
-				}
-				else
-				{
-					temp = temp.parent;
-				}
-			}
+			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 			Arrow arrow = temp.GetComponent<Arrow>();
 
 			//화살이 발사된 상태라면
@@ -231,17 +221,7 @@ public class Enemy : MonoBehaviour
 		else if (other.CompareTag("ArrowSkill"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null)
-			{
-				if (temp.parent.GetComponent<ObjectPool>() != null)
-				{
-					break;
-				}
-				else
-				{
-					temp = temp.parent;
-				}
-			}
+			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 			Arrow arrow = temp.GetComponent<Arrow>();
 
 			int previousHealthPoint = CurrentHealthPoint;
@@ -265,17 +245,7 @@ public class Enemy : MonoBehaviour
 		if(other.CompareTag("Item"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null)
-			{
-				if (temp.parent.GetComponent<ObjectPool>() != null)
-				{
-					break;
-				}
-				else
-				{
-					temp = temp.parent;
-				}
-			}
+			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 			Item item = temp.GetComponent<Item>();
 
 			//아이템이 미끼였다면

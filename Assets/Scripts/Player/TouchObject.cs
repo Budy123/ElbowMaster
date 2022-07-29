@@ -28,17 +28,7 @@ public class TouchObject : MonoBehaviour
 		if (other.CompareTag("Arrow") == true || other.CompareTag("Item") == true)
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null)
-			{
-				if (temp.parent.GetComponent<ObjectPool>() != null)
-				{
-					break;
-				}
-				else
-				{
-					temp = temp.parent;
-				}
-			}
+			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (touchObject == null)
 			{
@@ -62,17 +52,7 @@ public class TouchObject : MonoBehaviour
 		if (other.CompareTag("Arrow") == true || other.CompareTag("Item") == true)
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null)
-			{
-				if (temp.parent.GetComponent<ObjectPool>() != null)
-				{
-					break;
-				}
-				else
-				{
-					temp = temp.parent;
-				}
-			}
+			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (touchObject != null)
 			{
