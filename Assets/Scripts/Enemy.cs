@@ -27,6 +27,9 @@ public class Enemy : MonoBehaviour
 			{
 				currentHealthPoint = value;
 			}
+
+			healthPointBar.transform.localScale = new Vector3(currentHealthPoint / maxHealthPoint, healthPointBar.transform.localScale.y, healthPointBar.transform.localScale.z);
+			healthPointBar.transform.localPosition = new Vector3((currentHealthPoint / maxHealthPoint / 2) - 0.5f, healthPointBar.transform.localPosition.y, healthPointBar.transform.localPosition.z);
 		}
 	}
 	public int damage = 1;
@@ -40,15 +43,20 @@ public class Enemy : MonoBehaviour
 	private bool isStun = false;
 	private Item decoy = null;
 
+	[SerializeField]
+	private GameObject healthPointBar; //HP바 이미지
+	[SerializeField]
+	private GameObject damageTextPrefab;
 	public GameObject[] attackCollider;
 	//private Transform playerCharacterPosition;
 	private Animator thisGameObjectAnimator;
 
 	void Start()
 	{
-		currentHealthPoint = maxHealthPoint;
+		CurrentHealthPoint = maxHealthPoint;
 		walkAnimationSpeed = walkSpeed;
 		thisGameObjectAnimator = transform.GetChild(0).GetComponent<Animator>();
+		healthPointBar.transform.parent.gameObject.SetActive(false);
 	}
 
 	void FixedUpdate()
@@ -61,15 +69,25 @@ public class Enemy : MonoBehaviour
 	{
 		float moveSpeed = walkSpeed;
 		if (GameManager.instance.controlManager == null)
+		{
 			return;
+		}
+	
+		if (!CurrentHealthPoint.Equals(maxHealthPoint))
+		{
+			healthPointBar.transform.parent.gameObject.SetActive(true);
+			healthPointBar.transform.parent.LookAt(GameManager.instance.controlManager.transform);
+		}
 
 		if (!slowSpeed.Equals(0))
 		{
 			moveSpeed = slowSpeed;
 		}
 
+		//몬스터의 체력이 0 보다 크다면
 		if (CurrentHealthPoint > 0)
 		{
+			//마비 상태가 아니라면
 			if (!isStun)
 			{ 
 				Transform target = GameManager.instance.controlManager.transform;
@@ -81,7 +99,8 @@ public class Enemy : MonoBehaviour
 				transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
 				for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "Enemy"; }
 
-				if (Vector3.Distance(target.position, transform.position) <= attackDistance) //플레이어가 몬스터의 공격 범위 안에 들어와있다면
+				//플레이어가 몬스터의 공격 범위 안에 들어와있다면
+				if (Vector3.Distance(target.position, transform.position) <= attackDistance)
 				{
 					thisGameObjectAnimator.SetBool("isAttack", true);
 					thisGameObjectAnimator.SetBool("isDead", false);
@@ -90,9 +109,11 @@ public class Enemy : MonoBehaviour
 
 					for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "EnemyAttack"; }
 				}
-				else if (Vector3.Distance(target.position, transform.position) > attackDistance) //플레이어가 몬스터의 공격 범위 바깥에 있다면
+				//플레이어가 몬스터의 공격 범위 바깥에 있다면
+				else if (Vector3.Distance(target.position, transform.position) > attackDistance)
 				{
-					if (Vector3.Distance(target.position, transform.position) <= runDistance || !CurrentHealthPoint.Equals(maxHealthPoint)) //플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
+					//플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
+					if (Vector3.Distance(target.position, transform.position) <= runDistance || !CurrentHealthPoint.Equals(maxHealthPoint))
 					{
 						thisGameObjectAnimator.SetBool("isRun", true);
 						thisGameObjectAnimator.SetBool("isWalk", false);
@@ -101,7 +122,8 @@ public class Enemy : MonoBehaviour
 						moveSpeed *= runSpeed;
 						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 12.5f));
 					}
-					else if (Vector3.Distance(target.position, transform.position) > runDistance) //플레이어가 달리기 범위 바깥에 있다면
+					//플레이어가 달리기 범위 바깥에 있다면
+					else if (Vector3.Distance(target.position, transform.position) > runDistance)
 					{
 						thisGameObjectAnimator.SetBool("isWalk", true);
 						thisGameObjectAnimator.SetBool("isAttack", false);
@@ -113,6 +135,7 @@ public class Enemy : MonoBehaviour
 					transform.Translate(Vector3.forward * moveSpeed * Time.fixedDeltaTime);
 				}
 			}
+			//마비 상태라면
 			else if(isStun)
 			{
 				thisGameObjectAnimator.SetBool("isAttack", false);
@@ -121,6 +144,7 @@ public class Enemy : MonoBehaviour
 				thisGameObjectAnimator.SetBool("isRun", false);
 			}
 		}
+		//몬스터의 체력이 0보다 작다면
 		else if (CurrentHealthPoint <= 0)
 		{
 			thisGameObjectAnimator.SetBool("isDead", true);
@@ -157,10 +181,13 @@ public class Enemy : MonoBehaviour
 		if (other.CompareTag("Arrow"))
 		{
 			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
+			int previousHealthPoint = CurrentHealthPoint;
 			CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
 
+			Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
+
 			//화살이 발사된 상태라면
-			if(arrow.isShooting)
+			if (arrow.isShooting)
 			{
 				//화살이 불화살이었다면
 				if (arrow.ElementType.Equals(WeakPointType.fire))
@@ -183,7 +210,7 @@ public class Enemy : MonoBehaviour
 					StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
 				}
 
-				Destroy(arrow.gameObject);
+				arrow.transform.GetChild(0).gameObject.SetActive(false);
 			}
 		}
 		//화살의 스킬 범위에 충돌했다면
@@ -223,8 +250,9 @@ public class Enemy : MonoBehaviour
 			else if (item.itemType.Equals(ItemType.dagger))
 			{
 				item.RemoveItem(item.gameObject, 1.0f);
-
 				CurrentHealthPoint -= item.damage; //단검의 데미지를 입음
+				Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + item.damage;
+				
 				if (item.GetComponent<GrabableObject>().isThrowing) //단검이 던져진 상태였다면
 				{
 					item.RemoveItem(item.gameObject); //단검을 소멸시킴

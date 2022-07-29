@@ -121,7 +121,7 @@ public class Arrow : MonoBehaviour
 				rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
 				rb.useGravity = false; //중력을 적용하지 않음
 				rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
-
+	
 				//스킬을 발동한 상태가 아니었다면
 				if (!isSkillActivate)
 				{
