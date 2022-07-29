@@ -11,7 +11,7 @@ public class Mouth : MonoBehaviour
 	void Start()
 	{
 		Transform temp = transform.parent;
-		while (temp.parent != null) { temp = temp.parent; }
+		while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 		playerCharacter = temp.GetComponent<Player>();
 	}
 
@@ -64,17 +64,7 @@ public class Mouth : MonoBehaviour
 		if (other.CompareTag("Item") == true)
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null)
-			{
-				if (temp.parent.GetComponent<ObjectPool>() != null)
-				{
-					break;
-				}
-				else
-				{
-					temp = temp.parent;
-				}
-			}
+			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (item == null)
 			{
@@ -88,17 +78,7 @@ public class Mouth : MonoBehaviour
 		if (other.CompareTag("Item"))
 		{
 			Transform temp = other.transform.parent;
-			while (temp.parent != null)
-			{
-				if (temp.parent.GetComponent<ObjectPool>() != null)
-				{
-					break;
-				}
-				else
-				{
-					temp = temp.parent;
-				}
-			}
+			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (item != null)
 			{
