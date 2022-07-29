@@ -76,7 +76,7 @@ public class Enemy : MonoBehaviour
 		if (!CurrentHealthPoint.Equals(maxHealthPoint))
 		{
 			healthPointBar.transform.parent.gameObject.SetActive(true);
-			healthPointBar.transform.parent.LookAt(GameManager.instance.controlManager.transform);
+			healthPointBar.transform.parent.LookAt(GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform);
 		}
 
 		if (!slowSpeed.Equals(0))
@@ -90,7 +90,7 @@ public class Enemy : MonoBehaviour
 			//마비 상태가 아니라면
 			if (!isStun)
 			{ 
-				Transform target = GameManager.instance.controlManager.transform;
+				Transform target = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
 				if (decoy != null)
 				{
 					target = decoy.transform;
