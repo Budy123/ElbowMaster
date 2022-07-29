@@ -185,7 +185,11 @@ public class Enemy : MonoBehaviour
 			Transform temp = other.transform.parent;
 			while (temp.parent != null)
 			{
-				if (temp.parent.GetComponent<ObjectPool>() == null)
+				if (temp.parent.GetComponent<ObjectPool>() != null)
+				{
+					break;
+				}
+				else
 				{
 					temp = temp.parent;
 				}
@@ -229,7 +233,11 @@ public class Enemy : MonoBehaviour
 			Transform temp = other.transform.parent;
 			while (temp.parent != null)
 			{
-				if (temp.parent.GetComponent<ObjectPool>() == null)
+				if (temp.parent.GetComponent<ObjectPool>() != null)
+				{
+					break;
+				}
+				else
 				{
 					temp = temp.parent;
 				}
@@ -259,7 +267,11 @@ public class Enemy : MonoBehaviour
 			Transform temp = other.transform.parent;
 			while (temp.parent != null)
 			{
-				if (temp.parent.GetComponent<ObjectPool>() == null)
+				if (temp.parent.GetComponent<ObjectPool>() != null)
+				{
+					break;
+				}
+				else
 				{
 					temp = temp.parent;
 				}
