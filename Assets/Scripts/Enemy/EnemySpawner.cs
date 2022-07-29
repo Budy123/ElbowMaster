@@ -27,10 +27,11 @@ public class EnemySpawner : MonoBehaviour
 	[SerializeField] private Transform[] spawnPoint;
 
 	// wave
-	private int curWave 
-	{ 
-		get { return curWave; } 
-		set { curWave = Mathf.Clamp(curWave, 1, waveInformation.Length); } 
+	private int curWave;
+	private int CurWave
+	{
+		get { return curWave; }
+		set { curWave = Mathf.Clamp(curWave, 1, waveInformation.Length); }
 	} // 현재 웨이브
 	private bool isWaveEnd;
 	private bool waveCoroutineStart;
@@ -82,7 +83,7 @@ public class EnemySpawner : MonoBehaviour
 
 		gameManager = GameObject.FindObjectOfType<GameManager>();
 		conStandTime = new WaitForSeconds(standTime);
-		waveUI.SetActive(false);
+		waveUI.SetActive(isWaveEnd);
 		StartCoroutine(WaveStartCoroutine());
 	}
 
@@ -183,7 +184,8 @@ public class EnemySpawner : MonoBehaviour
         switch (type)
         {
 			case EnemyType.Normal:
-				result = 3 - (20 / monsterLeftSpawnAmount);
+				if(!monsterLeftSpawnAmount.Equals(0))
+					result = 3 - (20 / monsterLeftSpawnAmount);
 				break;
 			case EnemyType.Special:
 				result = (int)(10f - (0.1f * monsterDeathCount));
@@ -215,7 +217,7 @@ public class EnemySpawner : MonoBehaviour
 			{
 				yield return conStandTime;
 				isWaveEnd = false;
-				curWave++;
+				CurWave++;
 				waveCoroutineStart = false;
 			}
 			yield return null;
@@ -236,7 +238,7 @@ public class EnemySpawner : MonoBehaviour
 					EnemySpawnLogic(); // 몬스터 소환
 			}
 
-			if (CheckWaveClear()) // 웨이브가 클리어 되었다면
+			if (CheckWaveClear()&&!waveCoroutineStart) // 웨이브가 클리어 되었다면
 				WaveEnd();
 		}
 	}
