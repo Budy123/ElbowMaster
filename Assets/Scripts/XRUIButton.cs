@@ -5,16 +5,16 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider))]
 public class XRUIButton : MonoBehaviour
 {
-	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider }
+	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider, waveStartButton }
 	public ButtonType type;
 
     public void OnClick(Vector3 rayHitPosition)
 	{
-		if (type == ButtonType.startButton)
+		if (type.Equals(ButtonType.startButton))
 		{
 			UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 		}
-		else if (type == ButtonType.optionButton)
+		else if (type.Equals(ButtonType.optionButton))
 		{
 			Option.instance.transform.GetChild(0).gameObject.SetActive(true);
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
@@ -30,7 +30,7 @@ public class XRUIButton : MonoBehaviour
 				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
 			}
 		}
-		else if (type == ButtonType.exitButton)
+		else if (type.Equals(ButtonType.exitButton))
 		{
 #if UNITY_EDITOR
 		UnityEditor.EditorApplication.isPlaying = false;
@@ -38,7 +38,7 @@ public class XRUIButton : MonoBehaviour
 		Application.Quit();
 #endif
 		}
-		else if (type == ButtonType.returnButton)
+		else if (type.Equals(ButtonType.returnButton))
 		{
 			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 			Option.instance.transform.GetChild(1).gameObject.SetActive(false);
@@ -52,27 +52,27 @@ public class XRUIButton : MonoBehaviour
 				Option.instance.menu.SetActive(true);
 			}
 		}
-		else if (type == ButtonType.volumeUpButton)
+		else if (type.Equals(ButtonType.volumeUpButton))
 		{
 			Option option = FindObjectOfType<Option>();
 			option.Volume += 0.05f;
 		}
-		else if (type == ButtonType.volumeDownButton)
+		else if (type.Equals(ButtonType.volumeDownButton))
 		{
 			Option option = FindObjectOfType<Option>();
 			option.Volume -= 0.05f;
 		}
-		else if (type == ButtonType.leftHandButton)
+		else if (type.Equals(ButtonType.leftHandButton))
 		{
 			Option option = FindObjectOfType<Option>();
 			option.IsRight = false;
 		}
-		else if (type == ButtonType.rightHandButton)
+		else if (type.Equals(ButtonType.rightHandButton))
 		{
 			Option option = FindObjectOfType<Option>();
 			option.IsRight = true;
 		}
-		else if (type == ButtonType.restartButton)
+		else if (type.Equals(ButtonType.restartButton))
 		{
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
 			{
@@ -83,7 +83,7 @@ public class XRUIButton : MonoBehaviour
 				UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
 			}
 		}
-		else if (type == ButtonType.lobbyButton)
+		else if (type.Equals(ButtonType.lobbyButton))
 		{
 			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 			Option.instance.transform.GetChild(1).gameObject.SetActive(false);
@@ -96,10 +96,15 @@ public class XRUIButton : MonoBehaviour
 				Option.instance.menu.SetActive(true);
 			}
 		}
-		else if (type == ButtonType.soundSlider)
+		else if (type.Equals(ButtonType.soundSlider))
 		{
 			Option.instance.Volume = transform.InverseTransformPoint(rayHitPosition).x + 0.5f;
 			DebugLogs.GameLog(transform.InverseTransformPoint(rayHitPosition));
 		}
+		else if (type.Equals(ButtonType.waveStartButton))
+        {
+			EnemySpawner spawner = GameObject.FindObjectOfType<EnemySpawner>();
+			spawner.WaveStart();
+        }
 	}
 }

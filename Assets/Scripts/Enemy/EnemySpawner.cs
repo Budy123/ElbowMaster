@@ -22,7 +22,7 @@ public class EnemySpawner : MonoBehaviour
 	}
 
 	// 인스펙터에서 채워넣어야 하는 데이터
-	[SerializeField,Tooltip("웨이브 순서대로 작성할 것")] private WaveInformation[] waveInformation;
+	[SerializeField, Tooltip("웨이브 순서대로 작성할 것")] private WaveInformation[] waveInformation;
 	[SerializeField, Tooltip("Special은 구울, Normal은 좀비")] private EnemyData[] monsters;
 	[SerializeField] private Transform[] spawnPoint;
 
@@ -62,6 +62,7 @@ public class EnemySpawner : MonoBehaviour
 
 	// Reference
 	private GameManager gameManager;
+	[SerializeField] private GameObject waveUI;
 
 	//////////////
 	// ~Method~ //
@@ -81,6 +82,7 @@ public class EnemySpawner : MonoBehaviour
 
 		gameManager = GameObject.FindObjectOfType<GameManager>();
 		conStandTime = new WaitForSeconds(standTime);
+		waveUI.SetActive(false);
 		StartCoroutine(WaveStartCoroutine());
 	}
 
@@ -103,6 +105,7 @@ public class EnemySpawner : MonoBehaviour
 	public void WaveEnd()
 	{
 		isWaveEnd = true;
+		waveUI.SetActive(true);
 	}
 
 	// 몬스터
