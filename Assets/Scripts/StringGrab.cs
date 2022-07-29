@@ -73,27 +73,32 @@ public class StringGrab : MonoBehaviour
 			grab.z = (float)Math.Round(grab.z, 3);
 
 			float distance = Vector3.Distance(origin, grab);
-			if (distance <= 0.1f)
-			{
-				if (origin.z - grab.z < -0.1f)
+
+			if (origin.z - grab.z < -0.1f)
+            {
+				if (distance <= 0.1f)
 				{
 					Destroy(arrow);
 				}
 			}
-			else if (distance > 0.1f)
-			{
-				//활 시위에 화살이 걸려있다면
-				if (arrow != null)
+            else
+            {
+				if (distance > 0.1f)
 				{
-					arrowScript.isShooting = true; //발사 상태로 변경
-					arrowGO.isHolding = false; //거치 상태를 해제함
-					arrowRigid.isKinematic = false; //화살이 물리적인 충돌을 일으킴
-					arrowRigid.useGravity = true; //화살에 중력을 적용함
-					arrowRigid.AddForce((bow.transform.position - transform.position) * 40.0f, ForceMode.Impulse); //화살을 날려보냄
-					Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
-					arrow = null; //화살의 관리를 종료함
+					//활 시위에 화살이 걸려있다면
+					if (arrow != null)
+					{
+						arrowScript.isShooting = true; //발사 상태로 변경
+						arrowGO.isHolding = false; //거치 상태를 해제함
+						arrowRigid.isKinematic = false; //화살이 물리적인 충돌을 일으킴
+						arrowRigid.useGravity = true; //화살에 중력을 적용함
+						arrowRigid.AddForce((bow.transform.position - transform.position) * 40.0f, ForceMode.Impulse); //화살을 날려보냄
+						Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
+						arrow = null; //화살의 관리를 종료함
+					}
 				}
 			}
+			
 
 			//활 시위를 원위치 시킴
 			transform.position = OriginPosition.position;
