@@ -166,6 +166,7 @@ public class Player : MonoBehaviour
 	public float speed;
 
 	private BowSwap bowSwap;
+	[SerializeField] private Transform hitBox;
 
 	void Start()
 	{
@@ -218,6 +219,8 @@ public class Player : MonoBehaviour
 			leftBow.SetActive(false);
 			rightBow.SetActive(false);
 		}
+
+		hitBox.transform.position = transform.position;
 	}
 
 	private void ChangeUIBarSize()
