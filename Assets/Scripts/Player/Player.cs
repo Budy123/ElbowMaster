@@ -204,7 +204,7 @@ public class Player : MonoBehaviour
 			}
 		}
 
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene" && Option.instance.transform.GetChild(0).gameObject.activeSelf == false)
 		{
 			quiver.SetActive(true);
 			bag.SetActive(true);

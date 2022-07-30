@@ -22,7 +22,7 @@ public class XRUIInteractor : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene" && Option.instance.transform.GetChild(0).gameObject.activeSelf == false)
 		{
 			line.enabled = false;
 		}
@@ -63,13 +63,11 @@ public class XRUIInteractor : MonoBehaviour
 			{
 				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
 
-				Transform temp = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
+				Transform temp = controller.transform;
+				while (temp.parent != null) { temp = temp.parent; }
 
-				Vector3 vec = temp.position;
-				vec.y = 0f;
-
-				Option.instance.transform.position = vec;
-				Option.instance.transform.LookAt(vec);
+				Option.instance.transform.position = temp.position;
+				Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0); ;
 			}
 		}
 	}

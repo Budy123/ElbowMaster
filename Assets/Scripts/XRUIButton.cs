@@ -28,6 +28,12 @@ public class XRUIButton : MonoBehaviour
 			else
 			{
 				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+
+				Transform temp = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
+				while (temp.parent != null) { temp = temp.parent; }
+
+				Option.instance.transform.position = temp.position;
+				Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
 			}
 		}
 		else if (type.Equals(ButtonType.exitButton))
@@ -72,7 +78,8 @@ public class XRUIButton : MonoBehaviour
 		{
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
 			{
-				UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
+				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
+				Option.instance.transform.GetChild(1).gameObject.SetActive(false);
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 			}
 			else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
