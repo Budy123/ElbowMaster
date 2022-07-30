@@ -80,6 +80,8 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
+		gameObject.SetActive(true);
+
 		if (decoy != null && !decoy.gameObject.activeSelf)
 		{
 			decoy = null;
