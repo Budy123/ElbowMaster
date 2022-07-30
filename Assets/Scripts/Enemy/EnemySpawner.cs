@@ -246,6 +246,8 @@ public class EnemySpawner : MonoBehaviour
 
 				monsterSpawnCount = 0;
 				monsterDeathCount = 0;
+				validDeadEnemyCount = 0;
+				curSpawnCycle = 0;
 			}
 			yield return null;
         }
