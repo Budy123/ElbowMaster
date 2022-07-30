@@ -64,9 +64,10 @@ public class XRUIInteractor : MonoBehaviour
 				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
 
 				Transform temp = controller.transform.parent;
-				while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
+				while (temp.parent != null) { temp = temp.parent; }
 
 				Option.instance.transform.position = temp.position;
+				Option.instance.transform.rotation = Quaternion.Euler(0 ,GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0); ;
 			}
 		}
 	}
