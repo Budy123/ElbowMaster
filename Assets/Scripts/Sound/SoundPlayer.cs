@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SoundPlayer : MonoBehaviour
 {
-    [SerializeField] private AudioClip[] audioClipList;
+    public AudioClip[] audioClipList;
 
     /// <summary>
     /// Clip To Sound Data

@@ -27,10 +27,10 @@ public class Mouth : MonoBehaviour
 		if (item != null)
 		{
 			EatBar.gameObject.SetActive(true);
-			if (Vector3.Dot(Vector3.up, transform.forward) > -Mathf.Cos(45.0f)) //고개가 숙여저있지 않다면
-			{
-				if (Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) > Mathf.Cos(60.0f))
-				{
+			//if (Vector3.Dot(Vector3.up, transform.forward) > -Mathf.Cos(45.0f)) //고개가 숙여저있지 않다면
+			//{
+			//	if (Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) > Mathf.Cos(60.0f))
+			//	{
 					drinkingTime += Time.deltaTime;
 					EatBar.transform.localScale = new Vector3((float)drinkingTime / 2.0f, EatBar.transform.localScale.y, EatBar.transform.localScale.z);
 					EatBar.transform.localPosition = new Vector3(((float)drinkingTime / 2.0f / 2) - 0.5f, EatBar.transform.localPosition.y, EatBar.transform.localPosition.z);
@@ -52,8 +52,8 @@ public class Mouth : MonoBehaviour
 						}
 						drinkingTime = 0.0f;
 					}
-				}
-			}
+			//	}
+			//}
 		}
 		else
 		{

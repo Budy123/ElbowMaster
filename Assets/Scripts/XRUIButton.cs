@@ -5,6 +5,13 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider))]
 public class XRUIButton : MonoBehaviour
 {
+	//SoundPlayer SP = new SoundPlayer();
+
+	private void Start()
+	{
+		
+	}
+
 	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider, waveStartButton }
 	public ButtonType type;
 
@@ -28,7 +35,7 @@ public class XRUIButton : MonoBehaviour
 			else
 			{
 				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
-
+				Time.timeScale = 0.0f;
 				Transform temp = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
 				while (temp.parent != null) { temp = temp.parent; }
 
@@ -46,9 +53,9 @@ public class XRUIButton : MonoBehaviour
 		}
 		else if (type.Equals(ButtonType.returnButton))
 		{
+			Time.timeScale = 1.0f;
 			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 			Option.instance.transform.GetChild(1).gameObject.SetActive(false);
-
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
 			{
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
@@ -78,6 +85,7 @@ public class XRUIButton : MonoBehaviour
 		{
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
 			{
+				Time.timeScale = 1.0f;
 				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 				Option.instance.transform.GetChild(1).gameObject.SetActive(false);
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
@@ -89,6 +97,7 @@ public class XRUIButton : MonoBehaviour
 		}
 		else if (type.Equals(ButtonType.lobbyButton))
 		{
+			Time.timeScale = 1.0f;
 			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 			Option.instance.transform.GetChild(1).gameObject.SetActive(false);
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")

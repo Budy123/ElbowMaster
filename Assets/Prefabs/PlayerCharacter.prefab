@@ -3078,7 +3078,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7ae8a3de975ecb45891d6750f661aea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EatBar: {fileID: 0}
+  EatBar: {fileID: 777742729890158159}
 --- !u!54 &353969952144366544
 Rigidbody:
   m_ObjectHideFlags: 0
