@@ -75,21 +75,31 @@ public class Enemy : MonoBehaviour
 		
 	}
 
+    private void Update()
+    {
+		if (decoy != null && !decoy.gameObject.activeSelf)
+		{
+			decoy = null;
+		}
+
+		if (transform.position.y > 0)
+		{
+			rb.freezeRotation = false;
+		}
+		else
+		{
+			rb.freezeRotation = true;
+			transform.rotation = Quaternion.identity;
+		}
+	}
+
     void FixedUpdate()
 	{
 		healthPointBar.transform.localScale = new Vector3((float)currentHealthPoint / maxHealthPoint, healthPointBar.transform.localScale.y, healthPointBar.transform.localScale.z);
 		healthPointBar.transform.localPosition = new Vector3(((float)currentHealthPoint / maxHealthPoint / 2) - 0.5f, healthPointBar.transform.localPosition.y, healthPointBar.transform.localPosition.z);
 		EnemyArtificialIntelligence();
 
-		if(transform.position.y > 0)
-        {
-			rb.freezeRotation = false;
-        }
-		else
-        {
-			rb.freezeRotation = true;
-			transform.rotation = Quaternion.identity;
-        }
+		
 			
 	}
 
@@ -291,9 +301,11 @@ public class Enemy : MonoBehaviour
 			Transform temp = other.transform.parent;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 			Item item = temp.GetComponent<Item>();
+			GrabableObject go = item.GetComponent<GrabableObject>();
+
 
 			//아이템이 미끼였다면
-			if (item.itemType.Equals(ItemType.decoy))
+			if (item.itemType.Equals(ItemType.decoy) && go.isThrowing)
 			{
 				decoy = item;
 			}
@@ -303,7 +315,7 @@ public class Enemy : MonoBehaviour
 				CurrentHealthPoint -= item.damage; //단검의 데미지를 입음
 				Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + item.damage;
 				
-				if (item.GetComponent<GrabableObject>().isThrowing) //단검이 던져진 상태였다면
+				if (go.isThrowing) //단검이 던져진 상태였다면
 				{
 					item.RemoveItem(item.gameObject); //단검을 소멸시킴
 				}

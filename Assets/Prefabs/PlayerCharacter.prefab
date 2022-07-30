@@ -988,7 +988,7 @@ MonoBehaviour:
   controller: {fileID: 4459651236304695355}
   controlManager: {fileID: 4711504700949590536}
   hmd: {fileID: 3829759932681909191}
-  speed: 3
+  speed: 100
   hitBox: {fileID: 8514023043732377954}
 --- !u!54 &126029558
 Rigidbody:
