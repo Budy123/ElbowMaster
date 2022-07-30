@@ -66,8 +66,8 @@ public class Enemy : MonoBehaviour
 
 	void FixedUpdate()
 	{
-		healthPointBar.transform.localScale = new Vector3(currentHealthPoint / maxHealthPoint, healthPointBar.transform.localScale.y, healthPointBar.transform.localScale.z);
-		healthPointBar.transform.localPosition = new Vector3((currentHealthPoint / maxHealthPoint / 2) - 0.5f, healthPointBar.transform.localPosition.y, healthPointBar.transform.localPosition.z);
+		healthPointBar.transform.localScale = new Vector3((float)currentHealthPoint / maxHealthPoint, healthPointBar.transform.localScale.y, healthPointBar.transform.localScale.z);
+		healthPointBar.transform.localPosition = new Vector3((float)(currentHealthPoint / maxHealthPoint / 2) - 0.5f, healthPointBar.transform.localPosition.y, healthPointBar.transform.localPosition.z);
 		EnemyArtificialIntelligence();
 
 		if(transform.position.y > 0)
@@ -94,12 +94,12 @@ public class Enemy : MonoBehaviour
 		if (!CurrentHealthPoint.Equals(maxHealthPoint))
 		{
 			healthPointBar.transform.parent.gameObject.SetActive(true);
-			healthPointBar.transform.parent.rotation = Quaternion.LookRotation(GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.position - healthPointBar.transform.parent.position);
+			healthPointBar.transform.parent.rotation = Quaternion.LookRotation(healthPointBar.transform.parent.position - GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.position);
 		}
 
 		if (!slowSpeed.Equals(0))
 		{
-			moveSpeed = slowSpeed;
+			moveSpeed *= slowSpeed;
 		}
 
 		//몬스터의 체력이 0 보다 크다면
