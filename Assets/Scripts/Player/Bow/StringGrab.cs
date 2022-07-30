@@ -129,6 +129,7 @@ public class StringGrab : MonoBehaviour
 				if (other.GetComponent<TouchObject>().touchObject == null)
 				{
 					controller = other.GetComponent<XRControllerManager>();
+				}
 			}
 		}
 
