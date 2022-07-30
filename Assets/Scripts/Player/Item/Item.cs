@@ -74,29 +74,28 @@ public class Item : MonoBehaviour
 
 	private void OnCollisionEnter(Collision collision)
 	{
-		//현재 아이템이 미끼이고
-		if (itemType == ItemType.decoy
-			&& GetComponent<GrabableObject>().isThrowing //던져진 상태이고
-			&& !transform.GetChild(1).gameObject.activeSelf //효과가 발동하지 않은 상태이고
-			&& !collision.gameObject.CompareTag("GameController") // 화살과 충돌한 물체가 컨트롤러가 아니라면
+		if(!collision.gameObject.CompareTag("GameController") // 화살과 충돌한 물체가 컨트롤러가 아니라면
 			&& !collision.gameObject.CompareTag("Bow") // 화살과 충돌한 물체가 활이 아니라면
 			&& !collision.gameObject.CompareTag("Player")
-			)
+			&& !collision.gameObject.CompareTag("PlayerPart"))
 		{
-			Rigidbody rb = GetComponent<Rigidbody>();
-			rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-			rb.useGravity = false; //중력을 적용하지 않음
-			rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
-
-			transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
-			transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
-			RemoveItem(gameObject, aggroTime); //일정 시간 후 효과가 끝남
-		}
-		else
-		{
-			if(GetComponent<GrabableObject>().isThrowing && !collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Bow"))
+			if(GetComponent<GrabableObject>().isThrowing)
 			{
-				RemoveItem(gameObject);
+				if(itemType.Equals(ItemType.decoy))
+				{
+					Rigidbody rb = GetComponent<Rigidbody>();
+					rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
+					rb.useGravity = false; //중력을 적용하지 않음
+					rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
+
+					transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
+					transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
+					RemoveItem(gameObject, aggroTime); //일정 시간 후 효과가 끝남
+				}
+				else
+				{
+					RemoveItem(gameObject);
+				}
 			}
 		}
 	}
