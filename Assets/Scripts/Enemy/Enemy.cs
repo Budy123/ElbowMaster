@@ -130,7 +130,7 @@ public class Enemy : MonoBehaviour
 		{
 			//마비 상태가 아니라면
 			if (!isStun)
-			{ 
+			{
 				Transform target = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
 				if (decoy != null)
 				{
@@ -145,23 +145,37 @@ public class Enemy : MonoBehaviour
 				float distance = Vector3.Distance(noYTargetVec, transform.position);
 
 				// 플레이어와의 거리가 너무 가깝다면
-				if(distance < minmumDistance)
-                {
-					thisGameObjectAnimator.SetBool("isRun", true);
-					thisGameObjectAnimator.SetBool("isWalk", false);
-					thisGameObjectAnimator.SetBool("isAttack", false);
-					thisGameObjectAnimator.SetBool("isDead", false);
+				if (distance < minmumDistance)
+				{
 					moveSpeed *= runSpeed;
-					thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
 					transform.Translate(-Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+					if (type == EnemySpawner.EnemyType.Normal)
+					{
+						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
+						thisGameObjectAnimator.SetBool("isRun", true);
+						thisGameObjectAnimator.SetBool("isWalk", false);
+						thisGameObjectAnimator.SetBool("isAttack", false);
+						thisGameObjectAnimator.SetBool("isDead", false);
+					}
+					else if (type == EnemySpawner.EnemyType.Special)
+					{
+						transform.GetChild(0).GetComponent<Animation>().Play("Run");
+					}
 				}
 				//플레이어가 몬스터의 공격 범위 안에 들어와있다면
 				else if (distance <= attackDistance)
 				{
-					thisGameObjectAnimator.SetBool("isAttack", true);
-					thisGameObjectAnimator.SetBool("isDead", false);
-					thisGameObjectAnimator.SetBool("isWalk", false);
-					thisGameObjectAnimator.SetBool("isRun", false);
+					if (type == EnemySpawner.EnemyType.Normal)
+					{
+						thisGameObjectAnimator.SetBool("isAttack", true);
+						thisGameObjectAnimator.SetBool("isDead", false);
+						thisGameObjectAnimator.SetBool("isWalk", false);
+						thisGameObjectAnimator.SetBool("isRun", false);
+					}
+					else if (type == EnemySpawner.EnemyType.Special)
+					{
+						transform.GetChild(0).GetComponent<Animation>().Play("Attack1");
+					}
 
 					for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "EnemyAttack"; }
 				}
@@ -171,42 +185,71 @@ public class Enemy : MonoBehaviour
 					//플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
 					if (distance <= runDistance || !CurrentHealthPoint.Equals(maxHealthPoint))
 					{
-						thisGameObjectAnimator.SetBool("isRun", true);
-						thisGameObjectAnimator.SetBool("isWalk", false);
-						thisGameObjectAnimator.SetBool("isAttack", false);
-						thisGameObjectAnimator.SetBool("isDead", false);
 						moveSpeed *= runSpeed;
-						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
+						if (type == EnemySpawner.EnemyType.Normal)
+						{
+							thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
+							thisGameObjectAnimator.SetBool("isRun", true);
+							thisGameObjectAnimator.SetBool("isWalk", false);
+							thisGameObjectAnimator.SetBool("isAttack", false);
+							thisGameObjectAnimator.SetBool("isDead", false);
+						}
+						else if (type == EnemySpawner.EnemyType.Special)
+						{
+							transform.GetChild(0).GetComponent<Animation>().Play("Run");
+						}
+
 					}
 					//플레이어가 달리기 범위 바깥에 있다면
 					else if (distance > runDistance)
 					{
-						thisGameObjectAnimator.SetBool("isWalk", true);
-						thisGameObjectAnimator.SetBool("isAttack", false);
-						thisGameObjectAnimator.SetBool("isDead", false);
-						thisGameObjectAnimator.SetBool("isRun", false);
-						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / walkAnimationSpeed);
+						if (type == EnemySpawner.EnemyType.Normal)
+						{
+							thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / walkAnimationSpeed);
+							thisGameObjectAnimator.SetBool("isWalk", true);
+							thisGameObjectAnimator.SetBool("isAttack", false);
+							thisGameObjectAnimator.SetBool("isDead", false);
+							thisGameObjectAnimator.SetBool("isRun", false);
+						}
+						else if (type == EnemySpawner.EnemyType.Special)
+						{
+							transform.GetChild(0).GetComponent<Animation>().Play("Walk");
+						}
 					}
 
 					transform.Translate(Vector3.forward * moveSpeed * Time.fixedDeltaTime);
 				}
 			}
 			//마비 상태라면
-			else if(isStun)
+			else if (isStun)
 			{
-				thisGameObjectAnimator.SetBool("isAttack", false);
-				thisGameObjectAnimator.SetBool("isDead", false);
-				thisGameObjectAnimator.SetBool("isWalk", false);
-				thisGameObjectAnimator.SetBool("isRun", false);
+				if (type == EnemySpawner.EnemyType.Normal)
+				{
+					thisGameObjectAnimator.SetBool("isAttack", false);
+					thisGameObjectAnimator.SetBool("isDead", false);
+					thisGameObjectAnimator.SetBool("isWalk", false);
+					thisGameObjectAnimator.SetBool("isRun", false);
+				}
+				else if (type == EnemySpawner.EnemyType.Special)
+				{
+					transform.GetChild(0).GetComponent<Animation>().Play("Idle");
+				}
 			}
 		}
 		//몬스터의 체력이 0보다 작거나 같다면
 		else if (CurrentHealthPoint <= 0)
 		{
-			thisGameObjectAnimator.SetBool("isDead", true);
-			thisGameObjectAnimator.SetBool("isAttack", false);
-			thisGameObjectAnimator.SetBool("isWalk", false);
-			thisGameObjectAnimator.SetBool("isRun", false);
+			if (type == EnemySpawner.EnemyType.Normal)
+			{
+				thisGameObjectAnimator.SetBool("isDead", true);
+				thisGameObjectAnimator.SetBool("isAttack", false);
+				thisGameObjectAnimator.SetBool("isWalk", false);
+				thisGameObjectAnimator.SetBool("isRun", false);
+			}
+			else if (type == EnemySpawner.EnemyType.Special)
+			{
+				transform.GetChild(0).GetComponent<Animation>().Play("Death");
+			}
 		}
 	}
 
