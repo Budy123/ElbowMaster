@@ -134,20 +134,23 @@ public class EnemySpawner : MonoBehaviour
 	}
 	private void EnemySpawn(int enemyIndex)
 	{
-		GameObject obj = op[enemyIndex].ActiveObject(); // 몬스터 생성
-		Enemy enemy = obj.GetComponent<Enemy>();
-		if (enemy != null)
-		{
-			enemy.spawner = this;
-			enemy.type = monsters[enemyIndex].type;
+		if (CheckSpawnIsAble()) // 생성 제한에 걸리는지 체크
+		{ 
+			GameObject obj = op[enemyIndex].ActiveObject(); // 몬스터 생성
+			Enemy enemy = obj.GetComponent<Enemy>();
+			if (enemy != null)
+			{
+				enemy.spawner = this;
+				enemy.type = monsters[enemyIndex].type;
+			}
+
+			int spawnPlace = Random.Range(0, spawnPoint.Length); // 스폰 위치 결정
+			obj.transform.position = spawnPoint[spawnPlace].position; // 스폰 위치로 이동
+
+			monsterSpawnCount++; // 몬스터 생성 카운트 증가
+			monsterLeftSpawnAmount--; // 몬스터 잔존 생성 양 감소
+			curSpawnCycle = 0f; // 사이클 초기화
 		}
-
-		int spawnPlace = Random.Range(0, spawnPoint.Length); // 스폰 위치 결정
-		obj.transform.position = spawnPoint[spawnPlace].position; // 스폰 위치로 이동
-
-		monsterSpawnCount++; // 몬스터 생성 카운트 증가
-		monsterLeftSpawnAmount--; // 몬스터 잔존 생성 양 감소
-		curSpawnCycle = 0f; // 사이클 초기화
 	}
 	private void EnemySpawnLogic()
 	{
@@ -159,11 +162,8 @@ public class EnemySpawner : MonoBehaviour
 
 			for (int i = 0; i < count; i++) // 생성할 몬스터 수에 맞춰 생성 작업
 			{
-				if (CheckSpawnIsAble()) // 몬스터 상한에 도달하는지 검사
-                {
-					validDeadEnemyCount -= ssc;
-					EnemySpawn(GetEnemyIndex(EnemyType.Special));
-				}
+				validDeadEnemyCount -= ssc;
+				EnemySpawn(GetEnemyIndex(EnemyType.Special));
 			}
 		}
 

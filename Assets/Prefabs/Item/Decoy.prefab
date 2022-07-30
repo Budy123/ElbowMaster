@@ -83,7 +83,7 @@ MonoBehaviour:
   itemType: 2
   restoreHealthPoint: 10
   invincibleTime: 5
-  aggroTime: 5
+  aggroTime: 10.23
   aggroRange: 5
   damage: 10
   pool: {fileID: 0}

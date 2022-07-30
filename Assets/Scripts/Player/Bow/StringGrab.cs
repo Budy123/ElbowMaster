@@ -33,7 +33,9 @@ public class StringGrab : MonoBehaviour
 	[SerializeField]
 	private float arrowSize;
 
-	// Start is called before the first frame update
+	[SerializeField]private SoundPlayer sound;
+
+
 	void Start()
 	{
 		bow = transform.parent.gameObject;

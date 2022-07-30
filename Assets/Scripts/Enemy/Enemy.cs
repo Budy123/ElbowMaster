@@ -11,6 +11,8 @@ public class Enemy : MonoBehaviour
 	[HideInInspector] public EnemySpawner spawner;
 	[HideInInspector] public EnemySpawner.EnemyType type;
 
+	public bool isDied;
+
 	public int CurrentHealthPoint
 	{
 		get { return currentHealthPoint; }
@@ -20,10 +22,10 @@ public class Enemy : MonoBehaviour
 			{
 				currentHealthPoint = maxHealthPoint; //현재 생명력이 최대 생명력을 넘지 못하도록 만듬
 			}
-			else if (value <= 0)
+			else if (value <= 0 && !isDied)
 			{
 				currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
-
+				isDied = true;
 				if (spawner == null) DebugLogs.GameLog("Error + " + type);
 				spawner.DeadEnemy(type, gameObject);
 				//Destroy(gameObject, 2.0f);
@@ -42,6 +44,7 @@ public class Enemy : MonoBehaviour
 	public float attackDistance = 1.0f;
 	public float minmumDistance = 0.5f;
 	public float runDistance = 10.0f;
+	//public float transDealy = 0.1f;
 	private float walkAnimationSpeed;
 	private bool isStun = false;
 	private Item decoy = null;
@@ -72,7 +75,7 @@ public class Enemy : MonoBehaviour
 		isStun = false;
 		decoy = null;
 		healthPointBar.transform.parent.gameObject.SetActive(false);
-		
+		isDied = false;
 	}
 
     private void Update()
@@ -147,7 +150,7 @@ public class Enemy : MonoBehaviour
 					thisGameObjectAnimator.SetBool("isAttack", false);
 					thisGameObjectAnimator.SetBool("isDead", false);
 					moveSpeed *= runSpeed;
-					thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 12.5f));
+					thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
 					transform.Translate(-Vector3.forward * moveSpeed * Time.fixedDeltaTime);
 				}
 				//플레이어가 몬스터의 공격 범위 안에 들어와있다면
@@ -171,7 +174,7 @@ public class Enemy : MonoBehaviour
 						thisGameObjectAnimator.SetBool("isAttack", false);
 						thisGameObjectAnimator.SetBool("isDead", false);
 						moveSpeed *= runSpeed;
-						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 12.5f));
+						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
 					}
 					//플레이어가 달리기 범위 바깥에 있다면
 					else if (distance > runDistance)
@@ -282,7 +285,7 @@ public class Enemy : MonoBehaviour
 			// 화살이 증기화살이었다면
 			if (arrow.ElementType.Equals(WeakPointType.steam))
 			{ 
-				transform.GetComponent<Rigidbody>().AddForce((arrow.transform.position - transform.position).normalized * 2.5f, ForceMode.Impulse); // 스킬 범위의 중심을 기준으로 일정 거리만큼 밀쳐짐
+				transform.GetComponent<Rigidbody>().AddForce((transform.position - arrow.transform.position).normalized * 50f, ForceMode.Acceleration); // 스킬 범위의 중심을 기준으로 일정 거리만큼 밀쳐짐
 			}
 			// 화살이 전기폭풍화살이었다면
 			else if (arrow.ElementType.Equals(WeakPointType.lightningStorm))
@@ -322,5 +325,7 @@ public class Enemy : MonoBehaviour
 				}
 			}
 		}
+
+        
 	}
 }
