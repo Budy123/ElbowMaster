@@ -26,6 +26,8 @@ public class Mouth : MonoBehaviour
 
 		if (item != null)
 		{
+			DebugLogs.GameLog(item.name);
+
 			EatBar.transform.parent.gameObject.SetActive(true);
 			//if (Vector3.Dot(Vector3.up, transform.forward) > -Mathf.Cos(45.0f)) //고개가 숙여저있지 않다면
 			//{

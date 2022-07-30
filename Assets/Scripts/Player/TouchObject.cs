@@ -34,7 +34,7 @@ public class TouchObject : MonoBehaviour
 			{
 				touchObject = temp.GetComponent<GrabableObject>();//오브젝트의 관리를 시작함
 
-				if (touchObject.isHolding && touchObject.isThrowing)//오브젝트가 활에 거치되어있다면 
+				if (touchObject.isHolding || touchObject.isThrowing)//오브젝트가 활에 거치되어있다면 
 				{
 					touchObject = null; //오브젝트의 관리를 해제함
 				}

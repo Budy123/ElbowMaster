@@ -62,9 +62,9 @@ public class StringGrab : MonoBehaviour
 		if (controller != null && 
 			(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 		{
-			if(Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
+			if (controller.GetComponent<TouchObject>().touchObject == null)
 			{
-				if (controller.GetComponent<TouchObject>().touchObject == null)
+				if (Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
 				{
 					//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
 					this.transform.position = controller.transform.position;
@@ -113,7 +113,6 @@ public class StringGrab : MonoBehaviour
 					}
 				}
 			}
-			
 
 			//활 시위를 원위치 시킴
 			transform.position = OriginPosition.position;
