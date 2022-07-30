@@ -2529,7 +2529,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 3
 --- !u!1 &2033513148728430231
 GameObject:
   m_ObjectHideFlags: 0
