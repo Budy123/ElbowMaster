@@ -27,7 +27,11 @@ public class BowSwap:MonoBehaviour
 		if (!bowDatas.Length.Equals(bowDataNum))
 			DebugLogs.GameWarning("BowDataNumer Is Valid");
 		currentDirIsRight = !Option.instance.IsRight;
+		DebugLogs.GameLog("currentDirIsRight : " + !Option.instance.IsRight);
 		SetBowDataPos(Option.instance.IsRight);
+
+		for (int i = 0; i < bowDatas.Length; i++)
+			bowDatas[i].toolUI.SetActive(false);
 	}
 
 	private void SwapObjectPos(GameObject a, GameObject b)
@@ -46,7 +50,9 @@ public class BowSwap:MonoBehaviour
 	public void SetBowDataPos(bool isRight)
 	{
 		bool eqaulOrder = isRight.Equals(currentDirIsRight);
+		DebugLogs.GameLog("equal Order : " + eqaulOrder);
 		if (eqaulOrder) return;
+		DebugLogs.GameLog("not return");
 		currentDirIsRight = isRight;
 		int deactiveData = -1;
 		int activeData = -1;
@@ -61,9 +67,9 @@ public class BowSwap:MonoBehaviour
 		for (int i = 0; i < bowDataNum; i++)
 		{
 			bool isEqual = isRight.Equals(bowDatas[i].toolDefaultDirIsRight);
-
+			DebugLogs.GameLog("is Equal? " +  isEqual);
 			bowDatas[i].stateUI.SetActive(isEqual);
-
+			DebugLogs.GameLog("UI : " + bowDatas[i].stateUI);
 			if (isEqual)
 				activeData = i;
 			else
