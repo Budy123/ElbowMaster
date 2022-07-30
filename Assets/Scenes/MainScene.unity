@@ -978,7 +978,7 @@ MonoBehaviour:
     waveSpawnTotalAmount: 50
   monsters:
   - name: Ghoul
-    enemyPrefab: {fileID: -927199367670048503, guid: 165698eac7ca81041ad603fc5a3afa55,
+    enemyPrefab: {fileID: 4689678964522945670, guid: ad781472c1de13342ab1d7a7f8c488a9,
       type: 3}
     type: 1
   - name: Zombie

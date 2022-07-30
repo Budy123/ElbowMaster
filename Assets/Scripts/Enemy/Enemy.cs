@@ -64,7 +64,18 @@ public class Enemy : MonoBehaviour
 		rb = GetComponent<Rigidbody>();
 	}
 
-	void FixedUpdate()
+    private void OnEnable()
+    {
+        rb.velocity = Vector3.zero;
+		rb.angularVelocity = Vector3.zero;
+		CurrentHealthPoint = maxHealthPoint;
+		slowSpeed = 0;
+		isStun = false;
+		decoy = null;
+
+	}
+
+    void FixedUpdate()
 	{
 		healthPointBar.transform.localScale = new Vector3((float)currentHealthPoint / maxHealthPoint, healthPointBar.transform.localScale.y, healthPointBar.transform.localScale.z);
 		healthPointBar.transform.localPosition = new Vector3((float)(currentHealthPoint / maxHealthPoint / 2) - 0.5f, healthPointBar.transform.localPosition.y, healthPointBar.transform.localPosition.z);
