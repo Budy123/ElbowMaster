@@ -60,6 +60,8 @@ public class Item : MonoBehaviour
 	//	}
 	//}
 
+	
+
 	public void RemoveItem(GameObject obj, float time = 0f)
     {
 		pool.DeactiveObject(obj, time);

@@ -63,6 +63,8 @@ public class GrabableObject : MonoBehaviour
 						pos = Vector3.zero;
 						isThrowing = true;
 					}
+
+					controller = null;
 				}
 			}
 			//활에 거치되어있다면
@@ -86,21 +88,6 @@ public class GrabableObject : MonoBehaviour
 				if (controller == null)
 				{
 					controller = other.GetComponent<XRControllerManager>();
-				}
-			}
-		}
-	}
-
-	private void OnTriggerExit(Collider other)
-	{
-		//벗어난 오브젝트가 Controller라면
-		if (other.CompareTag("GameController"))
-		{
-			if (controller != null)
-			{
-				if (other.gameObject.Equals(controller.gameObject))
-				{
-					controller = null;
 				}
 			}
 		}
