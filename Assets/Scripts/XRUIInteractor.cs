@@ -62,7 +62,7 @@ public class XRUIInteractor : MonoBehaviour
 			else
 			{
 				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
-				Time.timeScale = 0.0f;
+				//Time.timeScale = 0.0f;
 				Transform temp = controller.transform;
 				while (temp.parent != null) { temp = temp.parent; }
 

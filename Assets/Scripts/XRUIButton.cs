@@ -35,7 +35,7 @@ public class XRUIButton : MonoBehaviour
 			else
 			{
 				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
-				Time.timeScale = 0.0f;
+				//Time.timeScale = 0.0f;
 				Transform temp = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
 				while (temp.parent != null) { temp = temp.parent; }
 

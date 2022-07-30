@@ -145,6 +145,8 @@ public class SoundManager : MonoBehaviour
             source.name = "|" + index + "|" + source.name;
             usingSource.Play();
             source.usingSource = usingSource;
+            if(sounds.ContainsKey(usingSource))
+                sounds.Remove(usingSource);
             sounds.Add(usingSource, source);
             return true;
         }
@@ -297,17 +299,29 @@ public class SoundManager : MonoBehaviour
 
     private void CheckStoppedSound()
     {
+        if (sounds.Count <= 0) return;
+
+        List<AudioSource> sources = new List<AudioSource>();
+
         foreach (KeyValuePair<AudioSource, SoundData> kvp in sounds)
         {
             if (!kvp.Key.isPlaying)
             {
-                sounds.Remove(kvp.Key);
+                sources.Add(kvp.Key);
             }
         }
+
+        while(sources.Count > 0)
+        {
+            sounds.Remove(sources[0]);
+            sources.RemoveAt(0);
+        }
+        
     }
 
     private void SetVolumn(float seVol, float bgVol)
     {
+        if (sounds.Count <= 0) return;
         foreach (KeyValuePair<AudioSource, SoundData> kvp in sounds)
         {
             if (kvp.Value.isSE)

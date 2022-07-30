@@ -24,8 +24,8 @@ public class Mouth : MonoBehaviour
 			item = null;
 		}
 
-		if (item != null && Vector3.Dot(Vector3.up, transform.forward) > Mathf.Cos(90.0f) &&
-			Vector3.Dot(item.transform.up, Vector3.down) > Mathf.Cos(90.0f) && Vector3.Dot(-item.transform.up, transform.parent.forward) > Mathf.Cos(90.0f))
+		if (item != null && Vector3.Dot(Vector3.up, transform.parent.forward) > 0 &&
+			Vector3.Dot(item.transform.up, Vector3.down) > 0 && Vector3.Dot(-item.transform.up, transform.parent.forward) > 0)
 		{
 			EatBar.transform.parent.gameObject.SetActive(true);
 

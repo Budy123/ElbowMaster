@@ -34,11 +34,13 @@ public class StringGrab : MonoBehaviour
 	private float arrowSize;
 
 	[SerializeField]private SoundPlayer sound;
+	private SoundManager.SoundData pullData;
 
 
 	void Start()
 	{
 		bow = transform.parent.gameObject;
+		pullData = sound.ClipToSD(sound.audioClipList[1]);
 	}
 
 	// Update is called once per frame
@@ -58,6 +60,7 @@ public class StringGrab : MonoBehaviour
 			//활 시위에 화살이 걸리게 만듬
 			arrow.transform.position = transform.position;
 			arrow.transform.LookAt(transform.parent.position);
+			
 		}
 
 		//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
@@ -70,6 +73,8 @@ public class StringGrab : MonoBehaviour
 				{
 					//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
 					this.transform.position = controller.transform.position;
+					if (pullData.usingSource == null)
+						SoundManager.Instance.Play(pullData);
 				}
 			}
 		}
@@ -87,7 +92,7 @@ public class StringGrab : MonoBehaviour
 			grab.z = (float)Math.Round(grab.z, 3);
 
 			float distance = Vector3.Distance(origin, grab);
-
+			SoundManager.Instance.Stop(pullData);
 			if (origin.z - grab.z < -0.1f)
             {
 				if (distance <= 0.1f)
@@ -112,6 +117,7 @@ public class StringGrab : MonoBehaviour
 						arrowGO = null;
 						arrowScript = null;
 						arrow = null; //화살의 관리를 종료함
+						SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[2]));
 					}
 				}
 			}
@@ -162,7 +168,7 @@ public class StringGrab : MonoBehaviour
 					arrow.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 				}
 				//관리중인 화살이 있다면
-				else if (arrow != null)
+				else
 				{
 					if (arrow != temp.gameObject)//충돌한 화살이 관리중인 화살과 다른 오브젝트라면
 					{
@@ -192,6 +198,7 @@ public class StringGrab : MonoBehaviour
 						}
 					}
 				}
+				SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[0]));
 			}
 		}
 	}

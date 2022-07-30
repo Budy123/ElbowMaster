@@ -87,7 +87,7 @@ MonoBehaviour:
   isDied: 0
   damage: 1
   walkSpeed: 1.2
-  runSpeed: 1.8
+  runSpeed: 1.5
   slowSpeed: 0
   attackDistance: 0.7
   minmumDistance: 0.5
@@ -283,7 +283,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2685634876600493385
 Transform:
   m_ObjectHideFlags: 0

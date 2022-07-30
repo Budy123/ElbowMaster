@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
 public class SoundPlayer : MonoBehaviour
 {
     public AudioClip[] audioClipList;
@@ -25,6 +26,7 @@ public class SoundPlayer : MonoBehaviour
         {
             soundData.name = name;
         }
+        soundData.clip = clip; 
         soundData.volume = volumn;
         soundData.loop = loop;
         soundData.isSE = isSE;
