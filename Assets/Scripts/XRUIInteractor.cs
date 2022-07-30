@@ -61,7 +61,7 @@ public class XRUIInteractor : MonoBehaviour
 			}
 			else
 			{
-				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
 
 				Transform temp = controller.transform;
 				while (temp.parent != null) { temp = temp.parent; }

@@ -27,7 +27,7 @@ public class XRUIButton : MonoBehaviour
 			}
 			else
 			{
-				Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
 
 				Transform temp = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
 				while (temp.parent != null) { temp = temp.parent; }

@@ -98,9 +98,6 @@ public class Enemy : MonoBehaviour
 		healthPointBar.transform.localScale = new Vector3((float)currentHealthPoint / maxHealthPoint, healthPointBar.transform.localScale.y, healthPointBar.transform.localScale.z);
 		healthPointBar.transform.localPosition = new Vector3(((float)currentHealthPoint / maxHealthPoint / 2) - 0.5f, healthPointBar.transform.localPosition.y, healthPointBar.transform.localPosition.z);
 		EnemyArtificialIntelligence();
-
-		
-			
 	}
 
 	//∏ÛΩ∫≈Õ AI
