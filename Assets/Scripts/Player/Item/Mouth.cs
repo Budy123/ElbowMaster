@@ -26,7 +26,7 @@ public class Mouth : MonoBehaviour
 
 		if (item != null)
 		{
-			EatBar.gameObject.SetActive(true);
+			EatBar.transform.parent.gameObject.SetActive(true);
 			//if (Vector3.Dot(Vector3.up, transform.forward) > -Mathf.Cos(45.0f)) //고개가 숙여저있지 않다면
 			//{
 			//	if (Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) > Mathf.Cos(60.0f))
@@ -57,11 +57,12 @@ public class Mouth : MonoBehaviour
 		}
 		else
 		{
-			EatBar.gameObject.SetActive(false);
+			EatBar.transform.parent.gameObject.SetActive(false);
 		}
 
-		if(item == null || Vector3.Dot(Vector3.up, transform.forward) <= -Mathf.Cos(45.0f) ||
-			Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) <= Mathf.Cos(45.0f))
+		//if(item == null || Vector3.Dot(Vector3.up, transform.forward) <= -Mathf.Cos(45.0f) ||
+		//	Vector3.Dot(Quaternion.AngleAxis(transform.rotation.y, Vector3.up) * (Quaternion.AngleAxis(-135.0f, Vector3.right) * Vector3.forward), item.transform.forward) <= Mathf.Cos(45.0f))
+		if (item == null)
 		{
 			drinkingTime = 0.0f;
 		}
