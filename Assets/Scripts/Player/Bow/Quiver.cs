@@ -94,7 +94,8 @@ public class Quiver : MonoBehaviour
 			//화살통에 닿아있는 컨트롤러의 그립버튼이 눌렸다면
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			{
-				if(SG.arrowScript == null || (SG.arrowScript.ElementType != WeakPointType.explosion && SG.arrowScript.ElementType != WeakPointType.steam &&
+				if(SG.arrowScript == null || (SG.arrowScript.ElementType != WeakPointType.normal && 
+					SG.arrowScript.ElementType != WeakPointType.explosion && SG.arrowScript.ElementType != WeakPointType.steam &&
 					SG.arrowScript.ElementType != WeakPointType.lightningStorm && SG.arrowScript.ElementType != arrowElement))
 				{
 					//화살통에 화살이 접촉되어있지 않고, 손에 아무것도 닿아있지 않은 상황이라면

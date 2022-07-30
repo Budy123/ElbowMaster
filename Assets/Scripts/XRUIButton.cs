@@ -72,6 +72,7 @@ public class XRUIButton : MonoBehaviour
 		{
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
 			{
+				UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 			}
 			else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
