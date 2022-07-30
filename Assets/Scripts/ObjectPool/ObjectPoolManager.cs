@@ -64,18 +64,42 @@ public class ObjectPoolManager : MonoBehaviour
 
         if (objectPools.ContainsKey(key))
         {
-            if (objectPools[key].SceneName.Equals(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
-            {
-                key = "";
-                return key;
-            }
-            else
-            {
-                RemoveObjectPool(key);
-            }
+            if (CheckInvalidObjectPool()) return "";
         }
         objectPools.Add(key, pool);
         return key;
+    }
+
+    private bool CheckInvalidObjectPool()
+    {
+        bool isValid = true;
+        List<string> data = new List<string>();
+        foreach (KeyValuePair<string, ObjectPool> pool in objectPools)
+        {
+            if(pool.Value != null) // 
+            {
+                if (!pool.Value.CheckInvalidData())
+                {
+                    data.Add(pool.Key);
+                }
+            }
+            else
+            {
+                data.Add(pool.Key);
+            }
+        }
+        
+        if(data.Count > 0)
+        {
+            while(data.Count > 0)
+            {
+                RemoveObjectPool(data[0]);
+                data.RemoveAt(0);
+            }
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     private void RemoveObjectPool(string key)

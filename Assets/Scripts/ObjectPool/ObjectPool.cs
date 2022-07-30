@@ -103,4 +103,16 @@ public class ObjectPool : MonoBehaviour
         yield return new WaitForSeconds(time);
         obj.SetActive(false);
     }
+
+    public bool CheckInvalidData()
+    {
+        bool isValid = true;
+        if (objectsName.Equals("")) isValid = false;
+        if (objects == null) isValid = false;
+        if (parent == null)  isValid = false;
+        if (prefab == null) isValid = false;
+        if (SceneName.Equals(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name)) isValid = false;
+
+        return isValid;
+    }
 }
