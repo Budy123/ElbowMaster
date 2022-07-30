@@ -20,6 +20,10 @@ public class Quiver : MonoBehaviour
 	private GrabableObject arrowGO;
 	[SerializeField] private TMPro.TextMeshPro nameText;
 	[SerializeField] private ArrowData[] arrows;
+	[SerializeField]
+	private StringGrab LSG;
+	[SerializeField]
+	private StringGrab RSG;
 
 	private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
 	{
@@ -43,6 +47,16 @@ public class Quiver : MonoBehaviour
 		if (arrow != null && arrow.gameObject.activeSelf == false)
 		{
 			arrow = null;
+		}
+
+		StringGrab SG;
+		if (!Option.instance.IsRight)
+		{
+			SG = LSG;
+		}
+		else
+		{
+			SG = RSG;
 		}
 
 		//히트박스에 컨트롤러가 닿아있다면
@@ -80,18 +94,22 @@ public class Quiver : MonoBehaviour
 			//화살통에 닿아있는 컨트롤러의 그립버튼이 눌렸다면
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			{
-				//화살통에 화살이 접촉되어있지 않고, 손에 아무것도 닿아있지 않은 상황이라면
-				if (arrow == null && controllerTouch.touchObject == null && controllerTouch.touchBow == null)
+				if(SG.arrowScript == null || (SG.arrowScript.ElementType != WeakPointType.explosion && SG.arrowScript.ElementType != WeakPointType.steam &&
+					SG.arrowScript.ElementType != WeakPointType.lightningStorm && SG.arrowScript.ElementType != arrowElement))
 				{
-					arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
-					arrowScript = arrow.GetComponent<Arrow>();
-					arrowGO = arrow.GetComponent<GrabableObject>();
-					arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
-					arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
-					arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
-					arrowScript.isChanged = true;
+					//화살통에 화살이 접촉되어있지 않고, 손에 아무것도 닿아있지 않은 상황이라면
+					if (arrow == null && controllerTouch.touchObject == null && controllerTouch.touchBow == null)
+					{
+						arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
+						arrowScript = arrow.GetComponent<Arrow>();
+						arrowGO = arrow.GetComponent<GrabableObject>();
+						arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
+						arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+						arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
+						arrowScript.isChanged = true;
 
-					arrowElement = WeakPointType.normal;
+						arrowElement = WeakPointType.normal;
+					}
 				}
 			}
 			//화살 꺼내기 취소

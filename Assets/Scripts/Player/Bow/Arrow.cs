@@ -30,7 +30,7 @@ public class Arrow : MonoBehaviour
 	public Elements[] visibleFusionArrowRanges;
 	public Dictionary<WeakPointType, GameObject> arrowRanges;
 
-    private void Start()
+	private void Start()
     {
         rb = GetComponent<Rigidbody>();
 		elements = new Dictionary<WeakPointType, GameObject>();

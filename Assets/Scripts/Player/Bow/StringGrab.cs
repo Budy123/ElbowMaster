@@ -26,7 +26,8 @@ public class StringGrab : MonoBehaviour
 
 	public GameObject arrowPrefab;
 	private GameObject arrow;
-	private Arrow arrowScript;
+	[HideInInspector]
+	public Arrow arrowScript;
 	private GrabableObject arrowGO;
 	private Rigidbody arrowRigid;
 	[SerializeField]

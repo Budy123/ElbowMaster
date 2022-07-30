@@ -30,12 +30,14 @@ public class TouchObject : MonoBehaviour
 			Transform temp = other.transform.parent;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
-			if (touchObject == null)
+			if (touchObject == null)//닿아있는 오브젝트가 없었다면
 			{
-				touchObject = temp.GetComponent<GrabableObject>();
+				touchObject = temp.GetComponent<GrabableObject>();//오브젝트의 관리를 시작함
 
-				if (touchObject.isHolding || touchObject.controller != null)
-					touchObject = null;
+				if (touchObject.isHolding && touchObject.isThrowing)//오브젝트가 활에 거치되어있다면 
+				{
+					touchObject = null; //오브젝트의 관리를 해제함
+				}
 			}
 		}
 		else if(other.CompareTag("Bow") == true)
