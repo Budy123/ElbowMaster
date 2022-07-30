@@ -40,7 +40,7 @@ public class StringGrab : MonoBehaviour
 	void Start()
 	{
 		bow = transform.parent.gameObject;
-		pullData = sound.ClipToSD(sound.audioClipList[1]);
+		//pullData = sound.ClipToSD(sound.audioClipList[1]);
 	}
 
 	// Update is called once per frame
@@ -73,8 +73,8 @@ public class StringGrab : MonoBehaviour
 				{
 					//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
 					this.transform.position = controller.transform.position;
-					if (pullData.usingSource == null)
-						SoundManager.Instance.Play(pullData);
+					//if (pullData.usingSource == null)
+						//SoundManager.Instance.Play(pullData);
 				}
 			}
 		}
@@ -92,7 +92,7 @@ public class StringGrab : MonoBehaviour
 			grab.z = (float)Math.Round(grab.z, 3);
 
 			float distance = Vector3.Distance(origin, grab);
-			SoundManager.Instance.Stop(pullData);
+			//SoundManager.Instance.Stop(pullData);
 			if (origin.z - grab.z < -0.1f)
             {
 				if (distance <= 0.1f)
@@ -117,7 +117,7 @@ public class StringGrab : MonoBehaviour
 						arrowGO = null;
 						arrowScript = null;
 						arrow = null; //화살의 관리를 종료함
-						SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[2]));
+						//SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[2]));
 					}
 				}
 			}
