@@ -79,8 +79,9 @@ public class GrabableObject : MonoBehaviour
 		//충돌한 오브젝트가 Controller라면
 		if (other.CompareTag("GameController"))
 		{
+			TouchObject to = other.GetComponent<TouchObject>();
 			//if (other.GetComponent<TouchObject>().touchObject == null || (other.GetComponent<TouchObject>().touchObject != null && other.GetComponent<TouchObject>().touchObject.gameObject == gameObject))
-			if (other.GetComponent<TouchObject>().touchObject.gameObject == gameObject)
+			if (to != null && to.touchObject != null && to.touchObject.gameObject.Equals(gameObject)) // 손에 잡은 아이템이 자신과 같으면
 			{
 				if (controller == null)
 				{

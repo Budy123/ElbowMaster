@@ -47,10 +47,6 @@ public class XRUIButton : MonoBehaviour
 			{
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 			}
-			else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "LobbyScene")
-			{
-				Option.instance.menu.SetActive(true);
-			}
 		}
 		else if (type.Equals(ButtonType.volumeUpButton))
 		{

@@ -4063,7 +4063,7 @@ PrefabInstance:
     - target: {fileID: 4028776773841131746, guid: 64a2b03b1d3a0ce45ab0aa1b7dc6170b,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 64a2b03b1d3a0ce45ab0aa1b7dc6170b, type: 3}
@@ -5763,6 +5763,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: speed
+      value: 100
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6a7f94dff33474fb5dd11434629e12, type: 3}

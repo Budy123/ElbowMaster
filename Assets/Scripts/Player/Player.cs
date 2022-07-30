@@ -193,14 +193,14 @@ public class Player : MonoBehaviour
 
 			if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
 			{
-				transform.Translate(moveVec);
+				transform.Translate(moveVec * Time.deltaTime);
 			}
 		}
 		else if (controller.XRButtons[UnityEngine.XR.CommonUsages.secondaryButton].isActive)
 		{
 			if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
 			{
-				transform.Translate(moveVec);
+				transform.Translate(moveVec * Time.deltaTime);
 			}
 		}
 
