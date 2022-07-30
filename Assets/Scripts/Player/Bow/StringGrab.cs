@@ -100,6 +100,9 @@ public class StringGrab : MonoBehaviour
 						arrowRigid.useGravity = true; //화살에 중력을 적용함
 						arrowRigid.AddForce((bow.transform.position - transform.position) * 40.0f, ForceMode.Impulse); //화살을 날려보냄
 						Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
+						arrowRigid = null;
+						arrowGO = null;
+						arrowScript = null;
 						arrow = null; //화살의 관리를 종료함
 					}
 				}
