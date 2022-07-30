@@ -109,7 +109,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private GameObject audioSourceObj;
     private KeyCertifiedSystem<SoundData> keygen;
 
-    private Dictionary<AudioSource, SoundData> sounds;
+    private Dictionary<AudioSource, SoundData> sounds = new Dictionary<AudioSource, SoundData>();
 
     /// <summary>
     /// 사운드 파일 재생
