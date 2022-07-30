@@ -57,22 +57,22 @@ public class Enemy : MonoBehaviour
 
 	void Start()
 	{
-		CurrentHealthPoint = maxHealthPoint;
 		walkAnimationSpeed = walkSpeed;
 		thisGameObjectAnimator = transform.GetChild(0).GetComponent<Animator>();
-		healthPointBar.transform.parent.gameObject.SetActive(false);
-		rb = GetComponent<Rigidbody>();
 	}
 
     private void OnEnable()
     {
-        rb.velocity = Vector3.zero;
+		if (rb == null)
+			rb = GetComponent<Rigidbody>();
+		rb.velocity = Vector3.zero;
 		rb.angularVelocity = Vector3.zero;
 		CurrentHealthPoint = maxHealthPoint;
 		slowSpeed = 0;
 		isStun = false;
 		decoy = null;
-
+		healthPointBar.transform.parent.gameObject.SetActive(false);
+		
 	}
 
     void FixedUpdate()

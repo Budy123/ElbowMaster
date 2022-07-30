@@ -43,7 +43,7 @@ public class EnemySpawner : MonoBehaviour
 	private int monsterSpawnCount; // 현재 생성된 몬스터량
 	private int monsterDeathCount; // 현재 사망한 몬스터량
 	private int monsterLeftSpawnAmount; // 총 생성 필요량 - 현재 생성된 몬스터량
-	private const int maxSpawnCount = 20; // 맵에 존재할 수 있는 최대 몬스터 수
+	private const int maxSpawnCount = 20; // 한 맵에 존재할 수 있는 최대 몬스터 수
 
 	private const int minSpecialSpawnCondition = 3; // 스페셜 몬스터가 생성되기 위한 조건 값의 최소 수치
 	private int validDeadEnemyCount; // 스페셜 몬스터 생성용. 해당 몬스터 생성에 반영되지 않은 수치(죽은 몬스터 수).
@@ -110,6 +110,12 @@ public class EnemySpawner : MonoBehaviour
 	}
 
 	// 몬스터
+	private bool CheckSpawnIsAble()
+    {
+		return (monsterSpawnCount - monsterDeathCount) < maxSpawnCount // 남아 있는 몬스터가 한계치인지 체크
+			&& monsterSpawnCount <= waveInformation[curWave - 1].waveSpawnTotalAmount; // 소환된 몬스터의 합이 목표치인지 체크 
+
+	}
 	/// <summary>
 	/// 원하는 타입의 Enemy Index를 반환
 	/// </summary>
@@ -153,7 +159,7 @@ public class EnemySpawner : MonoBehaviour
 
 			for (int i = 0; i < count; i++) // 생성할 몬스터 수에 맞춰 생성 작업
 			{
-				if ((monsterSpawnCount - monsterDeathCount) < maxSpawnCount) // 몬스터 상한에 도달하는지 검사
+				if (CheckSpawnIsAble()) // 몬스터 상한에 도달하는지 검사
 					EnemySpawn(GetEnemyIndex(EnemyType.Special));
 			}
 		}
@@ -248,7 +254,7 @@ public class EnemySpawner : MonoBehaviour
 					curSpawnCycle += Time.deltaTime;
 				EnemySpawnCycle = GetEnemySpawnCondition(EnemyType.Normal); // EnemySpawnCycle 계산
 
-				if ((monsterSpawnCount - monsterDeathCount) < maxSpawnCount) // 몬스터 상한에 도달하는지 검사
+				if (CheckSpawnIsAble()) // 몬스터 상한에 도달하는지 검사
 					EnemySpawnLogic(); // 몬스터 소환
 			}
 
