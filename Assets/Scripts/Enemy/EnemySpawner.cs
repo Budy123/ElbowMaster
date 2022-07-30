@@ -113,7 +113,7 @@ public class EnemySpawner : MonoBehaviour
 	private bool CheckSpawnIsAble()
     {
 		return (monsterSpawnCount - monsterDeathCount) < maxSpawnCount // 남아 있는 몬스터가 한계치인지 체크
-			&& monsterSpawnCount <= waveInformation[curWave - 1].waveSpawnTotalAmount; // 소환된 몬스터의 합이 목표치인지 체크 
+			&& monsterLeftSpawnAmount > 0; // 이이상 소환이 가능한지 체크
 
 	}
 	/// <summary>
@@ -160,7 +160,10 @@ public class EnemySpawner : MonoBehaviour
 			for (int i = 0; i < count; i++) // 생성할 몬스터 수에 맞춰 생성 작업
 			{
 				if (CheckSpawnIsAble()) // 몬스터 상한에 도달하는지 검사
+                {
+					validDeadEnemyCount -= ssc;
 					EnemySpawn(GetEnemyIndex(EnemyType.Special));
+				}
 			}
 		}
 
@@ -174,6 +177,7 @@ public class EnemySpawner : MonoBehaviour
 		int index = GetEnemyIndex(type);
 		op[index].DeactiveObject(enemy);
 		monsterDeathCount++;
+		validDeadEnemyCount++;
 	}
 
 	// 조건 체크
@@ -239,6 +243,9 @@ public class EnemySpawner : MonoBehaviour
 				CurWave++;
 				waveCoroutineStart = false;
 				monsterLeftSpawnAmount = waveInformation[curWave - 1].waveSpawnTotalAmount;
+
+				monsterSpawnCount = 0;
+				monsterDeathCount = 0;
 			}
 			yield return null;
         }
