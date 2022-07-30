@@ -14,7 +14,7 @@ public class SoundPlayer : MonoBehaviour
     /// <param name="loop">반복 여부</param>
     /// <param name="name">클립 이름</param>
     /// <returns>Sound Data</returns>
-    public SoundManager.SoundData ClipToSD(AudioClip clip, float volumn = 1, bool loop = false, string name = "")
+    public SoundManager.SoundData ClipToSD(AudioClip clip, float volumn = 1,bool isSE = true, bool loop = false, string name = "")
     {
         SoundManager.SoundData soundData = new SoundManager.SoundData();
         if (name.Equals(""))
@@ -27,6 +27,8 @@ public class SoundPlayer : MonoBehaviour
         }
         soundData.volume = volumn;
         soundData.loop = loop;
+        soundData.isSE = isSE;
+        soundData.usingSource = null;
 
         return soundData;
     }

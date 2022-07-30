@@ -54,6 +54,8 @@ public class SoundManager : MonoBehaviour
         public AudioClip clip;
         public float volume;
         public bool loop;
+        public bool isSE;
+        public AudioSource usingSource;
     }
 
     /// <summary>
@@ -107,6 +109,8 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private GameObject audioSourceObj;
     private KeyCertifiedSystem<SoundData> keygen;
 
+    private Dictionary<AudioSource, SoundData> sounds;
+
     /// <summary>
     /// 사운드 파일 재생
     /// </summary>
@@ -140,6 +144,8 @@ public class SoundManager : MonoBehaviour
             usingSource.volume = source.volume;
             source.name = "|" + index + "|" + source.name;
             usingSource.Play();
+            source.usingSource = usingSource;
+            sounds.Add(usingSource, source);
             return true;
         }
         return false;
@@ -170,6 +176,7 @@ public class SoundManager : MonoBehaviour
                 return false;
 
             usingSource.Stop();
+            sounds.Remove(usingSource);
             return true;
         }
         return false;
@@ -288,7 +295,31 @@ public class SoundManager : MonoBehaviour
         return false;
     }
 
-    
+    private void CheckStoppedSound()
+    {
+        foreach (KeyValuePair<AudioSource, SoundData> kvp in sounds)
+        {
+            if (!kvp.Key.isPlaying)
+            {
+                sounds.Remove(kvp.Key);
+            }
+        }
+    }
+
+    private void SetVolumn(float seVol, float bgVol)
+    {
+        foreach (KeyValuePair<AudioSource, SoundData> kvp in sounds)
+        {
+            if (kvp.Value.isSE)
+            {
+                kvp.Key.volume = kvp.Value.volume * seVol;
+            }
+            else
+            {
+                kvp.Key.volume = kvp.Value.volume * bgVol;
+            }
+        }
+    }
 
     private void BGSoundProc(float deltaTime)
     {
@@ -316,5 +347,7 @@ public class SoundManager : MonoBehaviour
     private void Update()
     {
         BGSoundProc(Time.deltaTime);
+        CheckStoppedSound();
+        SetVolumn(Option.instance.Volume, Option.instance.Volume);
     }
 }
