@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b50963b8fe357e44bd1cdd4f1fdf9e2, type: 3}
   m_Name: Damage Setup
   m_EditorClassIdentifier: 
-  explosionDamage: 1
+  explosionDamage: 2.9
   steamDamage: 1
   lightningStormDamage: 1
   defaultDamage: 1

@@ -39,8 +39,8 @@ public class GameManager : MonoBehaviour
 		}
 	}
 
-	public void GameEnd()
+	public void GameEnd(GameObject obj)
     {
-
-    }
+		obj.SetActive(true);
+	}
 }

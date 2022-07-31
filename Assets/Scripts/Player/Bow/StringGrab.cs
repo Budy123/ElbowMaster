@@ -198,7 +198,7 @@ public class StringGrab : MonoBehaviour
 						}
 					}
 				}
-				SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[0]));
+				///SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[0]));
 			}
 		}
 	}

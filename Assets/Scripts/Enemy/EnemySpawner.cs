@@ -64,6 +64,7 @@ public class EnemySpawner : MonoBehaviour
 	// Reference
 	private GameManager gameManager;
 	[SerializeField] private GameObject waveUI;
+	[SerializeField] private GameObject f;
 
 	//////////////
 	// ~Method~ //
@@ -92,11 +93,13 @@ public class EnemySpawner : MonoBehaviour
 	{
 		return monsterDeathCount >= waveInformation[curWave - 1].waveSpawnTotalAmount;
 	}
+	bool isGameEnd = false;
 	public void WaveStart()
 	{
-		if (curWave + 1 > waveInformation.Length) // 준비한 웨이브가 모두 끝났다면
+		if (curWave >= waveInformation.Length) // 준비한 웨이브가 모두 끝났다면
 		{
-			gameManager.GameEnd();
+			gameManager.GameEnd(f);
+			isGameEnd = true;
 		}
 		else
 		{
@@ -270,5 +273,9 @@ public class EnemySpawner : MonoBehaviour
 			if (CheckWaveClear()&&!waveCoroutineStart) // 웨이브가 클리어 되었다면
 				WaveEnd();
 		}
+
+		// temporary
+		f.transform.LookAt(-FindObjectOfType<Player>().transform.position);
+		f.SetActive(isGameEnd);
 	}
 }
