@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class Bow : MonoBehaviour
 {
-	//컨트롤러의 정보를 받아오기 위한 변수
-	private XRControllerManager controller;
+	private XRControllerManager controller; //컨트롤러의 정보를 받아오기 위한 변수
 
 	[SerializeField]
 	private Transform OriginPosition;
@@ -24,8 +23,8 @@ public class Bow : MonoBehaviour
 	[SerializeField]
 	private Transform StringMiddleBottom;
 
-	private ItemObject arrow;
-	private float arrowSize;
+	private ItemObject arrow; //화살의 관리를 위한 변수
+	private float arrowSize; //화살의 사이즈
 
 	// Start is called before the first frame update
 	void Start()
@@ -49,7 +48,7 @@ public class Bow : MonoBehaviour
 			arrow.transform.LookAt(transform.position);
 		}
 
-		//히트박스에 컨트롤러가 접촉되어있다면 //그립버튼이 눌려있다면 //활을 잡고 있는 손과 활 시위를 당기고 있는 손의 거리가 화살의 길이보다 작다면
+		//히트박스에 컨트롤러가 접촉되어있다면 //그립버튼이 눌려있다면 //활을 잡고 있는 손과 활 시위를 당기고 있는 손 사이의 거리가, 화살의 길이보다 적다면
 		if (controller != null && (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			&& Vector3.Distance(transform.position, StringGripMiddle.position) < arrowSize)
 		{
@@ -62,6 +61,11 @@ public class Bow : MonoBehaviour
 			StringGripMiddle.position = OriginPosition.position;
 		}
 
+		SetStringPosition();
+	}
+
+	private void SetStringPosition()
+	{
 		StringGripTop.position = (StringTop.position + StringMiddleTop.position) * 0.5f;
 		StringGripTop.LookAt(StringTop);
 		StringGripTop.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringTop.position, StringMiddleTop.position));

@@ -32,7 +32,7 @@ public class ObjectGrab : MonoBehaviour
 		}
 	}
 
-	private float ThrowingForce = 100.0f;
+	private float ThrowingForce = 100.0f; //오브젝트를 손에 쥐고 던지는 힘
 	private bool isGrab;
 	public bool IsGrab
 	{
@@ -41,27 +41,29 @@ public class ObjectGrab : MonoBehaviour
 		{
 			isGrab = value;
 
-			//컨트롤러의 트리거 버튼이 눌려있다면 or //컨트롤러의 그랩버튼이 눌려있다면 //관리중인 오브젝트가 없다면 //접촉해있는 다른 컨트롤러가 있다면
+			//다른 컨트롤러에 쥐어져있는 오브젝트를 빼앗아 드는 로직
+			//컨트롤러의 트리거 버튼이 눌려있다면 or 컨트롤러의 그랩버튼이 눌려있다면 //관리중인 오브젝트가 없다면 //접촉해있는 다른 컨트롤러가 있다면
 			if (isGrab && GrabObject == null && otherController != null)
 			{
-				GrabObject = otherController.GetComponent<ObjectGrab>().GrabObject;
-				GrabObject.controller = controller;
-				otherController.GetComponent<ObjectGrab>().GrabObject = null;
+				GrabObject = otherController.GetComponent<ObjectGrab>().GrabObject; //다른 컨트롤러에서 관리하던 오브젝트를 현재 컨트롤러에서도 관리하기 시작함 
+				GrabObject.controller = controller; //오브젝트에 접촉되어있는 컨트롤러를 현재 컨트롤러로 변경함
+				otherController.GetComponent<ObjectGrab>().GrabObject = null; //다른 컨트롤러가 하고있던 오브젝트의 관리를 이곳에서 해제함
 			}
 		}
 	}
 
-	private XRControllerManager controller;
-	private XRControllerManager otherController;
+	private XRControllerManager controller; //현재 컨트롤러의 정보
+	private XRControllerManager otherController; //현재 컨트롤러에 접촉한 다른 컨트롤러의 정보
 	private ItemObject grabObject;
 	public ItemObject GrabObject
 	{
 		get { return grabObject; }
 		set
 		{
+			//만약 오브젝트의 관리가 해제된다면
 			if (value == null)
 			{
-				grabObject.controller = null;
+				grabObject.controller = null; //오브젝트에 접촉된 컨트롤러의 정보를 삭제함
 			}
 			grabObject = value;
 		}
@@ -70,7 +72,7 @@ public class ObjectGrab : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
     {
-		controller = GetComponent<XRControllerManager>();
+		controller = GetComponent<XRControllerManager>(); //현재 컨트롤러의 정보를 받아옴
 	}
 
     // Update is called once per frame
@@ -82,7 +84,7 @@ public class ObjectGrab : MonoBehaviour
 			GrabObject = null; //오브젝트의 관리를 종료함
 		}
 
-		//컨트롤러의 트리거 버튼이 눌려있다면 or //컨트롤러의 그랩버튼이 눌려있다면
+		//컨트롤러의 트리거 버튼이 눌려있다면 or 컨트롤러의 그립버튼이 눌려있다면
 		if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 		{
 			if(!IsGrab) { IsGrab = true; }
@@ -92,7 +94,7 @@ public class ObjectGrab : MonoBehaviour
 			if (IsGrab) { IsGrab = false; }
 		}
 
-		//컨트롤러에 닿아있는 오브젝트가 있다면 //오브젝트가 던져진 상태가 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //컨트롤러의 트리거 버튼이 눌려있다면 or 컨트롤러의 그랩버튼이 눌려있다면
+		//컨트롤러에 닿아있는 오브젝트가 있다면 //오브젝트가 던져진 상태가 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //컨트롤러의 트리거 버튼이 눌려있다면 or 컨트롤러의 그립버튼이 눌려있다면
 		if (GrabObject != null && !GrabObject.IsThrowing && !GrabObject.IsHolding && IsGrab)
 		{
 			if (!GrabObject.IsGrabbing) { GrabObject.IsGrabbing = true; } //오브젝트를 잡고 있는 상태로 변경
