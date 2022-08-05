@@ -94,8 +94,8 @@ public class ObjectGrab : MonoBehaviour
 			if (IsGrab) { IsGrab = false; }
 		}
 
-		//컨트롤러에 닿아있는 오브젝트가 있다면 //오브젝트가 던져진 상태가 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //컨트롤러의 트리거 버튼이 눌려있다면 or 컨트롤러의 그립버튼이 눌려있다면
-		if (GrabObject != null && !GrabObject.IsThrowing && !GrabObject.IsHolding && IsGrab)
+		//컨트롤러에 닿아있는 오브젝트가 있다면 //오브젝트가 던져진 상태가 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //오브젝트가 땅에 떨어진 상태가 아니라면 //컨트롤러의 트리거 버튼이 눌려있다면 or 컨트롤러의 그립버튼이 눌려있다면
+		if (GrabObject != null && !GrabObject.IsThrowing && !GrabObject.IsHolding && !GrabObject.IsGrounded && IsGrab)
 		{
 			if (!GrabObject.IsGrabbing) { GrabObject.IsGrabbing = true; } //오브젝트를 잡고 있는 상태로 변경
 			GrabObject.transform.rotation = controller.controllerObject.interactPos.rotation; //손에 쥔 오브젝트의 각도를 컨트롤러의 각도와 같게 함

@@ -752,6 +752,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8810898549580421902}
+  - component: {fileID: 7602819730656429754}
   m_Layer: 0
   m_Name: Bow
   m_TagString: Bow
@@ -781,3 +782,11 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!33 &7602819730656429754
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8810898549580421903}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}

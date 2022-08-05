@@ -77,12 +77,68 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		}
 	}
+	private bool isGrounded;
+	public bool IsGrounded
+	{
+		get { return isGrounded; }
+		set
+		{
+			isGrounded = value;
+
+			//오브젝트가 땅에 닿아있는 상태라면
+			if (isGrounded)
+			{
+				RB.isKinematic = true; //물리적인 충돌이 일어나지 않음
+				RB.useGravity = false; //중력을 적용하지 않음
+			}
+			//오브젝트가 땅에 닿아있지 않은 상태라면
+			else
+			{
+				RB.isKinematic = false; //물리적인 충돌이 일어남
+				RB.useGravity = true; //중력을 적용함
+			}
+		}
+	}
 
 	public XRControllerManager controller;
 	public Rigidbody RB;
 
-	private void Start()
+	private void Awake()
 	{
 		RB = GetComponent<Rigidbody>();
+	}
+
+	private void FixedUpdate()
+	{
+		//오브젝트가 던져진 상태이고 땅에 충돌하지 않았다면
+		if(IsThrowing && !IsGrounded)
+		{
+			transform.LookAt(RB.velocity); //오브젝트가 날아가는 방향을 바라봄
+		}
+	}
+
+	protected virtual void OnTriggerEnter(Collider other)
+	{
+		//충돌한 오브젝트가 컨트롤러가 아니라면 //충돌한 오브젝트가 활이 아니라면 //화살이 아니라면 //사용하는 아이템이 아니라면
+		if (!other.CompareTag("GameController") && !other.CompareTag("Bow") && !other.CompareTag("Arrow") && !other.CompareTag("Item"))
+		{
+			//컨트롤러가 오브젝트를 들고 있는 상황이 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //오브젝트가 던져진 상태라면
+			if(!IsGrabbing && !IsHolding && IsThrowing)
+			{
+				IsGrounded = true;
+			}
+		}
+	}
+	protected virtual void OnCollisionEnter(Collision collision)
+	{
+		//충돌한 오브젝트가 컨트롤러가 아니라면 //충돌한 오브젝트가 활이 아니라면 //화살이 아니라면 //사용하는 아이템이 아니라면
+		if (!collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Bow") && !collision.gameObject.CompareTag("Arrow") && !collision.gameObject.CompareTag("Item"))
+		{
+			//컨트롤러가 오브젝트를 들고 있는 상황이 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //오브젝트가 던져진 상태라면
+			if (!IsGrabbing && !IsHolding && IsThrowing)
+			{
+				IsGrounded = true;
+			}
+		}
 	}
 }

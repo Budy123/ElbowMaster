@@ -57,6 +57,9 @@ public class Bow : MonoBehaviour
 		}
 		else
 		{
+			if (arrow.IsHolding) { arrow.IsHolding = false; } //화살이 거치된 상태를 해제
+			if (!arrow.IsThrowing) { arrow.IsThrowing = true; } //화살이 던져진 상태로 변경
+			arrow.RB.AddForce(transform.position - StringGripMiddle.position);
 			//활 시위의 위치를 원래대로 되돌림
 			StringGripMiddle.position = OriginPosition.position;
 		}
@@ -81,6 +84,13 @@ public class Bow : MonoBehaviour
 		if (other.CompareTag("GameController"))
 		{
 			controller = other.GetComponent<XRControllerManager>(); //컨트롤러의 관리를 시작함
+
+			if(controller.GetComponent<ObjectGrab>().GrabObject != null)
+			{
+				arrow = controller.GetComponent<ObjectGrab>().GrabObject;
+				arrow.IsHolding = true;
+				controller.GetComponent<ObjectGrab>().GrabObject = null;
+			}
 		}
 	}
 	private void OnCollisionEnter(Collision collision)
@@ -89,6 +99,13 @@ public class Bow : MonoBehaviour
 		if (collision.gameObject.CompareTag("GameController"))
 		{
 			controller = collision.gameObject.GetComponent<XRControllerManager>(); //컨트롤러의 관리를 시작함
+
+			if (controller.GetComponent<ObjectGrab>().GrabObject != null)
+			{
+				arrow = controller.GetComponent<ObjectGrab>().GrabObject;
+				arrow.IsHolding = true;
+				controller.GetComponent<ObjectGrab>().GrabObject = null;
+			}
 		}
 	}
 }
