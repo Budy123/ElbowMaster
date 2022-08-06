@@ -17,8 +17,7 @@ public abstract class ItemObject : MonoBehaviour
 
 	public enum TypeOfItem { Null, normalArrow, fireArrow, waterArrow, lightingArrow, explosionArrow, SteamArrow, lightingStormArrow, hpPotion, holyWater, decoy, dagger }
     public TypeOfItem itemType = TypeOfItem.Null;
-	private bool isGrabbing;
-	public bool IsGrabbing
+	private bool isGrabbing; public bool IsGrabbing
 	{ 
 		get { return isGrabbing; }
 		set
@@ -39,8 +38,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		} 
 	}
-    private bool isThrowing;
-	public bool IsThrowing
+    private bool isThrowing; public bool IsThrowing
 	{
 		get { return isThrowing; }
 		set
@@ -55,8 +53,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		}
 	}
-	private bool isHolding;
-	public bool IsHolding
+	private bool isHolding; public bool IsHolding
 	{
 		get { return isHolding; }
 		set
@@ -77,8 +74,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		}
 	}
-	private bool isGrounded;
-	public bool IsGrounded
+	private bool isGrounded; public bool IsGrounded
 	{
 		get { return isGrounded; }
 		set
@@ -100,7 +96,9 @@ public abstract class ItemObject : MonoBehaviour
 		}
 	}
 
+	[HideInInspector]
 	public XRControllerManager controller;
+	[HideInInspector]
 	public Rigidbody RB;
 
 	private void Awake()
@@ -114,6 +112,21 @@ public abstract class ItemObject : MonoBehaviour
 		if(IsThrowing && !IsGrounded)
 		{
 			transform.LookAt(RB.velocity); //오브젝트가 날아가는 방향을 바라봄
+		}
+	}
+
+	protected virtual void OnDisable()
+	{
+		IsGrabbing = false;
+		IsThrowing = false;
+		IsHolding = false;
+		IsGrounded = false;
+		RB.isKinematic = false;
+		RB.useGravity = true;
+
+		if(controller != null && controller.GetComponent<ObjectGrab>().GrabObject.gameObject == gameObject)
+		{
+			controller.GetComponent<ObjectGrab>().GrabObject = null;
 		}
 	}
 

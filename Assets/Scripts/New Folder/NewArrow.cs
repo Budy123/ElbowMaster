@@ -9,7 +9,7 @@ public class NewArrow : ItemObject
 	{
 		public override void OnInspectorGUI()
 		{
-			UnityEditor.EditorGUILayout.HelpBox("이 스크립트는 화살 오브젝트에 배치하는 스크립트 입니다.", UnityEditor.MessageType.Warning);
+			UnityEditor.EditorGUILayout.HelpBox("이 스크립트는 화살 오브젝트에 배치하는 스크립트 입니다.", UnityEditor.MessageType.None);
 			base.OnInspectorGUI();
 		}
 	}
@@ -75,7 +75,6 @@ public class NewArrow : ItemObject
 				{
 					transform.GetChild(1).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1); //물 화살에 해당하는 색상으로 변경함
 					transform.GetChild(2).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 1); //전기 화살에 해당하는 색상으로 변경함
-					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.5f); //이펙트의 색상을 폭발 화살에 해당하는 색상으로 변경함
 					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 0.25f); //이펙트의 색상을 전기폭풍 화살에 해당하는 색상으로 변경함
 				}
 			}
@@ -128,10 +127,23 @@ public class NewArrow : ItemObject
 	//	}
 	//}
 
+	protected override void OnDisable()
+	{
+		base.OnDisable();
+
+		ItemType = TypeOfItem.normalArrow; //화살의 속성을 일반 화살로 변경
+		transform.GetChild(0).gameObject.SetActive(true); //일반 화살, 속성 화살에 쓰이는 모델링을 활성화함
+		transform.GetChild(1).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
+		transform.GetChild(2).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
+		transform.GetChild(3).gameObject.SetActive(false); //조합 화살의 스킬 이펙트를 비활성화함
+		transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1); //기본 화살에 해당하는 색상으로 변경함
+	}
+
 	protected override void OnTriggerEnter(Collider other)
 	{
 		base.OnTriggerEnter(other);
 
+		//화살이 땅에 충돌한 상황이라면
 		if(IsGrounded)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
@@ -145,10 +157,12 @@ public class NewArrow : ItemObject
 			Destroy(gameObject, 0.1f);
 		}
 	}
+
 	protected override void OnCollisionEnter(Collision collision)
 	{
 		base.OnCollisionEnter(collision);
 
+		//화살이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
