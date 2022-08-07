@@ -556,6 +556,8 @@ GameObject:
   - component: {fileID: 6870949201014776409}
   - component: {fileID: -2962501865107270302}
   - component: {fileID: 1358078509265663609}
+  - component: {fileID: 3704935476012776454}
+  - component: {fileID: 623822806182551122}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Enemy
@@ -592,20 +594,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0c88c9ab57076f46a5fb35449a2a4b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}
-  weakPointType: 0
   maxHealthPoint: 100
+  currentHealthPoint: 0
+  walkSpeed: 0.3
+  slowSpeed: 0
+  weakPointType: 0
+  damage: 1
+  attackDistance: 3
+  minimumDistance: 0.5
+  decayTime: 0.5
+  hpBarGauge: {fileID: 1892916148883160370}
+  hpBarBackground: {fileID: 956059036414256499}
+  target: {fileID: 0}
   spawner: {fileID: 0}
   type: 0
-  isDied: 0
-  damage: 1
-  walkSpeed: 0.3
-  runSpeed: 3.75
-  slowSpeed: 0
-  attackDistance: 3
-  minmumDistance: 0.5
-  runDistance: 10
-  healthPointBar: {fileID: 8627482828587120597}
+  damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}
   damageTextPrefab: {fileID: 103420175721896101, guid: 6fd3d4dd81e4b3f4da2320172c5f8586,
     type: 3}
   attackCollider:
@@ -641,6 +644,63 @@ CapsuleCollider:
   m_Height: 0.1
   m_Direction: 1
   m_Center: {x: 0, y: 0.1, z: 0}
+--- !u!111 &3704935476012776454
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4689678964522945670}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 7400012, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  m_Animations:
+  - {fileID: 7400000, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  - {fileID: 7400002, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  - {fileID: 7400004, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  - {fileID: 7400006, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  - {fileID: 7400008, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  - {fileID: 7400010, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  - {fileID: 7400012, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 1
+--- !u!114 &623822806182551122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4689678964522945670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0145e601fc1113c4ea5fc40589c2c6b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealthPoint: 100
+  currentHealthPoint: 0
+  walkSpeed: 0.3
+  slowSpeed: 0
+  weakPointType: 0
+  damage: 1
+  attackDistance: 3
+  minimumDistance: 0.5
+  decayTime: 0.5
+  hpBarGauge: {fileID: 1892916148883160370}
+  hpBarBackground: {fileID: 956059036414256499}
+  target: {fileID: 0}
+  spawner: {fileID: 0}
+  type: 0
+  damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}
+  damageTextPrefab: {fileID: 103420175721896101, guid: 6fd3d4dd81e4b3f4da2320172c5f8586,
+    type: 3}
+  attackCollider:
+  - {fileID: 7575375254666437407}
+  - {fileID: 4689678965188689333}
+  runDistance: 10
+  runSpeed: 3.75
+  animation: {fileID: 3704935476012776454}
 --- !u!1 &4689678964638852512
 GameObject:
   m_ObjectHideFlags: 0
@@ -974,7 +1034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1309486516299566, guid: 227ee07e9e5b7914ba8fbb8f430be9a5, type: 3}
       propertyPath: m_Name
-      value: Ghoul
+      value: Model
       objectReference: {fileID: 0}
     - target: {fileID: 1309486516299566, guid: 227ee07e9e5b7914ba8fbb8f430be9a5, type: 3}
       propertyPath: m_TagString
@@ -1842,7 +1902,8 @@ PrefabInstance:
       propertyPath: m_Animation
       value: 
       objectReference: {fileID: 7400012, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 111670102475343736, guid: 227ee07e9e5b7914ba8fbb8f430be9a5, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 227ee07e9e5b7914ba8fbb8f430be9a5, type: 3}
 --- !u!4 &4684891977327600080 stripped
 Transform:
@@ -1874,32 +1935,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 4689678963693312234}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4688723108212490180 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1309486516299566, guid: 227ee07e9e5b7914ba8fbb8f430be9a5,
-    type: 3}
-  m_PrefabInstance: {fileID: 4689678963693312234}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &855254176888925769
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4688723108212490180}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 85cbf06836a098049afcda9005f6ef34, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 1
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!4 &4691072676549474566 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4256849742946796, guid: 227ee07e9e5b7914ba8fbb8f430be9a5,

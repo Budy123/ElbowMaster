@@ -1,0 +1,53 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EnemyRageState : EnemyStateBase
+{
+    public override void Begin(Enemy enemy)
+    {
+    }
+
+    public override void End(Enemy enemy)
+    {
+    }
+
+    public override void OnTriggerEnter(Enemy enemy, Collider coll)
+    {
+        //충돌한 오브젝트가 화살이었다면
+        if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
+        {
+            Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform : coll.transform.parent;
+
+            if (coll.CompareTag("Item"))
+            {
+                Item item = obj.GetComponent<Item>();
+                enemy.ProcHitItem(item, coll.transform.position);
+            }
+            else
+            {
+                Arrow arrow = obj.GetComponent<Arrow>();
+
+                //화살이 발사된 상태라면
+                if (arrow.isShooting)
+                {
+                    enemy.HitDamage
+                        ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
+                        coll.transform.position);
+
+                    enemy.ProcHitArrow(arrow);
+
+                    arrow.gameObject.SetActive(false);
+                }
+            }
+        }
+    }
+
+    public override void OnTriggerExit(Enemy enemy, Collider coll)
+    {
+    }
+
+    public override void Update(Enemy enemy)
+    {
+    }
+}

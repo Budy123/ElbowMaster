@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4028776773841131747}
   - component: {fileID: 4028776773841131550}
   - component: {fileID: 4028776773841131744}
+  - component: {fileID: 753097337117527435}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -79,25 +80,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0c88c9ab57076f46a5fb35449a2a4b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}
-  weakPointType: 0
   maxHealthPoint: 100
+  currentHealthPoint: 0
+  walkSpeed: 1.2
+  slowSpeed: 0
+  weakPointType: 0
+  damage: 1
+  attackDistance: 0.7
+  minimumDistance: 0.5
+  decayTime: 0.5
+  hpBarGauge: {fileID: 8243397703409901175}
+  hpBarBackground: {fileID: 535501160526201205}
+  target: {fileID: 0}
   spawner: {fileID: 0}
   type: 0
-  isDied: 0
-  damage: 1
-  walkSpeed: 1.2
-  runSpeed: 1.5
-  slowSpeed: 0
-  attackDistance: 0.7
-  minmumDistance: 0.5
-  runDistance: 10
-  healthPointBar: {fileID: 4790756957107860418}
+  damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}
   damageTextPrefab: {fileID: 103420175721896101, guid: 6fd3d4dd81e4b3f4da2320172c5f8586,
     type: 3}
   attackCollider:
   - {fileID: 8683142355482929565}
   - {fileID: 5206465464464333843}
+--- !u!95 &753097337117527435
+Animator:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4028776773841131746}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 8f7380da49034cd488ddff94b1ac35d1, type: 3}
+  m_Controller: {fileID: 9100000, guid: 2ef8e6599b7f9934e8ff0d64c5325a1f, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &4369604696139352628
 GameObject:
   m_ObjectHideFlags: 0
@@ -1646,14 +1668,15 @@ PrefabInstance:
     - target: {fileID: 4493914613880827488, guid: 6dc4cf4496348884d8ee27743ae38562,
         type: 3}
       propertyPath: m_Name
-      value: Zombie1
+      value: Model
       objectReference: {fileID: 0}
     - target: {fileID: 7389507112651452681, guid: 6dc4cf4496348884d8ee27743ae38562,
         type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7389507112651452681, guid: 6dc4cf4496348884d8ee27743ae38562, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 6dc4cf4496348884d8ee27743ae38562, type: 3}
 --- !u!4 &633150656160892383 stripped
 Transform:

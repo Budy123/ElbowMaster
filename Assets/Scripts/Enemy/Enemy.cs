@@ -4,373 +4,348 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-	public DamageSetup damageSetup;
-	public WeakPointType weakPointType;
-	public int maxHealthPoint = 100;
-	private int currentHealthPoint;
-	[HideInInspector] public EnemySpawner spawner;
-	[HideInInspector] public EnemySpawner.EnemyType type;
+	// Enemy State
+	protected EnemyStateBase currentState;
+	public EnemyStateBase CurrentState { get { return currentState; } }
+    protected EnemyStateBase prevState;
+    public EnemyStateBase PrevState { get { return prevState; } }
 
-	public bool isDied;
+    public readonly EnemyWalkState walkState = new EnemyWalkState();
+	public readonly EnemyAttackState attackState = new EnemyAttackState();
+    public readonly EnemyDeadState deadState = new EnemyDeadState();
+    public readonly EnemyIdleState idleState = new EnemyIdleState();
+    public readonly EnemyStunState stunState = new EnemyStunState();
+    public readonly EnemyHitState hitState = new EnemyHitState();
+    public readonly EnemyRunState runState = new EnemyRunState();
+    public readonly EnemyRageState rageState = new EnemyRageState();
 
-	public int CurrentHealthPoint
-	{
-		get { return currentHealthPoint; }
-		set
-		{
-			if (value > maxHealthPoint)
-			{
-				currentHealthPoint = maxHealthPoint; //현재 생명력이 최대 생명력을 넘지 못하도록 만듬
-			}
-			else if (value <= 0 && !isDied)
-			{
-				currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
-				isDied = true;
-				if (spawner == null) DebugLogs.GameLog("Error + " + type);
-				spawner.DeadEnemy(type, gameObject);
-				//Destroy(gameObject, 2.0f);
-			}
-			else
-			{
-				currentHealthPoint = value;
-			}
-		}
-	}
-	public int damage = 1;
+    // Enemy Status
+    [SerializeField] private int maxHealthPoint = 100;
+    public int CurrentHealthPoint
+    {
+        get { return currentHealthPoint; }
+        set
+        {
+            currentHealthPoint = Mathf.Clamp(value, 0, maxHealthPoint);
+        }
+    }
+    [SerializeField] private int currentHealthPoint;
 	public float walkSpeed = 0.3f;
-	public float runSpeed = 3.75f;
-	[HideInInspector]
-	public float slowSpeed = 0;
-	public float attackDistance = 1.0f;
-	public float minmumDistance = 0.5f;
-	public float runDistance = 10.0f;
-	//public float transDealy = 0.1f;
-	private float walkAnimationSpeed;
-	private bool isStun = false;
-	private Item decoy = null;
+	[HideInInspector] public float slowSpeed = 0;
+    public WeakPointType weakPointType;
+    public int damage = 1;
 
-	[SerializeField]
-	private GameObject healthPointBar; //HP바 이미지
-	[SerializeField]
-	private GameObject damageTextPrefab;
-	public GameObject[] attackCollider;
-	//private Transform playerCharacterPosition;
-	private Animator thisGameObjectAnimator;
-	private Rigidbody rb;
+    // Distance
+    public float attackDistance = 1.0f;
+	public float minimumDistance = 0.5f;
+    //public float transDealy = 0.1f;
 
-	void Start()
-	{
-		walkAnimationSpeed = walkSpeed;
-		thisGameObjectAnimator = transform.GetChild(0).GetComponent<Animator>();
+    // Time
+    [SerializeField] private float decayTime = 0.5f;
+
+    // reference
+    private Animator anim;
+    private Rigidbody rb;
+    public Transform hpBarGauge; //HP바 게이지 이미지
+    [SerializeField] private Transform hpBarBackground; //HP바 배경 이미지
+    private Transform player;
+    public Transform target;
+    [HideInInspector] public EnemySpawner spawner;
+    [HideInInspector] public EnemySpawner.EnemyType type;
+    public DamageSetup damageSetup;
+    private Item decoy
+    {
+        get
+        {
+            if (decoy != null && !decoy.gameObject.activeSelf)
+                decoy = null;
+            return decoy;
+        }
+        set
+        {
+            decoy = value;
+        }
+    }
+    [SerializeField] private GameObject damageTextPrefab;
+    public GameObject[] attackCollider;
+
+    private void Awake()
+    {
+        anim = transform.GetChild(0).GetComponent<Animator>();
+        rb = GetComponent<Rigidbody>();
+		currentState = idleState;
+    }
+
+    private void Start()
+    {
+        player = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
+
+        ChangeState(idleState);
 	}
 
     private void OnEnable()
     {
-		if (rb == null)
-			rb = GetComponent<Rigidbody>();
-		rb.velocity = Vector3.zero;
-		rb.angularVelocity = Vector3.zero;
-		CurrentHealthPoint = maxHealthPoint;
-		slowSpeed = 0;
-		isStun = false;
-		decoy = null;
-		healthPointBar.transform.parent.gameObject.SetActive(false);
-		isDied = false;
-	}
+        hpBarBackground.gameObject.SetActive(false);
+		currentHealthPoint = maxHealthPoint;
+
+        rb.velocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        slowSpeed = 0;
+
+        decoy = null;
+
+        ChangeState(idleState);
+    }
+
+    // 기능
+    public void ChangeState(EnemyStateBase state)
+    {
+        currentState.End(this);
+        prevState = currentState;
+        currentState = state;
+        ChangeAnimation(prevState, currentState);
+        currentState.Begin(this);
+    }
+
+    /// <summary>
+    /// FSM에 따라 애니메이터 파라미터 이름을 반환하는 함수
+    /// </summary>
+    /// <param name="state">반환할 FSM 상태</param>
+    /// <returns>파라미터 이름</returns>
+    protected virtual string GetStateParameterName(EnemyStateBase state)
+    {
+        string parameterName = "";
+        if (state.Equals(walkState))
+            parameterName = "isWalk";
+        else if (state.Equals(attackState))
+            parameterName = "isAttack";
+        else if (state.Equals(deadState))
+            parameterName = "isDead";
+
+
+        return parameterName;
+    }
+
+    /// <summary>
+    /// 애니메이션 전환 함수
+    /// </summary>
+    /// <param name="curState">현재 상태</param>
+    /// <param name="nextState">바뀔 상태</param>
+    protected virtual void ChangeAnimation(EnemyStateBase curState, EnemyStateBase nextState)
+    {
+        string curParam = GetStateParameterName(curState);
+        string nextParam = GetStateParameterName(nextState);
+
+        if (!curParam.Equals(""))
+            anim.SetBool(curParam, false);
+        if (!nextParam.Equals(""))
+            anim.SetBool(nextParam, true);
+        anim.SetFloat("MoveSpeed", GetSpeed());
+    }
+
+    public void SetHPUI()
+    {
+        float hpRatio = (float)currentHealthPoint / maxHealthPoint;
+        Vector3 hmdPos = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.position;
+
+        hpBarBackground.gameObject.SetActive(true);
+
+        hpBarGauge.localScale = new Vector3(hpRatio, hpBarGauge.localScale.y, hpBarGauge.localScale.z);
+        hpBarGauge.localPosition = new Vector3(hpRatio * 0.5f - 0.5f, hpBarGauge.localPosition.y, hpBarGauge.localPosition.z);
+        hpBarBackground.rotation = Quaternion.LookRotation(hpBarBackground.position - hmdPos);
+    }
+
+    public void SetTarget()
+    {
+        target = decoy != null ? decoy.transform : player;
+    }
+
+    public void MoveToTarget(bool walkIsForward = true)
+    {
+        // 목표 설정
+        SetTarget();
+
+        // 속도 및 이동 방향 설정
+        float speed = GetSpeed();
+        Vector3 movePos = Vector3.forward * speed * Time.deltaTime;
+        movePos = walkIsForward ? movePos : -movePos;
+
+        // 방향 설정
+        Vector3 noYTargetVec = new Vector3(target.position.x, transform.position.y, target.position.z);
+        transform.LookAt(noYTargetVec);
+
+        transform.Translate(movePos);
+
+        // run 고려
+       /* // 플레이어와의 거리가 너무 가깝다면
+        if (IsMinimumDistance())
+        {
+            //enemy.moveSpeed *= enemy.runSpeed;
+            transform.Translate(movePos);
+        }
+        //플레이어가 몬스터의 공격 범위 바깥에 있다면
+        else if (distance > attackDistance)
+        {
+            //플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
+            if (distance <= runDistance || !CurrentHealthPoint.Equals(maxHealthPoint))
+            {
+                moveSpeed *= runSpeed;
+                if (type == EnemySpawner.EnemyType.Normal)
+                {
+                    thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
+                    thisGameObjectAnimator.SetBool("isRun", true);
+                    thisGameObjectAnimator.SetBool("isWalk", false);
+                    thisGameObjectAnimator.SetBool("isAttack", false);
+                    thisGameObjectAnimator.SetBool("isDead", false);
+                }
+                else if (type == EnemySpawner.EnemyType.Special)
+                {
+                    transform.GetChild(0).GetComponent<Animation>().Play("Run");
+                }
+
+            }
+            //플레이어가 달리기 범위 바깥에 있다면
+            else if (distance > runDistance)
+            {
+                if (type == EnemySpawner.EnemyType.Normal)
+                {
+                    thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / walkAnimationSpeed);
+                    thisGameObjectAnimator.SetBool("isWalk", true);
+                    thisGameObjectAnimator.SetBool("isAttack", false);
+                    thisGameObjectAnimator.SetBool("isDead", false);
+                    thisGameObjectAnimator.SetBool("isRun", false);
+                }
+                else if (type == EnemySpawner.EnemyType.Special)
+                {
+                    transform.GetChild(0).GetComponent<Animation>().Play("Walk");
+                }
+            }
+
+            transform.Translate(movePos);
+        }*/
+    }
+
+    public void HitDamage(int damage, Vector3 hitPos)
+    {
+        CurrentHealthPoint -= damage; // 화살의 데미지를 받음
+        Instantiate(damageTextPrefab, hitPos, Quaternion.identity).GetComponent<DisplayDamage>().Text = damage.ToString();
+    }
+
+    public void ProcHitArrow(Arrow arrow)
+    {
+        switch (arrow.ElementType)
+        {
+            case WeakPointType.fire:
+                StartCoroutine(Burn(arrow, 1, arrow.burnTime));
+                break;
+            case WeakPointType.water:
+                StartCoroutine(SlowTimeOver(arrow.slowSpeed, arrow.slowTime)); //일정 시간 후 디버프 해제
+                break;
+            case WeakPointType.thunder:
+            case WeakPointType.lightningStorm:
+                StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
+                break;
+            case WeakPointType.steam:
+                rb.AddForce((transform.position - arrow.transform.position).normalized * 50f, ForceMode.Acceleration);
+                break;
+        }
+    }
+
+    public void ProcHitItem(Item item, Vector3 hitPos)
+    {
+        GrabableObject go = item.GetComponent<GrabableObject>();
+
+        switch (item.itemType)
+        {
+            case ItemType.dagger:
+                if (go.isThrowing)
+                {
+                    decoy = item;
+                }
+                break;
+            case ItemType.decoy:
+                HitDamage(item.damage, hitPos);
+
+                if (go.isThrowing) //단검이 던져진 상태였다면
+                {
+                    item.RemoveItem(item.gameObject); //단검을 소멸시킴
+                }
+                else
+                {
+                    item.RemoveItem(item.gameObject, 1.0f);
+                }
+                break;
+        }
+    }
+
+    // Getter
+    public virtual float GetSpeed()
+    {
+        float slow = slowSpeed.Equals(0) ? 1 : slowSpeed;
+        return walkSpeed * slow;
+    }
+    public bool IsAlive() { return CurrentHealthPoint > 0; }
+    public float GetTargetDistance() 
+    {
+        Vector3 enemyVec = new Vector3(transform.position.x, 0, transform.position.z);
+        Vector3 targetVec = new Vector3(target.position.x, 0, target.position.z);
+        return (enemyVec - targetVec).magnitude; 
+    }
+    public bool IsMinimumDistance() { return GetTargetDistance() < minimumDistance; }
+    public bool IsInAttackRange() { return GetTargetDistance() <= attackDistance; }
+
+    // Action
+    public void AnimationEnded()
+    {
+        spawner.DeadEnemy(type, gameObject, decayTime);
+    }
 
     private void Update()
     {
-		gameObject.SetActive(true);
+        currentState.Update(this);
 
-		if (decoy != null && !decoy.gameObject.activeSelf)
-		{
-			decoy = null;
-		}
+        // 폭발에 날아가는 모양을 자연스럽게 하기 위한 임시방편
+        if (transform.position.y > 0)
+        {
+            rb.freezeRotation = false;
+        }
+        else
+        {
+            rb.freezeRotation = true;
+            transform.rotation = Quaternion.identity;
+        }
+    }
+    
+    //불화살 데미지
+    IEnumerator Burn(Arrow arrow, float loopTime, float burnTime)
+    {
+        float flowTime = 0;
+        while(flowTime < burnTime)
+        {
+            HitDamage((int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)), arrow.transform.position);
+            yield return new WaitForSeconds(loopTime);
+            flowTime += loopTime;
+        }
+    }
 
-		if (transform.position.y > 0)
-		{
-			rb.freezeRotation = false;
-		}
-		else
-		{
-			rb.freezeRotation = true;
-			transform.rotation = Quaternion.identity;
-		}
-	}
+    //물화살 디버프 해제
+    IEnumerator SlowTimeOver(float _slowSpeed, float _time)
+    {
+        slowSpeed = _slowSpeed;
+        yield return new WaitForSeconds(_time);
+        slowSpeed = 0;
+    }
 
-    void FixedUpdate()
-	{
-		healthPointBar.transform.localScale = new Vector3((float)currentHealthPoint / maxHealthPoint, healthPointBar.transform.localScale.y, healthPointBar.transform.localScale.z);
-		healthPointBar.transform.localPosition = new Vector3(((float)currentHealthPoint / maxHealthPoint / 2) - 0.5f, healthPointBar.transform.localPosition.y, healthPointBar.transform.localPosition.z);
-		EnemyArtificialIntelligence();
-	}
+    //전기화살, 전기폭풍화살 디버프 해제
+    IEnumerator StunTimeOver(float time)
+    {
+        ChangeState(stunState);
+        yield return new WaitForSeconds(time);
+        ChangeState(prevState);
+    }
 
-	//몬스터 AI
-	private void EnemyArtificialIntelligence()
-	{
-		float moveSpeed = walkSpeed;
-		if (GameManager.instance.controlManager == null)
-		{
-			return;
-		}
-	
-		if (!CurrentHealthPoint.Equals(maxHealthPoint))
-		{
-			healthPointBar.transform.parent.gameObject.SetActive(true);
-			healthPointBar.transform.parent.rotation = Quaternion.LookRotation(healthPointBar.transform.parent.position - GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.position);
-		}
-
-		if (!slowSpeed.Equals(0))
-		{
-			moveSpeed *= slowSpeed;
-		}
-
-		//몬스터의 체력이 0 보다 크다면
-		if (CurrentHealthPoint > 0)
-		{
-			//마비 상태가 아니라면
-			if (!isStun)
-			{
-				Transform target = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
-				if (decoy != null)
-				{
-					target = decoy.transform;
-				}
-
-				Vector3 noYTargetVec = new Vector3(target.position.x, transform.position.y, target.position.z);
-
-				transform.LookAt(noYTargetVec);
-				for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "Enemy"; }
-
-				float distance = Vector3.Distance(noYTargetVec, transform.position);
-
-				// 플레이어와의 거리가 너무 가깝다면
-				if (distance < minmumDistance)
-				{
-					moveSpeed *= runSpeed;
-					transform.Translate(-Vector3.forward * moveSpeed * Time.fixedDeltaTime);
-					if (type == EnemySpawner.EnemyType.Normal)
-					{
-						thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
-						thisGameObjectAnimator.SetBool("isRun", true);
-						thisGameObjectAnimator.SetBool("isWalk", false);
-						thisGameObjectAnimator.SetBool("isAttack", false);
-						thisGameObjectAnimator.SetBool("isDead", false);
-					}
-					else if (type == EnemySpawner.EnemyType.Special)
-					{
-						transform.GetChild(0).GetComponent<Animation>().Play("Run");
-					}
-				}
-				//플레이어가 몬스터의 공격 범위 안에 들어와있다면
-				else if (distance <= attackDistance)
-				{
-					if (type == EnemySpawner.EnemyType.Normal)
-					{
-						thisGameObjectAnimator.SetBool("isAttack", true);
-						thisGameObjectAnimator.SetBool("isDead", false);
-						thisGameObjectAnimator.SetBool("isWalk", false);
-						thisGameObjectAnimator.SetBool("isRun", false);
-					}
-					else if (type == EnemySpawner.EnemyType.Special)
-					{
-						transform.GetChild(0).GetComponent<Animation>().Play("Attack1");
-					}
-
-					for (int i = 0; i < attackCollider.Length; i = i + 1) { attackCollider[i].tag = "EnemyAttack"; }
-				}
-				//플레이어가 몬스터의 공격 범위 바깥에 있다면
-				else if (distance > attackDistance)
-				{
-					//플레이어가 달리기 범위 안에 있다면 or 몬스터가 공격을 당했다면
-					if (distance <= runDistance || !CurrentHealthPoint.Equals(maxHealthPoint))
-					{
-						moveSpeed *= runSpeed;
-						if (type == EnemySpawner.EnemyType.Normal)
-						{
-							thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / (walkAnimationSpeed * 6.25f));
-							thisGameObjectAnimator.SetBool("isRun", true);
-							thisGameObjectAnimator.SetBool("isWalk", false);
-							thisGameObjectAnimator.SetBool("isAttack", false);
-							thisGameObjectAnimator.SetBool("isDead", false);
-						}
-						else if (type == EnemySpawner.EnemyType.Special)
-						{
-							transform.GetChild(0).GetComponent<Animation>().Play("Run");
-						}
-
-					}
-					//플레이어가 달리기 범위 바깥에 있다면
-					else if (distance > runDistance)
-					{
-						if (type == EnemySpawner.EnemyType.Normal)
-						{
-							thisGameObjectAnimator.SetFloat("MoveSpeed", moveSpeed / walkAnimationSpeed);
-							thisGameObjectAnimator.SetBool("isWalk", true);
-							thisGameObjectAnimator.SetBool("isAttack", false);
-							thisGameObjectAnimator.SetBool("isDead", false);
-							thisGameObjectAnimator.SetBool("isRun", false);
-						}
-						else if (type == EnemySpawner.EnemyType.Special)
-						{
-							transform.GetChild(0).GetComponent<Animation>().Play("Walk");
-						}
-					}
-
-					transform.Translate(Vector3.forward * moveSpeed * Time.fixedDeltaTime);
-				}
-			}
-			//마비 상태라면
-			else if (isStun)
-			{
-				if (type == EnemySpawner.EnemyType.Normal)
-				{
-					thisGameObjectAnimator.SetBool("isAttack", false);
-					thisGameObjectAnimator.SetBool("isDead", false);
-					thisGameObjectAnimator.SetBool("isWalk", false);
-					thisGameObjectAnimator.SetBool("isRun", false);
-				}
-				else if (type == EnemySpawner.EnemyType.Special)
-				{
-					transform.GetChild(0).GetComponent<Animation>().Play("Idle");
-				}
-			}
-		}
-		//몬스터의 체력이 0보다 작거나 같다면
-		else if (CurrentHealthPoint <= 0)
-		{
-			if (type == EnemySpawner.EnemyType.Normal)
-			{
-				thisGameObjectAnimator.SetBool("isDead", true);
-				thisGameObjectAnimator.SetBool("isAttack", false);
-				thisGameObjectAnimator.SetBool("isWalk", false);
-				thisGameObjectAnimator.SetBool("isRun", false);
-			}
-			else if (type == EnemySpawner.EnemyType.Special)
-			{
-				transform.GetChild(0).GetComponent<Animation>().Play("Death");
-			}
-		}
-	}
-
-	//불화살 데미지
-	IEnumerator Burn(Arrow arrow, float time)
-	{
-		yield return new WaitForSeconds(time);
-		int previousHealthPoint = CurrentHealthPoint;
-		CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType));
-		Instantiate(damageTextPrefab, transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
-	}
-
-	//물화살 디버프 해제
-	IEnumerator SlowTimeOver(float time)
-	{
-		yield return new WaitForSeconds(time);
-		slowSpeed = 0;
-	}
-
-	//전기화살, 전기폭풍화살 디버프 해제
-	IEnumerator StunTimeOver(float time)
-	{
-		yield return new WaitForSeconds(time);
-		isStun = false;
-	}
-
-	private void OnTriggerEnter(Collider other)
-	{
-		//충돌한 오브젝트가 화살이었다면
-		if (other.CompareTag("Arrow"))
-		{
-			Transform temp = other.transform.parent;
-			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
-			Arrow arrow = temp.GetComponent<Arrow>();
-
-			//화살이 발사된 상태라면
-			if (arrow.isShooting)
-			{
-				int previousHealthPoint = CurrentHealthPoint;
-				CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음
-				Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
-
-				//화살이 불화살이었다면
-				if (arrow.ElementType.Equals(WeakPointType.fire))
-				{
-					for (int i = 0; i < arrow.burnTime; i = i + 1)
-					{
-						StartCoroutine(Burn(arrow, i)); //1초에 한 번씩 데미지를 줌
-					}
-				}
-				//화살이 물화살이었다면
-				else if (arrow.ElementType.Equals(WeakPointType.water))
-				{
-					slowSpeed = arrow.slowSpeed; //이동 속도를 느리게 만듬
-					StartCoroutine(SlowTimeOver(arrow.slowTime)); //일정 시간 후 디버프 해제
-				}
-				//화살이 전기화살이었다면
-				else if (arrow.ElementType.Equals(WeakPointType.thunder))
-				{
-					isStun = true; //AI를 정지시킴
-					StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
-				}
-
-				arrow.transform.GetChild(0).gameObject.SetActive(false);
-			}
-		}
-		//화살의 스킬 범위에 충돌했다면
-		else if (other.CompareTag("ArrowSkill"))
-		{
-			Transform temp = other.transform.parent;
-			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
-			Arrow arrow = temp.GetComponent<Arrow>();
-
-			int previousHealthPoint = CurrentHealthPoint;
-			CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); // 화살의 데미지를 받음
-			Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + (previousHealthPoint - CurrentHealthPoint);
-
-			// 화살이 증기화살이었다면
-			if (arrow.ElementType.Equals(WeakPointType.steam))
-			{ 
-				transform.GetComponent<Rigidbody>().AddForce((transform.position - arrow.transform.position).normalized * 50f, ForceMode.Acceleration); // 스킬 범위의 중심을 기준으로 일정 거리만큼 밀쳐짐
-			}
-			// 화살이 전기폭풍화살이었다면
-			else if (arrow.ElementType.Equals(WeakPointType.lightningStorm))
-			{ 
-				isStun = true; //AI를 정지시킴
-				StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
-			}
-			// 폭발은 고려하지 않음
-		}
-		//충돌한 오브젝트가 아이템이었다면
-		if(other.CompareTag("Item"))
-		{
-			Transform temp = other.transform.parent;
-			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
-			Item item = temp.GetComponent<Item>();
-			GrabableObject go = item.GetComponent<GrabableObject>();
-
-
-			//아이템이 미끼였다면
-			if (item.itemType.Equals(ItemType.decoy) && go.isThrowing)
-			{
-				decoy = item;
-			}
-			//아이템이 단검이었다면
-			else if (item.itemType.Equals(ItemType.dagger))
-			{
-				CurrentHealthPoint -= item.damage; //단검의 데미지를 입음
-				Instantiate(damageTextPrefab, other.transform.position, Quaternion.identity).GetComponent<DisplayDamage>().Text = "" + item.damage;
-				
-				if (go.isThrowing) //단검이 던져진 상태였다면
-				{
-					item.RemoveItem(item.gameObject); //단검을 소멸시킴
-				}
-				else
-				{
-					item.RemoveItem(item.gameObject, 1.0f);
-				}
-			}
-		}
-
-        
-	}
+    private void OnTriggerEnter(Collider other)
+    {
+        currentState.OnTriggerEnter(this, other);
+    }
 }

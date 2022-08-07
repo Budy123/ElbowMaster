@@ -175,10 +175,10 @@ public class EnemySpawner : MonoBehaviour
 			EnemySpawn(GetEnemyIndex(EnemyType.Normal));
 		}
 	}
-	public void DeadEnemy(EnemyType type, GameObject enemy)
+	public void DeadEnemy(EnemyType type, GameObject enemy, float decayTime = 0f)
 	{
 		int index = GetEnemyIndex(type);
-		op[index].DeactiveObject(enemy);
+		op[index].DeactiveObject(enemy, decayTime);
 		monsterDeathCount++;
 		validDeadEnemyCount++;
 	}
