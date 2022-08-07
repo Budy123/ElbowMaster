@@ -18,7 +18,7 @@ public class EnemyStunState : EnemyStateBase
         if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
         {
             Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform : coll.transform.parent;
-
+            enemy.ChangeState(enemy.hitState);
             if (coll.CompareTag("Item"))
             {
                 Item item = obj.GetComponent<Item>();
@@ -29,7 +29,7 @@ public class EnemyStunState : EnemyStateBase
                 Arrow arrow = obj.GetComponent<Arrow>();
 
                 //화살이 발사된 상태라면
-                if (arrow.isShooting)
+                if (arrow.IsShooting)
                 {
                     enemy.HitDamage
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),

@@ -16,11 +16,9 @@ public class Enemy : MonoBehaviour
     public readonly EnemyIdleState idleState = new EnemyIdleState();
     public readonly EnemyStunState stunState = new EnemyStunState();
     public readonly EnemyHitState hitState = new EnemyHitState();
-    public readonly EnemyRunState runState = new EnemyRunState();
-    public readonly EnemyRageState rageState = new EnemyRageState();
 
     // Enemy Status
-    [SerializeField] private int maxHealthPoint = 100;
+    [SerializeField] protected int maxHealthPoint = 100;
     public int CurrentHealthPoint
     {
         get { return currentHealthPoint; }

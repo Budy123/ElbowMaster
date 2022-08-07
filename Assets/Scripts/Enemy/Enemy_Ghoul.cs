@@ -7,6 +7,9 @@ public class Enemy_Ghoul : Enemy
     public float runDistance = 10.0f;
     public float runSpeed = 3.75f;
 
+    public readonly EnemyRunState runState = new EnemyRunState();
+    public readonly EnemyRageState rageState = new EnemyRageState();
+
     [SerializeField] private Animation animation;
 
     protected override void ChangeAnimation(EnemyStateBase curState, EnemyStateBase nextState)
@@ -40,4 +43,7 @@ public class Enemy_Ghoul : Enemy
         return parameterName;
         
     }
+
+    public bool IsInRunRange() { return GetTargetDistance() <= runDistance; }
+    public bool IsNotMaxHP() { return CurrentHealthPoint < maxHealthPoint; }
 }
