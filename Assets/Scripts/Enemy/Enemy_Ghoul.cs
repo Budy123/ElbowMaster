@@ -12,6 +12,8 @@ public class Enemy_Ghoul : Enemy
 
     [SerializeField] private Animation animation;
 
+    public bool isRaged;
+
     protected override void ChangeAnimation(EnemyStateBase curState, EnemyStateBase nextState)
     {
         string curParam = GetStateParameterName(curState);

@@ -6,6 +6,11 @@ public class EnemyRageState : EnemyStateBase
 {
     public override void Begin(Enemy enemy)
     {
+        Enemy_Ghoul _enemy = enemy as Enemy_Ghoul;
+        if (_enemy == null)
+            DebugLogs.GameError("Enemy is not Ghoul");
+        else
+            _enemy.ChangeState(_enemy.runState);
     }
 
     public override void End(Enemy enemy)
@@ -17,12 +22,12 @@ public class EnemyRageState : EnemyStateBase
         //충돌한 오브젝트가 화살이었다면
         if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
         {
-            Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform : coll.transform.parent;
+            Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform.parent : coll.transform;
             enemy.ChangeState(enemy.hitState);
             if (coll.CompareTag("Item"))
             {
                 Item item = obj.GetComponent<Item>();
-                enemy.ProcHitItem(item, coll.transform.position);
+                enemy.ProcHitItem(item, enemy.transform.position);
             }
             else
             {
@@ -33,7 +38,7 @@ public class EnemyRageState : EnemyStateBase
                 {
                     enemy.HitDamage
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
-                        coll.transform.position);
+                        enemy.transform.position);
 
                     enemy.ProcHitArrow(arrow);
 

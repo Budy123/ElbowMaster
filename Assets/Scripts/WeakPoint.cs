@@ -12,7 +12,7 @@ public class WeakPoint : MonoBehaviour
 	{
 		if (other.CompareTag("Arrow") == true)
 		{
-			Arrow arrow = other.transform.parent.parent.GetComponent<Arrow>();
+			Arrow arrow = other.transform.GetComponent<Arrow>();
 
 			Transform temp = transform.parent;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }

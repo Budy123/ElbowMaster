@@ -6,7 +6,21 @@ public class Enemy_Ghoul_WalkState : EnemyWalkState
 {
     public override void Update(Enemy enemy)
     {
-        /*base.Update(enemy);
-        if()*/
+        base.Update(enemy);
+        Enemy_Ghoul _enemy = enemy as Enemy_Ghoul;
+        if( _enemy != null)
+        {
+            if (_enemy.isRaged)
+            {
+                _enemy.ChangeState(_enemy.runState);
+            }
+            else
+            {
+                if (_enemy.IsInRunRange() || _enemy.IsNotMaxHP())
+                {
+                    _enemy.ChangeState(_enemy.rageState);
+                }
+            }
+        }
     }
 }

@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4028776773841131747}
   - component: {fileID: 4028776773841131550}
   - component: {fileID: 4028776773841131744}
-  - component: {fileID: 753097337117527435}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -89,6 +88,7 @@ MonoBehaviour:
   attackDistance: 0.7
   minimumDistance: 0.5
   decayTime: 0.5
+  anim: {fileID: 6669651185860468300}
   hpBarGauge: {fileID: 8243397703409901175}
   hpBarBackground: {fileID: 535501160526201205}
   target: {fileID: 0}
@@ -100,26 +100,6 @@ MonoBehaviour:
   attackCollider:
   - {fileID: 8683142355482929565}
   - {fileID: 5206465464464333843}
---- !u!95 &753097337117527435
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4028776773841131746}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 8f7380da49034cd488ddff94b1ac35d1, type: 3}
-  m_Controller: {fileID: 9100000, guid: 2ef8e6599b7f9934e8ff0d64c5325a1f, type: 2}
-  m_CullingMode: 1
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &4369604696139352628
 GameObject:
   m_ObjectHideFlags: 0
@@ -1675,8 +1655,7 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7389507112651452681, guid: 6dc4cf4496348884d8ee27743ae38562, type: 3}
+    m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6dc4cf4496348884d8ee27743ae38562, type: 3}
 --- !u!4 &633150656160892383 stripped
 Transform:
@@ -1753,6 +1732,12 @@ Transform:
 --- !u!4 &6265610039800339143 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7849909225841866114, guid: 6dc4cf4496348884d8ee27743ae38562,
+    type: 3}
+  m_PrefabInstance: {fileID: 4180345390080864069}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &6669651185860468300 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7389507112651452681, guid: 6dc4cf4496348884d8ee27743ae38562,
     type: 3}
   m_PrefabInstance: {fileID: 4180345390080864069}
   m_PrefabAsset: {fileID: 0}

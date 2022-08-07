@@ -20,12 +20,12 @@ public class EnemyAttackState : EnemyStateBase
         //충돌한 오브젝트가 화살이었다면
         if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
         {
-            Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform : coll.transform.parent;
+            Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform.parent : coll.transform;
             enemy.ChangeState(enemy.hitState);
             if (coll.CompareTag("Item"))
             {
                 Item item = obj.GetComponent<Item>();
-                enemy.ProcHitItem(item, coll.transform.position);
+                enemy.ProcHitItem(item, enemy.transform.position);
             }
             else
             {
@@ -36,7 +36,7 @@ public class EnemyAttackState : EnemyStateBase
                 {
                     enemy.HitDamage
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
-                        coll.transform.position);
+                        enemy.transform.position);
 
                     enemy.ProcHitArrow(arrow);
 
@@ -52,6 +52,7 @@ public class EnemyAttackState : EnemyStateBase
 
     public override void Update(Enemy enemy)
     {
+        enemy.SetDirectionToTarget();
         if (!enemy.IsInAttackRange())
         {
             enemy.ChangeState(enemy.walkState);
@@ -59,7 +60,7 @@ public class EnemyAttackState : EnemyStateBase
         }
         if (enemy.IsMinimumDistance())
         {
-            enemy.ChangeState(enemy.walkState);
+            enemy.MoveToTarget(false);
         }
     }
 }

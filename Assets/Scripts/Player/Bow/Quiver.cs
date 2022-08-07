@@ -168,7 +168,7 @@ public class Quiver : MonoBehaviour
 		//충돌한 오브젝트가 Arrow라면
 		if (other.CompareTag("Arrow"))
 		{
-			Transform temp = other.transform.parent;
+			Transform temp = other.transform;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (arrow == null)
@@ -198,7 +198,7 @@ public class Quiver : MonoBehaviour
 		//벗어난 오브젝트가 Arrow라면
 		if (other.CompareTag("Arrow"))
 		{
-			Transform temp = other.transform.parent;
+			Transform temp = other.transform;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (arrow != null)

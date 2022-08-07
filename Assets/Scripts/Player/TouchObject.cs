@@ -27,7 +27,7 @@ public class TouchObject : MonoBehaviour
 	{
 		if (other.CompareTag("Arrow") == true || other.CompareTag("Item") == true)
 		{
-			Transform temp = other.transform.parent;
+			Transform temp = other.transform;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (touchObject == null)//닿아있는 오브젝트가 없었다면
@@ -53,7 +53,7 @@ public class TouchObject : MonoBehaviour
 	{
 		if (other.CompareTag("Arrow") == true || other.CompareTag("Item") == true)
 		{
-			Transform temp = other.transform.parent;
+			Transform temp = other.transform;
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			if (touchObject != null)
