@@ -26,7 +26,7 @@ public class GrabableObject : MonoBehaviour
 	{
 		if(gameObject.CompareTag("Arrow"))
 		{
-			if(GetComponent<Arrow>().isShooting)
+			if(GetComponent<Arrow>().IsShooting)
 			{
 				return;
 			}
