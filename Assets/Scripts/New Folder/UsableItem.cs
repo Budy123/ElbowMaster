@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class UsableItem : ItemObject
 {
+#if UNITY_EDITOR
 	[UnityEditor.CustomEditor(typeof(UsableItem))] private class UsableItemInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
@@ -12,6 +13,7 @@ public class UsableItem : ItemObject
 			base.OnInspectorGUI();
 		}
 	}
+#endif
 
 	public ItemType itemType;
 	public float damage; //Ä® µ¥¹ÌÁö

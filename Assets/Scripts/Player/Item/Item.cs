@@ -6,6 +6,7 @@ public enum ItemType { HP_Potion, holy_Water, decoy, dagger }
 
 public class Item : ItemObject
 {
+#if UNITY_EDITOR
 	[UnityEditor.CustomEditor(typeof(Item))] private class UsableItemInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
@@ -14,6 +15,7 @@ public class Item : ItemObject
 			base.OnInspectorGUI();
 		}
 	}
+#endif
 
 	public ItemType itemType;
 	public int damage; //Ä® µ¥¹ÌÁö

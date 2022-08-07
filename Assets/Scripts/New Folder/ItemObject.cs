@@ -5,6 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public abstract class ItemObject : MonoBehaviour
 {
+#if UNITY_EDITOR
 	[UnityEditor.CustomEditor(typeof(ItemObject))]
 	private class ItemObjectInspector : UnityEditor.Editor
 	{
@@ -14,6 +15,7 @@ public abstract class ItemObject : MonoBehaviour
 			base.OnInspectorGUI();
 		}
 	}
+#endif
 	private bool isGrabbing; public bool IsGrabbing
 	{ 
 		get { return isGrabbing; }

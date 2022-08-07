@@ -11,7 +11,7 @@ public class Arrow : ItemObject
 		public GameObject prefab;
 		public WeakPointType type;
     }
-
+#if UNITY_EDITOR
 	[UnityEditor.CustomEditor(typeof(Arrow))] private class NewArrowInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
@@ -20,7 +20,7 @@ public class Arrow : ItemObject
 			base.OnInspectorGUI();
 		}
 	}
-
+#endif
 	private bool isShooting; public bool IsShooting
 	{
 		get { return isShooting; }

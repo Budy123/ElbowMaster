@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class NewArrow : ItemObject
 {
+#if UNITY_EDITOR
 	[UnityEditor.CustomEditor(typeof(NewArrow))] private class NewArrowInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
@@ -12,7 +13,7 @@ public class NewArrow : ItemObject
 			base.OnInspectorGUI();
 		}
 	}
-
+#endif
 	private bool isShooting; public bool IsShooting
 	{
 		get { return isShooting; }

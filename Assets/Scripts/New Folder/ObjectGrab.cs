@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ObjectGrab : MonoBehaviour
 {
+#if UNITY_EDITOR
 	[UnityEditor.CustomEditor(typeof(ObjectGrab))]
 	private class ObjectGrabInspector : UnityEditor.Editor
 	{
@@ -31,7 +32,7 @@ public class ObjectGrab : MonoBehaviour
 			base.OnInspectorGUI();
 		}
 	}
-
+#endif
 	private float ThrowingForce = 100.0f; //오브젝트를 손에 쥐고 던지는 힘
 	private bool isGrab;
 	public bool IsGrab
