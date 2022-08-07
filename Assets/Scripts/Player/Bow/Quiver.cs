@@ -107,7 +107,6 @@ public class Quiver : MonoBehaviour
 							arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 							arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 							arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
-							arrowScript.isChanged = true;
 
 							arrowElement = WeakPointType.normal;
 						}
@@ -125,7 +124,6 @@ public class Quiver : MonoBehaviour
 							arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 							arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 							arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
-							arrowScript.isChanged = true;
 
 							arrowElement = WeakPointType.normal;
 
@@ -138,7 +136,7 @@ public class Quiver : MonoBehaviour
 			else if (!(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 			{
 				//화살통에 화살이 닿아있고 발사된 상태가 아니라면
-				if (arrow != null && !arrowScript.isShooting&& !arrowGO.isHolding)
+				if (arrow != null && !arrowScript.IsShooting&& !arrowGO.isHolding)
 				{
 					Destroy(arrow);
 					arrow = null;

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Arrow : MonoBehaviour
+public class Arrow : ItemObject
 {
 	[System.Serializable]
 	public class Elements
@@ -11,126 +11,153 @@ public class Arrow : MonoBehaviour
 		public GameObject prefab;
 		public WeakPointType type;
     }
-	public WeakPointType ElementType = WeakPointType.normal;
-	public int damage;
-	public float burnTime;
-	public float slowTime;
-	public float slowSpeed;
-	public float stunTime;
-	[HideInInspector]
-	public bool isShooting = false;
-	[HideInInspector]
-	public bool isGround;
-	[HideInInspector]
-	public bool isChanged = false;
-	private bool isSkillActivate = false;
-	private Rigidbody rb;
-	public Elements[] elementPrefabs;
-	public Dictionary<WeakPointType, GameObject> elements;
-	public Elements[] visibleFusionArrowRanges;
-	public Dictionary<WeakPointType, GameObject> arrowRanges;
 
-	private void Start()
-    {
-        rb = GetComponent<Rigidbody>();
-		elements = new Dictionary<WeakPointType, GameObject>();
-		arrowRanges = new Dictionary<WeakPointType, GameObject>();
-
-		SetElementPrefabs();
-		isGround = false;
-    }
-
-	private void SetElementPrefabs()//배열을 딕셔너리로 치환함
-    {
-		for(int i = 0; i < elementPrefabs.Length; i++)
-        {
-			elements.Add(elementPrefabs[i].type, elementPrefabs[i].prefab);
-        }
-
-		for(int i = 0; i < visibleFusionArrowRanges.Length; i++)
-        {
-			arrowRanges.Add(visibleFusionArrowRanges[i].type, visibleFusionArrowRanges[i].prefab);
-        }
-    }
-
-	private void Update()
+	[UnityEditor.CustomEditor(typeof(Arrow))] private class NewArrowInspector : UnityEditor.Editor
 	{
-		//화살의 속성이 바뀌었다면
-		if(isChanged)
+		public override void OnInspectorGUI()
 		{
-			Destroy(transform.GetChild(0).gameObject);//화살의 자식으로 들어간 모델링을 삭제함
-			if (elements.ContainsKey(ElementType))//모델링 들어 있는 컨테이너에서 해당 속성의 모델링이 있는지 탐색
-			{
-				Instantiate(elements[ElementType], transform); //모델링을 생성하고 자식으로 넣어줌
-            }
-			isChanged = false;
-		}
-		//화살이 발사 되었다면
-		if(isShooting)
-		{
-			if (!isGround)
-			{
-				transform.LookAt(rb.velocity);
-			}
+			UnityEditor.EditorGUILayout.HelpBox("이 스크립트는 화살 오브젝트에 배치하는 스크립트 입니다.", UnityEditor.MessageType.None);
+			base.OnInspectorGUI();
 		}
 	}
 
-	private void OnCollisionEnter(Collision collision)
+	private bool isShooting; public bool IsShooting
 	{
-		//화살이 발사된 상태라면
-		if (isShooting)
+		get { return isShooting; }
+		set
 		{
-			//화살과 충돌한 물체가 컨트롤러가 아니라면 or 활이 아니라면
-			if (!collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Bow") && !collision.gameObject.CompareTag("Player"))
-			{
-				isGround = true;
-				rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-				rb.useGravity = false; //중력을 적용하지 않음
-				rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
+			isShooting = value;
 
-				//스킬을 발동한 상태가 아니었다면
-				if(!isSkillActivate)
-				{
-					if (arrowRanges.ContainsKey(ElementType))//특수 공격기들의 범위를 저장한 컨테이너에 해당 속성의 범위가 있는지 탐색
-					{
-						Destroy(Instantiate(arrowRanges[ElementType], transform), 1.0f);
-						isSkillActivate = true;
-					}
-				}
-			}
-		}
-
-		if(GetComponent<GrabableObject>().isThrowing == true)
-		{
-			if(!collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Bow") && !collision.gameObject.CompareTag("Player"))
+			//화살이 발사된 상황이라면
+			if (isShooting)
 			{
-				Destroy(gameObject);
+				RB.isKinematic = false; //물리적인 충돌이 일어남
+				RB.useGravity = true; //중력을 적용함
 			}
 		}
 	}
-
-	private void OnTriggerEnter(Collider other)
+	[SerializeField]
+	private WeakPointType elementType; public WeakPointType ElementType
 	{
-		//화살이 발사된 상태라면
-		if (isShooting)
+		get { return elementType; }
+		set
 		{
-			if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+			elementType = value;
+
+			//화살의 모습을 변경하는 로직
+			//화살의 속성이 일반 화살 또는 속성 화살로 변경되었다면
+			if (elementType == WeakPointType.normal || elementType == WeakPointType.fire || elementType == WeakPointType.water || elementType == WeakPointType.thunder)
 			{
-				isGround = true;
-				rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-				rb.useGravity = false; //중력을 적용하지 않음
-				rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
-	
-				//스킬을 발동한 상태가 아니었다면
-				if (!isSkillActivate)
+				transform.GetChild(0).gameObject.SetActive(true); //일반 화살, 속성 화살에 쓰이는 모델링을 활성화함
+				transform.GetChild(1).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
+				transform.GetChild(2).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
+																   //화살의 속성이 일반 화살로 변경되었다면
+				if (elementType == WeakPointType.normal)
 				{
-					if (arrowRanges.ContainsKey(ElementType))//특수 공격기들의 범위를 저장한 컨테이너에 해당 속성의 범위가 있는지 탐색
-					{
-						Destroy(Instantiate(arrowRanges[ElementType], transform), 1.0f);
-						isSkillActivate = true;
-					}
+					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1); //기본 화살에 해당하는 색상으로 변경함
+				}
+				//화살의 속성이 불 화살로 변경되었다면
+				else if (elementType == WeakPointType.fire)
+				{
+					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 1); //불 화살에 해당하는 색상으로 변경함
+				}
+				//화살의 속성이 물 화살로 변경되었다면
+				else if (elementType == WeakPointType.water)
+				{
+					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1); //물 화살에 해당하는 색상으로 변경함
+				}
+				//화살의 속성이 전기 화살로 변경되었다면
+				else if (elementType == WeakPointType.thunder)
+				{
+					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 1); //전기 화살에 해당하는 색상으로 변경함
 				}
 			}
+			//화살의 속성이 조합 화살로 변경되었다면
+			else
+			{
+				transform.GetChild(0).gameObject.SetActive(false); //일반 화살, 속성 화살에 쓰이는 모델링을 비활성화함
+				transform.GetChild(1).gameObject.SetActive(true); //조합 화살에 쓰이는 모델링을 활성화함
+				transform.GetChild(2).gameObject.SetActive(true); //조합 화살에 쓰이는 모델링을 활성화함
+
+				//화살의 속성이 폭발 화살로 변경되었다면
+				if (elementType == WeakPointType.explosion)
+				{
+					transform.GetChild(1).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 1); //불 화살에 해당하는 색상으로 변경함
+					transform.GetChild(2).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 1); //전기 화살에 해당하는 색상으로 변경함
+					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.25f); //이펙트의 색상을 폭발 화살에 해당하는 색상으로 변경함
+				}
+				//화살의 속성이 증기 화살로 변경되었다면
+				else if (elementType == WeakPointType.steam)
+				{
+					transform.GetChild(1).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 1); //불 화살에 해당하는 색상으로 변경함
+					transform.GetChild(2).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1); //물 화살에 해당하는 색상으로 변경함
+					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 0.25f); //이펙트의 색상을 증기 화살에 해당하는 색상으로 변경함
+				}
+				//화살의 속성이 전기폭풍 화살로 변경되었다면
+				else if (elementType == WeakPointType.lightningStorm)
+				{
+					transform.GetChild(1).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1); //물 화살에 해당하는 색상으로 변경함
+					transform.GetChild(2).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 1); //전기 화살에 해당하는 색상으로 변경함
+					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 0.25f); //이펙트의 색상을 전기폭풍 화살에 해당하는 색상으로 변경함
+				}
+			}
+		}
+	}
+	public float damage; //화살 데미지
+	public float burnTime; //불 화살 효과 지속시간
+	public float slowTime; //물 화살 효과 지속시간
+	public float slowSpeed; //물 화살 효과
+	public float stunTime; //전기 화살 효과 지속시간
+	public float repulsiveForce; //증기 화살 반발력
+	public float effectRange; //조합화살 효과 범위
+
+	protected override void OnDisable()
+	{
+		base.OnDisable();
+
+		ElementType = WeakPointType.normal; //화살의 속성을 일반 화살로 변경
+		transform.GetChild(0).gameObject.SetActive(true); //일반 화살, 속성 화살에 쓰이는 모델링을 활성화함
+		transform.GetChild(1).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
+		transform.GetChild(2).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
+		transform.GetChild(3).gameObject.SetActive(false); //조합 화살의 스킬 이펙트를 비활성화함
+		transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1); //기본 화살에 해당하는 색상으로 변경함
+	}
+
+	protected override void OnTriggerEnter(Collider other)
+	{
+		base.OnTriggerEnter(other);
+
+		//화살이 땅에 충돌한 상황이라면
+		if (IsGrounded)
+		{
+			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
+										//스킬이 발동되지 않은 상태라면
+			if (!transform.GetChild(3).gameObject.activeSelf)
+			{
+				transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+				transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+			}
+
+			Destroy(gameObject, 0.1f);
+		}
+	}
+
+	protected override void OnCollisionEnter(Collision collision)
+	{
+		base.OnCollisionEnter(collision);
+
+		//화살이 땅에 충돌한 상황이라면
+		if (IsGrounded)
+		{
+			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
+										//스킬이 발동되지 않은 상태라면
+			if (!transform.GetChild(3).gameObject.activeSelf)
+			{
+				transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+				transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+			}
+
+			Destroy(gameObject, 0.1f);
 		}
 	}
 }

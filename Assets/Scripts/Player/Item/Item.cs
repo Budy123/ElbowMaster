@@ -4,118 +4,110 @@ using UnityEngine;
 
 public enum ItemType { HP_Potion, holy_Water, decoy, dagger }
 
-public class Item : MonoBehaviour
+public class Item : ItemObject
 {
+	[UnityEditor.CustomEditor(typeof(Item))] private class UsableItemInspector : UnityEditor.Editor
+	{
+		public override void OnInspectorGUI()
+		{
+			UnityEditor.EditorGUILayout.HelpBox("이 스크립트는 아이템 오브젝트에 배치하는 스크립트 입니다.", UnityEditor.MessageType.None);
+			base.OnInspectorGUI();
+		}
+	}
+
 	public ItemType itemType;
-	[Space(5f)]
-	[Header("HP Potion")]
-	public int restoreHealthPoint = 10;
-	[Space(5f)]
-	[Header("Holy Water")]
-	public float invincibleTime = 5.0f;
-	[Space(5f)]
-	[Header("Decoy")]
-	public float aggroTime = 5.0f;
-	public float aggroRange = 5.0f;
-	[Space(5f)]
-	[Header("Dagger")]
-	public int damage = 10;
+	public int damage; //칼 데미지
+	public int restoreHealthPoint; //회복 물약 화복량
+	public float invincibleTime; //성수 무적 효과 지속시간
+	public float aggroRange; //미끼 유인 범위
+	public float aggroTime; //미끼 유인 효과 지속시간
+
 	[HideInInspector] public ObjectPool pool;
 
 	[HideInInspector] public TouchObject controllerTouch;
-	[HideInInspector] private GrabableObject go;
-	[HideInInspector] private Rigidbody rb;
 
-    //[UnityEditor.CustomEditor(typeof(Item))]
-    //private class ItemInspector : UnityEditor.Editor
-    //{
-    //	private Item item;
-    //
-    //	public void OnEnable()
-    //	{
-    //		item = (Item)target;
-    //	}
-    //
-    //	public override void OnInspectorGUI() 
-    //	{
-    //		base.OnInspectorGUI();
-    //
-    //		item.itemType = (ItemType)UnityEditor.EditorGUILayout.EnumPopup("Item Type", item.itemType);
-    //
-    //		if (item.itemType.Equals(ItemType.HP_Potion))
-    //		{
-    //			item.restoreHealthPoint = UnityEditor.EditorGUILayout.IntField("restore Health Point", item.restoreHealthPoint);
-    //		}
-    //		else if (item.itemType.Equals(ItemType.holy_Water))
-    //		{
-    //			item.invincibleTime = UnityEditor.EditorGUILayout.FloatField("invincible Time", item.invincibleTime);
-    //		}
-    //		else if (item.itemType.Equals(ItemType.decoy))
-    //		{
-    //			item.aggroTime = UnityEditor.EditorGUILayout.FloatField("aggro Time", item.aggroTime);
-    //			item.aggroRange = UnityEditor.EditorGUILayout.FloatField("aggro Range", item.aggroRange);
-    //		}
-    //		else if (item.itemType.Equals(ItemType.dagger))
-    //		{
-    //			item.damage = UnityEditor.EditorGUILayout.IntField("damage", item.damage);
-    //		}
-    //	}
-    //}
-
-    private void OnEnable()
-    {
-		if (go == null)
-			go = GetComponent<GrabableObject>();
-		if (rb == null)
-			rb = GetComponent<Rigidbody>();
-		go.isHolding = false;
-		go.isThrowing = false;
-		rb.velocity = Vector3.zero;
-		rb.angularVelocity = Vector3.zero;
-		rb.isKinematic = false;
-		rb.useGravity = true;
-		if (itemType.Equals(ItemType.decoy))
-			gameObject.transform.GetChild(1).gameObject.SetActive(false);
-	}
-
-    public void RemoveItem(GameObject obj, float time = 0f)
-    {
+	public void RemoveItem(GameObject obj, float time = 0f)
+	{
 		pool.DeactiveObject(obj, time);
 		StartCoroutine(RemoveItem(time));
-    }
+	}
 
 	IEnumerator RemoveItem(float time)
-    {
+	{
 		yield return new WaitForSeconds(time * 0.99f);
 		controllerTouch.GetComponent<TouchObject>().touchObject = null;
 	}
 
-	private void OnCollisionEnter(Collision collision)
+	protected override void OnDisable()
 	{
-		if (!collision.gameObject.CompareTag("GameController") // 화살과 충돌한 물체가 컨트롤러가 아니라면
-			&& !collision.gameObject.CompareTag("Bow") // 화살과 충돌한 물체가 활이 아니라면
-			&& !collision.gameObject.CompareTag("Player")
-			&& !collision.gameObject.CompareTag("PlayerPart")
-			&& !collision.gameObject.CompareTag("Item"))
+		base.OnDisable();
+
+		//현재 아이템이 미끼라면
+		if (itemType == ItemType.decoy)
 		{
-			if(GetComponent<GrabableObject>().isThrowing)
+			transform.GetChild(0).gameObject.SetActive(true); //미끼 아이템의 모델링을 활성화함
+			transform.GetChild(1).gameObject.SetActive(false); //스킬 이펙트를 비활성화함
+		}
+	}
+
+	protected override void OnTriggerEnter(Collider other)
+	{
+		base.OnTriggerEnter(other);
+
+		//아이템이 땅에 충돌한 상황이라면
+		if (IsGrounded)
+		{
+			//현재 아이템이 미끼라면
+			if (itemType == ItemType.decoy)
 			{
-				if(itemType.Equals(ItemType.decoy))
-				{
-					DebugLogs.GameLog(collision.gameObject.name);
-					Rigidbody rb = GetComponent<Rigidbody>();
-					rb.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-					rb.useGravity = false; //중력을 적용하지 않음
-					rb.isKinematic = true; //물리적인 충돌을 일으키지 않도록 함
-					
-					transform.GetChild(1).gameObject.SetActive(true); //몬스터를 유인하는 히트박스를 활성화함
-					transform.GetChild(1).localScale = new Vector3(aggroRange, aggroRange, aggroRange); //히트박스의 크기를 설정함
-					RemoveItem(gameObject, aggroTime); //일정 시간 후 효과가 끝남
-				}
-				else
-				{
-					RemoveItem(gameObject);
-				}
+				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
+				transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+
+				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
+			}
+			else
+			{
+				RemoveItem(gameObject); //충돌하자 마자 삭제
+			}
+		}
+		//아이템이 땅에 충돌한 상황이 아니라면
+		else
+		{
+			//현재 아이템이 단검이라면
+			if (itemType == ItemType.dagger)
+			{
+				RemoveItem(gameObject, 1.0f); //1초 후 삭제
+			}
+		}
+	}
+
+	protected override void OnCollisionEnter(Collision collision)
+	{
+		base.OnCollisionEnter(collision);
+
+		//아이템이 땅에 충돌한 상황이라면
+		if (IsGrounded)
+		{
+			//현재 아이템이 미끼라면
+			if (itemType == ItemType.decoy)
+			{
+				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
+				transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+
+				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
+			}
+			else
+			{
+				RemoveItem(gameObject); //충돌하자 마자 삭제
+			}
+		}
+		//아이템이 땅에 충돌한 상황이 아니라면
+		else
+		{
+			//현재 아이템이 단검이라면
+			if (itemType == ItemType.dagger)
+			{
+				RemoveItem(gameObject, 1.0f); //1초 후 삭제
 			}
 		}
 	}

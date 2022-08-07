@@ -286,7 +286,7 @@ public class Enemy : MonoBehaviour
 			Arrow arrow = temp.GetComponent<Arrow>();
 
 			//화살이 발사된 상태라면
-			if (arrow.isShooting)
+			if (arrow.IsShooting)
 			{
 				int previousHealthPoint = CurrentHealthPoint;
 				CurrentHealthPoint -= (int)(arrow.damage * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)); //화살의 데미지를 받음

@@ -107,7 +107,7 @@ public class StringGrab : MonoBehaviour
 					//활 시위에 화살이 걸려있다면
 					if (arrow != null)
 					{
-						arrowScript.isShooting = true; //발사 상태로 변경
+						arrowScript.IsShooting = true; //발사 상태로 변경
 						arrowGO.isHolding = false; //거치 상태를 해제함
 						arrowRigid.isKinematic = false; //화살이 물리적인 충돌을 일으킴
 						arrowRigid.useGravity = true; //화살에 중력을 적용함
@@ -153,7 +153,7 @@ public class StringGrab : MonoBehaviour
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			Arrow tempArrow = temp.GetComponent<Arrow>();
-			if (!tempArrow.isShooting)
+			if (!tempArrow.IsShooting)
 			{
 				//관리중인 화살이 없다면
 				if (arrow == null)
@@ -176,7 +176,6 @@ public class StringGrab : MonoBehaviour
 							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.explosion;
-							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 						}
@@ -184,7 +183,6 @@ public class StringGrab : MonoBehaviour
 							(arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-물 이라면
 						{
 							arrowScript.ElementType = WeakPointType.steam;
-							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 						}
@@ -192,7 +190,6 @@ public class StringGrab : MonoBehaviour
 							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.water))) //두 화살간의 속성이 물-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.lightningStorm;
-							arrowScript.isChanged = true;
 							Destroy(temp.gameObject);
 							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 						}
