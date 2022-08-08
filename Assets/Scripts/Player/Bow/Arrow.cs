@@ -4,14 +4,6 @@ using UnityEngine;
 
 public class Arrow : ItemObject
 {
-	[System.Serializable]
-	public class Elements
-    {
-		public string name;
-		public GameObject prefab;
-		public WeakPointType type;
-    }
-
 #if UNITY_EDITOR
 	[UnityEditor.CustomEditor(typeof(Arrow))] private class ArrowInspector : UnityEditor.Editor
 	{
@@ -37,8 +29,7 @@ public class Arrow : ItemObject
 			}
 		}
 	}
-	[SerializeField]
-	private WeakPointType elementType; public WeakPointType ElementType
+	[SerializeField] private WeakPointType elementType; public WeakPointType ElementType
 	{
 		get { return elementType; }
 		set

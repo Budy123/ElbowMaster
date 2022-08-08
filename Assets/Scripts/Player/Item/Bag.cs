@@ -22,6 +22,8 @@ public class Bag : MonoBehaviour
 	private GrabableObject itemGO;
 
 	private ObjectPool[] itemObjPools = new ObjectPool[segment];
+	[SerializeField]
+	private Inventory inventory;
 
 	const int segment = 4; //선택지 갯수
 

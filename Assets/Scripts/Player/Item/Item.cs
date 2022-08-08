@@ -68,21 +68,15 @@ public class Item : ItemObject
 
 				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
 			}
-			else if (itemType == ItemType.dagger)
-			{
-				if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
-				{
-					RemoveItem(gameObject, 1.0f); //1초 후 삭제
-				}
-				else
-				{
-					RemoveItem(gameObject); //충돌하자 마자 삭제
-				}
-			}
 			else
 			{
 				RemoveItem(gameObject); //충돌하자 마자 삭제
 			}
+		}
+
+		if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+		{
+			RemoveItem(gameObject, 1.0f); //1초 후 삭제
 		}
 	}
 
@@ -102,20 +96,17 @@ public class Item : ItemObject
 
 				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
 			}
-			else if (itemType == ItemType.dagger)
-			{
-				if(collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
-				{
-					RemoveItem(gameObject, 1.0f); //1초 후 삭제
-				}
-				else
-				{
-					RemoveItem(gameObject); //충돌하자 마자 삭제
-				}
-			}
 			else
 			{
 				RemoveItem(gameObject); //충돌하자 마자 삭제
+			}
+		}
+
+		if (itemType == ItemType.dagger)
+		{
+			if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
+			{
+				RemoveItem(gameObject, 1.0f); //1초 후 삭제
 			}
 		}
 	}
