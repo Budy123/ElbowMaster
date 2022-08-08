@@ -24,8 +24,9 @@ public class Mouth : MonoBehaviour
 			item = null;
 		}
 
-		if (item != null && Vector3.Dot(Vector3.up, transform.parent.forward) > 0 &&
-			Vector3.Dot(item.transform.up, Vector3.down) > 0 && Vector3.Dot(-item.transform.up, transform.parent.forward) > 0)
+		if (item != null && Vector3.Dot(Vector3.up, transform.parent.forward) > -0.1f && //머리의 상하 각도
+			Vector3.Dot(item.transform.up, Vector3.down) > -0.1f && //포션의 상하 각도
+			Vector3.Dot(-item.transform.up, transform.parent.forward) > -0.1f) //포션의 좌우 각도
 		{
 			EatBar.transform.parent.gameObject.SetActive(true);
 

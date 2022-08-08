@@ -15,7 +15,7 @@ public abstract class ItemObject : MonoBehaviour
 		}
 	}
 #endif
-	private bool isGrabbing; public bool IsGrabbing
+	private bool isGrabbing = false; public bool IsGrabbing
 	{ 
 		get { return isGrabbing; }
 		set
@@ -36,7 +36,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		} 
 	}
-    private bool isThrowing; public bool IsThrowing
+    private bool isThrowing = false; public bool IsThrowing
 	{
 		get { return isThrowing; }
 		set
@@ -51,7 +51,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		}
 	}
-	private bool isHolding; public bool IsHolding
+	private bool isHolding = false; public bool IsHolding
 	{
 		get { return isHolding; }
 		set
@@ -72,7 +72,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		}
 	}
-	private bool isGrounded; public bool IsGrounded
+	private bool isGrounded = false; public bool IsGrounded
 	{
 		get { return isGrounded; }
 		set

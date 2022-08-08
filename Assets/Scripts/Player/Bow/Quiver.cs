@@ -25,6 +25,9 @@ public class Quiver : MonoBehaviour
 	[SerializeField]
 	private StringGrab RSG;
 
+	[SerializeField]
+	private Inventory inventory;
+
 	private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
 	{
 		for (int i = 0; i < arrows.Length; i++)
