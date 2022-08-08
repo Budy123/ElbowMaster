@@ -58,8 +58,8 @@ public class GrabableObject : MonoBehaviour
 					GetComponent<ItemObject>().IsGrabbing = false;
 					if (rb.isKinematic) { rb.isKinematic = false; } //물리적인 충돌을 함
 					if (!rb.useGravity) { rb.useGravity = true; } //중력을 적용함
-			
-					if(!pos.Equals(Vector3.zero))
+
+					if (!pos.Equals(Vector3.zero))
 					{
 						rb.AddForce(pos * 100.0f);
 						pos = Vector3.zero;
@@ -72,7 +72,7 @@ public class GrabableObject : MonoBehaviour
 			}
 			//활에 거치되어있다면
 			else
-
+			{
 				GetComponent<ItemObject>().IsGrabbing = false;
 				if (!rb.isKinematic) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
 				if (rb.useGravity) { rb.useGravity = false; } //중력을 적용하지 않음

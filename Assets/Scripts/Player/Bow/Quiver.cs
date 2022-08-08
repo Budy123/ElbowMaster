@@ -100,6 +100,7 @@ public class Quiver : MonoBehaviour
 				//화살통에 화살이 접촉되어있지 않고, 손에 아무것도 닿아있지 않은 상황이라면
 				if (arrow == null && controllerTouch.touchObject == null && controllerTouch.touchBow == null)
 				{
+					//뽑으려고 하는 화살이 일반 화살이라면
 					if (arrowElement == WeakPointType.normal)
 					{
 						if (SG.arrowScript == null)
@@ -114,8 +115,10 @@ public class Quiver : MonoBehaviour
 							arrowElement = WeakPointType.normal;
 						}
 					}
+					//뽑으려고 하는 화살이 일반 화살이 아니라면
 					else
 					{
+						//만약 활 시위에 화살이 걸려있지 않다면 or //활 시위에 걸린 화살이 일반 화살이 아니라면 //
 						if (SG.arrowScript == null || (SG.arrowScript.ElementType != WeakPointType.normal &&
 						SG.arrowScript.ElementType != WeakPointType.explosion && SG.arrowScript.ElementType != WeakPointType.steam &&
 						SG.arrowScript.ElementType != WeakPointType.lightningStorm && SG.arrowScript.ElementType != arrowElement))
