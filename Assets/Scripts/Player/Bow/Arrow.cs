@@ -11,8 +11,9 @@ public class Arrow : ItemObject
 		public GameObject prefab;
 		public WeakPointType type;
     }
+
 #if UNITY_EDITOR
-	[UnityEditor.CustomEditor(typeof(Arrow))] private class NewArrowInspector : UnityEditor.Editor
+	[UnityEditor.CustomEditor(typeof(Arrow))] private class ArrowInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
 		{
@@ -131,7 +132,7 @@ public class Arrow : ItemObject
 		if (IsGrounded)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-										//스킬이 발동되지 않은 상태라면
+			//스킬이 발동되지 않은 상태라면
 			if (!transform.GetChild(3).gameObject.activeSelf)
 			{
 				transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
@@ -150,7 +151,7 @@ public class Arrow : ItemObject
 		if (IsGrounded)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-										//스킬이 발동되지 않은 상태라면
+			//스킬이 발동되지 않은 상태라면
 			if (!transform.GetChild(3).gameObject.activeSelf)
 			{
 				transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함

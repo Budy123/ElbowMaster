@@ -7,7 +7,7 @@ public enum ItemType { HP_Potion, holy_Water, decoy, dagger }
 public class Item : ItemObject
 {
 #if UNITY_EDITOR
-	[UnityEditor.CustomEditor(typeof(Item))] private class UsableItemInspector : UnityEditor.Editor
+	[UnityEditor.CustomEditor(typeof(Item))] private class ItemInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
 		{
@@ -64,21 +64,24 @@ public class Item : ItemObject
 			{
 				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
 				transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+				transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
 
 				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
+			}
+			else if (itemType == ItemType.dagger)
+			{
+				if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+				{
+					RemoveItem(gameObject, 1.0f); //1초 후 삭제
+				}
+				else
+				{
+					RemoveItem(gameObject); //충돌하자 마자 삭제
+				}
 			}
 			else
 			{
 				RemoveItem(gameObject); //충돌하자 마자 삭제
-			}
-		}
-		//아이템이 땅에 충돌한 상황이 아니라면
-		else
-		{
-			//현재 아이템이 단검이라면
-			if (itemType == ItemType.dagger)
-			{
-				RemoveItem(gameObject, 1.0f); //1초 후 삭제
 			}
 		}
 	}
@@ -95,21 +98,24 @@ public class Item : ItemObject
 			{
 				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
 				transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+				transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
 
 				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
+			}
+			else if (itemType == ItemType.dagger)
+			{
+				if(collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
+				{
+					RemoveItem(gameObject, 1.0f); //1초 후 삭제
+				}
+				else
+				{
+					RemoveItem(gameObject); //충돌하자 마자 삭제
+				}
 			}
 			else
 			{
 				RemoveItem(gameObject); //충돌하자 마자 삭제
-			}
-		}
-		//아이템이 땅에 충돌한 상황이 아니라면
-		else
-		{
-			//현재 아이템이 단검이라면
-			if (itemType == ItemType.dagger)
-			{
-				RemoveItem(gameObject, 1.0f); //1초 후 삭제
 			}
 		}
 	}

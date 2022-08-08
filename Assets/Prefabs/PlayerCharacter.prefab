@@ -845,6 +845,7 @@ GameObject:
   - component: {fileID: 3721900066386203744}
   - component: {fileID: 126029558}
   - component: {fileID: 4386423651919924817}
+  - component: {fileID: 2189794178312326083}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Player
@@ -945,6 +946,35 @@ MonoBehaviour:
     toolDefaultDirIsRight: 1
     conTouch: {fileID: 3050798648812381364}
     con: {fileID: 2036758423638967354}
+--- !u!114 &2189794178312326083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733981431587442318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4d3b0d092a39924684580596c21da8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  items:
+  - itemName: normalArrow
+    maxCount: 10
+  - itemName: fireArrow
+    maxCount: 10
+  - itemName: waterArrow
+    maxCount: 10
+  - itemName: thunderArrow
+    maxCount: 10
+  - itemName: HP_Potion
+    maxCount: 10
+  - itemName: HolyWater
+    maxCount: 10
+  - itemName: Decoy
+    maxCount: 10
+  - itemName: Dagger
+    maxCount: 10
 --- !u!1 &777742729890158159
 GameObject:
   m_ObjectHideFlags: 0

@@ -107,11 +107,11 @@ public class StringGrab : MonoBehaviour
 					//활 시위에 화살이 걸려있다면
 					if (arrow != null)
 					{
-						arrowScript.IsShooting = true; //발사 상태로 변경
 						arrowGO.isHolding = false; //거치 상태를 해제함
-						arrowRigid.isKinematic = false; //화살이 물리적인 충돌을 일으킴
-						arrowRigid.useGravity = true; //화살에 중력을 적용함
-						arrowRigid.AddForce((bow.transform.position - transform.position) * 40.0f, ForceMode.Impulse); //화살을 날려보냄
+						arrowScript.IsHolding = false; //거치 상태를 해제함
+						arrowScript.IsShooting = true; //발사 상태로 변경
+						arrowScript.IsThrowing = true; //던져진 상태로 변경
+						arrowScript.RB.AddForce((bow.transform.position - transform.position) * 40.0f, ForceMode.Impulse); //화살을 날려보냄
 						Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 						arrowRigid = null;
 						arrowGO = null;
@@ -163,7 +163,8 @@ public class StringGrab : MonoBehaviour
 					arrowScript = arrow.GetComponent<Arrow>();
 					arrowGO = arrow.GetComponent<GrabableObject>();
 					arrowRigid = arrow.GetComponent<Rigidbody>();
-					arrow.GetComponent<GrabableObject>().isHolding = true; //거치 상태로 변경함
+					arrowGO.isHolding = true; //거치 상태로 변경함
+					arrowScript.IsHolding = true;
 
 					arrow.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 				}

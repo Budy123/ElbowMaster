@@ -6,8 +6,7 @@ using UnityEngine;
 public abstract class ItemObject : MonoBehaviour
 {
 #if UNITY_EDITOR
-	[UnityEditor.CustomEditor(typeof(ItemObject))]
-	private class ItemObjectInspector : UnityEditor.Editor
+	[UnityEditor.CustomEditor(typeof(ItemObject))] private class ItemObjectInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
 		{

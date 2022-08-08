@@ -41,6 +41,7 @@ public class GrabableObject : MonoBehaviour
 				//히트박스에 컨트롤러가 접촉되어있고, 그립버튼이 눌려있다면
 				if (controller != null && (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 				{
+					GetComponent<ItemObject>().IsGrabbing = true;
 					if (!rb.isKinematic) { rb.isKinematic = true; } //물리적인 충돌이 일어나지 않음
 					if (rb.useGravity) { rb.useGravity = false; } //중력을 적용하지 않음
 					transform.position = controller.controllerObject.interactPos.position;
@@ -54,6 +55,7 @@ public class GrabableObject : MonoBehaviour
 				}
 				else //히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 				{
+					GetComponent<ItemObject>().IsGrabbing = false;
 					if (rb.isKinematic) { rb.isKinematic = false; } //물리적인 충돌을 함
 					if (!rb.useGravity) { rb.useGravity = true; } //중력을 적용함
 			
@@ -62,6 +64,7 @@ public class GrabableObject : MonoBehaviour
 						rb.AddForce(pos * 100.0f);
 						pos = Vector3.zero;
 						isThrowing = true;
+						GetComponent<ItemObject>().IsThrowing = true;
 					}
 
 					controller = null;
