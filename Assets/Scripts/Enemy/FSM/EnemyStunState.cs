@@ -33,7 +33,7 @@ public class EnemyStunState : EnemyStateBase
                 {
                     enemy.HitDamage
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
-                        enemy.transform.position);
+                        arrow.transform.position);
 
                     enemy.ProcHitArrow(arrow);
 

@@ -55,8 +55,6 @@ public class Enemy : MonoBehaviour
     {
         get
         {
-            if (decoy != null && !decoy.gameObject.activeSelf)
-                decoy = null;
             return decoy;
         }
         set
@@ -259,16 +257,8 @@ public class Enemy : MonoBehaviour
     {
         currentState.Update(this);
 
-        // 폭발에 날아가는 모양을 자연스럽게 하기 위한 임시방편
-        /*if (transform.position.y > 0)
-        {
-            rb.freezeRotation = false;
-        }
-        else
-        {
-            rb.freezeRotation = true;
-            transform.rotation = Quaternion.identity;
-        }*/
+        if (decoy != null && !decoy.gameObject.activeSelf)
+            decoy = null;
     }
     
     //불화살 데미지

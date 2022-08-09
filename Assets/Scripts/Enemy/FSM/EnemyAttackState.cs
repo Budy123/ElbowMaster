@@ -17,7 +17,7 @@ public class EnemyAttackState : EnemyStateBase
 
     public override void OnTriggerEnter(Enemy enemy, Collider coll)
     {
-        //충돌한 오브젝트가 화살이었다면
+        //충돌한 오브젝트가 아이템 오브젝트라면
         if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
         {
             Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform.parent : coll.transform;
@@ -36,7 +36,7 @@ public class EnemyAttackState : EnemyStateBase
                 {
                     enemy.HitDamage
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
-                        enemy.transform.position);
+                        arrow.transform.position);
 
                     enemy.ProcHitArrow(arrow);
 

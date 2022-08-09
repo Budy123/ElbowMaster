@@ -166,6 +166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controller: {fileID: 0}
   RB: {fileID: 0}
+  inventory: {fileID: 0}
   elementType: 0
   damage: 5
   burnTime: 5

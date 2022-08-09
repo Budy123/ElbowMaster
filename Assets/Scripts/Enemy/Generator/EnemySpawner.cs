@@ -273,9 +273,5 @@ public class EnemySpawner : MonoBehaviour
 			if (CheckWaveClear()&&!waveCoroutineStart) // 웨이브가 클리어 되었다면
 				WaveEnd();
 		}
-
-		// temporary
-		f.transform.LookAt(-FindObjectOfType<Player>().transform.position);
-		f.SetActive(isGameEnd);
 	}
 }
