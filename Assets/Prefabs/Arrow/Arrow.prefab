@@ -164,56 +164,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 295ad5beefdbe3d43a80fd8f8d271fa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ElementType: 0
+  controller: {fileID: 0}
+  RB: {fileID: 0}
+  elementType: 0
   damage: 5
   burnTime: 5
   slowTime: 5
   slowSpeed: 1
   stunTime: 5
-  isShooting: 0
-  isGround: 0
-  isChanged: 0
-  elementPrefabs:
-  - name: Normal
-    prefab: {fileID: 960203246884462135, guid: c57aa686a8181cf45913a3073dac9d7f, type: 3}
-    type: 0
-  - name: Fire
-    prefab: {fileID: 5719031193383429789, guid: c39cfe9187363fe47b0fb387edadffef,
-      type: 3}
-    type: 1
-  - name: Water
-    prefab: {fileID: 8938838624387566075, guid: a5342caa71820bf499b1f0a739ddea76,
-      type: 3}
-    type: 2
-  - name: Lightning
-    prefab: {fileID: 7749690579584388654, guid: 2d4ff1515a6c7b349803d9b0be22daf4,
-      type: 3}
-    type: 3
-  - name: Explosion
-    prefab: {fileID: 7343508741907887432, guid: 351752842e144914591bb8fb1c36d49b,
-      type: 3}
-    type: 4
-  - name: Steam
-    prefab: {fileID: 7922324159412513094, guid: 3da794840cbbd534e82e208bc99bddec,
-      type: 3}
-    type: 5
-  - name: LightningStorm
-    prefab: {fileID: 6007512158418986106, guid: 59b7452258f44af4bb9719724396b9be,
-      type: 3}
-    type: 6
-  visibleFusionArrowRanges:
-  - name: Explosion
-    prefab: {fileID: 2142488871657769676, guid: 1767e2c72a566b649a24e462da55ac7d,
-      type: 3}
-    type: 4
-  - name: Steam
-    prefab: {fileID: 7805474607189533121, guid: 07b47e8b56c19a144ac29d4edffaeabc,
-      type: 3}
-    type: 5
-  - name: LightningStorm
-    prefab: {fileID: 5141347999587731872, guid: 96d884c262a3bb341bd9326f12067a71,
-      type: 3}
-    type: 6
+  repulsiveForce: 10
+  effectRange: 5
 --- !u!114 &-442786219566569679
 MonoBehaviour:
   m_ObjectHideFlags: 0

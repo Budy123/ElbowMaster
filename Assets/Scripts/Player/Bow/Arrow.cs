@@ -123,14 +123,30 @@ public class Arrow : ItemObject
 		if (IsGrounded)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-			//스킬이 발동되지 않은 상태라면
-			if (!transform.GetChild(3).gameObject.activeSelf)
+
+			if(IsShooting)
 			{
-				transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-				transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+				//스킬이 발동되지 않은 상태라면
+				if (!transform.GetChild(3).gameObject.activeSelf)
+				{
+					transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+					transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+				}
+			}
+			else
+			{
+				if (elementType != WeakPointType.normal)
+				{
+					string itemName;
+					if (elementType == WeakPointType.fire) { itemName = "fireArrow"; }
+					else if (elementType == WeakPointType.water) { itemName = "waterArrow"; }
+					else { itemName = "thunderArrow"; }
+
+					inventory.Item[itemName].Count += 1;
+				}
 			}
 
-			Destroy(gameObject, 1.2f);
+			Destroy(gameObject, 0.2f);
 		}
 	}
 
@@ -142,14 +158,30 @@ public class Arrow : ItemObject
 		if (IsGrounded)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-			//스킬이 발동되지 않은 상태라면
-			if (!transform.GetChild(3).gameObject.activeSelf)
+
+			if (IsShooting)
 			{
-				transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-				transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+				//스킬이 발동되지 않은 상태라면
+				if (!transform.GetChild(3).gameObject.activeSelf)
+				{
+					transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+					transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+				}
+			}
+			else
+			{
+				if(elementType != WeakPointType.normal)
+				{
+					string itemName;
+					if (elementType == WeakPointType.fire) { itemName = "fireArrow"; }
+					else if (elementType == WeakPointType.water) { itemName = "waterArrow"; }
+					else { itemName = "thunderArrow"; }
+
+					inventory.Item[itemName].Count += 1;
+				}
 			}
 
-			Destroy(gameObject, 1.2f);
+			Destroy(gameObject, 0.2f);
 		}
 	}
 }

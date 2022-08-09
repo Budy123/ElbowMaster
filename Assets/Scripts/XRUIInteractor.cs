@@ -12,7 +12,10 @@ public class XRUIInteractor : MonoBehaviour
 		{
 			optionButtonclicked = value;
 
-			OnOptionButtonClicked();
+			if(optionButtonclicked == true)
+			{
+				OnOptionButtonClicked();
+			}
 		}
 	}
 
@@ -66,6 +69,10 @@ public class XRUIInteractor : MonoBehaviour
 			{
 				OptionButtonclicked = true;
 			}
+		}
+		else
+		{
+			OptionButtonclicked = false;
 		}
 	}
 

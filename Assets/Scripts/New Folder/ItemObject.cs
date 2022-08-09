@@ -98,6 +98,7 @@ public abstract class ItemObject : MonoBehaviour
 	public XRControllerManager controller;
 	[HideInInspector]
 	public Rigidbody RB;
+	public Inventory inventory;
 
 	private void Awake()
 	{
