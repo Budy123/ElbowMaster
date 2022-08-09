@@ -126,11 +126,14 @@ public class Arrow : ItemObject
 
 			if(IsShooting)
 			{
-				//스킬이 발동되지 않은 상태라면
-				if (!transform.GetChild(3).gameObject.activeSelf)
+				if (elementType == WeakPointType.explosion || elementType == WeakPointType.steam || elementType == WeakPointType.lightningStorm)
 				{
-					transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-					transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+					//스킬이 발동되지 않은 상태라면
+					if (!transform.GetChild(3).gameObject.activeSelf)
+					{
+						transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+						transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+					}
 				}
 			}
 			else
@@ -161,11 +164,14 @@ public class Arrow : ItemObject
 
 			if (IsShooting)
 			{
-				//스킬이 발동되지 않은 상태라면
-				if (!transform.GetChild(3).gameObject.activeSelf)
+				if (elementType == WeakPointType.explosion || elementType == WeakPointType.steam || elementType == WeakPointType.lightningStorm)
 				{
-					transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-					transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+					//스킬이 발동되지 않은 상태라면
+					if (!transform.GetChild(3).gameObject.activeSelf)
+					{
+						transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+						transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+					}
 				}
 			}
 			else

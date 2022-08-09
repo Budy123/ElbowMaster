@@ -155,17 +155,6 @@ public class Quiver : MonoBehaviour
 					}
 				}
 			}
-			//화살 꺼내기 취소
-			//화살통에 닿아있는 컨트롤러의 그립버튼이 떼어졌다면
-			else if (!(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
-			{
-				//화살통에 화살이 닿아있고 발사된 상태가 아니라면
-				if (arrow != null && !arrowScript.IsShooting&& !arrowGO.isHolding)
-				{
-					Destroy(arrow);
-					arrow = null;
-				}
-			}
 		}
 		//히트박스에 컨트롤러가 없다면
 		else if (controller == null)
