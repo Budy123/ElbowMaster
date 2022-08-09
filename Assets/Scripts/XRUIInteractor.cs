@@ -4,6 +4,18 @@ using UnityEngine;
 
 public class XRUIInteractor : MonoBehaviour
 {
+	private bool optionButtonclicked = false;
+	public bool OptionButtonclicked
+	{
+		get { return optionButtonclicked; }
+		set 
+		{
+			optionButtonclicked = value;
+
+			OnOptionButtonClicked();
+		}
+	}
+
 	private XRControllerManager controller;
 	private LineRenderer line;
 	[SerializeField]
@@ -50,6 +62,17 @@ public class XRUIInteractor : MonoBehaviour
 		// 옵션 버튼을 누르면 옵션이 뜨도록 하는 임시 코드
 		if (controller.XRButtons[UnityEngine.XR.CommonUsages.menuButton].isActive)
         {
+			if(!OptionButtonclicked)
+			{
+				OptionButtonclicked = true;
+			}
+		}
+	}
+
+	void OnOptionButtonClicked()
+	{
+		if (Option.instance.transform.GetChild(0).gameObject.activeSelf == false)
+		{
 			Option.instance.transform.GetChild(0).gameObject.SetActive(true);
 			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
 			{
@@ -58,6 +81,28 @@ public class XRUIInteractor : MonoBehaviour
 					Option.instance.menu = GameObject.Find("Menu");
 				}
 				Option.instance.menu.SetActive(false);
+			}
+			else
+			{
+				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+				//Time.timeScale = 0.0f;
+				Transform temp = controller.transform;
+				while (temp.parent != null) { temp = temp.parent; }
+
+				Option.instance.transform.position = temp.position;
+				Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0); ;
+			}
+		}
+		else
+		{
+			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
+			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
+			{
+				if (Option.instance.menu == null)
+				{
+					Option.instance.menu = GameObject.Find("Menu");
+				}
+				Option.instance.menu.SetActive(true);
 			}
 			else
 			{

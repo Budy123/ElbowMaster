@@ -61,6 +61,8 @@ public class Inventory : MonoBehaviour
 	// Start is called before the first frame update
 	void Awake()
 	{
+		Item = new Dictionary<string, CustomCount>();
+
 		for(int i = 0; i < items.Length; i = i + 1)
 		{
 			Item.Add(items[i].itemName, new CustomCount(items[i].maxCount, 10));
