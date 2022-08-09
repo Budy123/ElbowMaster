@@ -100,9 +100,10 @@ public class Quiver : MonoBehaviour
 				//화살통에 화살이 접촉되어있지 않고, 손에 아무것도 닿아있지 않은 상황이라면
 				if (arrow == null && controllerTouch.touchObject == null && controllerTouch.touchBow == null)
 				{
-					//뽑으려고 하는 화살이 일반 화살이라면
-					if (arrowElement == WeakPointType.normal)
+					//뽑으려고 하는 화살이 일반 화살이고 인벤토리에 화살이 1개 이상 남아있다면
+					if (arrowElement == WeakPointType.normal && inventory.Item["normalArrow"].Count > 0)
 					{
+						//만약 활 시위에 화살이 걸려있지 않다면
 						if (SG.arrowScript == null)
 						{
 							arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
@@ -113,26 +114,40 @@ public class Quiver : MonoBehaviour
 							arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
 
 							arrowElement = WeakPointType.normal;
+							inventory.Item["normalArrow"].Count -= 1;
 						}
 					}
 					//뽑으려고 하는 화살이 일반 화살이 아니라면
 					else
 					{
-						//만약 활 시위에 화살이 걸려있지 않다면 or //활 시위에 걸린 화살이 일반 화살이 아니라면 //
+						//만약 활 시위에 화살이 걸려있지 않다면 or 
+						//활 시위에 걸린 화살이 일반 화살이 아니라면 //활 시위에 걸린 화살이 조합화살이 아니라면 //활 시위에 걸린 화살과 뽑으려고 하는 화살이 동일한 종류가 아니라면
 						if (SG.arrowScript == null || (SG.arrowScript.ElementType != WeakPointType.normal &&
 						SG.arrowScript.ElementType != WeakPointType.explosion && SG.arrowScript.ElementType != WeakPointType.steam &&
 						SG.arrowScript.ElementType != WeakPointType.lightningStorm && SG.arrowScript.ElementType != arrowElement))
 						{
+							string itemName;
+							//뽑으려고 하는 화살이 불 화살이라면
+							if (arrowElement == WeakPointType.fire) {itemName = "fireArrow";}
+							//뽑으려고 하는 화살이 물 화살이라면
+							else if (arrowElement == WeakPointType.water) { itemName = "waterArrow"; }
+							//뽑으려고 하는 화살이 전기 화살이라면
+							else { itemName = "thunderArrow"; }
 
-							arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
-							arrowScript = arrow.GetComponent<Arrow>();
-							arrowGO = arrow.GetComponent<GrabableObject>();
-							arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
-							arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
-							arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
+							//뽑으려고 하는 화살이 인벤토리에 1개 이상 남아있다면
+							if (inventory.Item[itemName].Count > 0)
+							{
+								arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
+								arrowScript = arrow.GetComponent<Arrow>();
+								arrowGO = arrow.GetComponent<GrabableObject>();
+								arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
+								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+								arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
 
-							arrowElement = WeakPointType.normal;
+								arrowElement = WeakPointType.normal;
 
+								inventory.Item[itemName].Count -= 1;
+							}
 						}
 					}
 				}

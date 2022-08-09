@@ -130,7 +130,7 @@ public class Arrow : ItemObject
 				transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
 			}
 
-			Destroy(gameObject, 0.1f);
+			Destroy(gameObject, 1.2f);
 		}
 	}
 
@@ -149,7 +149,7 @@ public class Arrow : ItemObject
 				transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
 			}
 
-			Destroy(gameObject, 0.1f);
+			Destroy(gameObject, 1.2f);
 		}
 	}
 }
