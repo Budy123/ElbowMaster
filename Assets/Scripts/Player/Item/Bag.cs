@@ -91,23 +91,42 @@ public class Bag : MonoBehaviour
 			}
 
 			//아이템 꺼내기
+			//가방에 닿아있는 컨트롤러의 그립버튼이 눌렸다면
 			if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 			{
+				//가방에 아이템이 접촉되어있지 않고, 손에 들고있는 오브젝트가 없다면
 				if (item == null && controllerTouch.touchObject == null)
 				{
+					//목록에 있는 아이템이 선택되었다면
 					if(itemNumber >= 0)
 					{
-						item = itemObjPools[itemNumber].ActiveObject();
-						itemGO = item.GetComponent<GrabableObject>();
-						Item itemScript = item.GetComponent<Item>();
-						itemScript.pool = itemObjPools[itemNumber];
-						itemScript.controllerTouch = controllerTouch;
-						item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
-						item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+						string itemName;
+						//뽑으려고 하는 아이템이 회복포션이라면
+						if (itemNumber == 0) { itemName = "HP_Potion"; }
+						//뽑으려고 하는 아이템이 성수라면
+						else if (itemNumber == 1) { itemName = "HolyWater"; }
+						//뽑으려고 하는 아이템이 미끼라면
+						else if (itemNumber == 2) { itemName = "Decoy"; }
+						//뽑으려고 하는 아이템이 단검이라면
+						else { itemName = "Dagger"; }
 
-						ColorChange(0.75f);
-						nameText.text = "Item";
-						itemNumber = -1;
+						//뽑으려고 하는 아이템이 인벤토리에 1개 이상 남아있다면
+						if (inventory.Item[itemName].Count > 0)
+						{
+							item = itemObjPools[itemNumber].ActiveObject();
+							itemGO = item.GetComponent<GrabableObject>();
+							Item itemScript = item.GetComponent<Item>();
+							itemScript.pool = itemObjPools[itemNumber];
+							itemScript.controllerTouch = controllerTouch;
+							item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
+							item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+
+							ColorChange(0.75f);
+							nameText.text = "Item";
+							itemNumber = -1;
+
+							inventory.Item[itemName].Count -= 1;
+						}
 					}
 				}
 			}

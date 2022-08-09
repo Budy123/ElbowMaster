@@ -14,7 +14,7 @@ public class Inventory : MonoBehaviour
 		}
 	}
 #endif
-	public struct CustomCount
+	public class CustomCount
 	{
 		private int maxCount;
 		private int count;
@@ -43,7 +43,7 @@ public class Inventory : MonoBehaviour
 			maxCount = max;
 			count = setCount;
 		}
-	} 
+	}
 	private Dictionary<string, CustomCount> item;
 	public Dictionary<string, CustomCount> Item 
 	{ 
@@ -63,7 +63,7 @@ public class Inventory : MonoBehaviour
 	{
 		for(int i = 0; i < items.Length; i = i + 1)
 		{
-			Item.Add(items[i].itemName, new CustomCount(items[i].maxCount, 0));
+			Item.Add(items[i].itemName, new CustomCount(items[i].maxCount, 10));
 		}
 	}
 }
