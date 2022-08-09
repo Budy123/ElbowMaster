@@ -130,19 +130,6 @@ public class Bag : MonoBehaviour
 					}
 				}
 			}
-			//아이템 꺼내기 취소
-			else if (!(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
-			{
-				if (item != null && !itemGO.isThrowing && !itemGO.isHolding)
-				{
-					if(itemNumber >= 0)
-					{
-						itemObjPools[itemNumber].DeactiveObject(item);
-					}
-					controllerTouch.touchObject = null;
-					item = null;
-				}
-			}
 		}
 		//히트박스에 컨트롤러가 없다면
 		else if (controller == null)
