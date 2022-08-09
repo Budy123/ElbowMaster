@@ -78,7 +78,7 @@ public class Option : MonoBehaviour
 			}
 			else if (isLobby == false)
 			{
-				OptionMenu.transform.localPosition = new Vector3(0.75f, 1.1375f, 1.5f);
+				OptionMenu.transform.localPosition = new Vector3(0.0f, 1.1375f, 1.5f);
 				SoundUI.transform.SetParent(null);
 				HandSelectUI.transform.SetParent(null);
 				LobbyButton.transform.SetParent(null);
