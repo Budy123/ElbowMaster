@@ -131,7 +131,7 @@ public abstract class ItemObject : MonoBehaviour
 	protected virtual void OnTriggerEnter(Collider other)
 	{
 		//충돌한 오브젝트가 컨트롤러가 아니라면 //충돌한 오브젝트가 활이 아니라면 //화살이 아니라면 //사용하는 아이템이 아니라면
-		if (!other.CompareTag("GameController") && !other.CompareTag("Player") && !other.CompareTag("Bow") && !other.CompareTag("Arrow") && !other.CompareTag("Item"))
+		if (!other.CompareTag("GameController") && !other.CompareTag("Player") && !other.CompareTag("PlayerPart") && !other.CompareTag("Bow") && !other.CompareTag("Arrow") && !other.CompareTag("Item"))
 		{
 			//컨트롤러가 오브젝트를 들고 있는 상황이 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //오브젝트가 던져진 상태라면
 			if(!IsGrabbing && !IsHolding && IsThrowing)
@@ -144,7 +144,8 @@ public abstract class ItemObject : MonoBehaviour
 	protected virtual void OnCollisionEnter(Collision collision)
 	{
 		//충돌한 오브젝트가 컨트롤러가 아니라면 //충돌한 오브젝트가 활이 아니라면 //화살이 아니라면 //사용하는 아이템이 아니라면
-		if (!collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Player") && !collision.gameObject.CompareTag("Bow") && !collision.gameObject.CompareTag("Arrow") && !collision.gameObject.CompareTag("Item"))
+		if (!collision.gameObject.CompareTag("GameController") && !collision.gameObject.CompareTag("Player") && !collision.gameObject.CompareTag("PlayerPart") 
+			&& !collision.gameObject.CompareTag("Bow") && !collision.gameObject.CompareTag("Arrow") && !collision.gameObject.CompareTag("Item"))
 		{
 			//컨트롤러가 오브젝트를 들고 있는 상황이 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //오브젝트가 던져진 상태라면
 			if (!IsGrabbing && !IsHolding && IsThrowing)

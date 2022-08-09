@@ -114,7 +114,6 @@ public class Quiver : MonoBehaviour
 							arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
 
 							arrowElement = WeakPointType.normal;
-							inventory.Item["normalArrow"].Count -= 1;
 						}
 					}
 					//뽑으려고 하는 화살이 일반 화살이 아니라면
