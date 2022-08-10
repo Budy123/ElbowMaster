@@ -116,6 +116,7 @@ public class Bag : MonoBehaviour
 							item = itemObjPools[itemNumber].ActiveObject();
 							itemGO = item.GetComponent<GrabableObject>();
 							Item itemScript = item.GetComponent<Item>();
+							itemScript.inventory = inventory;
 							itemScript.pool = itemObjPools[itemNumber];
 							itemScript.controllerTouch = controllerTouch;
 							item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;

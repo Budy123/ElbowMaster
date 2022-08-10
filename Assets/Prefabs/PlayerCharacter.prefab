@@ -903,6 +903,8 @@ MonoBehaviour:
   hmd: {fileID: 3829759932681909191}
   speed: 100
   hitBox: {fileID: 8514023043732377954}
+  gruntPlayer: {fileID: 0}
+  effectPlayer: {fileID: 0}
 --- !u!54 &126029558
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3234,6 +3236,11 @@ PrefabInstance:
       propertyPath: mater
       value: 
       objectReference: {fileID: 2100000, guid: 199c0cbef85e2df49b75b5824c7cc7e4, type: 2}
+    - target: {fileID: 3666924737150506012, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3839859301592255120, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
       propertyPath: itemPrefab.Array.size
@@ -3333,6 +3340,11 @@ PrefabInstance:
       propertyPath: mater
       value: 
       objectReference: {fileID: 2100000, guid: 199c0cbef85e2df49b75b5824c7cc7e4, type: 2}
+    - target: {fileID: 7242923831680490676, guid: 52a82f6e937198549941754dbdc447e4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 52a82f6e937198549941754dbdc447e4, type: 3}
 --- !u!114 &2036758423638967354 stripped

@@ -184,7 +184,7 @@ public class Enemy : MonoBehaviour
         Instantiate(damageTextPrefab, hitPos, Quaternion.identity).GetComponent<DisplayDamage>().Text = damage.ToString();
     }
 
-    public void ProcHitArrow(Arrow arrow)
+    public void ProcHitArrow(Arrow arrow, string tag)
     {
         switch (arrow.ElementType)
         {
@@ -199,7 +199,12 @@ public class Enemy : MonoBehaviour
                 StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
                 break;
             case WeakPointType.steam:
-                rb.AddForce((transform.position - arrow.transform.position).normalized * 500f, ForceMode.Acceleration);
+                float pow = 20f;
+                Vector3 vec = transform.position - arrow.transform.position;
+                if(tag.Equals("Arrow"))
+                    rb.AddForce(-transform.forward * pow, ForceMode.Impulse);
+                else
+                    rb.AddForce(vec.normalized * (pow / vec.magnitude), ForceMode.Impulse);
                 break;
         }
     }
@@ -257,8 +262,8 @@ public class Enemy : MonoBehaviour
     {
         currentState.Update(this);
 
-        if (decoy != null && !decoy.gameObject.activeSelf)
-            decoy = null;
+        if (Decoy != null && !Decoy.gameObject.activeSelf)
+            Decoy = null;
     }
     
     //불화살 데미지

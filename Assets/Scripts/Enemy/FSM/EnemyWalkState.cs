@@ -22,6 +22,8 @@ public class EnemyWalkState : EnemyStateBase
             if (coll.CompareTag("Item"))
             {
                 Item item = obj.GetComponent<Item>();
+                if (item == null)
+                    item = obj.parent.GetComponent<Item>();
                 enemy.ProcHitItem(item, enemy.transform.position);
             }
             else
@@ -35,7 +37,7 @@ public class EnemyWalkState : EnemyStateBase
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
                        arrow.transform.position);
 
-                    enemy.ProcHitArrow(arrow);
+                    enemy.ProcHitArrow(arrow, coll.tag);
 
                     arrow.ModelActive(false);
                 }
