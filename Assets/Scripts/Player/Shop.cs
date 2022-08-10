@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Shop : MonoBehaviour
 {
+	[SerializeField] private EnemySpawner s;
+
 	[SerializeField] private TMPro.TextMeshPro displayMoney;
 	[SerializeField] private int[] itemPrice;
 	[SerializeField] private GameObject[] displayItem;
@@ -17,7 +19,9 @@ public class Shop : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
-		for(int i = 0; i < itemPrice.Length; i = i + 1)
+		playerCharacter = FindObjectOfType<Player>();
+
+		for (int i = 0; i < itemPrice.Length; i = i + 1)
 		{
 			displayPrice[i].text = itemPrice[i] + "G";
 		}
@@ -125,6 +129,11 @@ public class Shop : MonoBehaviour
 		}
 
 		displayMoney.text = playerCharacter.CurrentMoney + "G";
+	}
+
+	private void OnDisable()
+	{
+		s.WaveStart();
 	}
 
 	public void BuyItem(XRControllerManager tempController)

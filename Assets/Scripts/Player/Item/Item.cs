@@ -74,10 +74,13 @@ public class Item : ItemObject
 			}
 		}
 
-		if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
-		{
-			RemoveItem(gameObject, 1.0f); //1초 후 삭제
-		}
+		//if (itemType == ItemType.dagger)
+		//{
+		//	if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+		//	{
+		//		RemoveItem(gameObject, 1.0f); //1초 후 삭제
+		//	}
+		//}
 	}
 
 	protected override void OnCollisionEnter(Collision collision)
@@ -102,12 +105,12 @@ public class Item : ItemObject
 			}
 		}
 
-		if (itemType == ItemType.dagger)
-		{
-			if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
-			{
-				RemoveItem(gameObject, 1.0f); //1초 후 삭제
-			}
-		}
+		//if (itemType == ItemType.dagger)
+		//{
+		//	if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
+		//	{
+		//		RemoveItem(gameObject, 1.0f); //1초 후 삭제
+		//	}
+		//}
 	}
 }
