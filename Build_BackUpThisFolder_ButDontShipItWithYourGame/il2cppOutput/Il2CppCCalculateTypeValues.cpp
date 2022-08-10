@@ -16425,6 +16425,15 @@ struct Sys_tE4FBEFBB8F788192C8E494DA0EC7EFE86D952AD8_StaticFields
 	bool ___CanSetHiddenFlag_0;
 };
 
+// Inventory/CustomCount
+struct CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42  : public RuntimeObject
+{
+	// System.Int32 Inventory/CustomCount::maxCount
+	int32_t ___maxCount_0;
+	// System.Int32 Inventory/CustomCount::count
+	int32_t ___count_1;
+};
+
 // Item/<RemoveItem>d__9
 struct U3CRemoveItemU3Ed__9_t52E8FEDD6EA0E6955C72B3407B3B3AB0B3E78556  : public RuntimeObject
 {
@@ -33468,15 +33477,6 @@ struct ErrorInfo_t776D0DEFF42C5321EB2548D87ED238CBE55467F8
 	int32_t ____error_0;
 	// System.Int32 Interop/ErrorInfo::_rawErrno
 	int32_t ____rawErrno_1;
-};
-
-// Inventory/CustomCount
-struct CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42 
-{
-	// System.Int32 Inventory/CustomCount::maxCount
-	int32_t ___maxCount_0;
-	// System.Int32 Inventory/CustomCount::count
-	int32_t ___count_1;
 };
 
 // Inventory/Items
@@ -66010,6 +66010,8 @@ struct ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0  : public MonoBehavi
 	XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* ___controller_8;
 	// UnityEngine.Rigidbody ItemObject::RB
 	Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* ___RB_9;
+	// Inventory ItemObject::inventory
+	Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* ___inventory_10;
 };
 
 // UnityEngine.XR.OpenXR.Features.Interactions.KHRSimpleControllerProfile
@@ -68327,12 +68329,14 @@ struct XRUIButton_t23D91ACD97F854EFF2781FC5BDEDA4144105ED39  : public MonoBehavi
 // XRUIInteractor
 struct XRUIInteractor_t6DFC77C46279E87BBCE57B10BFD83FE42C7BDF59  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
+	// System.Boolean XRUIInteractor::optionButtonclicked
+	bool ___optionButtonclicked_4;
 	// XRControllerManager XRUIInteractor::controller
-	XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* ___controller_4;
+	XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* ___controller_5;
 	// UnityEngine.LineRenderer XRUIInteractor::line
-	LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* ___line_5;
+	LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* ___line_6;
 	// UnityEngine.Material XRUIInteractor::mater
-	Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* ___mater_6;
+	Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* ___mater_7;
 };
 
 // soundTest
@@ -68510,23 +68514,23 @@ struct AnyKeyControl_t88E59A594CAF1E3A432C3BEC2634C0CA462D8A14  : public ButtonC
 struct Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF  : public ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0
 {
 	// System.Boolean Arrow::isShooting
-	bool ___isShooting_10;
+	bool ___isShooting_11;
 	// WeakPointType Arrow::elementType
-	int32_t ___elementType_11;
+	int32_t ___elementType_12;
 	// System.Single Arrow::damage
-	float ___damage_12;
+	float ___damage_13;
 	// System.Single Arrow::burnTime
-	float ___burnTime_13;
+	float ___burnTime_14;
 	// System.Single Arrow::slowTime
-	float ___slowTime_14;
+	float ___slowTime_15;
 	// System.Single Arrow::slowSpeed
-	float ___slowSpeed_15;
+	float ___slowSpeed_16;
 	// System.Single Arrow::stunTime
-	float ___stunTime_16;
+	float ___stunTime_17;
 	// System.Single Arrow::repulsiveForce
-	float ___repulsiveForce_17;
+	float ___repulsiveForce_18;
 	// System.Single Arrow::effectRange
-	float ___effectRange_18;
+	float ___effectRange_19;
 };
 
 // UnityEngine.UI.AspectRatioFitter
@@ -68908,21 +68912,21 @@ struct InteractionLayerSettings_t6E14CD19B03290DCF488B18388677933080D887E  : pub
 struct Item_tFAF77888D49883A321EB596A7D93CB5615D37E95  : public ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0
 {
 	// ItemType Item::itemType
-	int32_t ___itemType_10;
+	int32_t ___itemType_11;
 	// System.Int32 Item::damage
-	int32_t ___damage_11;
+	int32_t ___damage_12;
 	// System.Int32 Item::restoreHealthPoint
-	int32_t ___restoreHealthPoint_12;
+	int32_t ___restoreHealthPoint_13;
 	// System.Single Item::invincibleTime
-	float ___invincibleTime_13;
+	float ___invincibleTime_14;
 	// System.Single Item::aggroRange
-	float ___aggroRange_14;
+	float ___aggroRange_15;
 	// System.Single Item::aggroTime
-	float ___aggroTime_15;
+	float ___aggroTime_16;
 	// ObjectPool Item::pool
-	ObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81F126082* ___pool_16;
+	ObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81F126082* ___pool_17;
 	// TouchObject Item::controllerTouch
-	TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* ___controllerTouch_17;
+	TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* ___controllerTouch_18;
 };
 
 // UnityEngine.InputSystem.Controls.KeyControl
@@ -68995,23 +68999,23 @@ struct Mask_tE8E16C858EC6ECCE545C03802BD1399F7F406213  : public UIBehaviour_tB9D
 struct NewArrow_tC7A33C26968C73C0EF2217211FCA1FAF5727943E  : public ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0
 {
 	// System.Boolean NewArrow::isShooting
-	bool ___isShooting_10;
+	bool ___isShooting_11;
 	// WeakPointType NewArrow::elementType
-	int32_t ___elementType_11;
+	int32_t ___elementType_12;
 	// System.Single NewArrow::damage
-	float ___damage_12;
+	float ___damage_13;
 	// System.Single NewArrow::burnTime
-	float ___burnTime_13;
+	float ___burnTime_14;
 	// System.Single NewArrow::slowTime
-	float ___slowTime_14;
+	float ___slowTime_15;
 	// System.Single NewArrow::slowSpeed
-	float ___slowSpeed_15;
+	float ___slowSpeed_16;
 	// System.Single NewArrow::stunTime
-	float ___stunTime_16;
+	float ___stunTime_17;
 	// System.Single NewArrow::repulsiveForce
-	float ___repulsiveForce_17;
+	float ___repulsiveForce_18;
 	// System.Single NewArrow::effectRange
-	float ___effectRange_18;
+	float ___effectRange_19;
 };
 
 // Unity.XR.Oculus.Input.OculusHMD
@@ -69486,21 +69490,21 @@ struct TouchPressControl_tD5BD68D9FDEAC889591DD7A499864893A43C7CEB  : public But
 struct UsableItem_tFA4DD4C42C3592EE0899DFD80B5A46EEC062F255  : public ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0
 {
 	// ItemType UsableItem::itemType
-	int32_t ___itemType_10;
+	int32_t ___itemType_11;
 	// System.Single UsableItem::damage
-	float ___damage_11;
+	float ___damage_12;
 	// System.Single UsableItem::restoreHealthPoint
-	float ___restoreHealthPoint_12;
+	float ___restoreHealthPoint_13;
 	// System.Single UsableItem::invincibleTime
-	float ___invincibleTime_13;
+	float ___invincibleTime_14;
 	// System.Single UsableItem::aggroRange
-	float ___aggroRange_14;
+	float ___aggroRange_15;
 	// System.Single UsableItem::aggroTime
-	float ___aggroTime_15;
+	float ___aggroTime_16;
 	// ObjectPool UsableItem::pool
-	ObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81F126082* ___pool_16;
+	ObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81F126082* ___pool_17;
 	// TouchObject UsableItem::controllerTouch
-	TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* ___controllerTouch_17;
+	TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* ___controllerTouch_18;
 };
 
 // UnityEngine.XR.WindowsMR.Input.WMRHMD
@@ -80276,101 +80280,101 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize4053 = { sizeof(U3CPrivateIm
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4054;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize4054 = { sizeof(U3CModuleU3E_tBB65183F1134474D09FF49B95625D25472B9BA8B), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4055;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4055 = { sizeof(ControllerObject_t11F84516F14CA29A687EA25502AF3553F3790D68), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4055 = { sizeof(Bow_t55F8377E29992BEA74165C2B6686FFAD5A9684AB), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4056;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4056 = { 0, 0, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4056 = { sizeof(ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4057;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4057 = { sizeof(XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4057 = { sizeof(NewArrow_tC7A33C26968C73C0EF2217211FCA1FAF5727943E), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4058;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4058 = { sizeof(XRAxisInput_tFB60ABACE31A39BC28EFEE07A60607AEB9612467), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4058 = { sizeof(ObjectGrab_tFE7A557AAE4F985996DC0224600509EFD8AF1CF9), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4059;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4059 = { sizeof(XRAxis2DInput_t6055631883737165714C3CCE59497DFED6D46482), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4059 = { sizeof(U3CRemoveItemU3Ed__9_t8F1353D2C25EB9AF92774289BE4E1B9865D2E217), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4060;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4060 = { sizeof(XRAxis3DInput_t998E7CAB0751BFFD45F00BCCFBBA911F844862D3), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4060 = { sizeof(UsableItem_tFA4DD4C42C3592EE0899DFD80B5A46EEC062F255), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4061;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4061 = { sizeof(XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4061 = { sizeof(ControllerObject_t11F84516F14CA29A687EA25502AF3553F3790D68), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4062;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4062 = { sizeof(int32_t)+ sizeof(RuntimeObject), sizeof(int32_t), 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4062 = { 0, 0, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4063;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4063 = { sizeof(XRDevice_t02C06AEA6C38CDBE9A41AEEFE8B4A5BBD4BF23D3), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4063 = { sizeof(XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4064;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4064 = { sizeof(XRControlManager_tDE5BC55C4C32171FCEFF8188FE1ADDC8B1F2E787), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4064 = { sizeof(XRAxisInput_tFB60ABACE31A39BC28EFEE07A60607AEB9612467), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4065;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4065 = { sizeof(int32_t)+ sizeof(RuntimeObject), sizeof(int32_t), 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4065 = { sizeof(XRAxis2DInput_t6055631883737165714C3CCE59497DFED6D46482), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4066;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4066 = { sizeof(WeakFactor_t860239ECB7074E516BB625D5D6E9C1C412172316)+ sizeof(RuntimeObject), sizeof(WeakFactor_t860239ECB7074E516BB625D5D6E9C1C412172316), 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4066 = { sizeof(XRAxis3DInput_t998E7CAB0751BFFD45F00BCCFBBA911F844862D3), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4067;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4067 = { sizeof(MatchDamageConf_t57029418DFB0082D860D2847F173EF8B883E23E3), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4067 = { sizeof(XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4068;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4068 = { sizeof(DamageSetup_tF8F186A26EBB3BFF1A4CB6E34AF723704F8CEA2A), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4068 = { sizeof(int32_t)+ sizeof(RuntimeObject), sizeof(int32_t), 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4069;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4069 = { sizeof(DebugLogs_t26025D9659DA3ECCFE90DEB30AC498B5DFE75603), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4069 = { sizeof(XRDevice_t02C06AEA6C38CDBE9A41AEEFE8B4A5BBD4BF23D3), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4070;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4070 = { sizeof(DisplayDamage_tF4C741DC16C90B8835B6ABF3ADD7697C1750B164), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4070 = { sizeof(XRControlManager_tDE5BC55C4C32171FCEFF8188FE1ADDC8B1F2E787), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4071;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4071 = { sizeof(U3CBurnU3Ed__59_t74AB385D3D3C09987E411EFA6E6413447E0F7330), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4071 = { sizeof(int32_t)+ sizeof(RuntimeObject), sizeof(int32_t), 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4072;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4072 = { sizeof(U3CSlowTimeOverU3Ed__60_t6924A3E29911D29A9F564C1EC0291F80D0E033ED), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4072 = { sizeof(WeakFactor_t860239ECB7074E516BB625D5D6E9C1C412172316)+ sizeof(RuntimeObject), sizeof(WeakFactor_t860239ECB7074E516BB625D5D6E9C1C412172316), 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4073;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4073 = { sizeof(U3CStunTimeOverU3Ed__61_t4C33003A550CCA8CCFEF939C079F7C79DB17AA76), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4073 = { sizeof(MatchDamageConf_t57029418DFB0082D860D2847F173EF8B883E23E3), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4074;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4074 = { sizeof(Enemy_t10DB314C96B1CE78B8D967CD3B39F05126409BBB), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4074 = { sizeof(DamageSetup_tF8F186A26EBB3BFF1A4CB6E34AF723704F8CEA2A), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4075;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4075 = { sizeof(Enemy_Ghoul_tDCE370C1569DF4B2344D5B0167FB2FE86C43850C), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4075 = { sizeof(DebugLogs_t26025D9659DA3ECCFE90DEB30AC498B5DFE75603), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4076;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4076 = { sizeof(EnemyAttackState_t80FCB405E5FA7BC3D59C1C19DF016B3691042430), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4076 = { sizeof(DisplayDamage_tF4C741DC16C90B8835B6ABF3ADD7697C1750B164), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4077;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4077 = { sizeof(EnemyDeadState_t6B2B9489513EE98A7BE97A74682E44984EE93C8F), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4077 = { sizeof(U3CBurnU3Ed__59_t74AB385D3D3C09987E411EFA6E6413447E0F7330), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4078;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4078 = { sizeof(EnemyHitState_t0279BE0EEFBC3D8A924F52F48059B9DB63837542), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4078 = { sizeof(U3CSlowTimeOverU3Ed__60_t6924A3E29911D29A9F564C1EC0291F80D0E033ED), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4079;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4079 = { sizeof(EnemyIdleState_tBEE84866E0D45FDCED52D6C07C19A86557B9CC09), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4079 = { sizeof(U3CStunTimeOverU3Ed__61_t4C33003A550CCA8CCFEF939C079F7C79DB17AA76), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4080;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4080 = { sizeof(EnemyRageState_tC70BB8148C9E02967BDE4EB2859CE643277D877B), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4080 = { sizeof(Enemy_t10DB314C96B1CE78B8D967CD3B39F05126409BBB), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4081;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4081 = { sizeof(EnemyRunState_tED7D8944BC2E5DD80130A0905AAB57E975B9C90B), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4081 = { sizeof(Enemy_Ghoul_tDCE370C1569DF4B2344D5B0167FB2FE86C43850C), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4082;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4082 = { sizeof(EnemyStateBase_t105741B693A06F3071486C69434FB6566D34B9B2), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4082 = { sizeof(EnemyAttackState_t80FCB405E5FA7BC3D59C1C19DF016B3691042430), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4083;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4083 = { sizeof(EnemyStunState_t7A4B71402C21FB1F751028038DD866B20EE5741F), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4083 = { sizeof(EnemyDeadState_t6B2B9489513EE98A7BE97A74682E44984EE93C8F), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4084;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4084 = { sizeof(EnemyWalkState_tDC02CFD64C824B64A14781BD3C6F221716CC6B33), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4084 = { sizeof(EnemyHitState_t0279BE0EEFBC3D8A924F52F48059B9DB63837542), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4085;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4085 = { sizeof(Enemy_Ghoul_AttackState_tEA7C4E9375FA7FA878EEAB01D18082FA9FC02CCC), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4085 = { sizeof(EnemyIdleState_tBEE84866E0D45FDCED52D6C07C19A86557B9CC09), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4086;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4086 = { sizeof(Enemy_Ghoul_StunState_t0E9A191A885DC5C27BB4234BF916379A1C1F9BE7), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4086 = { sizeof(EnemyRageState_tC70BB8148C9E02967BDE4EB2859CE643277D877B), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4087;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4087 = { sizeof(Enemy_Ghoul_WalkState_t1F2A1718CE408EA6CE48DF137D69B3D1D54445CE), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4087 = { sizeof(EnemyRunState_tED7D8944BC2E5DD80130A0905AAB57E975B9C90B), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4088;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4088 = { sizeof(int32_t)+ sizeof(RuntimeObject), sizeof(int32_t), 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4088 = { sizeof(EnemyStateBase_t105741B693A06F3071486C69434FB6566D34B9B2), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4089;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4089 = { sizeof(EnemyData_tA89C5F4FFDA7E3DF7B1FBFFA50F33B04FBF43115), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4089 = { sizeof(EnemyStunState_t7A4B71402C21FB1F751028038DD866B20EE5741F), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4090;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4090 = { sizeof(WaveInformation_tB4CE3C933D6ED6D097FB25380A80A2E0B3F5B68D)+ sizeof(RuntimeObject), sizeof(WaveInformation_tB4CE3C933D6ED6D097FB25380A80A2E0B3F5B68D), 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4090 = { sizeof(EnemyWalkState_tDC02CFD64C824B64A14781BD3C6F221716CC6B33), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4091;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4091 = { sizeof(U3CWaveStartCoroutineU3Ed__48_t416DB04F15377E1AE36D1FC88D1A70242CAF7022), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4091 = { sizeof(Enemy_Ghoul_AttackState_tEA7C4E9375FA7FA878EEAB01D18082FA9FC02CCC), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4092;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4092 = { sizeof(EnemySpawner_tBA941A38B8AC67CF1D99E92E3BB0CC9C7A14A177), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4092 = { sizeof(Enemy_Ghoul_StunState_t0E9A191A885DC5C27BB4234BF916379A1C1F9BE7), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4093;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4093 = { sizeof(WaveImporary_tF5ED8D911ED35E114DCBFE0E6FA6424B393B83EF), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4093 = { sizeof(Enemy_Ghoul_WalkState_t1F2A1718CE408EA6CE48DF137D69B3D1D54445CE), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4094;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4094 = { sizeof(Credit_t006A6E1B2B8884A40DDCE69B2055A3E4D810B920), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4094 = { sizeof(int32_t)+ sizeof(RuntimeObject), sizeof(int32_t), 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4095;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4095 = { 0, 0, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4095 = { sizeof(EnemyData_tA89C5F4FFDA7E3DF7B1FBFFA50F33B04FBF43115), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4096;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4096 = { sizeof(GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6), -1, sizeof(GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6_StaticFields), 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4096 = { sizeof(WaveInformation_tB4CE3C933D6ED6D097FB25380A80A2E0B3F5B68D)+ sizeof(RuntimeObject), sizeof(WaveInformation_tB4CE3C933D6ED6D097FB25380A80A2E0B3F5B68D), 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4097;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4097 = { sizeof(Bow_t55F8377E29992BEA74165C2B6686FFAD5A9684AB), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4097 = { sizeof(U3CWaveStartCoroutineU3Ed__48_t416DB04F15377E1AE36D1FC88D1A70242CAF7022), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4098;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4098 = { sizeof(ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4098 = { sizeof(EnemySpawner_tBA941A38B8AC67CF1D99E92E3BB0CC9C7A14A177), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4099;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4099 = { sizeof(NewArrow_tC7A33C26968C73C0EF2217211FCA1FAF5727943E), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4099 = { sizeof(WaveImporary_tF5ED8D911ED35E114DCBFE0E6FA6424B393B83EF), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4100;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4100 = { sizeof(ObjectGrab_tFE7A557AAE4F985996DC0224600509EFD8AF1CF9), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4100 = { sizeof(Credit_t006A6E1B2B8884A40DDCE69B2055A3E4D810B920), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4101;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4101 = { sizeof(U3CRemoveItemU3Ed__9_t8F1353D2C25EB9AF92774289BE4E1B9865D2E217), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4101 = { 0, 0, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4102;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4102 = { sizeof(UsableItem_tFA4DD4C42C3592EE0899DFD80B5A46EEC062F255), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4102 = { sizeof(GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6), -1, sizeof(GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6_StaticFields), 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4103;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize4103 = { sizeof(U3CDeactiveTimerU3Ed__13_tC08C166DB6F4E302F52FE89FBE9D575C7758AEB1), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4104;
@@ -80394,7 +80398,7 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize4112 = { sizeof(StringGrab_t
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4113;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize4113 = { sizeof(GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4114;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4114 = { sizeof(CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42)+ sizeof(RuntimeObject), sizeof(CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42), 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4114 = { sizeof(CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4115;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize4115 = { sizeof(Items_tD99D5867A2340FAC5C222C3973B84938785DC223)+ sizeof(RuntimeObject), sizeof(Items_tD99D5867A2340FAC5C222C3973B84938785DC223_marshaled_pinvoke), 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4116;
