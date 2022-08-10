@@ -118,9 +118,8 @@ public class XRUIButton : MonoBehaviour
         }
 		else if (type.Equals(ButtonType.shopCloseButton))
 		{
-			Transform temp = transform;
-			while (temp.parent != null) { temp = temp.parent; }
-			temp.gameObject.SetActive(false);
+			Shop shop = FindObjectOfType<Shop>();
+			shop.gameObject.SetActive(false);
 		}
 		else if (type.Equals(ButtonType.shopButton0))
 		{

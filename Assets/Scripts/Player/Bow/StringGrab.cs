@@ -128,11 +128,11 @@ public class StringGrab : MonoBehaviour
 
 		StringGripTop.position = (StringTop.position + StringMiddleTop.position) * 0.5f;
 		StringGripTop.LookAt(StringTop);
-		StringGripTop.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringTop.position, StringMiddleTop.position));
+		StringGripTop.localScale = new Vector3(0.001f, 0.001f, Vector3.Distance(StringTop.position, StringMiddleTop.position));
 
 		StringGripBottom.position = (StringBottom.position + StringMiddleBottom.position) * 0.5f;
 		StringGripBottom.LookAt(StringBottom);
-		StringGripBottom.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringBottom.position, StringMiddleBottom.position));
+		StringGripBottom.localScale = new Vector3(0.001f, 0.001f, Vector3.Distance(StringBottom.position, StringMiddleBottom.position));
 	}
 
 	private void OnTriggerEnter(Collider other)
