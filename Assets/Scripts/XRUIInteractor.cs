@@ -37,7 +37,7 @@ public class XRUIInteractor : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") && !Option.instance.transform.GetChild(0).gameObject.activeSelf)
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") && !Option.instance.transform.GetChild(0).gameObject.activeSelf && !Option.instance.shop.activeSelf)
 		{
 			line.enabled = false;
 		}

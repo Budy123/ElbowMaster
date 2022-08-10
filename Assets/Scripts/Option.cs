@@ -117,6 +117,8 @@ public class Option : MonoBehaviour
 	private GameObject RestartButton;
 	[SerializeField]
 	private GameObject LobbyButton;
+	[HideInInspector]
+	public GameObject shop;
 
 	private void Awake()
 	{
@@ -139,6 +141,14 @@ public class Option : MonoBehaviour
 
 	private void Update()
 	{
+		if(shop == null)
+		{
+			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
+			{
+				shop = FindObjectOfType<Shop>().gameObject;
+			}
+		}
+		
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 		{
 			if(IsLobby == false)
