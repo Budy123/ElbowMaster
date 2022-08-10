@@ -7,11 +7,6 @@ public class XRUIButton : MonoBehaviour
 {
 	//SoundPlayer SP = new SoundPlayer();
 
-	private void Start()
-	{
-		
-	}
-
 	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider, waveStartButton }
 	public ButtonType type;
 
@@ -24,7 +19,7 @@ public class XRUIButton : MonoBehaviour
 		else if (type.Equals(ButtonType.optionButton))
 		{
 			Option.instance.transform.GetChild(0).gameObject.SetActive(true);
-			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
+			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 			{
 				if(Option.instance.menu == null)
 				{
@@ -56,7 +51,7 @@ public class XRUIButton : MonoBehaviour
 			Time.timeScale = 1.0f;
 			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 			Option.instance.transform.GetChild(1).gameObject.SetActive(false);
-			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
+			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 			{
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 			}
@@ -83,14 +78,14 @@ public class XRUIButton : MonoBehaviour
 		}
 		else if (type.Equals(ButtonType.restartButton))
 		{
-			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
+			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
 			{
 				Time.timeScale = 1.0f;
 				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 				Option.instance.transform.GetChild(1).gameObject.SetActive(false);
 				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 			}
-			else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
+			else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 			{
 				UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
 			}

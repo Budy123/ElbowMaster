@@ -100,7 +100,7 @@ public abstract class ItemObject : MonoBehaviour
 	public Rigidbody RB;
 	public Inventory inventory;
 
-	private void Awake()
+	protected virtual void Awake()
 	{
 		RB = GetComponent<Rigidbody>();
 	}
@@ -123,16 +123,18 @@ public abstract class ItemObject : MonoBehaviour
 		RB.isKinematic = false;
 		RB.useGravity = true;
 
-		if(controller != null && controller.GetComponent<ObjectGrab>().GrabObject.gameObject == gameObject)
+		/*ObjectGrab og = controller.GetComponent<ObjectGrab>();
+		if (controller != null && og.GrabObject.gameObject.Equals(gameObject))
 		{
-			controller.GetComponent<ObjectGrab>().GrabObject = null;
-		}
+			og.GrabObject = null;
+		}*/
 	}
 
 	protected virtual void OnTriggerEnter(Collider other)
 	{
 		//충돌한 오브젝트가 컨트롤러가 아니라면 //충돌한 오브젝트가 활이 아니라면 //화살이 아니라면 //사용하는 아이템이 아니라면
-		if (!other.CompareTag("GameController") && !other.CompareTag("Player") && !other.CompareTag("PlayerPart") && !other.CompareTag("Bow") && !other.CompareTag("Arrow") && !other.CompareTag("Item"))
+		if (!other.CompareTag("GameController") && !other.CompareTag("Player") && !other.CompareTag("PlayerPart")
+			&& !other.CompareTag("Bow") && !other.CompareTag("Arrow") && !other.CompareTag("Item"))
 		{
 			//컨트롤러가 오브젝트를 들고 있는 상황이 아니라면 //오브젝트가 활에 거치된 상태가 아니라면 //오브젝트가 던져진 상태라면
 			if(!IsGrabbing && !IsHolding && IsThrowing)

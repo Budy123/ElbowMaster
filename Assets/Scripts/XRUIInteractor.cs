@@ -12,7 +12,7 @@ public class XRUIInteractor : MonoBehaviour
 		{
 			optionButtonclicked = value;
 
-			if(optionButtonclicked == true)
+			if(optionButtonclicked)
 			{
 				OnOptionButtonClicked();
 			}
@@ -37,7 +37,7 @@ public class XRUIInteractor : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene" && Option.instance.transform.GetChild(0).gameObject.activeSelf == false)
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") && !Option.instance.transform.GetChild(0).gameObject.activeSelf)
 		{
 			line.enabled = false;
 		}
@@ -53,7 +53,7 @@ public class XRUIInteractor : MonoBehaviour
 		if (Physics.Raycast(transform.position, -transform.up, out RaycastHit hit, 10.0f))
 		{
 			line.SetPosition(1, hit.point);
-			if (hit.transform.CompareTag("Button") == true)
+			if (hit.transform.CompareTag("Button"))
 			{
 				if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 				{
@@ -78,49 +78,27 @@ public class XRUIInteractor : MonoBehaviour
 
 	void OnOptionButtonClicked()
 	{
-		if (Option.instance.transform.GetChild(0).gameObject.activeSelf == false)
-		{
-			Option.instance.transform.GetChild(0).gameObject.SetActive(true);
-			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
-			{
-				if (Option.instance.menu == null)
-				{
-					Option.instance.menu = GameObject.Find("Menu");
-				}
-				Option.instance.menu.SetActive(false);
-			}
-			else
-			{
-				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
-				//Time.timeScale = 0.0f;
-				Transform temp = controller.transform;
-				while (temp.parent != null) { temp = temp.parent; }
+		bool isActive = Option.instance.transform.GetChild(0).gameObject.activeSelf;
 
-				Option.instance.transform.position = temp.position;
-				Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0); ;
+		Option.instance.transform.GetChild(0).gameObject.SetActive(!isActive);
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
+		{
+			if (Option.instance.menu == null)
+			{
+				Option.instance.menu = GameObject.Find("Menu");
 			}
+			Option.instance.menu.SetActive(isActive);
 		}
 		else
 		{
-			Option.instance.transform.GetChild(0).gameObject.SetActive(false);
-			if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
-			{
-				if (Option.instance.menu == null)
-				{
-					Option.instance.menu = GameObject.Find("Menu");
-				}
-				Option.instance.menu.SetActive(true);
-			}
-			else
-			{
-				//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
-				//Time.timeScale = 0.0f;
-				Transform temp = controller.transform;
-				while (temp.parent != null) { temp = temp.parent; }
+			//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+			//Time.timeScale = 0.0f;
+			Transform temp = controller.transform;
+			while (temp.parent != null) { temp = temp.parent; }
 
-				Option.instance.transform.position = temp.position;
-				Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0); ;
-			}
+			Option.instance.transform.position = temp.position;
+			Option.instance.transform.rotation 
+				= Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
 		}
 	}
 }

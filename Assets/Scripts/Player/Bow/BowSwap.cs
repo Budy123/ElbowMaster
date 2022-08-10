@@ -44,8 +44,18 @@ public class BowSwap:MonoBehaviour
     public void SetStateUI(bool isActive)
     {
 		for (int i = 0; i < bowDatas.Length; i++)
-			bowDatas[i].stateUI.SetActive(isActive);
+        {
+            if (isActive)
+            {
+				bowDatas[i].stateUI.SetActive(bowDatas[i].toolDefaultDirIsRight.Equals(Option.instance.IsRight));
+            }
+            else
+            {
+				bowDatas[i].stateUI.SetActive(false);
+			}
+		}	
     }
+
 
 	public void SetBowDataPos(bool isRight)
 	{

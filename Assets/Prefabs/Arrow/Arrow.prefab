@@ -175,6 +175,7 @@ MonoBehaviour:
   stunTime: 5
   repulsiveForce: 10
   effectRange: 5
+  effect: {fileID: 0}
 --- !u!114 &-442786219566569679
 MonoBehaviour:
   m_ObjectHideFlags: 0

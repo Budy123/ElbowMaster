@@ -37,7 +37,7 @@ public class EnemyStunState : EnemyStateBase
 
                     enemy.ProcHitArrow(arrow);
 
-                    arrow.gameObject.SetActive(false);
+                    arrow.ModelActive(false);
                 }
             }
         }

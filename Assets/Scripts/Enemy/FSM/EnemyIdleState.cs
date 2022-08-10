@@ -39,7 +39,7 @@ public class EnemyIdleState : EnemyStateBase
 
                     enemy.ProcHitArrow(arrow);
 
-                    arrow.gameObject.SetActive(false);
+                    arrow.ModelActive(false);
                 }
             }
         }

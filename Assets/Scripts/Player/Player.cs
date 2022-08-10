@@ -204,12 +204,14 @@ public class Player : MonoBehaviour
 			}
 		}
 
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene" && Option.instance.transform.GetChild(0).gameObject.activeSelf == false)
+		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") 
+			&& !Option.instance.transform.GetChild(0).gameObject.activeSelf)
 		{
 			quiver.SetActive(true);
 			bag.SetActive(true);
 			bowSwap.SetBowDataPos(Option.instance.IsRight);
 			bowSwap.CheckHand();
+			bowSwap.SetStateUI(true);
 		}
 		else
 		{

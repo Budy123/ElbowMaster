@@ -103,16 +103,42 @@ public class Arrow : ItemObject
 	public float repulsiveForce; //증기 화살 반발력
 	public float effectRange; //조합화살 효과 범위
 
+	private GameObject[] models = new GameObject[3];
+	private GameObject effect;
+
+    protected override void Awake()
+    {
+		base.Awake();
+
+        for(int i= 0; i < models.Length; i++)
+        {
+			models[i] = transform.GetChild(i).gameObject;
+		}
+		effect = transform.GetChild(models.Length).gameObject;
+    }
+
+    public void ModelActive(bool isActive)
+    {
+		for (int i = 0; i < models.Length; i++)
+		{
+			models[i].SetActive(isActive);
+		}
+	}
+
+	public void effectActive(bool isActive)
+	{
+		effect.SetActive(isActive);
+	}
+
 	protected override void OnDisable()
 	{
 		base.OnDisable();
 
 		ElementType = WeakPointType.normal; //화살의 속성을 일반 화살로 변경
-		transform.GetChild(0).gameObject.SetActive(true); //일반 화살, 속성 화살에 쓰이는 모델링을 활성화함
-		transform.GetChild(1).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
-		transform.GetChild(2).gameObject.SetActive(false); //조합 화살에 쓰이는 모델링을 비활성화함
-		transform.GetChild(3).gameObject.SetActive(false); //조합 화살의 스킬 이펙트를 비활성화함
-		transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1); //기본 화살에 해당하는 색상으로 변경함
+		ModelActive(false);
+		models[0].SetActive(true);
+		effectActive(false); //조합 화살의 스킬 이펙트를 비활성화함
+		models[0].GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1); //기본 화살에 해당하는 색상으로 변경함
 	}
 
 	protected override void OnTriggerEnter(Collider other)
@@ -126,23 +152,25 @@ public class Arrow : ItemObject
 
 			if(IsShooting)
 			{
-				if (elementType == WeakPointType.explosion || elementType == WeakPointType.steam || elementType == WeakPointType.lightningStorm)
+				if (elementType.Equals(WeakPointType.explosion) 
+					|| elementType.Equals(WeakPointType.steam) 
+					|| elementType.Equals(WeakPointType.lightningStorm))
 				{
 					//스킬이 발동되지 않은 상태라면
-					if (!transform.GetChild(3).gameObject.activeSelf)
+					if (!effect.activeSelf)
 					{
-						transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-						transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+						effect.SetActive(true); //스킬 이펙트를 활성화함
+						effect.transform.localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
 					}
 				}
 			}
 			else
 			{
-				if (elementType != WeakPointType.normal)
+				if (!elementType.Equals(WeakPointType.normal))
 				{
 					string itemName;
-					if (elementType == WeakPointType.fire) { itemName = "fireArrow"; }
-					else if (elementType == WeakPointType.water) { itemName = "waterArrow"; }
+					if (elementType.Equals(WeakPointType.fire)) { itemName = "fireArrow"; }
+					else if (elementType.Equals(WeakPointType.water)) { itemName = "waterArrow"; }
 					else { itemName = "thunderArrow"; }
 
 					inventory.Item[itemName].Count += 1;
@@ -161,26 +189,29 @@ public class Arrow : ItemObject
 		if (IsGrounded)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
-
+			DebugLogs.GameLog(IsShooting);
 			if (IsShooting)
 			{
-				if (elementType == WeakPointType.explosion || elementType == WeakPointType.steam || elementType == WeakPointType.lightningStorm)
+				if (elementType.Equals(WeakPointType.explosion)
+					|| elementType.Equals(WeakPointType.steam)
+					|| elementType.Equals(WeakPointType.lightningStorm))
 				{
 					//스킬이 발동되지 않은 상태라면
-					if (!transform.GetChild(3).gameObject.activeSelf)
+					DebugLogs.GameLog(effect.activeSelf);
+					if (!effect.activeSelf)
 					{
-						transform.GetChild(3).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-						transform.GetChild(3).localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+						effect.SetActive(true); //스킬 이펙트를 활성화함
+						effect.transform.localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
 					}
 				}
 			}
 			else
 			{
-				if(elementType != WeakPointType.normal)
+				if(!elementType.Equals(WeakPointType.normal))
 				{
 					string itemName;
-					if (elementType == WeakPointType.fire) { itemName = "fireArrow"; }
-					else if (elementType == WeakPointType.water) { itemName = "waterArrow"; }
+					if (elementType.Equals(WeakPointType.fire)) { itemName = "fireArrow"; }
+					else if (elementType.Equals(WeakPointType.water)) { itemName = "waterArrow"; }
 					else { itemName = "thunderArrow"; }
 
 					inventory.Item[itemName].Count += 1;

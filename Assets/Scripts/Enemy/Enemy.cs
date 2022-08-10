@@ -199,7 +199,7 @@ public class Enemy : MonoBehaviour
                 StartCoroutine(StunTimeOver(arrow.stunTime)); //일정 시간 후 디버프 해제
                 break;
             case WeakPointType.steam:
-                rb.AddForce((transform.position - arrow.transform.position).normalized * 50f, ForceMode.Acceleration);
+                rb.AddForce((transform.position - arrow.transform.position).normalized * 500f, ForceMode.Acceleration);
                 break;
         }
     }
@@ -286,7 +286,7 @@ public class Enemy : MonoBehaviour
     {
         ChangeState(stunState);
         yield return new WaitForSeconds(time);
-        ChangeState(prevState);
+        ChangeState(idleState);
     }
 
     private void OnTriggerEnter(Collider other)
