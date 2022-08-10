@@ -57,7 +57,7 @@ public class XRUIInteractor : MonoBehaviour
 			{
 				if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 				{
-					hit.transform.GetComponent<XRUIButton>().OnClick(hit.point);
+					hit.transform.GetComponent<XRUIButton>().OnClick(hit.point, controller);
 				}
 			}
 		}

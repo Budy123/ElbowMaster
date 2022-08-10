@@ -7,10 +7,12 @@ public class XRUIButton : MonoBehaviour
 {
 	//SoundPlayer SP = new SoundPlayer();
 
-	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton, leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider, waveStartButton }
+	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton,
+		leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider, waveStartButton, shopCloseButton,
+		shopButton0, shopButton1, shopButton2, shopButton3, shopButton4, shopButton5, shopButton6, shopButton7, buyButton }
 	public ButtonType type;
 
-    public void OnClick(Vector3 rayHitPosition)
+    public void OnClick(Vector3 rayHitPosition, XRControllerManager controller)
 	{
 		if (type.Equals(ButtonType.startButton))
 		{
@@ -114,5 +116,56 @@ public class XRUIButton : MonoBehaviour
 			EnemySpawner spawner = GameObject.FindObjectOfType<EnemySpawner>();
 			spawner.WaveStart();
         }
+		else if (type.Equals(ButtonType.shopCloseButton))
+		{
+			Transform temp = transform;
+			while (temp.parent != null) { temp = temp.parent; }
+			temp.gameObject.SetActive(false);
+		}
+		else if (type.Equals(ButtonType.shopButton0))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 0;
+		}
+		else if (type.Equals(ButtonType.shopButton1))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 1;
+		}
+		else if (type.Equals(ButtonType.shopButton2))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 2;
+		}
+		else if (type.Equals(ButtonType.shopButton3))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 3;
+		}
+		else if (type.Equals(ButtonType.shopButton4))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 4;
+		}
+		else if (type.Equals(ButtonType.shopButton5))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 5;
+		}
+		else if (type.Equals(ButtonType.shopButton6))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 6;
+		}
+		else if (type.Equals(ButtonType.shopButton7))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.itemSelection = 7;
+		}
+		else if (type.Equals(ButtonType.buyButton))
+		{
+			Shop shop = FindObjectOfType<Shop>();
+			shop.BuyItem(controller);
+		}
 	}
 }
