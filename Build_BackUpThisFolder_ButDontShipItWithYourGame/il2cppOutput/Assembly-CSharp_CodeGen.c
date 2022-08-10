@@ -12,502 +12,502 @@
 
 
 
-// 0x00000001 System.Void ControllerObject::.ctor()
-extern void ControllerObject__ctor_m6CA358E2A2E9D426E01258361E8B132EB0B39812 (void);
-// 0x00000002 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,XRControllerManager/XRButtonInput> XRControllerManager::get_XRButtons()
-extern void XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D (void);
-// 0x00000003 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Single>,XRControllerManager/XRAxisInput> XRControllerManager::get_XRAxies()
-extern void XRControllerManager_get_XRAxies_m5D6ECFE59C079D3566768C04AE4CCABACC9F5154 (void);
-// 0x00000004 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>,XRControllerManager/XRAxis2DInput> XRControllerManager::get_XR2DAxies()
-extern void XRControllerManager_get_XR2DAxies_m4C6A6A2AD80940946AD4B952614840481B16CB1E (void);
-// 0x00000005 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput> XRControllerManager::get_XR3DAxies()
-extern void XRControllerManager_get_XR3DAxies_m3B392E18F7549DFF4CD06BACACC487FB17667CF9 (void);
-// 0x00000006 System.Void XRControllerManager::Start()
-extern void XRControllerManager_Start_m26811692F2AB28E2F666EC995E4DED51038C0A9C (void);
-// 0x00000007 System.Boolean XRControllerManager::FindDevice()
-extern void XRControllerManager_FindDevice_m1BF9C2087DD847B8B5987B6D629B1E8C925F5BC7 (void);
-// 0x00000008 System.Void XRControllerManager::Initialize()
-extern void XRControllerManager_Initialize_m6B40C2A86C0D017823335948CDCA8EF179188DB4 (void);
-// 0x00000009 System.Void XRControllerManager::SetInput()
-extern void XRControllerManager_SetInput_m5BC38B5C7500F7A534F99559015914167AF5D09A (void);
-// 0x0000000A XRControllerManager/XRButtonInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<System.Boolean>)
-extern void XRControllerManager_AddInput_m563AAC9BB88361779BAC56E21BDFEF7D965ADEBA (void);
-// 0x0000000B XRControllerManager/XRAxisInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<System.Single>)
-extern void XRControllerManager_AddInput_m01A70A08FB215ECB997051D67B443FD357BC191A (void);
-// 0x0000000C XRControllerManager/XRAxis2DInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>)
-extern void XRControllerManager_AddInput_mCF7CD68B3BE202964F023DB3E01DF29E62C64C08 (void);
-// 0x0000000D XRControllerManager/XRAxis3DInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>)
-extern void XRControllerManager_AddInput_m0892B5FCE63C8DD503AAA0263E6E8ACCD4FDD7D9 (void);
-// 0x0000000E System.Void XRControllerManager::Update()
-extern void XRControllerManager_Update_mB6CB051E2A53F353EF02D1552ADDBB2C6303DD86 (void);
-// 0x0000000F System.Void XRControllerManager::.ctor()
-extern void XRControllerManager__ctor_m5175279F66AAEF3CF24270F23730DEE4FAFDAA77 (void);
-// 0x00000010 System.Void XRControllerManager/XRInput`1::Set(UnityEngine.XR.InputFeatureUsage`1<T>,UnityEngine.XR.InputDevice)
-// 0x00000011 System.Void XRControllerManager/XRInput`1::CheckValue()
-// 0x00000012 System.Void XRControllerManager/XRInput`1::.ctor()
-// 0x00000013 System.Void XRControllerManager/XRButtonInput::Set(UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,UnityEngine.XR.InputDevice)
-extern void XRButtonInput_Set_mED963607DD678E9A9FBB950B97074B32A4FA78A9 (void);
-// 0x00000014 System.Void XRControllerManager/XRButtonInput::CheckValue()
-extern void XRButtonInput_CheckValue_mBC01DA7E8BEC06399E6E2EFB1673C3AEFDE1922E (void);
-// 0x00000015 System.Void XRControllerManager/XRButtonInput::.ctor()
-extern void XRButtonInput__ctor_mCDB0E1F38F6E05AF7F3007957264654A6613A1AA (void);
-// 0x00000016 System.Void XRControllerManager/XRAxisInput::CheckValue()
-extern void XRAxisInput_CheckValue_m8374073E1A178735D70AB5E2E38D9E00F08D3404 (void);
-// 0x00000017 System.Void XRControllerManager/XRAxisInput::.ctor()
-extern void XRAxisInput__ctor_mEA9A12134AA9CACDA494ABAE7E4A8F268248D187 (void);
-// 0x00000018 System.Void XRControllerManager/XRAxis2DInput::CheckValue()
-extern void XRAxis2DInput_CheckValue_m6081BF5C19323698718BDE6FBA9303E95B2AA7E5 (void);
-// 0x00000019 System.Void XRControllerManager/XRAxis2DInput::.ctor()
-extern void XRAxis2DInput__ctor_mECDB765B4E32DA53C1352FDB603F8165BBC4F370 (void);
-// 0x0000001A System.Void XRControllerManager/XRAxis3DInput::CheckValue()
-extern void XRAxis3DInput_CheckValue_m486192D060418751B3BCCFF8BB8BF2002D0E32E9 (void);
-// 0x0000001B System.Void XRControllerManager/XRAxis3DInput::.ctor()
-extern void XRAxis3DInput__ctor_m077ECD2361E8B2C210430C66D974DF12D165D631 (void);
-// 0x0000001C System.Void XRDevice::.ctor(UnityEngine.Transform,UnityEngine.XR.InputDevice)
-extern void XRDevice__ctor_mE665C462B4FFE25ABC8172AD14B69C139349F970 (void);
-// 0x0000001D System.Boolean XRDevice::TryGetDeviceProc(UnityEngine.XR.XRNode,UnityEngine.XR.InputDevice&)
-extern void XRDevice_TryGetDeviceProc_m63B335F5E3505E5C6A98269FF314932D0B8A680E (void);
-// 0x0000001E System.Boolean XRDevice::SetDevice()
-extern void XRDevice_SetDevice_m4268E33E9438D17D04894DC760C0CDB24B1E9FDC (void);
-// 0x0000001F XRDevice[] XRControlManager::get_Devices()
-extern void XRControlManager_get_Devices_m2C2E691E5C96987479CB0BC3D8704033AD67AE54 (void);
-// 0x00000020 System.Void XRControlManager::Start()
-extern void XRControlManager_Start_mFF746D2FC964B889DEB28BB860678AEADD7447DE (void);
-// 0x00000021 System.Void XRControlManager::SetOffset(UnityEngine.GameObject,UnityEngine.Vector3)
-extern void XRControlManager_SetOffset_m13C9DCBAF408336521C1421629FEE2D315A30733 (void);
-// 0x00000022 XRDevice XRControlManager::FindDevice(DeviceType)
-extern void XRControlManager_FindDevice_m7E4FE0964E4C65272C072BA602AB7C12811BFF79 (void);
-// 0x00000023 System.Boolean XRControlManager::isPresent()
-extern void XRControlManager_isPresent_m55F72DC125CB47E5055023B68CE62B3310E8DF02 (void);
-// 0x00000024 System.Void XRControlManager::ConnectDevices()
-extern void XRControlManager_ConnectDevices_m07D9285F3188DF47D79AB27EB1A722CCECBBDEAA (void);
-// 0x00000025 System.Void XRControlManager::Update()
-extern void XRControlManager_Update_m8C0D1EC743598F824F6F15BDCDA65EC380EB36EB (void);
-// 0x00000026 System.Void XRControlManager::.ctor()
-extern void XRControlManager__ctor_m8F156450C7FC905C0AD8669386CF6C6A5141C2D1 (void);
-// 0x00000027 System.Single DamageSetup::WeakPointSystem(WeakPointType,WeakPointType)
-extern void DamageSetup_WeakPointSystem_m541A2F3A80220056F9CFFC2B2F4C3136D58F9C5F (void);
-// 0x00000028 System.Void DamageSetup::.ctor()
-extern void DamageSetup__ctor_m7A2103A541893FA1352BE898910EFB83120DABD2 (void);
-// 0x00000029 System.Void DamageSetup/MatchDamageConf::.ctor()
-extern void MatchDamageConf__ctor_m4F6EF6A82AE77B8C6A322F6E8F86AEECFFF388D9 (void);
-// 0x0000002A System.Void DebugLogs::GameLog(System.Object)
-extern void DebugLogs_GameLog_m8B0EB022892AB57F1EA9451A379315EE4997001E (void);
-// 0x0000002B System.Void DebugLogs::GameWarning(System.Object)
-extern void DebugLogs_GameWarning_mC3588BEE9C2706CD13A45531796593464552D54E (void);
-// 0x0000002C System.Void DebugLogs::GameError(System.Object)
-extern void DebugLogs_GameError_mEFE2D03EFC3E0BA5A4AA889B1B75F7467F429701 (void);
-// 0x0000002D System.Void DebugLogs::.ctor()
-extern void DebugLogs__ctor_mB95D7B195F0D24484A8DA1704595078AA41D2252 (void);
-// 0x0000002E System.String DisplayDamage::get_Text()
-extern void DisplayDamage_get_Text_m7E1DCA691E6B43887C9B50053A06728E9B6F00FA (void);
-// 0x0000002F System.Void DisplayDamage::set_Text(System.String)
-extern void DisplayDamage_set_Text_m327B55AC1363217E41001075007A31F1E31BDB9A (void);
-// 0x00000030 System.Void DisplayDamage::Start()
-extern void DisplayDamage_Start_m9A07C5A68FB3113DC23AB3802ADEC82783727591 (void);
-// 0x00000031 System.Void DisplayDamage::Update()
-extern void DisplayDamage_Update_mD9F299093064ABCE99A25D27DC602F3A112658F1 (void);
-// 0x00000032 System.Void DisplayDamage::.ctor()
-extern void DisplayDamage__ctor_m4DADE494B2063A2C4AB0A3E157385D111B89EE26 (void);
-// 0x00000033 EnemyStateBase Enemy::get_CurrentState()
-extern void Enemy_get_CurrentState_m9ADAD7502AEC08BFCA127211225430039F7776B1 (void);
-// 0x00000034 EnemyStateBase Enemy::get_PrevState()
-extern void Enemy_get_PrevState_m306FF096CBF0248F403926EBE44F57F863F8D004 (void);
-// 0x00000035 System.Int32 Enemy::get_CurrentHealthPoint()
-extern void Enemy_get_CurrentHealthPoint_m1C8A77599CB31130C880CF3E495C3002DFA5E25D (void);
-// 0x00000036 System.Void Enemy::set_CurrentHealthPoint(System.Int32)
-extern void Enemy_set_CurrentHealthPoint_m9C1762B97B63EF4DA44A2A774BA2D3482BB35D39 (void);
-// 0x00000037 Item Enemy::get_Decoy()
-extern void Enemy_get_Decoy_m2E4E601A1186A471DBCFAE26F42CDACA6F208970 (void);
-// 0x00000038 System.Void Enemy::set_Decoy(Item)
-extern void Enemy_set_Decoy_m8F38D112093BB74BF1AAE516FF0783C666FAA172 (void);
-// 0x00000039 System.Void Enemy::Awake()
-extern void Enemy_Awake_mB58E74200229275689E6D9ADCDB6443D4E426624 (void);
-// 0x0000003A System.Void Enemy::Start()
-extern void Enemy_Start_m8BBD9A5AE10A27ABDFCD9168B93CD9C69D229034 (void);
-// 0x0000003B System.Void Enemy::OnEnable()
-extern void Enemy_OnEnable_m2ABE6B2A5E1E193C6F9C780D165B75A1D9C9E140 (void);
-// 0x0000003C System.Void Enemy::ChangeState(EnemyStateBase)
-extern void Enemy_ChangeState_m46D38E066A7C92712924C5FAA54D9D01E46C6504 (void);
-// 0x0000003D System.String Enemy::GetStateParameterName(EnemyStateBase)
-extern void Enemy_GetStateParameterName_mFF944ECAE42C871A25C310A7D49291B017C61FA6 (void);
-// 0x0000003E System.Void Enemy::ChangeAnimation(EnemyStateBase,EnemyStateBase)
-extern void Enemy_ChangeAnimation_m552C52BE36577C45CB920A8A9A6AAFA57FFFC71A (void);
-// 0x0000003F System.Void Enemy::SetHPUI()
-extern void Enemy_SetHPUI_m82BE558635F60B10FF2DDB88377C5FA90C43203B (void);
-// 0x00000040 System.Void Enemy::SetTarget()
-extern void Enemy_SetTarget_mC1961AFBE2A265D1D1A3B2A15C3AF6DE1208A43C (void);
-// 0x00000041 System.Void Enemy::MoveToTarget(System.Boolean)
-extern void Enemy_MoveToTarget_mCC7E13F0673CF6C9C29F2BC5FC9D89853ECF8218 (void);
-// 0x00000042 System.Void Enemy::SetDirectionToTarget()
-extern void Enemy_SetDirectionToTarget_m257D30D1B6196D145FD6119EB55D3B6CDF862148 (void);
-// 0x00000043 System.Void Enemy::HitDamage(System.Int32,UnityEngine.Vector3)
-extern void Enemy_HitDamage_m27A03D5F5DDEA2896A88EA13DAAC9F1B992C3AF4 (void);
-// 0x00000044 System.Void Enemy::ProcHitArrow(Arrow)
-extern void Enemy_ProcHitArrow_m355FC373BEB60CBB241B2F6BDD47FA12FC728E5B (void);
-// 0x00000045 System.Void Enemy::ProcHitItem(Item,UnityEngine.Vector3)
-extern void Enemy_ProcHitItem_mDED5EE9341E34D6A03EF675A2B56CE1B894B5359 (void);
-// 0x00000046 System.Single Enemy::GetSpeed()
-extern void Enemy_GetSpeed_mEC78E0435795D43AE131F17821932C7786059A90 (void);
-// 0x00000047 System.Boolean Enemy::IsAlive()
-extern void Enemy_IsAlive_mF506274E32D69ADA1E4F472DD13C3D6A998ED66D (void);
-// 0x00000048 System.Single Enemy::GetTargetDistance()
-extern void Enemy_GetTargetDistance_mE210A9260C1BDD14DC46296C6655629A102EEA6B (void);
-// 0x00000049 System.Boolean Enemy::IsMinimumDistance()
-extern void Enemy_IsMinimumDistance_mF2D3A5A514BFD907CBEB724E23293879AA04867F (void);
-// 0x0000004A System.Boolean Enemy::IsInAttackRange()
-extern void Enemy_IsInAttackRange_mB464F91D6091AD212EF82CA9A00FA9503015BEF9 (void);
-// 0x0000004B System.Void Enemy::AnimationEnded()
-extern void Enemy_AnimationEnded_m636DCB0EC1A78BBA24BB5EF341F29971CDCAFC3A (void);
-// 0x0000004C System.Void Enemy::Update()
-extern void Enemy_Update_m4149CFC3AC081AF0D654D9BDB6BC9B5540CE03D8 (void);
-// 0x0000004D System.Collections.IEnumerator Enemy::Burn(Arrow,System.Single,System.Single)
-extern void Enemy_Burn_m32FF031CE26E476622E2089D74A9C219CBE6A515 (void);
-// 0x0000004E System.Collections.IEnumerator Enemy::SlowTimeOver(System.Single,System.Single)
-extern void Enemy_SlowTimeOver_m2166F80FFB41A26ECB1354D554A76F233D44EEA1 (void);
-// 0x0000004F System.Collections.IEnumerator Enemy::StunTimeOver(System.Single)
-extern void Enemy_StunTimeOver_mA6753FE961B0CB17FB855FF6FB207D49B13BE628 (void);
-// 0x00000050 System.Void Enemy::OnTriggerEnter(UnityEngine.Collider)
-extern void Enemy_OnTriggerEnter_m46AB50D33A3CEA54D6DF6FCF4A5AAFE0C7A60B4B (void);
-// 0x00000051 System.Void Enemy::.ctor()
-extern void Enemy__ctor_mB6697627910F785A971C20C671DEFBA9D921D933 (void);
-// 0x00000052 System.Void Enemy/<Burn>d__59::.ctor(System.Int32)
-extern void U3CBurnU3Ed__59__ctor_m57AFA960D6A88E87CA040CF718AAF1E3F7BDDEAF (void);
-// 0x00000053 System.Void Enemy/<Burn>d__59::System.IDisposable.Dispose()
-extern void U3CBurnU3Ed__59_System_IDisposable_Dispose_mBC1562E9E75AE8114F10640AA722FDB3677DC9D3 (void);
-// 0x00000054 System.Boolean Enemy/<Burn>d__59::MoveNext()
-extern void U3CBurnU3Ed__59_MoveNext_mC334A4E0DC729FBA227DE12C2817C745E8D0F657 (void);
-// 0x00000055 System.Object Enemy/<Burn>d__59::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
-extern void U3CBurnU3Ed__59_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mD852B00EE5A263C496E92D16A0859DF28277B0F7 (void);
-// 0x00000056 System.Void Enemy/<Burn>d__59::System.Collections.IEnumerator.Reset()
-extern void U3CBurnU3Ed__59_System_Collections_IEnumerator_Reset_mE080596E45BE611CE98FAE42482B7A1308FBB49E (void);
-// 0x00000057 System.Object Enemy/<Burn>d__59::System.Collections.IEnumerator.get_Current()
-extern void U3CBurnU3Ed__59_System_Collections_IEnumerator_get_Current_m141A0504FBCA6C21863A9365ABE7BEDBE218329A (void);
-// 0x00000058 System.Void Enemy/<SlowTimeOver>d__60::.ctor(System.Int32)
-extern void U3CSlowTimeOverU3Ed__60__ctor_mE6172D09000B175A5ECD270334017085F136370D (void);
-// 0x00000059 System.Void Enemy/<SlowTimeOver>d__60::System.IDisposable.Dispose()
-extern void U3CSlowTimeOverU3Ed__60_System_IDisposable_Dispose_mEC868993A09A1EECCC4C4DEFB4B49A81AFB92FB6 (void);
-// 0x0000005A System.Boolean Enemy/<SlowTimeOver>d__60::MoveNext()
-extern void U3CSlowTimeOverU3Ed__60_MoveNext_m00C005E9C24EF7A30662A22D33DF19BE60B42B98 (void);
-// 0x0000005B System.Object Enemy/<SlowTimeOver>d__60::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
-extern void U3CSlowTimeOverU3Ed__60_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mF07FDC704DBCE40A38526ECFF72361D045A6F3D9 (void);
-// 0x0000005C System.Void Enemy/<SlowTimeOver>d__60::System.Collections.IEnumerator.Reset()
-extern void U3CSlowTimeOverU3Ed__60_System_Collections_IEnumerator_Reset_m544B2E58472E36722CECEE916E8251D961B2E647 (void);
-// 0x0000005D System.Object Enemy/<SlowTimeOver>d__60::System.Collections.IEnumerator.get_Current()
-extern void U3CSlowTimeOverU3Ed__60_System_Collections_IEnumerator_get_Current_m075CD60807F23CFC639CB1A3EE8B9B2B4A91E0EC (void);
-// 0x0000005E System.Void Enemy/<StunTimeOver>d__61::.ctor(System.Int32)
-extern void U3CStunTimeOverU3Ed__61__ctor_m77D0D862B05B321B1247CBD719F728EC0EE85F97 (void);
-// 0x0000005F System.Void Enemy/<StunTimeOver>d__61::System.IDisposable.Dispose()
-extern void U3CStunTimeOverU3Ed__61_System_IDisposable_Dispose_m0FC5B45A9FD194D622A1E079FEBD17BE55F089CA (void);
-// 0x00000060 System.Boolean Enemy/<StunTimeOver>d__61::MoveNext()
-extern void U3CStunTimeOverU3Ed__61_MoveNext_m0E42278CAA8101420A6F8B056244765D9399DD21 (void);
-// 0x00000061 System.Object Enemy/<StunTimeOver>d__61::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
-extern void U3CStunTimeOverU3Ed__61_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mE3F3FC5252B32DF4701D45355E8F4E8E587A3E17 (void);
-// 0x00000062 System.Void Enemy/<StunTimeOver>d__61::System.Collections.IEnumerator.Reset()
-extern void U3CStunTimeOverU3Ed__61_System_Collections_IEnumerator_Reset_mA441C122B8B972023958C87C2E1EABF6206C1B84 (void);
-// 0x00000063 System.Object Enemy/<StunTimeOver>d__61::System.Collections.IEnumerator.get_Current()
-extern void U3CStunTimeOverU3Ed__61_System_Collections_IEnumerator_get_Current_m36FA127D3E1B173EC8C2299C916A6BA9B1BAF6A8 (void);
-// 0x00000064 System.Void Enemy_Ghoul::ChangeAnimation(EnemyStateBase,EnemyStateBase)
-extern void Enemy_Ghoul_ChangeAnimation_m14936D57E8F59F7B9389506DFBBC2B1D22C9E9A5 (void);
-// 0x00000065 System.Single Enemy_Ghoul::GetSpeed()
-extern void Enemy_Ghoul_GetSpeed_m24022C0EE22233030630AB801EA89B59297B0763 (void);
-// 0x00000066 System.String Enemy_Ghoul::GetStateParameterName(EnemyStateBase)
-extern void Enemy_Ghoul_GetStateParameterName_mEF17F27627626FFEC223AFAAE16F3B47CB262D54 (void);
-// 0x00000067 System.Boolean Enemy_Ghoul::IsInRunRange()
-extern void Enemy_Ghoul_IsInRunRange_m440E29B082663C7115CB7462E3C1A91B4DAFAA24 (void);
-// 0x00000068 System.Boolean Enemy_Ghoul::IsNotMaxHP()
-extern void Enemy_Ghoul_IsNotMaxHP_m7B2E5240D06FCC9BDE40E56330F137B7F6A2BD79 (void);
-// 0x00000069 System.Void Enemy_Ghoul::.ctor()
-extern void Enemy_Ghoul__ctor_mF42FAF4D6FCE2273DFBAD6160CA984B35654B1A8 (void);
-// 0x0000006A System.Void EnemyAttackState::Begin(Enemy)
-extern void EnemyAttackState_Begin_m36AE50CDE6FDF9DB7D9167A3C47E8A24505EE3E4 (void);
-// 0x0000006B System.Void EnemyAttackState::End(Enemy)
-extern void EnemyAttackState_End_m769018C9A9FEAAACBFD4BFE95CD4F8FA9BFE17FD (void);
-// 0x0000006C System.Void EnemyAttackState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyAttackState_OnTriggerEnter_m0061754B83C4B7AEE005CC10776AC26C3DCC7DFA (void);
-// 0x0000006D System.Void EnemyAttackState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyAttackState_OnTriggerExit_mD160F3C36326ABA62940A92120137E46A95986BB (void);
-// 0x0000006E System.Void EnemyAttackState::Update(Enemy)
-extern void EnemyAttackState_Update_mEF7884EC4E9A5E40646ED5A2310B8243B5A89DB1 (void);
-// 0x0000006F System.Void EnemyAttackState::.ctor()
-extern void EnemyAttackState__ctor_mD37AD8F8FC2CA1EC320891B25239E640E2DF4083 (void);
-// 0x00000070 System.Void EnemyDeadState::Begin(Enemy)
-extern void EnemyDeadState_Begin_m4E2AFD6C4D23CC979AA02FBB98C8002A379C2A59 (void);
-// 0x00000071 System.Void EnemyDeadState::End(Enemy)
-extern void EnemyDeadState_End_mF6C5C055D6AD6308A2AFA041EE25867D1A7A5587 (void);
-// 0x00000072 System.Void EnemyDeadState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyDeadState_OnTriggerEnter_m3892C41347AF72DDC84F3926139A18B54B3D6413 (void);
-// 0x00000073 System.Void EnemyDeadState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyDeadState_OnTriggerExit_mB08D233B0273661CF818EB4D982B735E9B72CCE4 (void);
-// 0x00000074 System.Void EnemyDeadState::Update(Enemy)
-extern void EnemyDeadState_Update_m7083DDB0117726E9BFAAED20106E4B7F9A4E0C29 (void);
-// 0x00000075 System.Void EnemyDeadState::.ctor()
-extern void EnemyDeadState__ctor_m5015697D5972420B40C49593BFF4A07C21D6A972 (void);
-// 0x00000076 System.Void EnemyHitState::Begin(Enemy)
-extern void EnemyHitState_Begin_mA79A95F7BB735A757C7F38B638AA9CF093F3916D (void);
-// 0x00000077 System.Void EnemyHitState::End(Enemy)
-extern void EnemyHitState_End_m44ECBFDEFFBA0916F02DDF22D93174F28DA2902F (void);
-// 0x00000078 System.Void EnemyHitState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyHitState_OnTriggerEnter_mAEC148A666971461EE64D376824FB59969A16543 (void);
-// 0x00000079 System.Void EnemyHitState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyHitState_OnTriggerExit_m69D82C13B337DF2BC15F635D8BEA36AF86D90099 (void);
-// 0x0000007A System.Void EnemyHitState::Update(Enemy)
-extern void EnemyHitState_Update_mDC0F0F695FF24407E811928DC1845B5E1E3F5370 (void);
-// 0x0000007B System.Void EnemyHitState::.ctor()
-extern void EnemyHitState__ctor_m3CE0248854EE03BBB943C63F1C21253D95D49BDB (void);
-// 0x0000007C System.Void EnemyIdleState::Begin(Enemy)
-extern void EnemyIdleState_Begin_mC31B2383A39490C13E1D29BA4BAF421766D4BE44 (void);
-// 0x0000007D System.Void EnemyIdleState::End(Enemy)
-extern void EnemyIdleState_End_m3ED5CDF729538072D696734CD00E24248DC0D363 (void);
-// 0x0000007E System.Void EnemyIdleState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyIdleState_OnTriggerEnter_m26215D7BC7C8EDAAF9CFAC74BBFA5DBE9DC3CA06 (void);
-// 0x0000007F System.Void EnemyIdleState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyIdleState_OnTriggerExit_m2B33796572DEA4C8DED4D360AFB03A94E55AC68A (void);
-// 0x00000080 System.Void EnemyIdleState::Update(Enemy)
-extern void EnemyIdleState_Update_m9C22F2AA2FA6DFE4B8FBF39C592D635D6A3F2EEF (void);
-// 0x00000081 System.Void EnemyIdleState::.ctor()
-extern void EnemyIdleState__ctor_m3D5BFA3C3FB588650DFF4C3E870E93BEE00578C2 (void);
-// 0x00000082 System.Void EnemyRageState::Begin(Enemy)
-extern void EnemyRageState_Begin_mCBA29D1F64AF0B26DB54C0D55C252012FE94FDF4 (void);
-// 0x00000083 System.Void EnemyRageState::End(Enemy)
-extern void EnemyRageState_End_mC8210F8B68BD450970AD0DF75A79636BE3E53F45 (void);
-// 0x00000084 System.Void EnemyRageState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyRageState_OnTriggerEnter_m4C0E35B3CE7E64191CA7F234F2724CEA3C5D0673 (void);
-// 0x00000085 System.Void EnemyRageState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyRageState_OnTriggerExit_m6C7D9793C0302FE5E3137501BDEB54CAA4C40283 (void);
-// 0x00000086 System.Void EnemyRageState::Update(Enemy)
-extern void EnemyRageState_Update_m5F5508347DB2F33E0D635114071A75943E693634 (void);
-// 0x00000087 System.Void EnemyRageState::.ctor()
-extern void EnemyRageState__ctor_m93156F494CF2B58D60F9D3EEC384BD249D46DB50 (void);
-// 0x00000088 System.Void EnemyRunState::Begin(Enemy)
-extern void EnemyRunState_Begin_mE1803124BCBFC0D750563E3299D0BAD89D837A61 (void);
-// 0x00000089 System.Void EnemyRunState::End(Enemy)
-extern void EnemyRunState_End_mB0BDCF95EDB810D4AF67EB3A4E10BC10F4B016BD (void);
-// 0x0000008A System.Void EnemyRunState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyRunState_OnTriggerEnter_m9394F84E695FE29D84C9AD6265FE1382CACEF691 (void);
-// 0x0000008B System.Void EnemyRunState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyRunState_OnTriggerExit_m158E604F054C14F3F7647C24E09FE0A6F53981B0 (void);
-// 0x0000008C System.Void EnemyRunState::Update(Enemy)
-extern void EnemyRunState_Update_m9DD11447E842186727A08E9F3D846E56BBCA50CD (void);
-// 0x0000008D System.Void EnemyRunState::.ctor()
-extern void EnemyRunState__ctor_m1B4C35D9071AF0B4AC99A73C477BFF507DF6E3AA (void);
-// 0x0000008E System.Void EnemyStateBase::Begin(Enemy)
-// 0x0000008F System.Void EnemyStateBase::End(Enemy)
-// 0x00000090 System.Void EnemyStateBase::OnTriggerEnter(Enemy,UnityEngine.Collider)
-// 0x00000091 System.Void EnemyStateBase::OnTriggerExit(Enemy,UnityEngine.Collider)
-// 0x00000092 System.Void EnemyStateBase::Update(Enemy)
-// 0x00000093 System.Void EnemyStateBase::.ctor()
-extern void EnemyStateBase__ctor_mFBE3380CC93694789C058FA0DB1B3181ABEA3489 (void);
-// 0x00000094 System.Void EnemyStunState::Begin(Enemy)
-extern void EnemyStunState_Begin_m0012395C2CE0E4F3392056583D3CFFC76AC7DB09 (void);
-// 0x00000095 System.Void EnemyStunState::End(Enemy)
-extern void EnemyStunState_End_m8E11C508092CC1E5BFB1BD54847B4649673C5A9F (void);
-// 0x00000096 System.Void EnemyStunState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyStunState_OnTriggerEnter_m6551AACD304D96F85F9A4CEE2C31284AD436E3CC (void);
-// 0x00000097 System.Void EnemyStunState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyStunState_OnTriggerExit_m39609172FC6D6FD8613E660007E2D6C0DFE8541C (void);
-// 0x00000098 System.Void EnemyStunState::Update(Enemy)
-extern void EnemyStunState_Update_mB10ABC80EE50F5198ED0A2F415B25CC709C624EB (void);
-// 0x00000099 System.Void EnemyStunState::.ctor()
-extern void EnemyStunState__ctor_m463CA587BF0F821172CB47E720A9A782A717B690 (void);
-// 0x0000009A System.Void EnemyWalkState::Begin(Enemy)
-extern void EnemyWalkState_Begin_mE3703A4393A97D286D645B44F1A333BC596E8F30 (void);
-// 0x0000009B System.Void EnemyWalkState::End(Enemy)
-extern void EnemyWalkState_End_mC9A645670D9B85B52FEC343DE8AE5810DCA95AD4 (void);
-// 0x0000009C System.Void EnemyWalkState::OnTriggerEnter(Enemy,UnityEngine.Collider)
-extern void EnemyWalkState_OnTriggerEnter_m54F9C532513F49DA78D88994ED1F56D5BFD55B3A (void);
-// 0x0000009D System.Void EnemyWalkState::OnTriggerExit(Enemy,UnityEngine.Collider)
-extern void EnemyWalkState_OnTriggerExit_m87CC8F73CAC5588DA519109E62610351F1714B6F (void);
-// 0x0000009E System.Void EnemyWalkState::Update(Enemy)
-extern void EnemyWalkState_Update_m1634AB6B1D905CD918D015C1919C02A98239C007 (void);
-// 0x0000009F System.Void EnemyWalkState::.ctor()
-extern void EnemyWalkState__ctor_m2B774247C69065C32E4D68033AEDF28A60AD501A (void);
-// 0x000000A0 System.Void Enemy_Ghoul_AttackState::Update(Enemy)
-extern void Enemy_Ghoul_AttackState_Update_m3FE8196B56B50AFB2D8EB3B126C9044826A526F7 (void);
-// 0x000000A1 System.Void Enemy_Ghoul_AttackState::.ctor()
-extern void Enemy_Ghoul_AttackState__ctor_mE3890AF6162183BC1437D79DEE35425502ADE9C9 (void);
-// 0x000000A2 System.Void Enemy_Ghoul_StunState::Update(Enemy)
-extern void Enemy_Ghoul_StunState_Update_m51BBD204D698ECAC444931E54851733D8BA1FB2D (void);
-// 0x000000A3 System.Void Enemy_Ghoul_StunState::.ctor()
-extern void Enemy_Ghoul_StunState__ctor_mF64D34926A2743610AD839B954FF9350AC486DE5 (void);
-// 0x000000A4 System.Void Enemy_Ghoul_WalkState::Update(Enemy)
-extern void Enemy_Ghoul_WalkState_Update_m9745031C52165DCA0F345AAFB190E12875C4B9F5 (void);
-// 0x000000A5 System.Void Enemy_Ghoul_WalkState::.ctor()
-extern void Enemy_Ghoul_WalkState__ctor_m2D2BED0A9137C893BAF342D0CB233929D57A5CAE (void);
-// 0x000000A6 System.Int32 EnemySpawner::get_CurWave()
-extern void EnemySpawner_get_CurWave_mB0D2EB54CEE6786D7FD4C4FA898EB9E6FAE15F44 (void);
-// 0x000000A7 System.Void EnemySpawner::set_CurWave(System.Int32)
-extern void EnemySpawner_set_CurWave_m1AE5608A585D5AB54DF5A57CD6E9882B98CAB99C (void);
-// 0x000000A8 System.Single EnemySpawner::get_StandTime()
-extern void EnemySpawner_get_StandTime_m0152DA3BCB4630A48589EFA68E8A2A10BADDE309 (void);
-// 0x000000A9 System.Single EnemySpawner::get_EnemySpawnCycle()
-extern void EnemySpawner_get_EnemySpawnCycle_mCB067EF3CF389E935195B532CDE3DDD42C49945E (void);
-// 0x000000AA System.Void EnemySpawner::set_EnemySpawnCycle(System.Single)
-extern void EnemySpawner_set_EnemySpawnCycle_mB2E6A5A42B58DF33AFA9ACBF757698E98DCDE485 (void);
-// 0x000000AB System.Void EnemySpawner::Start()
-extern void EnemySpawner_Start_m5302D69E915FF1027CFB0C1198CBCAA9430819A4 (void);
-// 0x000000AC System.Boolean EnemySpawner::CheckWaveClear()
-extern void EnemySpawner_CheckWaveClear_m57522F0785FD2091E6C6A88F102DD4FC82AE99ED (void);
-// 0x000000AD System.Void EnemySpawner::WaveStart()
-extern void EnemySpawner_WaveStart_mAAD28929AFC892628326023FD4E85597D55934BA (void);
-// 0x000000AE System.Void EnemySpawner::WaveEnd()
-extern void EnemySpawner_WaveEnd_mB61ADEF8534EE80DD6ACC701FB07CA919AD30149 (void);
-// 0x000000AF System.Boolean EnemySpawner::CheckSpawnIsAble()
-extern void EnemySpawner_CheckSpawnIsAble_m8955A7C3D679BE97DA4E9FBE924A35D51287F333 (void);
-// 0x000000B0 System.Int32 EnemySpawner::GetEnemyIndex(EnemySpawner/EnemyType)
-extern void EnemySpawner_GetEnemyIndex_m217FA10504FAFBFF1CB533D44D62113D99057CAC (void);
-// 0x000000B1 System.Void EnemySpawner::EnemySpawn(System.Int32)
-extern void EnemySpawner_EnemySpawn_mC2CB853044EBBF56892DE69C26D75ECED54517BA (void);
-// 0x000000B2 System.Void EnemySpawner::EnemySpawnLogic()
-extern void EnemySpawner_EnemySpawnLogic_m965D5F9156A90C947088CAB5805631E4602A5A41 (void);
-// 0x000000B3 System.Void EnemySpawner::DeadEnemy(EnemySpawner/EnemyType,UnityEngine.GameObject,System.Single)
-extern void EnemySpawner_DeadEnemy_mF64CE51D2953DD91D256CB477A6118B312030ACB (void);
-// 0x000000B4 System.Boolean EnemySpawner::CheckTime()
-extern void EnemySpawner_CheckTime_m05FF26746A487425CA6B492C37E9A539C3A21428 (void);
-// 0x000000B5 System.Boolean EnemySpawner::CheckDeathMonster(System.Int32)
-extern void EnemySpawner_CheckDeathMonster_m676C4B3F4CD34A6B6D108C285773FC6383B31BFC (void);
-// 0x000000B6 System.Int32 EnemySpawner::GetEnemySpawnCondition(EnemySpawner/EnemyType)
-extern void EnemySpawner_GetEnemySpawnCondition_mAB11549E1B161361C9FAEBBD87B15BEB64F8D8D8 (void);
-// 0x000000B7 System.Int32 EnemySpawner::GetRequiredAmountOfSpawn(System.Int32)
-extern void EnemySpawner_GetRequiredAmountOfSpawn_m6AB50416494946DF0EE2AA5B91270C01A3DB72A4 (void);
-// 0x000000B8 System.Collections.IEnumerator EnemySpawner::WaveStartCoroutine()
-extern void EnemySpawner_WaveStartCoroutine_mC96266DDA5BD16E3BCA1E0A376E1EDE7ADA092DA (void);
-// 0x000000B9 System.Void EnemySpawner::Update()
-extern void EnemySpawner_Update_m85D72B9CF6D0D9D7BE8A6816CE556BF5E9D7FFC5 (void);
-// 0x000000BA System.Void EnemySpawner::.ctor()
-extern void EnemySpawner__ctor_m619CE38261A8A67AB91D66ED5BE44E56C1897E74 (void);
-// 0x000000BB System.Boolean EnemySpawner/EnemyData::CompareType(EnemySpawner/EnemyType)
-extern void EnemyData_CompareType_mFCCF5735E0486C7736D0EEF116CFEB4C384C3074 (void);
-// 0x000000BC System.Void EnemySpawner/EnemyData::.ctor()
-extern void EnemyData__ctor_m8E039AEE2B8CEDA95A715616052C4F399864B8EA (void);
-// 0x000000BD System.Void EnemySpawner/<WaveStartCoroutine>d__48::.ctor(System.Int32)
-extern void U3CWaveStartCoroutineU3Ed__48__ctor_m8719B0861905EBDBB7C17E30CA5B2A7A8DFF39B0 (void);
-// 0x000000BE System.Void EnemySpawner/<WaveStartCoroutine>d__48::System.IDisposable.Dispose()
-extern void U3CWaveStartCoroutineU3Ed__48_System_IDisposable_Dispose_m548C1CF326A738209CC842EC238047B7AA2884B1 (void);
-// 0x000000BF System.Boolean EnemySpawner/<WaveStartCoroutine>d__48::MoveNext()
-extern void U3CWaveStartCoroutineU3Ed__48_MoveNext_m676B005D45C1610C7D56ADA27639BE6B005B7C7C (void);
-// 0x000000C0 System.Object EnemySpawner/<WaveStartCoroutine>d__48::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
-extern void U3CWaveStartCoroutineU3Ed__48_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m09733C09E95EF9D2D7934BEC15FEE0466247A37E (void);
-// 0x000000C1 System.Void EnemySpawner/<WaveStartCoroutine>d__48::System.Collections.IEnumerator.Reset()
-extern void U3CWaveStartCoroutineU3Ed__48_System_Collections_IEnumerator_Reset_m1771389BA949FB86BC13906AF60BA39BB7A2948D (void);
-// 0x000000C2 System.Object EnemySpawner/<WaveStartCoroutine>d__48::System.Collections.IEnumerator.get_Current()
-extern void U3CWaveStartCoroutineU3Ed__48_System_Collections_IEnumerator_get_Current_mF9DD8F8ABBB2DD3FCD67ECBBF6474DA4B43D6B5C (void);
-// 0x000000C3 System.Void WaveImporary::OnTriggerEnter(UnityEngine.Collider)
-extern void WaveImporary_OnTriggerEnter_mBF0F94CB15F92A19A9F5593C9B40593FB4C7AE4E (void);
-// 0x000000C4 System.Void WaveImporary::.ctor()
-extern void WaveImporary__ctor_m9E56BBD6B020005C6700389CA08CA2A7CB9F9752 (void);
-// 0x000000C5 System.Void Credit::CreditISEnd()
-extern void Credit_CreditISEnd_m7C69DED9C1B28234931E1C5BB96823DF34ACD4F0 (void);
-// 0x000000C6 System.Void Credit::.ctor()
-extern void Credit__ctor_m7B6F9543F237EE1475372248D27D59216FA42B5C (void);
-// 0x000000C7 System.Void KeyCertifiedSystem`1::.ctor()
-// 0x000000C8 System.String KeyCertifiedSystem`1::GenerateKey(System.Collections.Generic.List`1<T>,System.String,System.String)
-// 0x000000C9 System.Void GameManager::Awake()
-extern void GameManager_Awake_m4B6E8E2AF58C95C9A2A0C4637A34AE0892CB637F (void);
-// 0x000000CA System.Void GameManager::Update()
-extern void GameManager_Update_m7F29D8E933B8D21D2E67507979C0F12ACF87BB41 (void);
-// 0x000000CB System.Void GameManager::GameEnd(UnityEngine.GameObject)
-extern void GameManager_GameEnd_m18F6EDFFEC8A61A967C4CECE2EA591A7CA0E66B6 (void);
-// 0x000000CC System.Void GameManager::.ctor()
-extern void GameManager__ctor_mF453CED520617BFB65C52405A964E06CF17DB368 (void);
-// 0x000000CD System.Void Bow::Start()
+// 0x00000001 System.Void Bow::Start()
 extern void Bow_Start_mDC353D3CC7A29ADED595BA9CDCCFC16FF1614890 (void);
-// 0x000000CE System.Void Bow::Update()
+// 0x00000002 System.Void Bow::Update()
 extern void Bow_Update_mDFC0B38C0D7BFE4A5FDCD36445517EE10CEAA26F (void);
-// 0x000000CF System.Void Bow::SetStringPosition()
+// 0x00000003 System.Void Bow::SetStringPosition()
 extern void Bow_SetStringPosition_m3B3CA5CBEE47FECFD620B4790087CDAB7D06B617 (void);
-// 0x000000D0 System.Void Bow::OnTriggerEnter(UnityEngine.Collider)
+// 0x00000004 System.Void Bow::OnTriggerEnter(UnityEngine.Collider)
 extern void Bow_OnTriggerEnter_mEA9CA31EDE74B83C7C9379EFEAE47E95A542EECB (void);
-// 0x000000D1 System.Void Bow::OnCollisionEnter(UnityEngine.Collision)
+// 0x00000005 System.Void Bow::OnCollisionEnter(UnityEngine.Collision)
 extern void Bow_OnCollisionEnter_m54DEBA92331C0A07F6A12AA612BA759F3387E965 (void);
-// 0x000000D2 System.Void Bow::.ctor()
+// 0x00000006 System.Void Bow::.ctor()
 extern void Bow__ctor_mE67D9183F71AD9E49F813C4002BFDCF85FD239EF (void);
-// 0x000000D3 System.Boolean ItemObject::get_IsGrabbing()
+// 0x00000007 System.Boolean ItemObject::get_IsGrabbing()
 extern void ItemObject_get_IsGrabbing_m7C9392CE54B94144E8216224BFA07684D1043856 (void);
-// 0x000000D4 System.Void ItemObject::set_IsGrabbing(System.Boolean)
+// 0x00000008 System.Void ItemObject::set_IsGrabbing(System.Boolean)
 extern void ItemObject_set_IsGrabbing_mAA60BD1CBF67636EAB8792E0EBCA8E8736F8A76A (void);
-// 0x000000D5 System.Boolean ItemObject::get_IsThrowing()
+// 0x00000009 System.Boolean ItemObject::get_IsThrowing()
 extern void ItemObject_get_IsThrowing_m44E9D4545793F863B0EB23356C76739E1D4FEB54 (void);
-// 0x000000D6 System.Void ItemObject::set_IsThrowing(System.Boolean)
+// 0x0000000A System.Void ItemObject::set_IsThrowing(System.Boolean)
 extern void ItemObject_set_IsThrowing_m694C3ADA4D75FE1AB0C9984CD908975B9D0AAF37 (void);
-// 0x000000D7 System.Boolean ItemObject::get_IsHolding()
+// 0x0000000B System.Boolean ItemObject::get_IsHolding()
 extern void ItemObject_get_IsHolding_m70232A3D759E901E5886CDB6A73AEA709AB2D710 (void);
-// 0x000000D8 System.Void ItemObject::set_IsHolding(System.Boolean)
+// 0x0000000C System.Void ItemObject::set_IsHolding(System.Boolean)
 extern void ItemObject_set_IsHolding_m21ECA3A48C3A23CCB02B718675607960A6AD2627 (void);
-// 0x000000D9 System.Boolean ItemObject::get_IsGrounded()
+// 0x0000000D System.Boolean ItemObject::get_IsGrounded()
 extern void ItemObject_get_IsGrounded_mEF40AC6112E584323D9A9BE6D6DCAF4F65F375EB (void);
-// 0x000000DA System.Void ItemObject::set_IsGrounded(System.Boolean)
+// 0x0000000E System.Void ItemObject::set_IsGrounded(System.Boolean)
 extern void ItemObject_set_IsGrounded_m68FEBE976F9BC495ADE0DEA3FD4A8345DA02F42C (void);
-// 0x000000DB System.Void ItemObject::Awake()
+// 0x0000000F System.Void ItemObject::Awake()
 extern void ItemObject_Awake_m48D201EED17B0A3D857B45A0B82D1613DC96A0CF (void);
-// 0x000000DC System.Void ItemObject::FixedUpdate()
+// 0x00000010 System.Void ItemObject::FixedUpdate()
 extern void ItemObject_FixedUpdate_mC1EAF1F32B830942A32DCB2F5A0D393B0693D196 (void);
-// 0x000000DD System.Void ItemObject::OnDisable()
+// 0x00000011 System.Void ItemObject::OnDisable()
 extern void ItemObject_OnDisable_m74573021BB26EA5FBD923741CBD45123F6B04DD5 (void);
-// 0x000000DE System.Void ItemObject::OnTriggerEnter(UnityEngine.Collider)
+// 0x00000012 System.Void ItemObject::OnTriggerEnter(UnityEngine.Collider)
 extern void ItemObject_OnTriggerEnter_m5EA19A7772D8EA9E47E3BAA61470987760C68438 (void);
-// 0x000000DF System.Void ItemObject::OnCollisionEnter(UnityEngine.Collision)
+// 0x00000013 System.Void ItemObject::OnCollisionEnter(UnityEngine.Collision)
 extern void ItemObject_OnCollisionEnter_mFCD41C86FE022AEA5DD962C1A5519B398144038E (void);
-// 0x000000E0 System.Void ItemObject::.ctor()
+// 0x00000014 System.Void ItemObject::.ctor()
 extern void ItemObject__ctor_m083E3F08AB9F0B57931DB8BD73D9C43E709C841E (void);
-// 0x000000E1 System.Boolean NewArrow::get_IsShooting()
+// 0x00000015 System.Boolean NewArrow::get_IsShooting()
 extern void NewArrow_get_IsShooting_m0E02C0FE62491FCCCD6456A91C4ADEB44A18F0EC (void);
-// 0x000000E2 System.Void NewArrow::set_IsShooting(System.Boolean)
+// 0x00000016 System.Void NewArrow::set_IsShooting(System.Boolean)
 extern void NewArrow_set_IsShooting_m0CA0420D94A5ED49BFF4BB684B3176FC696B3B07 (void);
-// 0x000000E3 WeakPointType NewArrow::get_ElementType()
+// 0x00000017 WeakPointType NewArrow::get_ElementType()
 extern void NewArrow_get_ElementType_mE2C61E36B1FDD37C1AFA0D5C27891AF70FA5B74E (void);
-// 0x000000E4 System.Void NewArrow::set_ElementType(WeakPointType)
+// 0x00000018 System.Void NewArrow::set_ElementType(WeakPointType)
 extern void NewArrow_set_ElementType_m71F09A6DE8523EF330B9BE81B87466196A9B2621 (void);
-// 0x000000E5 System.Void NewArrow::OnDisable()
+// 0x00000019 System.Void NewArrow::OnDisable()
 extern void NewArrow_OnDisable_m053EB160A00409720E026031E640D48096BB6B3A (void);
-// 0x000000E6 System.Void NewArrow::OnTriggerEnter(UnityEngine.Collider)
+// 0x0000001A System.Void NewArrow::OnTriggerEnter(UnityEngine.Collider)
 extern void NewArrow_OnTriggerEnter_mD93880CAB6B792F8B21DE738C155D539D14CA70D (void);
-// 0x000000E7 System.Void NewArrow::OnCollisionEnter(UnityEngine.Collision)
+// 0x0000001B System.Void NewArrow::OnCollisionEnter(UnityEngine.Collision)
 extern void NewArrow_OnCollisionEnter_m73717FF1F1A5C4CEE54E6148D9283718793A95DC (void);
-// 0x000000E8 System.Void NewArrow::.ctor()
+// 0x0000001C System.Void NewArrow::.ctor()
 extern void NewArrow__ctor_m7EA685FDB3A978A053BF0653431A80B8382B48D6 (void);
-// 0x000000E9 System.Boolean ObjectGrab::get_IsGrab()
+// 0x0000001D System.Boolean ObjectGrab::get_IsGrab()
 extern void ObjectGrab_get_IsGrab_mEB89D5332A9CB3AABDDFDDFC534CEC1FE3867276 (void);
-// 0x000000EA System.Void ObjectGrab::set_IsGrab(System.Boolean)
+// 0x0000001E System.Void ObjectGrab::set_IsGrab(System.Boolean)
 extern void ObjectGrab_set_IsGrab_mE3D96E46FC0730A6677F32DD6E39308D41842F53 (void);
-// 0x000000EB ItemObject ObjectGrab::get_GrabObject()
+// 0x0000001F ItemObject ObjectGrab::get_GrabObject()
 extern void ObjectGrab_get_GrabObject_m4C7D34BEB484DAE0731A4F8B55CE51F33D77C063 (void);
-// 0x000000EC System.Void ObjectGrab::set_GrabObject(ItemObject)
+// 0x00000020 System.Void ObjectGrab::set_GrabObject(ItemObject)
 extern void ObjectGrab_set_GrabObject_m57EF3E7DD90E45713110E0C7EB08EEB2B81CB8AC (void);
-// 0x000000ED System.Void ObjectGrab::Start()
+// 0x00000021 System.Void ObjectGrab::Start()
 extern void ObjectGrab_Start_m1F7B9546A9F357C9E83D9CC43EA0D5CD52E88F39 (void);
-// 0x000000EE System.Void ObjectGrab::FixedUpdate()
+// 0x00000022 System.Void ObjectGrab::FixedUpdate()
 extern void ObjectGrab_FixedUpdate_m21C3E353C5F40ED6F3D9CA78B96A6683550A0A91 (void);
-// 0x000000EF System.Void ObjectGrab::OnTriggerEnter(UnityEngine.Collider)
+// 0x00000023 System.Void ObjectGrab::OnTriggerEnter(UnityEngine.Collider)
 extern void ObjectGrab_OnTriggerEnter_m5463DDDC6D80B5DD68019A3EBA86890A7F724E5E (void);
-// 0x000000F0 System.Void ObjectGrab::OnCollisionEnter(UnityEngine.Collision)
+// 0x00000024 System.Void ObjectGrab::OnCollisionEnter(UnityEngine.Collision)
 extern void ObjectGrab_OnCollisionEnter_m4E400114CF4AB3E208BA256785D6271FD87109B4 (void);
-// 0x000000F1 System.Void ObjectGrab::.ctor()
+// 0x00000025 System.Void ObjectGrab::.ctor()
 extern void ObjectGrab__ctor_mC778F9E02FC0C93166E1955EB727B38E6D1DED6F (void);
-// 0x000000F2 System.Void UsableItem::RemoveItem(UnityEngine.GameObject,System.Single)
+// 0x00000026 System.Void UsableItem::RemoveItem(UnityEngine.GameObject,System.Single)
 extern void UsableItem_RemoveItem_m893EDDB1B92E1E49B4732F244DE6E3B14CDFDA9E (void);
-// 0x000000F3 System.Collections.IEnumerator UsableItem::RemoveItem(System.Single)
+// 0x00000027 System.Collections.IEnumerator UsableItem::RemoveItem(System.Single)
 extern void UsableItem_RemoveItem_m6938FD484D797A29BCD3AF1EC4E277173E50203C (void);
-// 0x000000F4 System.Void UsableItem::OnDisable()
+// 0x00000028 System.Void UsableItem::OnDisable()
 extern void UsableItem_OnDisable_m35D1B6A83CCDBE80BAD6927479C3C344C60DE026 (void);
-// 0x000000F5 System.Void UsableItem::OnTriggerEnter(UnityEngine.Collider)
+// 0x00000029 System.Void UsableItem::OnTriggerEnter(UnityEngine.Collider)
 extern void UsableItem_OnTriggerEnter_m89DD61578014E9B08555CF49EE7C1EBBA8279A5C (void);
-// 0x000000F6 System.Void UsableItem::OnCollisionEnter(UnityEngine.Collision)
+// 0x0000002A System.Void UsableItem::OnCollisionEnter(UnityEngine.Collision)
 extern void UsableItem_OnCollisionEnter_mECF337E270A739742046B9A6BBAC9EC40954CCCC (void);
-// 0x000000F7 System.Void UsableItem::.ctor()
+// 0x0000002B System.Void UsableItem::.ctor()
 extern void UsableItem__ctor_m4A752D29BB6662998AE78451B28B12243A4F9D95 (void);
-// 0x000000F8 System.Void UsableItem/<RemoveItem>d__9::.ctor(System.Int32)
+// 0x0000002C System.Void UsableItem/<RemoveItem>d__9::.ctor(System.Int32)
 extern void U3CRemoveItemU3Ed__9__ctor_m99BCB32AF08270A302440077FAE7576343CCFD1E (void);
-// 0x000000F9 System.Void UsableItem/<RemoveItem>d__9::System.IDisposable.Dispose()
+// 0x0000002D System.Void UsableItem/<RemoveItem>d__9::System.IDisposable.Dispose()
 extern void U3CRemoveItemU3Ed__9_System_IDisposable_Dispose_m4D5D4B2214B658F879C9F560A45A595DA9DCC1FD (void);
-// 0x000000FA System.Boolean UsableItem/<RemoveItem>d__9::MoveNext()
+// 0x0000002E System.Boolean UsableItem/<RemoveItem>d__9::MoveNext()
 extern void U3CRemoveItemU3Ed__9_MoveNext_m1D00C9BB22383300ADE5406F7F4198209209A14A (void);
-// 0x000000FB System.Object UsableItem/<RemoveItem>d__9::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+// 0x0000002F System.Object UsableItem/<RemoveItem>d__9::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
 extern void U3CRemoveItemU3Ed__9_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mD1A9368AB1B9E07167F5FA271B9725A480BB049C (void);
-// 0x000000FC System.Void UsableItem/<RemoveItem>d__9::System.Collections.IEnumerator.Reset()
+// 0x00000030 System.Void UsableItem/<RemoveItem>d__9::System.Collections.IEnumerator.Reset()
 extern void U3CRemoveItemU3Ed__9_System_Collections_IEnumerator_Reset_mCB301497925CFC3FD401833D0E2D8B6BF35F975A (void);
-// 0x000000FD System.Object UsableItem/<RemoveItem>d__9::System.Collections.IEnumerator.get_Current()
+// 0x00000031 System.Object UsableItem/<RemoveItem>d__9::System.Collections.IEnumerator.get_Current()
 extern void U3CRemoveItemU3Ed__9_System_Collections_IEnumerator_get_Current_m0673A1F343B1F6E66DD9D4DDF967CC59F834F483 (void);
+// 0x00000032 System.Void ControllerObject::.ctor()
+extern void ControllerObject__ctor_m6CA358E2A2E9D426E01258361E8B132EB0B39812 (void);
+// 0x00000033 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,XRControllerManager/XRButtonInput> XRControllerManager::get_XRButtons()
+extern void XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D (void);
+// 0x00000034 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Single>,XRControllerManager/XRAxisInput> XRControllerManager::get_XRAxies()
+extern void XRControllerManager_get_XRAxies_m5D6ECFE59C079D3566768C04AE4CCABACC9F5154 (void);
+// 0x00000035 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>,XRControllerManager/XRAxis2DInput> XRControllerManager::get_XR2DAxies()
+extern void XRControllerManager_get_XR2DAxies_m4C6A6A2AD80940946AD4B952614840481B16CB1E (void);
+// 0x00000036 System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput> XRControllerManager::get_XR3DAxies()
+extern void XRControllerManager_get_XR3DAxies_m3B392E18F7549DFF4CD06BACACC487FB17667CF9 (void);
+// 0x00000037 System.Void XRControllerManager::Start()
+extern void XRControllerManager_Start_m26811692F2AB28E2F666EC995E4DED51038C0A9C (void);
+// 0x00000038 System.Boolean XRControllerManager::FindDevice()
+extern void XRControllerManager_FindDevice_m1BF9C2087DD847B8B5987B6D629B1E8C925F5BC7 (void);
+// 0x00000039 System.Void XRControllerManager::Initialize()
+extern void XRControllerManager_Initialize_m6B40C2A86C0D017823335948CDCA8EF179188DB4 (void);
+// 0x0000003A System.Void XRControllerManager::SetInput()
+extern void XRControllerManager_SetInput_m5BC38B5C7500F7A534F99559015914167AF5D09A (void);
+// 0x0000003B XRControllerManager/XRButtonInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<System.Boolean>)
+extern void XRControllerManager_AddInput_m563AAC9BB88361779BAC56E21BDFEF7D965ADEBA (void);
+// 0x0000003C XRControllerManager/XRAxisInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<System.Single>)
+extern void XRControllerManager_AddInput_m01A70A08FB215ECB997051D67B443FD357BC191A (void);
+// 0x0000003D XRControllerManager/XRAxis2DInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>)
+extern void XRControllerManager_AddInput_mCF7CD68B3BE202964F023DB3E01DF29E62C64C08 (void);
+// 0x0000003E XRControllerManager/XRAxis3DInput XRControllerManager::AddInput(UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>)
+extern void XRControllerManager_AddInput_m0892B5FCE63C8DD503AAA0263E6E8ACCD4FDD7D9 (void);
+// 0x0000003F System.Void XRControllerManager::Update()
+extern void XRControllerManager_Update_mB6CB051E2A53F353EF02D1552ADDBB2C6303DD86 (void);
+// 0x00000040 System.Void XRControllerManager::.ctor()
+extern void XRControllerManager__ctor_m5175279F66AAEF3CF24270F23730DEE4FAFDAA77 (void);
+// 0x00000041 System.Void XRControllerManager/XRInput`1::Set(UnityEngine.XR.InputFeatureUsage`1<T>,UnityEngine.XR.InputDevice)
+// 0x00000042 System.Void XRControllerManager/XRInput`1::CheckValue()
+// 0x00000043 System.Void XRControllerManager/XRInput`1::.ctor()
+// 0x00000044 System.Void XRControllerManager/XRButtonInput::Set(UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,UnityEngine.XR.InputDevice)
+extern void XRButtonInput_Set_mED963607DD678E9A9FBB950B97074B32A4FA78A9 (void);
+// 0x00000045 System.Void XRControllerManager/XRButtonInput::CheckValue()
+extern void XRButtonInput_CheckValue_mBC01DA7E8BEC06399E6E2EFB1673C3AEFDE1922E (void);
+// 0x00000046 System.Void XRControllerManager/XRButtonInput::.ctor()
+extern void XRButtonInput__ctor_mCDB0E1F38F6E05AF7F3007957264654A6613A1AA (void);
+// 0x00000047 System.Void XRControllerManager/XRAxisInput::CheckValue()
+extern void XRAxisInput_CheckValue_m8374073E1A178735D70AB5E2E38D9E00F08D3404 (void);
+// 0x00000048 System.Void XRControllerManager/XRAxisInput::.ctor()
+extern void XRAxisInput__ctor_mEA9A12134AA9CACDA494ABAE7E4A8F268248D187 (void);
+// 0x00000049 System.Void XRControllerManager/XRAxis2DInput::CheckValue()
+extern void XRAxis2DInput_CheckValue_m6081BF5C19323698718BDE6FBA9303E95B2AA7E5 (void);
+// 0x0000004A System.Void XRControllerManager/XRAxis2DInput::.ctor()
+extern void XRAxis2DInput__ctor_mECDB765B4E32DA53C1352FDB603F8165BBC4F370 (void);
+// 0x0000004B System.Void XRControllerManager/XRAxis3DInput::CheckValue()
+extern void XRAxis3DInput_CheckValue_m486192D060418751B3BCCFF8BB8BF2002D0E32E9 (void);
+// 0x0000004C System.Void XRControllerManager/XRAxis3DInput::.ctor()
+extern void XRAxis3DInput__ctor_m077ECD2361E8B2C210430C66D974DF12D165D631 (void);
+// 0x0000004D System.Void XRDevice::.ctor(UnityEngine.Transform,UnityEngine.XR.InputDevice)
+extern void XRDevice__ctor_mE665C462B4FFE25ABC8172AD14B69C139349F970 (void);
+// 0x0000004E System.Boolean XRDevice::TryGetDeviceProc(UnityEngine.XR.XRNode,UnityEngine.XR.InputDevice&)
+extern void XRDevice_TryGetDeviceProc_m63B335F5E3505E5C6A98269FF314932D0B8A680E (void);
+// 0x0000004F System.Boolean XRDevice::SetDevice()
+extern void XRDevice_SetDevice_m4268E33E9438D17D04894DC760C0CDB24B1E9FDC (void);
+// 0x00000050 XRDevice[] XRControlManager::get_Devices()
+extern void XRControlManager_get_Devices_m2C2E691E5C96987479CB0BC3D8704033AD67AE54 (void);
+// 0x00000051 System.Void XRControlManager::Start()
+extern void XRControlManager_Start_mFF746D2FC964B889DEB28BB860678AEADD7447DE (void);
+// 0x00000052 System.Void XRControlManager::SetOffset(UnityEngine.GameObject,UnityEngine.Vector3)
+extern void XRControlManager_SetOffset_m13C9DCBAF408336521C1421629FEE2D315A30733 (void);
+// 0x00000053 XRDevice XRControlManager::FindDevice(DeviceType)
+extern void XRControlManager_FindDevice_m7E4FE0964E4C65272C072BA602AB7C12811BFF79 (void);
+// 0x00000054 System.Boolean XRControlManager::isPresent()
+extern void XRControlManager_isPresent_m55F72DC125CB47E5055023B68CE62B3310E8DF02 (void);
+// 0x00000055 System.Void XRControlManager::ConnectDevices()
+extern void XRControlManager_ConnectDevices_m07D9285F3188DF47D79AB27EB1A722CCECBBDEAA (void);
+// 0x00000056 System.Void XRControlManager::Update()
+extern void XRControlManager_Update_m8C0D1EC743598F824F6F15BDCDA65EC380EB36EB (void);
+// 0x00000057 System.Void XRControlManager::.ctor()
+extern void XRControlManager__ctor_m8F156450C7FC905C0AD8669386CF6C6A5141C2D1 (void);
+// 0x00000058 System.Single DamageSetup::WeakPointSystem(WeakPointType,WeakPointType)
+extern void DamageSetup_WeakPointSystem_m541A2F3A80220056F9CFFC2B2F4C3136D58F9C5F (void);
+// 0x00000059 System.Void DamageSetup::.ctor()
+extern void DamageSetup__ctor_m7A2103A541893FA1352BE898910EFB83120DABD2 (void);
+// 0x0000005A System.Void DamageSetup/MatchDamageConf::.ctor()
+extern void MatchDamageConf__ctor_m4F6EF6A82AE77B8C6A322F6E8F86AEECFFF388D9 (void);
+// 0x0000005B System.Void DebugLogs::GameLog(System.Object)
+extern void DebugLogs_GameLog_m8B0EB022892AB57F1EA9451A379315EE4997001E (void);
+// 0x0000005C System.Void DebugLogs::GameWarning(System.Object)
+extern void DebugLogs_GameWarning_mC3588BEE9C2706CD13A45531796593464552D54E (void);
+// 0x0000005D System.Void DebugLogs::GameError(System.Object)
+extern void DebugLogs_GameError_mEFE2D03EFC3E0BA5A4AA889B1B75F7467F429701 (void);
+// 0x0000005E System.Void DebugLogs::.ctor()
+extern void DebugLogs__ctor_mB95D7B195F0D24484A8DA1704595078AA41D2252 (void);
+// 0x0000005F System.String DisplayDamage::get_Text()
+extern void DisplayDamage_get_Text_m7E1DCA691E6B43887C9B50053A06728E9B6F00FA (void);
+// 0x00000060 System.Void DisplayDamage::set_Text(System.String)
+extern void DisplayDamage_set_Text_m327B55AC1363217E41001075007A31F1E31BDB9A (void);
+// 0x00000061 System.Void DisplayDamage::Start()
+extern void DisplayDamage_Start_m9A07C5A68FB3113DC23AB3802ADEC82783727591 (void);
+// 0x00000062 System.Void DisplayDamage::Update()
+extern void DisplayDamage_Update_mD9F299093064ABCE99A25D27DC602F3A112658F1 (void);
+// 0x00000063 System.Void DisplayDamage::.ctor()
+extern void DisplayDamage__ctor_m4DADE494B2063A2C4AB0A3E157385D111B89EE26 (void);
+// 0x00000064 EnemyStateBase Enemy::get_CurrentState()
+extern void Enemy_get_CurrentState_m9ADAD7502AEC08BFCA127211225430039F7776B1 (void);
+// 0x00000065 EnemyStateBase Enemy::get_PrevState()
+extern void Enemy_get_PrevState_m306FF096CBF0248F403926EBE44F57F863F8D004 (void);
+// 0x00000066 System.Int32 Enemy::get_CurrentHealthPoint()
+extern void Enemy_get_CurrentHealthPoint_m1C8A77599CB31130C880CF3E495C3002DFA5E25D (void);
+// 0x00000067 System.Void Enemy::set_CurrentHealthPoint(System.Int32)
+extern void Enemy_set_CurrentHealthPoint_m9C1762B97B63EF4DA44A2A774BA2D3482BB35D39 (void);
+// 0x00000068 Item Enemy::get_Decoy()
+extern void Enemy_get_Decoy_m2E4E601A1186A471DBCFAE26F42CDACA6F208970 (void);
+// 0x00000069 System.Void Enemy::set_Decoy(Item)
+extern void Enemy_set_Decoy_m8F38D112093BB74BF1AAE516FF0783C666FAA172 (void);
+// 0x0000006A System.Void Enemy::Awake()
+extern void Enemy_Awake_mB58E74200229275689E6D9ADCDB6443D4E426624 (void);
+// 0x0000006B System.Void Enemy::Start()
+extern void Enemy_Start_m8BBD9A5AE10A27ABDFCD9168B93CD9C69D229034 (void);
+// 0x0000006C System.Void Enemy::OnEnable()
+extern void Enemy_OnEnable_m2ABE6B2A5E1E193C6F9C780D165B75A1D9C9E140 (void);
+// 0x0000006D System.Void Enemy::ChangeState(EnemyStateBase)
+extern void Enemy_ChangeState_m46D38E066A7C92712924C5FAA54D9D01E46C6504 (void);
+// 0x0000006E System.String Enemy::GetStateParameterName(EnemyStateBase)
+extern void Enemy_GetStateParameterName_mFF944ECAE42C871A25C310A7D49291B017C61FA6 (void);
+// 0x0000006F System.Void Enemy::ChangeAnimation(EnemyStateBase,EnemyStateBase)
+extern void Enemy_ChangeAnimation_m552C52BE36577C45CB920A8A9A6AAFA57FFFC71A (void);
+// 0x00000070 System.Void Enemy::SetHPUI()
+extern void Enemy_SetHPUI_m82BE558635F60B10FF2DDB88377C5FA90C43203B (void);
+// 0x00000071 System.Void Enemy::SetTarget()
+extern void Enemy_SetTarget_mC1961AFBE2A265D1D1A3B2A15C3AF6DE1208A43C (void);
+// 0x00000072 System.Void Enemy::MoveToTarget(System.Boolean)
+extern void Enemy_MoveToTarget_mCC7E13F0673CF6C9C29F2BC5FC9D89853ECF8218 (void);
+// 0x00000073 System.Void Enemy::SetDirectionToTarget()
+extern void Enemy_SetDirectionToTarget_m257D30D1B6196D145FD6119EB55D3B6CDF862148 (void);
+// 0x00000074 System.Void Enemy::HitDamage(System.Int32,UnityEngine.Vector3)
+extern void Enemy_HitDamage_m27A03D5F5DDEA2896A88EA13DAAC9F1B992C3AF4 (void);
+// 0x00000075 System.Void Enemy::ProcHitArrow(Arrow)
+extern void Enemy_ProcHitArrow_m355FC373BEB60CBB241B2F6BDD47FA12FC728E5B (void);
+// 0x00000076 System.Void Enemy::ProcHitItem(Item,UnityEngine.Vector3)
+extern void Enemy_ProcHitItem_mDED5EE9341E34D6A03EF675A2B56CE1B894B5359 (void);
+// 0x00000077 System.Single Enemy::GetSpeed()
+extern void Enemy_GetSpeed_mEC78E0435795D43AE131F17821932C7786059A90 (void);
+// 0x00000078 System.Boolean Enemy::IsAlive()
+extern void Enemy_IsAlive_mF506274E32D69ADA1E4F472DD13C3D6A998ED66D (void);
+// 0x00000079 System.Single Enemy::GetTargetDistance()
+extern void Enemy_GetTargetDistance_mE210A9260C1BDD14DC46296C6655629A102EEA6B (void);
+// 0x0000007A System.Boolean Enemy::IsMinimumDistance()
+extern void Enemy_IsMinimumDistance_mF2D3A5A514BFD907CBEB724E23293879AA04867F (void);
+// 0x0000007B System.Boolean Enemy::IsInAttackRange()
+extern void Enemy_IsInAttackRange_mB464F91D6091AD212EF82CA9A00FA9503015BEF9 (void);
+// 0x0000007C System.Void Enemy::AnimationEnded()
+extern void Enemy_AnimationEnded_m636DCB0EC1A78BBA24BB5EF341F29971CDCAFC3A (void);
+// 0x0000007D System.Void Enemy::Update()
+extern void Enemy_Update_m4149CFC3AC081AF0D654D9BDB6BC9B5540CE03D8 (void);
+// 0x0000007E System.Collections.IEnumerator Enemy::Burn(Arrow,System.Single,System.Single)
+extern void Enemy_Burn_m32FF031CE26E476622E2089D74A9C219CBE6A515 (void);
+// 0x0000007F System.Collections.IEnumerator Enemy::SlowTimeOver(System.Single,System.Single)
+extern void Enemy_SlowTimeOver_m2166F80FFB41A26ECB1354D554A76F233D44EEA1 (void);
+// 0x00000080 System.Collections.IEnumerator Enemy::StunTimeOver(System.Single)
+extern void Enemy_StunTimeOver_mA6753FE961B0CB17FB855FF6FB207D49B13BE628 (void);
+// 0x00000081 System.Void Enemy::OnTriggerEnter(UnityEngine.Collider)
+extern void Enemy_OnTriggerEnter_m46AB50D33A3CEA54D6DF6FCF4A5AAFE0C7A60B4B (void);
+// 0x00000082 System.Void Enemy::.ctor()
+extern void Enemy__ctor_mB6697627910F785A971C20C671DEFBA9D921D933 (void);
+// 0x00000083 System.Void Enemy/<Burn>d__59::.ctor(System.Int32)
+extern void U3CBurnU3Ed__59__ctor_m57AFA960D6A88E87CA040CF718AAF1E3F7BDDEAF (void);
+// 0x00000084 System.Void Enemy/<Burn>d__59::System.IDisposable.Dispose()
+extern void U3CBurnU3Ed__59_System_IDisposable_Dispose_mBC1562E9E75AE8114F10640AA722FDB3677DC9D3 (void);
+// 0x00000085 System.Boolean Enemy/<Burn>d__59::MoveNext()
+extern void U3CBurnU3Ed__59_MoveNext_mC334A4E0DC729FBA227DE12C2817C745E8D0F657 (void);
+// 0x00000086 System.Object Enemy/<Burn>d__59::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+extern void U3CBurnU3Ed__59_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mD852B00EE5A263C496E92D16A0859DF28277B0F7 (void);
+// 0x00000087 System.Void Enemy/<Burn>d__59::System.Collections.IEnumerator.Reset()
+extern void U3CBurnU3Ed__59_System_Collections_IEnumerator_Reset_mE080596E45BE611CE98FAE42482B7A1308FBB49E (void);
+// 0x00000088 System.Object Enemy/<Burn>d__59::System.Collections.IEnumerator.get_Current()
+extern void U3CBurnU3Ed__59_System_Collections_IEnumerator_get_Current_m141A0504FBCA6C21863A9365ABE7BEDBE218329A (void);
+// 0x00000089 System.Void Enemy/<SlowTimeOver>d__60::.ctor(System.Int32)
+extern void U3CSlowTimeOverU3Ed__60__ctor_mE6172D09000B175A5ECD270334017085F136370D (void);
+// 0x0000008A System.Void Enemy/<SlowTimeOver>d__60::System.IDisposable.Dispose()
+extern void U3CSlowTimeOverU3Ed__60_System_IDisposable_Dispose_mEC868993A09A1EECCC4C4DEFB4B49A81AFB92FB6 (void);
+// 0x0000008B System.Boolean Enemy/<SlowTimeOver>d__60::MoveNext()
+extern void U3CSlowTimeOverU3Ed__60_MoveNext_m00C005E9C24EF7A30662A22D33DF19BE60B42B98 (void);
+// 0x0000008C System.Object Enemy/<SlowTimeOver>d__60::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+extern void U3CSlowTimeOverU3Ed__60_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mF07FDC704DBCE40A38526ECFF72361D045A6F3D9 (void);
+// 0x0000008D System.Void Enemy/<SlowTimeOver>d__60::System.Collections.IEnumerator.Reset()
+extern void U3CSlowTimeOverU3Ed__60_System_Collections_IEnumerator_Reset_m544B2E58472E36722CECEE916E8251D961B2E647 (void);
+// 0x0000008E System.Object Enemy/<SlowTimeOver>d__60::System.Collections.IEnumerator.get_Current()
+extern void U3CSlowTimeOverU3Ed__60_System_Collections_IEnumerator_get_Current_m075CD60807F23CFC639CB1A3EE8B9B2B4A91E0EC (void);
+// 0x0000008F System.Void Enemy/<StunTimeOver>d__61::.ctor(System.Int32)
+extern void U3CStunTimeOverU3Ed__61__ctor_m77D0D862B05B321B1247CBD719F728EC0EE85F97 (void);
+// 0x00000090 System.Void Enemy/<StunTimeOver>d__61::System.IDisposable.Dispose()
+extern void U3CStunTimeOverU3Ed__61_System_IDisposable_Dispose_m0FC5B45A9FD194D622A1E079FEBD17BE55F089CA (void);
+// 0x00000091 System.Boolean Enemy/<StunTimeOver>d__61::MoveNext()
+extern void U3CStunTimeOverU3Ed__61_MoveNext_m0E42278CAA8101420A6F8B056244765D9399DD21 (void);
+// 0x00000092 System.Object Enemy/<StunTimeOver>d__61::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+extern void U3CStunTimeOverU3Ed__61_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mE3F3FC5252B32DF4701D45355E8F4E8E587A3E17 (void);
+// 0x00000093 System.Void Enemy/<StunTimeOver>d__61::System.Collections.IEnumerator.Reset()
+extern void U3CStunTimeOverU3Ed__61_System_Collections_IEnumerator_Reset_mA441C122B8B972023958C87C2E1EABF6206C1B84 (void);
+// 0x00000094 System.Object Enemy/<StunTimeOver>d__61::System.Collections.IEnumerator.get_Current()
+extern void U3CStunTimeOverU3Ed__61_System_Collections_IEnumerator_get_Current_m36FA127D3E1B173EC8C2299C916A6BA9B1BAF6A8 (void);
+// 0x00000095 System.Void Enemy_Ghoul::ChangeAnimation(EnemyStateBase,EnemyStateBase)
+extern void Enemy_Ghoul_ChangeAnimation_m14936D57E8F59F7B9389506DFBBC2B1D22C9E9A5 (void);
+// 0x00000096 System.Single Enemy_Ghoul::GetSpeed()
+extern void Enemy_Ghoul_GetSpeed_m24022C0EE22233030630AB801EA89B59297B0763 (void);
+// 0x00000097 System.String Enemy_Ghoul::GetStateParameterName(EnemyStateBase)
+extern void Enemy_Ghoul_GetStateParameterName_mEF17F27627626FFEC223AFAAE16F3B47CB262D54 (void);
+// 0x00000098 System.Boolean Enemy_Ghoul::IsInRunRange()
+extern void Enemy_Ghoul_IsInRunRange_m440E29B082663C7115CB7462E3C1A91B4DAFAA24 (void);
+// 0x00000099 System.Boolean Enemy_Ghoul::IsNotMaxHP()
+extern void Enemy_Ghoul_IsNotMaxHP_m7B2E5240D06FCC9BDE40E56330F137B7F6A2BD79 (void);
+// 0x0000009A System.Void Enemy_Ghoul::.ctor()
+extern void Enemy_Ghoul__ctor_mF42FAF4D6FCE2273DFBAD6160CA984B35654B1A8 (void);
+// 0x0000009B System.Void EnemyAttackState::Begin(Enemy)
+extern void EnemyAttackState_Begin_m36AE50CDE6FDF9DB7D9167A3C47E8A24505EE3E4 (void);
+// 0x0000009C System.Void EnemyAttackState::End(Enemy)
+extern void EnemyAttackState_End_m769018C9A9FEAAACBFD4BFE95CD4F8FA9BFE17FD (void);
+// 0x0000009D System.Void EnemyAttackState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyAttackState_OnTriggerEnter_m0061754B83C4B7AEE005CC10776AC26C3DCC7DFA (void);
+// 0x0000009E System.Void EnemyAttackState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyAttackState_OnTriggerExit_mD160F3C36326ABA62940A92120137E46A95986BB (void);
+// 0x0000009F System.Void EnemyAttackState::Update(Enemy)
+extern void EnemyAttackState_Update_mEF7884EC4E9A5E40646ED5A2310B8243B5A89DB1 (void);
+// 0x000000A0 System.Void EnemyAttackState::.ctor()
+extern void EnemyAttackState__ctor_mD37AD8F8FC2CA1EC320891B25239E640E2DF4083 (void);
+// 0x000000A1 System.Void EnemyDeadState::Begin(Enemy)
+extern void EnemyDeadState_Begin_m4E2AFD6C4D23CC979AA02FBB98C8002A379C2A59 (void);
+// 0x000000A2 System.Void EnemyDeadState::End(Enemy)
+extern void EnemyDeadState_End_mF6C5C055D6AD6308A2AFA041EE25867D1A7A5587 (void);
+// 0x000000A3 System.Void EnemyDeadState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyDeadState_OnTriggerEnter_m3892C41347AF72DDC84F3926139A18B54B3D6413 (void);
+// 0x000000A4 System.Void EnemyDeadState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyDeadState_OnTriggerExit_mB08D233B0273661CF818EB4D982B735E9B72CCE4 (void);
+// 0x000000A5 System.Void EnemyDeadState::Update(Enemy)
+extern void EnemyDeadState_Update_m7083DDB0117726E9BFAAED20106E4B7F9A4E0C29 (void);
+// 0x000000A6 System.Void EnemyDeadState::.ctor()
+extern void EnemyDeadState__ctor_m5015697D5972420B40C49593BFF4A07C21D6A972 (void);
+// 0x000000A7 System.Void EnemyHitState::Begin(Enemy)
+extern void EnemyHitState_Begin_mA79A95F7BB735A757C7F38B638AA9CF093F3916D (void);
+// 0x000000A8 System.Void EnemyHitState::End(Enemy)
+extern void EnemyHitState_End_m44ECBFDEFFBA0916F02DDF22D93174F28DA2902F (void);
+// 0x000000A9 System.Void EnemyHitState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyHitState_OnTriggerEnter_mAEC148A666971461EE64D376824FB59969A16543 (void);
+// 0x000000AA System.Void EnemyHitState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyHitState_OnTriggerExit_m69D82C13B337DF2BC15F635D8BEA36AF86D90099 (void);
+// 0x000000AB System.Void EnemyHitState::Update(Enemy)
+extern void EnemyHitState_Update_mDC0F0F695FF24407E811928DC1845B5E1E3F5370 (void);
+// 0x000000AC System.Void EnemyHitState::.ctor()
+extern void EnemyHitState__ctor_m3CE0248854EE03BBB943C63F1C21253D95D49BDB (void);
+// 0x000000AD System.Void EnemyIdleState::Begin(Enemy)
+extern void EnemyIdleState_Begin_mC31B2383A39490C13E1D29BA4BAF421766D4BE44 (void);
+// 0x000000AE System.Void EnemyIdleState::End(Enemy)
+extern void EnemyIdleState_End_m3ED5CDF729538072D696734CD00E24248DC0D363 (void);
+// 0x000000AF System.Void EnemyIdleState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyIdleState_OnTriggerEnter_m26215D7BC7C8EDAAF9CFAC74BBFA5DBE9DC3CA06 (void);
+// 0x000000B0 System.Void EnemyIdleState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyIdleState_OnTriggerExit_m2B33796572DEA4C8DED4D360AFB03A94E55AC68A (void);
+// 0x000000B1 System.Void EnemyIdleState::Update(Enemy)
+extern void EnemyIdleState_Update_m9C22F2AA2FA6DFE4B8FBF39C592D635D6A3F2EEF (void);
+// 0x000000B2 System.Void EnemyIdleState::.ctor()
+extern void EnemyIdleState__ctor_m3D5BFA3C3FB588650DFF4C3E870E93BEE00578C2 (void);
+// 0x000000B3 System.Void EnemyRageState::Begin(Enemy)
+extern void EnemyRageState_Begin_mCBA29D1F64AF0B26DB54C0D55C252012FE94FDF4 (void);
+// 0x000000B4 System.Void EnemyRageState::End(Enemy)
+extern void EnemyRageState_End_mC8210F8B68BD450970AD0DF75A79636BE3E53F45 (void);
+// 0x000000B5 System.Void EnemyRageState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyRageState_OnTriggerEnter_m4C0E35B3CE7E64191CA7F234F2724CEA3C5D0673 (void);
+// 0x000000B6 System.Void EnemyRageState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyRageState_OnTriggerExit_m6C7D9793C0302FE5E3137501BDEB54CAA4C40283 (void);
+// 0x000000B7 System.Void EnemyRageState::Update(Enemy)
+extern void EnemyRageState_Update_m5F5508347DB2F33E0D635114071A75943E693634 (void);
+// 0x000000B8 System.Void EnemyRageState::.ctor()
+extern void EnemyRageState__ctor_m93156F494CF2B58D60F9D3EEC384BD249D46DB50 (void);
+// 0x000000B9 System.Void EnemyRunState::Begin(Enemy)
+extern void EnemyRunState_Begin_mE1803124BCBFC0D750563E3299D0BAD89D837A61 (void);
+// 0x000000BA System.Void EnemyRunState::End(Enemy)
+extern void EnemyRunState_End_mB0BDCF95EDB810D4AF67EB3A4E10BC10F4B016BD (void);
+// 0x000000BB System.Void EnemyRunState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyRunState_OnTriggerEnter_m9394F84E695FE29D84C9AD6265FE1382CACEF691 (void);
+// 0x000000BC System.Void EnemyRunState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyRunState_OnTriggerExit_m158E604F054C14F3F7647C24E09FE0A6F53981B0 (void);
+// 0x000000BD System.Void EnemyRunState::Update(Enemy)
+extern void EnemyRunState_Update_m9DD11447E842186727A08E9F3D846E56BBCA50CD (void);
+// 0x000000BE System.Void EnemyRunState::.ctor()
+extern void EnemyRunState__ctor_m1B4C35D9071AF0B4AC99A73C477BFF507DF6E3AA (void);
+// 0x000000BF System.Void EnemyStateBase::Begin(Enemy)
+// 0x000000C0 System.Void EnemyStateBase::End(Enemy)
+// 0x000000C1 System.Void EnemyStateBase::OnTriggerEnter(Enemy,UnityEngine.Collider)
+// 0x000000C2 System.Void EnemyStateBase::OnTriggerExit(Enemy,UnityEngine.Collider)
+// 0x000000C3 System.Void EnemyStateBase::Update(Enemy)
+// 0x000000C4 System.Void EnemyStateBase::.ctor()
+extern void EnemyStateBase__ctor_mFBE3380CC93694789C058FA0DB1B3181ABEA3489 (void);
+// 0x000000C5 System.Void EnemyStunState::Begin(Enemy)
+extern void EnemyStunState_Begin_m0012395C2CE0E4F3392056583D3CFFC76AC7DB09 (void);
+// 0x000000C6 System.Void EnemyStunState::End(Enemy)
+extern void EnemyStunState_End_m8E11C508092CC1E5BFB1BD54847B4649673C5A9F (void);
+// 0x000000C7 System.Void EnemyStunState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyStunState_OnTriggerEnter_m6551AACD304D96F85F9A4CEE2C31284AD436E3CC (void);
+// 0x000000C8 System.Void EnemyStunState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyStunState_OnTriggerExit_m39609172FC6D6FD8613E660007E2D6C0DFE8541C (void);
+// 0x000000C9 System.Void EnemyStunState::Update(Enemy)
+extern void EnemyStunState_Update_mB10ABC80EE50F5198ED0A2F415B25CC709C624EB (void);
+// 0x000000CA System.Void EnemyStunState::.ctor()
+extern void EnemyStunState__ctor_m463CA587BF0F821172CB47E720A9A782A717B690 (void);
+// 0x000000CB System.Void EnemyWalkState::Begin(Enemy)
+extern void EnemyWalkState_Begin_mE3703A4393A97D286D645B44F1A333BC596E8F30 (void);
+// 0x000000CC System.Void EnemyWalkState::End(Enemy)
+extern void EnemyWalkState_End_mC9A645670D9B85B52FEC343DE8AE5810DCA95AD4 (void);
+// 0x000000CD System.Void EnemyWalkState::OnTriggerEnter(Enemy,UnityEngine.Collider)
+extern void EnemyWalkState_OnTriggerEnter_m54F9C532513F49DA78D88994ED1F56D5BFD55B3A (void);
+// 0x000000CE System.Void EnemyWalkState::OnTriggerExit(Enemy,UnityEngine.Collider)
+extern void EnemyWalkState_OnTriggerExit_m87CC8F73CAC5588DA519109E62610351F1714B6F (void);
+// 0x000000CF System.Void EnemyWalkState::Update(Enemy)
+extern void EnemyWalkState_Update_m1634AB6B1D905CD918D015C1919C02A98239C007 (void);
+// 0x000000D0 System.Void EnemyWalkState::.ctor()
+extern void EnemyWalkState__ctor_m2B774247C69065C32E4D68033AEDF28A60AD501A (void);
+// 0x000000D1 System.Void Enemy_Ghoul_AttackState::Update(Enemy)
+extern void Enemy_Ghoul_AttackState_Update_m3FE8196B56B50AFB2D8EB3B126C9044826A526F7 (void);
+// 0x000000D2 System.Void Enemy_Ghoul_AttackState::.ctor()
+extern void Enemy_Ghoul_AttackState__ctor_mE3890AF6162183BC1437D79DEE35425502ADE9C9 (void);
+// 0x000000D3 System.Void Enemy_Ghoul_StunState::Update(Enemy)
+extern void Enemy_Ghoul_StunState_Update_m51BBD204D698ECAC444931E54851733D8BA1FB2D (void);
+// 0x000000D4 System.Void Enemy_Ghoul_StunState::.ctor()
+extern void Enemy_Ghoul_StunState__ctor_mF64D34926A2743610AD839B954FF9350AC486DE5 (void);
+// 0x000000D5 System.Void Enemy_Ghoul_WalkState::Update(Enemy)
+extern void Enemy_Ghoul_WalkState_Update_m9745031C52165DCA0F345AAFB190E12875C4B9F5 (void);
+// 0x000000D6 System.Void Enemy_Ghoul_WalkState::.ctor()
+extern void Enemy_Ghoul_WalkState__ctor_m2D2BED0A9137C893BAF342D0CB233929D57A5CAE (void);
+// 0x000000D7 System.Int32 EnemySpawner::get_CurWave()
+extern void EnemySpawner_get_CurWave_mB0D2EB54CEE6786D7FD4C4FA898EB9E6FAE15F44 (void);
+// 0x000000D8 System.Void EnemySpawner::set_CurWave(System.Int32)
+extern void EnemySpawner_set_CurWave_m1AE5608A585D5AB54DF5A57CD6E9882B98CAB99C (void);
+// 0x000000D9 System.Single EnemySpawner::get_StandTime()
+extern void EnemySpawner_get_StandTime_m0152DA3BCB4630A48589EFA68E8A2A10BADDE309 (void);
+// 0x000000DA System.Single EnemySpawner::get_EnemySpawnCycle()
+extern void EnemySpawner_get_EnemySpawnCycle_mCB067EF3CF389E935195B532CDE3DDD42C49945E (void);
+// 0x000000DB System.Void EnemySpawner::set_EnemySpawnCycle(System.Single)
+extern void EnemySpawner_set_EnemySpawnCycle_mB2E6A5A42B58DF33AFA9ACBF757698E98DCDE485 (void);
+// 0x000000DC System.Void EnemySpawner::Start()
+extern void EnemySpawner_Start_m5302D69E915FF1027CFB0C1198CBCAA9430819A4 (void);
+// 0x000000DD System.Boolean EnemySpawner::CheckWaveClear()
+extern void EnemySpawner_CheckWaveClear_m57522F0785FD2091E6C6A88F102DD4FC82AE99ED (void);
+// 0x000000DE System.Void EnemySpawner::WaveStart()
+extern void EnemySpawner_WaveStart_mAAD28929AFC892628326023FD4E85597D55934BA (void);
+// 0x000000DF System.Void EnemySpawner::WaveEnd()
+extern void EnemySpawner_WaveEnd_mB61ADEF8534EE80DD6ACC701FB07CA919AD30149 (void);
+// 0x000000E0 System.Boolean EnemySpawner::CheckSpawnIsAble()
+extern void EnemySpawner_CheckSpawnIsAble_m8955A7C3D679BE97DA4E9FBE924A35D51287F333 (void);
+// 0x000000E1 System.Int32 EnemySpawner::GetEnemyIndex(EnemySpawner/EnemyType)
+extern void EnemySpawner_GetEnemyIndex_m217FA10504FAFBFF1CB533D44D62113D99057CAC (void);
+// 0x000000E2 System.Void EnemySpawner::EnemySpawn(System.Int32)
+extern void EnemySpawner_EnemySpawn_mC2CB853044EBBF56892DE69C26D75ECED54517BA (void);
+// 0x000000E3 System.Void EnemySpawner::EnemySpawnLogic()
+extern void EnemySpawner_EnemySpawnLogic_m965D5F9156A90C947088CAB5805631E4602A5A41 (void);
+// 0x000000E4 System.Void EnemySpawner::DeadEnemy(EnemySpawner/EnemyType,UnityEngine.GameObject,System.Single)
+extern void EnemySpawner_DeadEnemy_mF64CE51D2953DD91D256CB477A6118B312030ACB (void);
+// 0x000000E5 System.Boolean EnemySpawner::CheckTime()
+extern void EnemySpawner_CheckTime_m05FF26746A487425CA6B492C37E9A539C3A21428 (void);
+// 0x000000E6 System.Boolean EnemySpawner::CheckDeathMonster(System.Int32)
+extern void EnemySpawner_CheckDeathMonster_m676C4B3F4CD34A6B6D108C285773FC6383B31BFC (void);
+// 0x000000E7 System.Int32 EnemySpawner::GetEnemySpawnCondition(EnemySpawner/EnemyType)
+extern void EnemySpawner_GetEnemySpawnCondition_mAB11549E1B161361C9FAEBBD87B15BEB64F8D8D8 (void);
+// 0x000000E8 System.Int32 EnemySpawner::GetRequiredAmountOfSpawn(System.Int32)
+extern void EnemySpawner_GetRequiredAmountOfSpawn_m6AB50416494946DF0EE2AA5B91270C01A3DB72A4 (void);
+// 0x000000E9 System.Collections.IEnumerator EnemySpawner::WaveStartCoroutine()
+extern void EnemySpawner_WaveStartCoroutine_mC96266DDA5BD16E3BCA1E0A376E1EDE7ADA092DA (void);
+// 0x000000EA System.Void EnemySpawner::Update()
+extern void EnemySpawner_Update_m85D72B9CF6D0D9D7BE8A6816CE556BF5E9D7FFC5 (void);
+// 0x000000EB System.Void EnemySpawner::.ctor()
+extern void EnemySpawner__ctor_m619CE38261A8A67AB91D66ED5BE44E56C1897E74 (void);
+// 0x000000EC System.Boolean EnemySpawner/EnemyData::CompareType(EnemySpawner/EnemyType)
+extern void EnemyData_CompareType_mFCCF5735E0486C7736D0EEF116CFEB4C384C3074 (void);
+// 0x000000ED System.Void EnemySpawner/EnemyData::.ctor()
+extern void EnemyData__ctor_m8E039AEE2B8CEDA95A715616052C4F399864B8EA (void);
+// 0x000000EE System.Void EnemySpawner/<WaveStartCoroutine>d__48::.ctor(System.Int32)
+extern void U3CWaveStartCoroutineU3Ed__48__ctor_m8719B0861905EBDBB7C17E30CA5B2A7A8DFF39B0 (void);
+// 0x000000EF System.Void EnemySpawner/<WaveStartCoroutine>d__48::System.IDisposable.Dispose()
+extern void U3CWaveStartCoroutineU3Ed__48_System_IDisposable_Dispose_m548C1CF326A738209CC842EC238047B7AA2884B1 (void);
+// 0x000000F0 System.Boolean EnemySpawner/<WaveStartCoroutine>d__48::MoveNext()
+extern void U3CWaveStartCoroutineU3Ed__48_MoveNext_m676B005D45C1610C7D56ADA27639BE6B005B7C7C (void);
+// 0x000000F1 System.Object EnemySpawner/<WaveStartCoroutine>d__48::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+extern void U3CWaveStartCoroutineU3Ed__48_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m09733C09E95EF9D2D7934BEC15FEE0466247A37E (void);
+// 0x000000F2 System.Void EnemySpawner/<WaveStartCoroutine>d__48::System.Collections.IEnumerator.Reset()
+extern void U3CWaveStartCoroutineU3Ed__48_System_Collections_IEnumerator_Reset_m1771389BA949FB86BC13906AF60BA39BB7A2948D (void);
+// 0x000000F3 System.Object EnemySpawner/<WaveStartCoroutine>d__48::System.Collections.IEnumerator.get_Current()
+extern void U3CWaveStartCoroutineU3Ed__48_System_Collections_IEnumerator_get_Current_mF9DD8F8ABBB2DD3FCD67ECBBF6474DA4B43D6B5C (void);
+// 0x000000F4 System.Void WaveImporary::OnTriggerEnter(UnityEngine.Collider)
+extern void WaveImporary_OnTriggerEnter_mBF0F94CB15F92A19A9F5593C9B40593FB4C7AE4E (void);
+// 0x000000F5 System.Void WaveImporary::.ctor()
+extern void WaveImporary__ctor_m9E56BBD6B020005C6700389CA08CA2A7CB9F9752 (void);
+// 0x000000F6 System.Void Credit::CreditISEnd()
+extern void Credit_CreditISEnd_m7C69DED9C1B28234931E1C5BB96823DF34ACD4F0 (void);
+// 0x000000F7 System.Void Credit::.ctor()
+extern void Credit__ctor_m7B6F9543F237EE1475372248D27D59216FA42B5C (void);
+// 0x000000F8 System.Void KeyCertifiedSystem`1::.ctor()
+// 0x000000F9 System.String KeyCertifiedSystem`1::GenerateKey(System.Collections.Generic.List`1<T>,System.String,System.String)
+// 0x000000FA System.Void GameManager::Awake()
+extern void GameManager_Awake_m4B6E8E2AF58C95C9A2A0C4637A34AE0892CB637F (void);
+// 0x000000FB System.Void GameManager::Update()
+extern void GameManager_Update_m7F29D8E933B8D21D2E67507979C0F12ACF87BB41 (void);
+// 0x000000FC System.Void GameManager::GameEnd(UnityEngine.GameObject)
+extern void GameManager_GameEnd_m18F6EDFFEC8A61A967C4CECE2EA591A7CA0E66B6 (void);
+// 0x000000FD System.Void GameManager::.ctor()
+extern void GameManager__ctor_mF453CED520617BFB65C52405A964E06CF17DB368 (void);
 // 0x000000FE System.Collections.Generic.List`1<UnityEngine.GameObject> ObjectPool::get_Objects()
 extern void ObjectPool_get_Objects_mFC32B0F2340B2A739B0B9DB834494231F0643AB3 (void);
 // 0x000000FF System.Void ObjectPool::Awake()
@@ -817,147 +817,202 @@ extern void XRUIButton_Start_mA38EA64CC35B023B58BE61A61D4A7CAC7C8FEB38 (void);
 extern void XRUIButton_OnClick_m195E70A41C666B7D0819BD61DCC250A002D5682D (void);
 // 0x00000198 System.Void XRUIButton::.ctor()
 extern void XRUIButton__ctor_mB779948160992E926A4A693EC44195BAA6F8EE67 (void);
-// 0x00000199 System.Void XRUIInteractor::Start()
+// 0x00000199 System.Boolean XRUIInteractor::get_OptionButtonclicked()
+extern void XRUIInteractor_get_OptionButtonclicked_m1FEAA65BEE433DADAFBD645B4B59FFD32383A84A (void);
+// 0x0000019A System.Void XRUIInteractor::set_OptionButtonclicked(System.Boolean)
+extern void XRUIInteractor_set_OptionButtonclicked_mEB3BE2D4694DE9604B90A11AAABE106C53A465C7 (void);
+// 0x0000019B System.Void XRUIInteractor::Start()
 extern void XRUIInteractor_Start_mF76261E52DB1E9E52C3E68FADB86055F31937751 (void);
-// 0x0000019A System.Void XRUIInteractor::Update()
+// 0x0000019C System.Void XRUIInteractor::Update()
 extern void XRUIInteractor_Update_mCD93B41F1AEA83306C13C9A6648F83C7B947DB2D (void);
-// 0x0000019B System.Void XRUIInteractor::.ctor()
+// 0x0000019D System.Void XRUIInteractor::OnOptionButtonClicked()
+extern void XRUIInteractor_OnOptionButtonClicked_mF98093AC5FF17617AB19E7D5FC4C504725C2BB35 (void);
+// 0x0000019E System.Void XRUIInteractor::.ctor()
 extern void XRUIInteractor__ctor_mD88997916FC81001AC89F37103AD173CB7C02AF2 (void);
-// 0x0000019C System.Collections.Generic.Dictionary`2<T2,T3> MultiKeyDictionary`3::get_Item(T1)
-// 0x0000019D System.Boolean MultiKeyDictionary`3::ContainsKey(T1,T2)
-// 0x0000019E System.Void MultiKeyDictionary`3::.ctor()
-// 0x0000019F System.Void Images::.ctor()
+// 0x0000019F System.Collections.Generic.Dictionary`2<T2,T3> MultiKeyDictionary`3::get_Item(T1)
+// 0x000001A0 System.Boolean MultiKeyDictionary`3::ContainsKey(T1,T2)
+// 0x000001A1 System.Void MultiKeyDictionary`3::.ctor()
+// 0x000001A2 System.Void Images::.ctor()
 extern void Images__ctor_m6D3C3358F518CB4C2D7868641CD0F85BA58BCAF2 (void);
-// 0x000001A0 System.Single Reporter::get_TotalMemUsage()
+// 0x000001A3 System.Single Reporter::get_TotalMemUsage()
 extern void Reporter_get_TotalMemUsage_m10C1968BA6C2F34F7FFE70B152DA436016B2C9E9 (void);
-// 0x000001A1 System.Void Reporter::Awake()
+// 0x000001A4 System.Void Reporter::Awake()
 extern void Reporter_Awake_mA05F12CC643D84A43D7BE3C98E4A4BCAB2CAFA84 (void);
-// 0x000001A2 System.Void Reporter::OnDestroy()
+// 0x000001A5 System.Void Reporter::OnDestroy()
 extern void Reporter_OnDestroy_mE98F92395C2BE83BF582ADB802E170E1A826BA1C (void);
-// 0x000001A3 System.Void Reporter::OnEnable()
+// 0x000001A6 System.Void Reporter::OnEnable()
 extern void Reporter_OnEnable_mE1F5751BD00633D30038260E71CC6C5C27929194 (void);
-// 0x000001A4 System.Void Reporter::OnDisable()
+// 0x000001A7 System.Void Reporter::OnDisable()
 extern void Reporter_OnDisable_mB6B693AA18CA1AB35300F1703FCDD8BFDCD93C05 (void);
-// 0x000001A5 System.Void Reporter::addSample()
+// 0x000001A8 System.Void Reporter::addSample()
 extern void Reporter_addSample_mAD4EFAF6C2D5568AD4A2012EB64D1053C12E213B (void);
-// 0x000001A6 System.Void Reporter::Initialize()
+// 0x000001A9 System.Void Reporter::Initialize()
 extern void Reporter_Initialize_mAA682DFB4BC0F75FD5A155177C0CE29AA911FDDA (void);
-// 0x000001A7 System.Void Reporter::initializeStyle()
+// 0x000001AA System.Void Reporter::initializeStyle()
 extern void Reporter_initializeStyle_mFA953E046D71C4283D69BCA59FFE004A43375594 (void);
-// 0x000001A8 System.Void Reporter::Start()
+// 0x000001AB System.Void Reporter::Start()
 extern void Reporter_Start_m446802F56F56E3160BD26A917B18D06FB3EB775F (void);
-// 0x000001A9 System.Void Reporter::clear()
+// 0x000001AC System.Void Reporter::clear()
 extern void Reporter_clear_m7D610B4FDEE7966EDB5949114B95081B0FF2AF3E (void);
-// 0x000001AA System.Void Reporter::calculateCurrentLog()
+// 0x000001AD System.Void Reporter::calculateCurrentLog()
 extern void Reporter_calculateCurrentLog_mFB0B224FD7E17B906D6D67EF1CB6A9CEC729CA13 (void);
-// 0x000001AB System.Void Reporter::DrawInfo()
+// 0x000001AE System.Void Reporter::DrawInfo()
 extern void Reporter_DrawInfo_m86A5EB0BF0B5F7F46432490808B6F123AB01FC6F (void);
-// 0x000001AC System.Void Reporter::drawInfo_enableDisableToolBarButtons()
+// 0x000001AF System.Void Reporter::drawInfo_enableDisableToolBarButtons()
 extern void Reporter_drawInfo_enableDisableToolBarButtons_m52E96CBE8C62CF30F324857974B5ECF60F7087BD (void);
-// 0x000001AD System.Void Reporter::DrawReport()
+// 0x000001B0 System.Void Reporter::DrawReport()
 extern void Reporter_DrawReport_mD476D5C0ED66B1AB1795C38505BFC474B0C6B738 (void);
-// 0x000001AE System.Void Reporter::drawToolBar()
+// 0x000001B1 System.Void Reporter::drawToolBar()
 extern void Reporter_drawToolBar_m9AE16E4DD9B3987C5344D7FB7B7B237E618216FA (void);
-// 0x000001AF System.Void Reporter::DrawLogs()
+// 0x000001B2 System.Void Reporter::DrawLogs()
 extern void Reporter_DrawLogs_m543EA7CD2688AD9F23D2938F9D2A0902239B8E05 (void);
-// 0x000001B0 System.Void Reporter::drawGraph()
+// 0x000001B3 System.Void Reporter::drawGraph()
 extern void Reporter_drawGraph_m0FB0706C34D21D3EACED1DBFC3C885D762E04CAB (void);
-// 0x000001B1 System.Void Reporter::drawStack()
+// 0x000001B4 System.Void Reporter::drawStack()
 extern void Reporter_drawStack_mDE34775477887CCEE8AB1EDBB8936B443B1445A8 (void);
-// 0x000001B2 System.Void Reporter::OnGUIDraw()
+// 0x000001B5 System.Void Reporter::OnGUIDraw()
 extern void Reporter_OnGUIDraw_m989E3903ABD3D4172D03E6B2F70C882A519E2207 (void);
-// 0x000001B3 System.Boolean Reporter::isGestureDone()
+// 0x000001B6 System.Boolean Reporter::isGestureDone()
 extern void Reporter_isGestureDone_m3CC6FADB0F178A730DA4D461FFAA307688FD9D56 (void);
-// 0x000001B4 System.Boolean Reporter::isDoubleClickDone()
+// 0x000001B7 System.Boolean Reporter::isDoubleClickDone()
 extern void Reporter_isDoubleClickDone_mBD57415E98A74C5D88ED962973EE0562A9AB6098 (void);
-// 0x000001B5 UnityEngine.Vector2 Reporter::getDownPos()
+// 0x000001B8 UnityEngine.Vector2 Reporter::getDownPos()
 extern void Reporter_getDownPos_m386F88542FDA509FA8D52F99F14BBC6F9040F5E7 (void);
-// 0x000001B6 UnityEngine.Vector2 Reporter::getDrag()
+// 0x000001B9 UnityEngine.Vector2 Reporter::getDrag()
 extern void Reporter_getDrag_mDB7C7B3DDAB95B33DCE693ABB90CE35706475E00 (void);
-// 0x000001B7 System.Void Reporter::calculateStartIndex()
+// 0x000001BA System.Void Reporter::calculateStartIndex()
 extern void Reporter_calculateStartIndex_mF006CA3233D72E188852B5017D2DA609ED526D61 (void);
-// 0x000001B8 System.Void Reporter::doShow()
+// 0x000001BB System.Void Reporter::doShow()
 extern void Reporter_doShow_m48F015370C942A304F060D53AC6B631789B5C49C (void);
-// 0x000001B9 System.Void Reporter::Update()
+// 0x000001BC System.Void Reporter::Update()
 extern void Reporter_Update_m10DDBD3CE80D61FED5928E7F4A72D0FBA0688DE9 (void);
-// 0x000001BA System.Void Reporter::CaptureLog(System.String,System.String,UnityEngine.LogType)
+// 0x000001BD System.Void Reporter::CaptureLog(System.String,System.String,UnityEngine.LogType)
 extern void Reporter_CaptureLog_m2B074EDFEB14E8DFFE601BE8408C79DF1D2A0828 (void);
-// 0x000001BB System.Void Reporter::AddLog(System.String,System.String,UnityEngine.LogType)
+// 0x000001BE System.Void Reporter::AddLog(System.String,System.String,UnityEngine.LogType)
 extern void Reporter_AddLog_m1DC979DC17934CF2AB2C463F4AC325B3C8DAEEDE (void);
-// 0x000001BC System.Void Reporter::CaptureLogThread(System.String,System.String,UnityEngine.LogType)
+// 0x000001BF System.Void Reporter::CaptureLogThread(System.String,System.String,UnityEngine.LogType)
 extern void Reporter_CaptureLogThread_m10D6873709D9988908720E92DCECFEE9CEF7B063 (void);
-// 0x000001BD System.Void Reporter::_OnLevelWasLoaded(UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode)
+// 0x000001C0 System.Void Reporter::_OnLevelWasLoaded(UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode)
 extern void Reporter__OnLevelWasLoaded_m6299EA2B588C6F405E264FADAA0A619C9B4F072E (void);
-// 0x000001BE System.Void Reporter::OnApplicationQuit()
+// 0x000001C1 System.Void Reporter::OnApplicationQuit()
 extern void Reporter_OnApplicationQuit_mBC8D59AAABE9EDEA29DCC34744D8F69B4DC3BDC9 (void);
-// 0x000001BF System.Collections.IEnumerator Reporter::readInfo()
+// 0x000001C2 System.Collections.IEnumerator Reporter::readInfo()
 extern void Reporter_readInfo_m5CEA679FCEF5D1855FAA34D0AB171AE781F52DB0 (void);
-// 0x000001C0 System.Void Reporter::SaveLogsToDevice()
+// 0x000001C3 System.Void Reporter::SaveLogsToDevice()
 extern void Reporter_SaveLogsToDevice_mE722E0FDDF5444E1FE4EE9C26F6AD87272D51A58 (void);
-// 0x000001C1 System.Void Reporter::.ctor()
+// 0x000001C4 System.Void Reporter::.ctor()
 extern void Reporter__ctor_mA165B1C3F3534A08DFE14C785290E70564217326 (void);
-// 0x000001C2 System.Single Reporter/Sample::MemSize()
+// 0x000001C5 System.Single Reporter/Sample::MemSize()
 extern void Sample_MemSize_mC6937309621F3FD6E943DFDE46325EF0D1B0AAB7 (void);
-// 0x000001C3 System.String Reporter/Sample::GetSceneName()
+// 0x000001C6 System.String Reporter/Sample::GetSceneName()
 extern void Sample_GetSceneName_m39205B31355C11E75F737F341C3E00B95F418BCF (void);
-// 0x000001C4 System.Void Reporter/Sample::.ctor()
+// 0x000001C7 System.Void Reporter/Sample::.ctor()
 extern void Sample__ctor_m91CD0ECF2B9B33DD9391FD3A89AD51805C40210C (void);
-// 0x000001C5 Reporter/Log Reporter/Log::CreateCopy()
+// 0x000001C8 Reporter/Log Reporter/Log::CreateCopy()
 extern void Log_CreateCopy_m6F7B2A38CEF5B721E70636B252CECD58153B7960 (void);
-// 0x000001C6 System.Single Reporter/Log::GetMemoryUsage()
+// 0x000001C9 System.Single Reporter/Log::GetMemoryUsage()
 extern void Log_GetMemoryUsage_mBEF407ED7EC6FEAF56316D4139096FE8E10851B0 (void);
-// 0x000001C7 System.Void Reporter/Log::.ctor()
+// 0x000001CA System.Void Reporter/Log::.ctor()
 extern void Log__ctor_m20C60492A00E977718447AF5C9A51F95BF9F84E2 (void);
-// 0x000001C8 System.Void Reporter/<readInfo>d__188::.ctor(System.Int32)
+// 0x000001CB System.Void Reporter/<readInfo>d__188::.ctor(System.Int32)
 extern void U3CreadInfoU3Ed__188__ctor_m254978808992314EA07A7CC5E70AF72E6C7A9AAB (void);
-// 0x000001C9 System.Void Reporter/<readInfo>d__188::System.IDisposable.Dispose()
+// 0x000001CC System.Void Reporter/<readInfo>d__188::System.IDisposable.Dispose()
 extern void U3CreadInfoU3Ed__188_System_IDisposable_Dispose_m5249C6D7C6927C5700525A86D05890776541F96D (void);
-// 0x000001CA System.Boolean Reporter/<readInfo>d__188::MoveNext()
+// 0x000001CD System.Boolean Reporter/<readInfo>d__188::MoveNext()
 extern void U3CreadInfoU3Ed__188_MoveNext_m11006FBF4C7E561FD9EE8D51D0952211FD856351 (void);
-// 0x000001CB System.Object Reporter/<readInfo>d__188::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+// 0x000001CE System.Object Reporter/<readInfo>d__188::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
 extern void U3CreadInfoU3Ed__188_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mFFD2E9F27F9240543634E6731841BDD5EE9D8881 (void);
-// 0x000001CC System.Void Reporter/<readInfo>d__188::System.Collections.IEnumerator.Reset()
+// 0x000001CF System.Void Reporter/<readInfo>d__188::System.Collections.IEnumerator.Reset()
 extern void U3CreadInfoU3Ed__188_System_Collections_IEnumerator_Reset_mEB09690D6F41312D7EED5B9FE4BF1320E88099D6 (void);
-// 0x000001CD System.Object Reporter/<readInfo>d__188::System.Collections.IEnumerator.get_Current()
+// 0x000001D0 System.Object Reporter/<readInfo>d__188::System.Collections.IEnumerator.get_Current()
 extern void U3CreadInfoU3Ed__188_System_Collections_IEnumerator_get_Current_m93150D71A6E5064FC2A2F530E798404D25ED2F8B (void);
-// 0x000001CE System.Void ReporterGUI::Awake()
+// 0x000001D1 System.Void ReporterGUI::Awake()
 extern void ReporterGUI_Awake_m3A87B0F7A2669A4A492555A0DEC5FFB9815C96EE (void);
-// 0x000001CF System.Void ReporterGUI::OnGUI()
+// 0x000001D2 System.Void ReporterGUI::OnGUI()
 extern void ReporterGUI_OnGUI_m0259C45E54B81A6EF065DF865B40DEFD58995475 (void);
-// 0x000001D0 System.Void ReporterGUI::.ctor()
+// 0x000001D3 System.Void ReporterGUI::.ctor()
 extern void ReporterGUI__ctor_m86C037AF5B2F644D5ADE38485AFBECB75A05F220 (void);
-// 0x000001D1 System.Void ReporterMessageReceiver::Start()
+// 0x000001D4 System.Void ReporterMessageReceiver::Start()
 extern void ReporterMessageReceiver_Start_m9A80C850878106B725E2B7B331AAF9A48923B772 (void);
-// 0x000001D2 System.Void ReporterMessageReceiver::OnPreStart()
+// 0x000001D5 System.Void ReporterMessageReceiver::OnPreStart()
 extern void ReporterMessageReceiver_OnPreStart_m5CF7C808C27165116648227A6BB3135F5B36585C (void);
-// 0x000001D3 System.Void ReporterMessageReceiver::OnHideReporter()
+// 0x000001D6 System.Void ReporterMessageReceiver::OnHideReporter()
 extern void ReporterMessageReceiver_OnHideReporter_m73097CEC01550AB1EECB974FF2A3E09B5F8EE0F4 (void);
-// 0x000001D4 System.Void ReporterMessageReceiver::OnShowReporter()
+// 0x000001D7 System.Void ReporterMessageReceiver::OnShowReporter()
 extern void ReporterMessageReceiver_OnShowReporter_mD63CC8AF909A9ADC2EF833AF08C9F73CE54F53D1 (void);
-// 0x000001D5 System.Void ReporterMessageReceiver::OnLog(Reporter/Log)
+// 0x000001D8 System.Void ReporterMessageReceiver::OnLog(Reporter/Log)
 extern void ReporterMessageReceiver_OnLog_m9A92C7CEB82867BDC79311A912A93D02D7617ADB (void);
-// 0x000001D6 System.Void ReporterMessageReceiver::.ctor()
+// 0x000001D9 System.Void ReporterMessageReceiver::.ctor()
 extern void ReporterMessageReceiver__ctor_m7923B38EE7568AA0D472AACB2EA61B52D0EF0F66 (void);
-// 0x000001D7 System.Void Rotate::Start()
+// 0x000001DA System.Void Rotate::Start()
 extern void Rotate_Start_mD322E77A3CF2BEF28C4DF71D3F529107F511B1FB (void);
-// 0x000001D8 System.Void Rotate::Update()
+// 0x000001DB System.Void Rotate::Update()
 extern void Rotate_Update_m73D585515036D9B7AAD8336BFB8567283CE4C7E7 (void);
-// 0x000001D9 System.Void Rotate::.ctor()
+// 0x000001DC System.Void Rotate::.ctor()
 extern void Rotate__ctor_m0EE5CC8EB699542BFC438DC3D547D39E442E9EE4 (void);
-// 0x000001DA System.Void TestReporter::Start()
+// 0x000001DD System.Void TestReporter::Start()
 extern void TestReporter_Start_m21A1734784671210AAF7510311A801A87D7938FE (void);
-// 0x000001DB System.Void TestReporter::OnDestroy()
+// 0x000001DE System.Void TestReporter::OnDestroy()
 extern void TestReporter_OnDestroy_m51622CA5CD9F3AD7DCE7CE9F5332101863128096 (void);
-// 0x000001DC System.Void TestReporter::threadLogTest()
+// 0x000001DF System.Void TestReporter::threadLogTest()
 extern void TestReporter_threadLogTest_m770ED19CDCF1906DA5B44F3E6D0E1C54644BDBE3 (void);
-// 0x000001DD System.Void TestReporter::Update()
+// 0x000001E0 System.Void TestReporter::Update()
 extern void TestReporter_Update_mFAB961D73F7C686FC07F73D3C15953DD49AF0BD5 (void);
-// 0x000001DE System.Void TestReporter::OnGUI()
+// 0x000001E1 System.Void TestReporter::OnGUI()
 extern void TestReporter_OnGUI_mFEA69290A684C9CC25CCB3E5D1BAAD93C500889E (void);
-// 0x000001DF System.Void TestReporter::.ctor()
+// 0x000001E2 System.Void TestReporter::.ctor()
 extern void TestReporter__ctor_mA5EDF9AD6D70A294B65B0AB838E6DB753F7C0710 (void);
-static Il2CppMethodPointer s_methodPointers[479] = 
+static Il2CppMethodPointer s_methodPointers[482] = 
 {
+	Bow_Start_mDC353D3CC7A29ADED595BA9CDCCFC16FF1614890,
+	Bow_Update_mDFC0B38C0D7BFE4A5FDCD36445517EE10CEAA26F,
+	Bow_SetStringPosition_m3B3CA5CBEE47FECFD620B4790087CDAB7D06B617,
+	Bow_OnTriggerEnter_mEA9CA31EDE74B83C7C9379EFEAE47E95A542EECB,
+	Bow_OnCollisionEnter_m54DEBA92331C0A07F6A12AA612BA759F3387E965,
+	Bow__ctor_mE67D9183F71AD9E49F813C4002BFDCF85FD239EF,
+	ItemObject_get_IsGrabbing_m7C9392CE54B94144E8216224BFA07684D1043856,
+	ItemObject_set_IsGrabbing_mAA60BD1CBF67636EAB8792E0EBCA8E8736F8A76A,
+	ItemObject_get_IsThrowing_m44E9D4545793F863B0EB23356C76739E1D4FEB54,
+	ItemObject_set_IsThrowing_m694C3ADA4D75FE1AB0C9984CD908975B9D0AAF37,
+	ItemObject_get_IsHolding_m70232A3D759E901E5886CDB6A73AEA709AB2D710,
+	ItemObject_set_IsHolding_m21ECA3A48C3A23CCB02B718675607960A6AD2627,
+	ItemObject_get_IsGrounded_mEF40AC6112E584323D9A9BE6D6DCAF4F65F375EB,
+	ItemObject_set_IsGrounded_m68FEBE976F9BC495ADE0DEA3FD4A8345DA02F42C,
+	ItemObject_Awake_m48D201EED17B0A3D857B45A0B82D1613DC96A0CF,
+	ItemObject_FixedUpdate_mC1EAF1F32B830942A32DCB2F5A0D393B0693D196,
+	ItemObject_OnDisable_m74573021BB26EA5FBD923741CBD45123F6B04DD5,
+	ItemObject_OnTriggerEnter_m5EA19A7772D8EA9E47E3BAA61470987760C68438,
+	ItemObject_OnCollisionEnter_mFCD41C86FE022AEA5DD962C1A5519B398144038E,
+	ItemObject__ctor_m083E3F08AB9F0B57931DB8BD73D9C43E709C841E,
+	NewArrow_get_IsShooting_m0E02C0FE62491FCCCD6456A91C4ADEB44A18F0EC,
+	NewArrow_set_IsShooting_m0CA0420D94A5ED49BFF4BB684B3176FC696B3B07,
+	NewArrow_get_ElementType_mE2C61E36B1FDD37C1AFA0D5C27891AF70FA5B74E,
+	NewArrow_set_ElementType_m71F09A6DE8523EF330B9BE81B87466196A9B2621,
+	NewArrow_OnDisable_m053EB160A00409720E026031E640D48096BB6B3A,
+	NewArrow_OnTriggerEnter_mD93880CAB6B792F8B21DE738C155D539D14CA70D,
+	NewArrow_OnCollisionEnter_m73717FF1F1A5C4CEE54E6148D9283718793A95DC,
+	NewArrow__ctor_m7EA685FDB3A978A053BF0653431A80B8382B48D6,
+	ObjectGrab_get_IsGrab_mEB89D5332A9CB3AABDDFDDFC534CEC1FE3867276,
+	ObjectGrab_set_IsGrab_mE3D96E46FC0730A6677F32DD6E39308D41842F53,
+	ObjectGrab_get_GrabObject_m4C7D34BEB484DAE0731A4F8B55CE51F33D77C063,
+	ObjectGrab_set_GrabObject_m57EF3E7DD90E45713110E0C7EB08EEB2B81CB8AC,
+	ObjectGrab_Start_m1F7B9546A9F357C9E83D9CC43EA0D5CD52E88F39,
+	ObjectGrab_FixedUpdate_m21C3E353C5F40ED6F3D9CA78B96A6683550A0A91,
+	ObjectGrab_OnTriggerEnter_m5463DDDC6D80B5DD68019A3EBA86890A7F724E5E,
+	ObjectGrab_OnCollisionEnter_m4E400114CF4AB3E208BA256785D6271FD87109B4,
+	ObjectGrab__ctor_mC778F9E02FC0C93166E1955EB727B38E6D1DED6F,
+	UsableItem_RemoveItem_m893EDDB1B92E1E49B4732F244DE6E3B14CDFDA9E,
+	UsableItem_RemoveItem_m6938FD484D797A29BCD3AF1EC4E277173E50203C,
+	UsableItem_OnDisable_m35D1B6A83CCDBE80BAD6927479C3C344C60DE026,
+	UsableItem_OnTriggerEnter_m89DD61578014E9B08555CF49EE7C1EBBA8279A5C,
+	UsableItem_OnCollisionEnter_mECF337E270A739742046B9A6BBAC9EC40954CCCC,
+	UsableItem__ctor_m4A752D29BB6662998AE78451B28B12243A4F9D95,
+	U3CRemoveItemU3Ed__9__ctor_m99BCB32AF08270A302440077FAE7576343CCFD1E,
+	U3CRemoveItemU3Ed__9_System_IDisposable_Dispose_m4D5D4B2214B658F879C9F560A45A595DA9DCC1FD,
+	U3CRemoveItemU3Ed__9_MoveNext_m1D00C9BB22383300ADE5406F7F4198209209A14A,
+	U3CRemoveItemU3Ed__9_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mD1A9368AB1B9E07167F5FA271B9725A480BB049C,
+	U3CRemoveItemU3Ed__9_System_Collections_IEnumerator_Reset_mCB301497925CFC3FD401833D0E2D8B6BF35F975A,
+	U3CRemoveItemU3Ed__9_System_Collections_IEnumerator_get_Current_m0673A1F343B1F6E66DD9D4DDF967CC59F834F483,
 	ControllerObject__ctor_m6CA358E2A2E9D426E01258361E8B132EB0B39812,
 	XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D,
 	XRControllerManager_get_XRAxies_m5D6ECFE59C079D3566768C04AE4CCABACC9F5154,
@@ -1162,55 +1217,6 @@ static Il2CppMethodPointer s_methodPointers[479] =
 	GameManager_Update_m7F29D8E933B8D21D2E67507979C0F12ACF87BB41,
 	GameManager_GameEnd_m18F6EDFFEC8A61A967C4CECE2EA591A7CA0E66B6,
 	GameManager__ctor_mF453CED520617BFB65C52405A964E06CF17DB368,
-	Bow_Start_mDC353D3CC7A29ADED595BA9CDCCFC16FF1614890,
-	Bow_Update_mDFC0B38C0D7BFE4A5FDCD36445517EE10CEAA26F,
-	Bow_SetStringPosition_m3B3CA5CBEE47FECFD620B4790087CDAB7D06B617,
-	Bow_OnTriggerEnter_mEA9CA31EDE74B83C7C9379EFEAE47E95A542EECB,
-	Bow_OnCollisionEnter_m54DEBA92331C0A07F6A12AA612BA759F3387E965,
-	Bow__ctor_mE67D9183F71AD9E49F813C4002BFDCF85FD239EF,
-	ItemObject_get_IsGrabbing_m7C9392CE54B94144E8216224BFA07684D1043856,
-	ItemObject_set_IsGrabbing_mAA60BD1CBF67636EAB8792E0EBCA8E8736F8A76A,
-	ItemObject_get_IsThrowing_m44E9D4545793F863B0EB23356C76739E1D4FEB54,
-	ItemObject_set_IsThrowing_m694C3ADA4D75FE1AB0C9984CD908975B9D0AAF37,
-	ItemObject_get_IsHolding_m70232A3D759E901E5886CDB6A73AEA709AB2D710,
-	ItemObject_set_IsHolding_m21ECA3A48C3A23CCB02B718675607960A6AD2627,
-	ItemObject_get_IsGrounded_mEF40AC6112E584323D9A9BE6D6DCAF4F65F375EB,
-	ItemObject_set_IsGrounded_m68FEBE976F9BC495ADE0DEA3FD4A8345DA02F42C,
-	ItemObject_Awake_m48D201EED17B0A3D857B45A0B82D1613DC96A0CF,
-	ItemObject_FixedUpdate_mC1EAF1F32B830942A32DCB2F5A0D393B0693D196,
-	ItemObject_OnDisable_m74573021BB26EA5FBD923741CBD45123F6B04DD5,
-	ItemObject_OnTriggerEnter_m5EA19A7772D8EA9E47E3BAA61470987760C68438,
-	ItemObject_OnCollisionEnter_mFCD41C86FE022AEA5DD962C1A5519B398144038E,
-	ItemObject__ctor_m083E3F08AB9F0B57931DB8BD73D9C43E709C841E,
-	NewArrow_get_IsShooting_m0E02C0FE62491FCCCD6456A91C4ADEB44A18F0EC,
-	NewArrow_set_IsShooting_m0CA0420D94A5ED49BFF4BB684B3176FC696B3B07,
-	NewArrow_get_ElementType_mE2C61E36B1FDD37C1AFA0D5C27891AF70FA5B74E,
-	NewArrow_set_ElementType_m71F09A6DE8523EF330B9BE81B87466196A9B2621,
-	NewArrow_OnDisable_m053EB160A00409720E026031E640D48096BB6B3A,
-	NewArrow_OnTriggerEnter_mD93880CAB6B792F8B21DE738C155D539D14CA70D,
-	NewArrow_OnCollisionEnter_m73717FF1F1A5C4CEE54E6148D9283718793A95DC,
-	NewArrow__ctor_m7EA685FDB3A978A053BF0653431A80B8382B48D6,
-	ObjectGrab_get_IsGrab_mEB89D5332A9CB3AABDDFDDFC534CEC1FE3867276,
-	ObjectGrab_set_IsGrab_mE3D96E46FC0730A6677F32DD6E39308D41842F53,
-	ObjectGrab_get_GrabObject_m4C7D34BEB484DAE0731A4F8B55CE51F33D77C063,
-	ObjectGrab_set_GrabObject_m57EF3E7DD90E45713110E0C7EB08EEB2B81CB8AC,
-	ObjectGrab_Start_m1F7B9546A9F357C9E83D9CC43EA0D5CD52E88F39,
-	ObjectGrab_FixedUpdate_m21C3E353C5F40ED6F3D9CA78B96A6683550A0A91,
-	ObjectGrab_OnTriggerEnter_m5463DDDC6D80B5DD68019A3EBA86890A7F724E5E,
-	ObjectGrab_OnCollisionEnter_m4E400114CF4AB3E208BA256785D6271FD87109B4,
-	ObjectGrab__ctor_mC778F9E02FC0C93166E1955EB727B38E6D1DED6F,
-	UsableItem_RemoveItem_m893EDDB1B92E1E49B4732F244DE6E3B14CDFDA9E,
-	UsableItem_RemoveItem_m6938FD484D797A29BCD3AF1EC4E277173E50203C,
-	UsableItem_OnDisable_m35D1B6A83CCDBE80BAD6927479C3C344C60DE026,
-	UsableItem_OnTriggerEnter_m89DD61578014E9B08555CF49EE7C1EBBA8279A5C,
-	UsableItem_OnCollisionEnter_mECF337E270A739742046B9A6BBAC9EC40954CCCC,
-	UsableItem__ctor_m4A752D29BB6662998AE78451B28B12243A4F9D95,
-	U3CRemoveItemU3Ed__9__ctor_m99BCB32AF08270A302440077FAE7576343CCFD1E,
-	U3CRemoveItemU3Ed__9_System_IDisposable_Dispose_m4D5D4B2214B658F879C9F560A45A595DA9DCC1FD,
-	U3CRemoveItemU3Ed__9_MoveNext_m1D00C9BB22383300ADE5406F7F4198209209A14A,
-	U3CRemoveItemU3Ed__9_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mD1A9368AB1B9E07167F5FA271B9725A480BB049C,
-	U3CRemoveItemU3Ed__9_System_Collections_IEnumerator_Reset_mCB301497925CFC3FD401833D0E2D8B6BF35F975A,
-	U3CRemoveItemU3Ed__9_System_Collections_IEnumerator_get_Current_m0673A1F343B1F6E66DD9D4DDF967CC59F834F483,
 	ObjectPool_get_Objects_mFC32B0F2340B2A739B0B9DB834494231F0643AB3,
 	ObjectPool_Awake_m91BEBE4AB885A4A68643A352DE5BCAE2422650B8,
 	ObjectPool_SetPool_m28F757D190AB015D2905D5D68F1F283FF7956F1F,
@@ -1366,8 +1372,11 @@ static Il2CppMethodPointer s_methodPointers[479] =
 	XRUIButton_Start_mA38EA64CC35B023B58BE61A61D4A7CAC7C8FEB38,
 	XRUIButton_OnClick_m195E70A41C666B7D0819BD61DCC250A002D5682D,
 	XRUIButton__ctor_mB779948160992E926A4A693EC44195BAA6F8EE67,
+	XRUIInteractor_get_OptionButtonclicked_m1FEAA65BEE433DADAFBD645B4B59FFD32383A84A,
+	XRUIInteractor_set_OptionButtonclicked_mEB3BE2D4694DE9604B90A11AAABE106C53A465C7,
 	XRUIInteractor_Start_mF76261E52DB1E9E52C3E68FADB86055F31937751,
 	XRUIInteractor_Update_mCD93B41F1AEA83306C13C9A6648F83C7B947DB2D,
+	XRUIInteractor_OnOptionButtonClicked_mF98093AC5FF17617AB19E7D5FC4C504725C2BB35,
 	XRUIInteractor__ctor_mD88997916FC81001AC89F37103AD173CB7C02AF2,
 	NULL,
 	NULL,
@@ -1438,500 +1447,494 @@ static Il2CppMethodPointer s_methodPointers[479] =
 	TestReporter_OnGUI_mFEA69290A684C9CC25CCB3E5D1BAAD93C500889E,
 	TestReporter__ctor_mA5EDF9AD6D70A294B65B0AB838E6DB753F7C0710,
 };
-extern void CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_AdjustorThunk (void);
-extern void CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A_AdjustorThunk (void);
-extern void CustomCount__ctor_m882646012CE8669C360B2235F759499D3DB3814D_AdjustorThunk (void);
-static Il2CppTokenAdjustorThunkPair s_adjustorThunks[3] = 
+static const int32_t s_InvokerIndices[482] = 
 {
-	{ 0x0600013F, CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_AdjustorThunk },
-	{ 0x06000140, CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A_AdjustorThunk },
-	{ 0x06000141, CustomCount__ctor_m882646012CE8669C360B2235F759499D3DB3814D_AdjustorThunk },
-};
-static const int32_t s_InvokerIndices[479] = 
-{
-	4931,
-	4825,
-	4825,
-	4825,
-	4825,
-	4931,
-	4737,
-	4931,
-	4931,
-	3404,
-	3405,
+	4905,
+	4905,
+	4905,
+	3875,
+	3875,
+	4905,
+	4711,
+	3788,
+	4711,
+	3788,
+	4711,
+	3788,
+	4711,
+	3788,
+	4905,
+	4905,
+	4905,
+	3875,
+	3875,
+	4905,
+	4711,
+	3788,
+	4772,
+	3851,
+	4905,
+	3875,
+	3875,
+	4905,
+	4711,
+	3788,
+	4799,
+	3875,
+	4905,
+	4905,
+	3875,
+	3875,
+	4905,
+	2124,
+	3413,
+	4905,
+	3875,
+	3875,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	4905,
+	4799,
+	4799,
+	4799,
+	4799,
+	4905,
+	4711,
+	4905,
+	4905,
+	3388,
+	3389,
+	3390,
+	3391,
+	4905,
+	4905,
+	0,
+	0,
+	0,
+	1667,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	2111,
+	1206,
+	4711,
+	4799,
+	4905,
+	2133,
 	3406,
-	3407,
-	4931,
-	4931,
-	0,
-	0,
-	0,
-	1671,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	2118,
-	1208,
-	4737,
-	4825,
-	4931,
-	2140,
-	3422,
-	4737,
-	4931,
-	4931,
-	4931,
-	1640,
-	4931,
-	4931,
-	7330,
-	7330,
-	7330,
-	4931,
-	4825,
-	3893,
-	4931,
-	4931,
-	4931,
-	4825,
-	4825,
-	4798,
-	3869,
-	4825,
-	3893,
-	4931,
-	4931,
-	4931,
-	3893,
-	3427,
-	2127,
-	4931,
-	4931,
-	3806,
-	4931,
-	1992,
-	3893,
-	2140,
-	4866,
-	4737,
-	4866,
-	4737,
-	4737,
-	4931,
-	4931,
-	931,
-	1622,
-	3429,
-	3893,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	2127,
-	4866,
-	3427,
-	4737,
-	4737,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
+	4711,
+	4905,
+	4905,
+	4905,
+	1636,
+	4905,
+	4905,
+	7303,
+	7303,
+	7303,
+	4905,
+	4799,
+	3875,
+	4905,
+	4905,
+	4905,
+	4799,
+	4799,
+	4772,
+	3851,
+	4799,
+	3875,
+	4905,
+	4905,
+	4905,
+	3875,
+	3411,
+	2120,
+	4905,
+	4905,
+	3788,
+	4905,
+	1986,
+	3875,
+	2133,
+	4840,
+	4711,
+	4840,
+	4711,
+	4711,
+	4905,
+	4905,
+	929,
+	1618,
+	3413,
+	3875,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	2120,
+	4840,
+	3411,
+	4711,
+	4711,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
 	0,
 	0,
 	0,
 	0,
 	0,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
-	3893,
-	3893,
-	2127,
-	2127,
-	3893,
-	4931,
-	3893,
-	4931,
-	3893,
-	4931,
-	3893,
-	4931,
-	4798,
-	3869,
-	4866,
-	4866,
-	3927,
-	4931,
-	4737,
-	4931,
-	4931,
-	4737,
-	3186,
-	3869,
-	4931,
-	1038,
-	4737,
-	2689,
-	3186,
-	3186,
-	4825,
-	4931,
-	4931,
-	2689,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	3893,
-	4931,
-	4931,
-	4931,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
+	3875,
+	3875,
+	2120,
+	2120,
+	3875,
+	4905,
+	3875,
+	4905,
+	3875,
+	4905,
+	3875,
+	4905,
+	4772,
+	3851,
+	4840,
+	4840,
+	3909,
+	4905,
+	4711,
+	4905,
+	4905,
+	4711,
+	3171,
+	3851,
+	4905,
+	1036,
+	4711,
+	2677,
+	3171,
+	3171,
+	4799,
+	4905,
+	4905,
+	2677,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	3875,
+	4905,
+	4905,
+	4905,
 	0,
 	0,
-	4931,
-	4931,
-	3893,
-	4931,
-	4931,
-	4931,
-	4931,
-	3893,
-	3893,
-	4931,
-	4737,
-	3806,
-	4737,
-	3806,
-	4737,
-	3806,
-	4737,
-	3806,
-	4931,
-	4931,
-	4931,
-	3893,
-	3893,
-	4931,
-	4737,
-	3806,
-	4798,
-	3869,
-	4931,
-	3893,
-	3893,
-	4931,
-	4737,
-	3806,
-	4825,
-	3893,
-	4931,
-	4931,
-	3893,
-	3893,
-	4931,
-	2131,
-	3429,
-	4931,
-	3893,
-	3893,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	4825,
-	4931,
-	1087,
-	3417,
-	3427,
-	4825,
-	2131,
-	1621,
-	4737,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	7457,
-	4931,
-	3427,
-	1620,
-	4737,
-	3893,
-	4931,
-	4866,
-	3927,
-	4737,
-	3806,
-	4737,
-	3806,
-	4931,
-	4931,
-	4931,
-	4737,
-	3806,
-	4798,
-	3869,
-	4931,
-	3893,
-	3893,
-	4931,
-	4931,
-	2127,
-	3806,
-	3806,
-	4931,
-	4931,
-	1106,
-	4931,
-	3893,
-	3893,
-	4931,
-	4931,
-	4931,
-	4931,
-	3893,
-	3893,
-	4931,
-	4931,
-	4931,
-	3893,
-	4931,
-	4825,
-	3893,
-	4931,
-	4931,
-	4798,
-	3869,
-	1912,
-	4931,
-	1106,
-	4931,
-	3893,
-	3893,
-	4931,
-	4931,
-	2131,
-	3429,
-	4931,
-	3893,
-	3893,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	4931,
-	4931,
-	1621,
-	3893,
-	3893,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	4798,
-	3869,
-	4798,
-	3869,
-	4798,
-	3869,
-	4798,
-	3869,
-	4931,
-	4931,
-	4931,
-	3893,
-	3893,
-	4931,
-	4931,
-	4931,
-	3893,
-	3893,
-	4931,
-	7457,
-	4931,
-	2714,
-	2714,
-	1447,
-	1620,
-	2714,
-	3427,
-	2714,
-	2714,
-	4931,
-	2166,
-	3927,
-	4931,
-	4931,
-	4931,
+	4905,
+	4905,
+	3875,
+	4905,
+	4799,
+	4905,
+	1085,
+	3401,
+	3411,
+	4799,
+	2124,
+	1617,
+	4711,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	7430,
+	4905,
+	3411,
+	1616,
+	4711,
+	3875,
+	4905,
+	4840,
+	3909,
+	4711,
+	3788,
+	4711,
+	3788,
+	4905,
+	4905,
+	4905,
+	4711,
+	3788,
+	4772,
+	3851,
+	4905,
+	3875,
+	3875,
+	4905,
+	4905,
+	2120,
+	3788,
+	3788,
+	4905,
+	4905,
+	1104,
+	4905,
+	3875,
+	3875,
+	4905,
+	4905,
+	4905,
+	4905,
+	3875,
+	3875,
+	4905,
+	4905,
+	4905,
+	3875,
+	4905,
+	4799,
+	3875,
+	4905,
+	4905,
+	4772,
+	3851,
+	1906,
+	4905,
+	1104,
+	4905,
+	3875,
+	3875,
+	4905,
+	4905,
+	2124,
+	3413,
+	4905,
+	3875,
+	3875,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	4905,
+	4905,
+	1617,
+	3875,
+	3875,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	4772,
+	3851,
+	4772,
+	3851,
+	4772,
+	3851,
+	4772,
+	3851,
+	4905,
+	4905,
+	4905,
+	3875,
+	3875,
+	4905,
+	4905,
+	4905,
+	3875,
+	3875,
+	4905,
+	7430,
+	4905,
+	2702,
+	2702,
+	1443,
+	1616,
+	2702,
+	3411,
+	2702,
+	2702,
+	4905,
+	2158,
+	3909,
+	4905,
+	4905,
+	4905,
 	0,
-	4931,
-	4931,
+	4905,
+	4905,
 	313,
-	3427,
-	4931,
-	4931,
-	4931,
-	4825,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	3893,
-	4931,
-	4931,
-	3977,
-	4931,
-	4931,
-	4931,
-	4931,
+	3411,
+	4905,
+	4905,
+	4905,
+	4799,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	3875,
+	4905,
+	4905,
+	3959,
+	4905,
+	4711,
+	3788,
+	4905,
+	4905,
+	4905,
+	4905,
 	0,
 	0,
 	0,
-	4931,
-	4866,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4737,
-	4737,
-	4921,
-	4921,
-	4931,
-	4931,
-	4931,
-	1085,
-	1085,
-	1085,
-	2160,
-	4931,
-	4825,
-	4931,
-	4931,
-	7483,
-	4825,
-	4931,
-	4825,
-	4866,
-	4931,
-	3869,
-	4931,
-	4737,
-	4825,
-	4931,
-	4825,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	3893,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
-	4931,
+	4905,
+	4840,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4711,
+	4711,
+	4895,
+	4895,
+	4905,
+	4905,
+	4905,
+	1083,
+	1083,
+	1083,
+	2152,
+	4905,
+	4799,
+	4905,
+	4905,
+	7456,
+	4799,
+	4905,
+	4799,
+	4840,
+	4905,
+	3851,
+	4905,
+	4711,
+	4799,
+	4905,
+	4799,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	3875,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
+	4905,
 };
 static const Il2CppTokenRangePair s_rgctxIndices[2] = 
 {
-	{ 0x0200002A, { 0, 5 } },
+	{ 0x02000030, { 0, 5 } },
 	{ 0x02000056, { 5, 8 } },
 };
 extern const uint32_t g_rgctx_List_1_tC42F294CDD7AFF11FB7B031A1CD04CABD6A42971;
@@ -1967,10 +1970,10 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	479,
+	482,
 	s_methodPointers,
-	3,
-	s_adjustorThunks,
+	0,
+	NULL,
 	s_InvokerIndices,
 	0,
 	NULL,
