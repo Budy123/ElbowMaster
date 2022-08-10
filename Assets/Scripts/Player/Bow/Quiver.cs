@@ -142,6 +142,7 @@ public class Quiver : MonoBehaviour
 							{
 								arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
 								arrowScript = arrow.GetComponent<Arrow>();
+								arrowScript.inventory = inventory;
 								arrowGO = arrow.GetComponent<GrabableObject>();
 								arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;

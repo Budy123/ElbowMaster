@@ -80,6 +80,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controller: {fileID: 0}
   RB: {fileID: 0}
+  inventory: {fileID: 0}
   itemType: 2
   damage: 0
   restoreHealthPoint: 0
@@ -199,7 +200,7 @@ GameObject:
   - component: {fileID: 2940936861963099121}
   - component: {fileID: 7593651597477080300}
   - component: {fileID: 1112853258216214470}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: AggroRange
   m_TagString: Item
   m_Icon: {fileID: 0}

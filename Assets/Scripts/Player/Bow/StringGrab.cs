@@ -112,6 +112,7 @@ public class StringGrab : MonoBehaviour
 						arrowScript.IsShooting = true; //발사 상태로 변경
 						arrowScript.IsThrowing = true; //던져진 상태로 변경
 						arrowScript.RB.AddForce((bow.transform.position - transform.position) * 40.0f, ForceMode.Impulse); //화살을 날려보냄
+						arrowScript.RB.AddRelativeTorque(Vector3.right * 40f, ForceMode.Acceleration); //화살을 날려보냄
 						Destroy(arrow, 10.0f); //날려보낸 화살을 10초 뒤 삭제함
 						arrowRigid = null;
 						arrowGO = null;
@@ -128,11 +129,11 @@ public class StringGrab : MonoBehaviour
 
 		StringGripTop.position = (StringTop.position + StringMiddleTop.position) * 0.5f;
 		StringGripTop.LookAt(StringTop);
-		StringGripTop.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringTop.position, StringMiddleTop.position));
+		StringGripTop.localScale = new Vector3(0.001f, 0.001f, Vector3.Distance(StringTop.position, StringMiddleTop.position));
 
 		StringGripBottom.position = (StringBottom.position + StringMiddleBottom.position) * 0.5f;
 		StringGripBottom.LookAt(StringBottom);
-		StringGripBottom.localScale = new Vector3(0.01f, 0.01f, Vector3.Distance(StringBottom.position, StringMiddleBottom.position));
+		StringGripBottom.localScale = new Vector3(0.001f, 0.001f, Vector3.Distance(StringBottom.position, StringMiddleBottom.position));
 	}
 
 	private void OnTriggerEnter(Collider other)

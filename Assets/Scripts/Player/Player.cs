@@ -168,6 +168,12 @@ public class Player : MonoBehaviour
 	private BowSwap bowSwap;
 	[SerializeField] private Transform hitBox;
 
+	// hurt sound
+	[SerializeField] private SoundPlayer gruntPlayer;
+	[SerializeField] private SoundPlayer effectPlayer;
+	private string gruntKey;
+	private string effectKey;
+
 	void Start()
 	{
 		CurrentHealthPoint = maxHealthPoint;
@@ -175,8 +181,22 @@ public class Player : MonoBehaviour
 		originalHealthPointBarPositionY = leftHealthPointBar.transform.localPosition.y;
 		originalExperiencePointBarScaleY = leftExperiencePointBar.transform.localScale.y;
 		originalExperiencePointBarPositionY = leftExperiencePointBar.transform.localPosition.y;
-
+		
 		bowSwap = GetComponent<BowSwap>();
+
+		/*List<SoundManager.SoundData> sounds1 = new List<SoundManager.SoundData>();
+		List<SoundManager.SoundData> sounds2 = new List<SoundManager.SoundData>();
+		for(int i = 0; i < gruntPlayer.audioClipList.Length; i++)
+        {
+			sounds1.Add(gruntPlayer.ClipToSD(gruntPlayer.audioClipList[i]));
+		}
+		gruntKey = SoundManager.Instance.RegisterMGEControl(sounds1);
+
+		for (int i = 0; i < effectPlayer.audioClipList.Length; i++)
+		{
+			sounds2.Add(effectPlayer.ClipToSD(effectPlayer.audioClipList[i]));
+		}
+		effectKey = SoundManager.Instance.RegisterMGEControl(sounds2);*/
 	}
 
 	void Update()
@@ -267,6 +287,8 @@ public class Player : MonoBehaviour
 			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
 			CurrentHealthPoint = CurrentHealthPoint - temp.GetComponent<Enemy>().damage;
+			
+			//SoundManager.Instance.MGEPlay()
 		}
 	}
 	private void OnTriggerStay(Collider other)

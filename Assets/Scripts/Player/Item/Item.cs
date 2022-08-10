@@ -7,7 +7,8 @@ public enum ItemType { HP_Potion, holy_Water, decoy, dagger }
 public class Item : ItemObject
 {
 #if UNITY_EDITOR
-	[UnityEditor.CustomEditor(typeof(Item))] private class ItemInspector : UnityEditor.Editor
+	[UnityEditor.CustomEditor(typeof(Item))]
+	private class ItemInspector : UnityEditor.Editor
 	{
 		public override void OnInspectorGUI()
 		{
@@ -30,8 +31,11 @@ public class Item : ItemObject
 
 	public void RemoveItem(GameObject obj, float time = 0f)
 	{
-		pool.DeactiveObject(obj, time);
-		StartCoroutine(RemoveItem(time));
+		if (obj.activeSelf)
+		{
+			pool.DeactiveObject(obj, time);
+			StartCoroutine(RemoveItem(time));
+		}
 	}
 
 	IEnumerator RemoveItem(float time)
@@ -59,28 +63,34 @@ public class Item : ItemObject
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
-			//현재 아이템이 미끼라면
-			if (itemType == ItemType.decoy)
+			string itemName = "";
+			switch (itemType)
 			{
-				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
-				transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-				transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
+				case ItemType.decoy:
+					//현재 아이템이 미끼라면
+					if (itemType == ItemType.decoy)
+					{
+						transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
+						transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+						transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
 
-				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
-			}
-			else
-			{
-				RemoveItem(gameObject); //충돌하자 마자 삭제
+						RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
+					}
+					else
+					{
+						RemoveItem(gameObject); //충돌하자 마자 삭제
+					}
+					break;
+				case ItemType.HP_Potion:
+					itemName = "HP_Potion";
+					inventory.Item[itemName].Count += 1;
+					break;
+				case ItemType.holy_Water:
+					itemName = "HolyWater";
+					inventory.Item[itemName].Count += 1;
+					break;
 			}
 		}
-
-		//if (itemType == ItemType.dagger)
-		//{
-		//	if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
-		//	{
-		//		RemoveItem(gameObject, 1.0f); //1초 후 삭제
-		//	}
-		//}
 	}
 
 	protected override void OnCollisionEnter(Collision collision)
@@ -91,7 +101,7 @@ public class Item : ItemObject
 		if (IsGrounded)
 		{
 			//현재 아이템이 미끼라면
-			if (itemType == ItemType.decoy)
+			if (itemType.Equals(ItemType.decoy))
 			{
 				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
 				transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
@@ -104,13 +114,5 @@ public class Item : ItemObject
 				RemoveItem(gameObject); //충돌하자 마자 삭제
 			}
 		}
-
-		//if (itemType == ItemType.dagger)
-		//{
-		//	if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
-		//	{
-		//		RemoveItem(gameObject, 1.0f); //1초 후 삭제
-		//	}
-		//}
 	}
 }

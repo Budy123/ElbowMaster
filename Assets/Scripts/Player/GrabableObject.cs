@@ -21,8 +21,16 @@ public class GrabableObject : MonoBehaviour
 		rb = GetComponent<Rigidbody>();
 	}
 
-	// Update is called once per frame
-	void Update()
+    private void OnDisable()
+    {
+		isThrowing = false;
+		isHolding = false;
+		pos = Vector3.zero;
+		controller = null;
+	}
+
+    // Update is called once per frame
+    void Update()
 	{
 		if(gameObject.CompareTag("Arrow"))
 		{
@@ -62,6 +70,7 @@ public class GrabableObject : MonoBehaviour
 					if (!pos.Equals(Vector3.zero))
 					{
 						rb.AddForce(pos * 100.0f);
+						rb.AddRelativeTorque(Vector3.right * 100f);
 						pos = Vector3.zero;
 						isThrowing = true;
 						GetComponent<ItemObject>().IsThrowing = true;
@@ -82,6 +91,7 @@ public class GrabableObject : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
+		DebugLogs.GameLog("Item Name : " + name + ", GO Name : " + other.tag);
 		//충돌한 오브젝트가 Controller라면
 		if (other.CompareTag("GameController"))
 		{

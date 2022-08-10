@@ -60,9 +60,7 @@ public class BowSwap:MonoBehaviour
 	public void SetBowDataPos(bool isRight)
 	{
 		bool eqaulOrder = isRight.Equals(currentDirIsRight);
-		DebugLogs.GameLog("equal Order : " + eqaulOrder);
 		if (eqaulOrder) return;
-		DebugLogs.GameLog("not return");
 		currentDirIsRight = isRight;
 		int deactiveData = -1;
 		int activeData = -1;

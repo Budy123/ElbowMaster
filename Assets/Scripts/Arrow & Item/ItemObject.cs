@@ -105,15 +105,6 @@ public abstract class ItemObject : MonoBehaviour
 		RB = GetComponent<Rigidbody>();
 	}
 
-	private void FixedUpdate()
-	{
-		//오브젝트가 던져진 상태이고 땅에 충돌하지 않았다면
-		if(IsThrowing && !IsGrounded)
-		{
-			transform.LookAt(RB.velocity); //오브젝트가 날아가는 방향을 바라봄
-		}
-	}
-
 	protected virtual void OnDisable()
 	{
 		IsGrabbing = false;
