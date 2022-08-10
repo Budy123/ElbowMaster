@@ -23,7 +23,7 @@ public class KeyCertifiedSystem<T>
         key += "<" + className + ">";
 
         byte[] keyBytes = Encoding.ASCII.GetBytes(key);
-
-        return Convert.ToBase64String(keyBytes);
+        keys.Add(Convert.ToBase64String(keyBytes));
+        return keys[keys.Count - 1];
     }
 }
