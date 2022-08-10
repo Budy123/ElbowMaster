@@ -1215,6 +1215,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 226338472}
     m_Modifications:
+    - target: {fileID: 1498627877970722849, guid: 0f47cdfab61ad564a8654b68167a31c6,
+        type: 3}
+      propertyPath: s
+      value: 
+      objectReference: {fileID: 226338473}
+    - target: {fileID: 1498627877970722849, guid: 0f47cdfab61ad564a8654b68167a31c6,
+        type: 3}
+      propertyPath: playerCharacter
+      value: 
+      objectReference: {fileID: 2081074236}
     - target: {fileID: 5494076054400329690, guid: 0f47cdfab61ad564a8654b68167a31c6,
         type: 3}
       propertyPath: m_Name
@@ -6942,6 +6952,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6a7f94dff33474fb5dd11434629e12, type: 3}
+--- !u!114 &2081074236 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
+    type: 3}
+  m_PrefabInstance: {fileID: 2081074235}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 380c91f32dc9bab4ab7867ce22b6da19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2083645021
 PrefabInstance:
   m_ObjectHideFlags: 0
