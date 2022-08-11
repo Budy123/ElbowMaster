@@ -58,6 +58,8 @@ public class Inventory : MonoBehaviour
 	}
 	[Header("아이템 종류 (N)")][SerializeField] private Items[] items;
 
+	[SerializeField] private TMPro.TextMeshPro[] displayItemCount;
+
 	// Start is called before the first frame update
 	void Awake()
 	{
@@ -68,4 +70,12 @@ public class Inventory : MonoBehaviour
 			Item.Add(items[i].itemName, new CustomCount(items[i].maxCount, 10));
 		}
 	}
+	private void Update()
+	{
+		for(int i = 0; i < displayItemCount.Length; i = i + 1)
+		{
+			displayItemCount[i].text = Item[items[i].itemName].Count + "";
+		}
+	}
+
 }
