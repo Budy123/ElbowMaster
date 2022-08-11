@@ -10,6 +10,9 @@ public class Mouth : MonoBehaviour
 	private Item item = null;
 	private float drinkingTime;
 
+	[SerializeField] private SoundManager.SoundData itemPotionDrink;
+	[SerializeField] private SoundManager.SoundData itemPotionDrinkEnd;
+
 	void Start()
 	{
 		Transform temp = transform.parent;
@@ -29,6 +32,7 @@ public class Mouth : MonoBehaviour
 			Vector3.Dot(-item.transform.up, transform.parent.forward) > -0.1f) //포션의 좌우 각도
 		{
 			EatBar.transform.parent.gameObject.SetActive(true);
+			SoundManager.Instance.Play(itemPotionDrink);
 
 			drinkingTime += Time.deltaTime;
 			EatBar.transform.localScale = new Vector3(drinkingTime / 2.0f, EatBar.transform.localScale.y, EatBar.transform.localScale.z);
@@ -36,6 +40,9 @@ public class Mouth : MonoBehaviour
 
 			if (drinkingTime >= 2.0f)
 			{
+				SoundManager.Instance.Stop(itemPotionDrink);
+				SoundManager.Instance.Play(itemPotionDrinkEnd);
+
 				if (item.itemType.Equals(ItemType.HP_Potion))
 				{
 					playerCharacter.CurrentHealthPoint += item.restoreHealthPoint;
@@ -55,6 +62,7 @@ public class Mouth : MonoBehaviour
 		else
 		{
 			EatBar.transform.parent.gameObject.SetActive(false);
+			SoundManager.Instance.Stop(itemPotionDrink);
 			drinkingTime = 0.0f;
 		}
 	}

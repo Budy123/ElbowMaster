@@ -4308,6 +4308,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   EatBar: {fileID: 705395409590122587}
+  itemPotionDrink:
+    name: 
+    clip: {fileID: 8300000, guid: 6a779622e4a96aa4482be567a379ef47, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  itemPotionDrinkEnd:
+    name: 
+    clip: {fileID: 8300000, guid: f160748d910233142a4526fb514f3d8d, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
 --- !u!54 &353969952144366544
 Rigidbody:
   m_ObjectHideFlags: 0

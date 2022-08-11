@@ -89,6 +89,41 @@ MonoBehaviour:
   aggroTime: 5
   pool: {fileID: 0}
   controllerTouch: {fileID: 0}
+  itemPotionFlight:
+    name: 
+    clip: {fileID: 8300000, guid: 4aaa7965843aa364db2d52beb7592d96, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  itemPotionBreak:
+    name: 
+    clip: {fileID: 8300000, guid: 7da14ca037d2e864eb8476e6f1101f07, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  itemDaggerThrow:
+    name: 
+    clip: {fileID: 8300000, guid: 281e22c42b3db0646aa68d7af1021e7a, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  itemDaggerSwing:
+    name: 
+    clip: {fileID: 8300000, guid: 0b464a43ef9cdea44a7223f46e3c30e0, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  itemDaggerBreak:
+    name: 
+    clip: {fileID: 8300000, guid: 2ee8baafa8676d246a95c2ce71a6ac3c, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
 --- !u!114 &4322675130884072055
 MonoBehaviour:
   m_ObjectHideFlags: 0

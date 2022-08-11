@@ -18,6 +18,26 @@ public class Item : ItemObject
 	}
 #endif
 
+	public override bool IsThrowing
+	{
+		get { return base.IsThrowing; }
+		set 
+		{
+			base.IsThrowing = value;
+			if(value)
+			{
+				if(itemType.Equals(ItemType.dagger))
+				{
+					SoundManager.Instance.Play(itemDaggerThrow);
+				}
+				else
+				{
+					SoundManager.Instance.Play(itemPotionFlight);
+				}
+			}
+		}
+	}
+
 	public ItemType itemType;
 	public int damage; //칼 데미지
 	public int restoreHealthPoint; //회복 물약 화복량
@@ -26,8 +46,13 @@ public class Item : ItemObject
 	public float aggroTime; //미끼 유인 효과 지속시간
 
 	[HideInInspector] public ObjectPool pool;
-
 	[HideInInspector] public TouchObject controllerTouch;
+
+	[SerializeField] private SoundManager.SoundData itemPotionFlight;
+	[SerializeField] private SoundManager.SoundData itemPotionBreak;
+	[SerializeField] private SoundManager.SoundData itemDaggerThrow;
+	[SerializeField] private SoundManager.SoundData itemDaggerSwing;
+	[SerializeField] private SoundManager.SoundData itemDaggerBreak;
 
 	public void RemoveItem(GameObject obj, float time = 0f)
 	{
@@ -60,9 +85,23 @@ public class Item : ItemObject
 	{
 		base.OnTriggerEnter(other);
 
+		if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+		{
+			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
+		}
+
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
+			if (itemType.Equals(ItemType.dagger))
+			{
+				SoundManager.Instance.Play(itemDaggerBreak);
+			}
+			else
+			{
+				SoundManager.Instance.Play(itemPotionBreak);
+			}
+
 			string itemName = "";
 			switch (itemType)
 			{
@@ -97,9 +136,23 @@ public class Item : ItemObject
 	{
 		base.OnCollisionEnter(collision);
 
+		if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
+		{
+			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
+		}
+
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
+			if (itemType.Equals(ItemType.dagger))
+			{
+				SoundManager.Instance.Play(itemDaggerBreak);
+			}
+			else
+			{
+				SoundManager.Instance.Play(itemPotionBreak);
+			}
+
 			//현재 아이템이 미끼라면
 			if (itemType.Equals(ItemType.decoy))
 			{
