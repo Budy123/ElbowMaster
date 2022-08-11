@@ -5052,6 +5052,36 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
+      propertyPath: arrowPullout.Array.data[0].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: c83dd42ee6f7e7a40aadc392bba8bb4a, type: 3}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: arrowPullout.Array.data[0].type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: arrowPullout.Array.data[1].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: ce6d454e99055ab458beec6a8c545846, type: 3}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: arrowPullout.Array.data[1].type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: arrowPullout.Array.data[2].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 3c3a039b5048b6145b15e244256274c0, type: 3}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: arrowPullout.Array.data[2].type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
       propertyPath: arrows.Array.data[0].slotColor.b
       value: 1
       objectReference: {fileID: 0}

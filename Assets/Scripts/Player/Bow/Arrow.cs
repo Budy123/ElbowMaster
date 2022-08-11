@@ -106,6 +106,10 @@ public class Arrow : ItemObject
 	private GameObject[] models = new GameObject[3];
 	private GameObject effect;
 
+	// sounds
+	[SerializeField] private AudioClip[] hitTarget = new AudioClip[2];
+	private SoundManager.SoundData[] hitTargetSD = new SoundManager.SoundData[2]; 
+
     protected override void Awake()
     {
 		base.Awake();
@@ -115,6 +119,13 @@ public class Arrow : ItemObject
 			models[i] = transform.GetChild(i).gameObject;
 		}
 		effect = transform.GetChild(models.Length).gameObject;
+
+		// sound
+		SoundPlayer player = new();
+		for(int i = 0; i < hitTarget.Length; i++)
+        {
+			hitTargetSD[i] = player.ClipToSD(hitTarget[i]);
+        }
     }
 
     public void ModelActive(bool isActive)
@@ -162,6 +173,16 @@ public class Arrow : ItemObject
 						effect.SetActive(true); //스킬 이펙트를 활성화함
 						effect.transform.localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
 					}
+				}
+
+				// sound
+				if(other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+                {
+					SoundManager.Instance.Play(hitTargetSD[0]);
+                }
+                else
+                {
+					SoundManager.Instance.Play(hitTargetSD[1]);
 				}
 			}
 			else
