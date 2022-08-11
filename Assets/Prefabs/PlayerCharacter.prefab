@@ -898,7 +898,9 @@ MonoBehaviour:
   bag: {fileID: 625023283751419199}
   leftBow: {fileID: 8403340722718297209}
   rightBow: {fileID: 1920269288027549503}
-  controller: {fileID: 4459651236304695355}
+  controller:
+  - {fileID: 4459651236304695355}
+  - {fileID: 2036758423638967354}
   controlManager: {fileID: 4711504700949590536}
   hmd: {fileID: 3829759932681909191}
   speed: 100

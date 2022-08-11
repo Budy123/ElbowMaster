@@ -160,7 +160,7 @@ public class Player : MonoBehaviour
 
 	[Space(5f)]
 	[Header("Need for Moving")]
-	public XRControllerManager controller;
+	public XRControllerManager[] controller;
 	public XRControlManager controlManager;
 	public Transform hmd;
 	public float speed;
@@ -207,22 +207,26 @@ public class Player : MonoBehaviour
 		vec = new Vector3(vec.x, 0, vec.z);
 		Vector3 moveVec = Time.deltaTime * speed * vec;
 
-		if (controller.XRButtons[UnityEngine.XR.CommonUsages.primaryButton].isActive)
-		{
-			moveVec *= -1;
+		for(int i = 0; i < controller.Length; i++)
+        {
+			if (controller[i].XRButtons[UnityEngine.XR.CommonUsages.primaryButton].isActive)
+			{
+				moveVec *= -1;
 
-			if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
+				if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
+				{
+					transform.Translate(moveVec * Time.deltaTime);
+				}
+			}
+			else if (controller[i].XRButtons[UnityEngine.XR.CommonUsages.secondaryButton].isActive)
 			{
-				transform.Translate(moveVec * Time.deltaTime);
+				if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
+				{
+					transform.Translate(moveVec * Time.deltaTime);
+				}
 			}
 		}
-		else if (controller.XRButtons[UnityEngine.XR.CommonUsages.secondaryButton].isActive)
-		{
-			if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
-			{
-				transform.Translate(moveVec * Time.deltaTime);
-			}
-		}
+		
 
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") 
 			&& !Option.instance.transform.GetChild(0).gameObject.activeSelf && !Option.instance.shop.activeSelf)
