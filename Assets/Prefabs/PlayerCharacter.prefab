@@ -925,6 +925,39 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &670095549920011607
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 207435540493724605}
+  m_Layer: 0
+  m_Name: Sound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &207435540493724605
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 670095549920011607}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2822417509020363979}
+  - {fileID: 2123877371062133471}
+  m_Father: {fileID: 6768401781665350976}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &705395409590122587
 GameObject:
   m_ObjectHideFlags: 0
@@ -1081,8 +1114,23 @@ MonoBehaviour:
   hmd: {fileID: 3829759932681909191}
   speed: 100
   hitBox: {fileID: 8514023043732377954}
-  gruntPlayer: {fileID: 0}
-  effectPlayer: {fileID: 0}
+  gracePeriod: 1
+  gruntPlayer: {fileID: 3216064871614422667}
+  effectPlayer: {fileID: 7796256039437121314}
+  deathGrunt:
+    name: 
+    clip: {fileID: 8300000, guid: 1ee0abb1cb3b10a4cb9fb2cacf8abec1, type: 3}
+    volume: 0
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  deathEffect:
+    name: 
+    clip: {fileID: 8300000, guid: 9eb23d213c75fb5419decaf6675114df, type: 3}
+    volume: 0
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
 --- !u!54 &126029558
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2687,6 +2735,55 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 8411821058186417222}
   m_maskType: 0
+--- !u!1 &4211791071886243531
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2822417509020363979}
+  - component: {fileID: 3216064871614422667}
+  m_Layer: 0
+  m_Name: HurtGrunt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2822417509020363979
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4211791071886243531}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207435540493724605}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3216064871614422667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4211791071886243531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6812650553a10324e871774a98641e94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundName: Hurt_Grunt
+  audioClipList:
+  - {fileID: 8300000, guid: ea86f2f5a3d24334580832cad131eee8, type: 3}
+  - {fileID: 8300000, guid: 85f61bd3b3228754ca94bc52592dde75, type: 3}
+  - {fileID: 8300000, guid: d70a60cc8d0283a4c8bb9cdfe5ff9121, type: 3}
 --- !u!1 &4808773065578599382
 GameObject:
   m_ObjectHideFlags: 0
@@ -3544,6 +3641,55 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 4833202275975740490}
   m_maskType: 0
+--- !u!1 &6700876239943852964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2123877371062133471}
+  - component: {fileID: 7796256039437121314}
+  m_Layer: 0
+  m_Name: HurtEffect
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2123877371062133471
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6700876239943852964}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207435540493724605}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7796256039437121314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6700876239943852964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6812650553a10324e871774a98641e94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundName: Hurt_Effect
+  audioClipList:
+  - {fileID: 8300000, guid: 5d2b4ab7d5f35d247b5b4a47b993c0f1, type: 3}
+  - {fileID: 8300000, guid: bb4bc45905942664b939891b34cae6a7, type: 3}
+  - {fileID: 8300000, guid: 163731d65a8b5ab4c94a80d9af7da9b6, type: 3}
 --- !u!1 &7425426574985846866
 GameObject:
   m_ObjectHideFlags: 0
