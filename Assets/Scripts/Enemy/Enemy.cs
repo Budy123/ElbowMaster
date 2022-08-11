@@ -256,6 +256,7 @@ public class Enemy : MonoBehaviour
     public void AnimationEnded()
     {
         spawner.DeadEnemy(type, gameObject, decayTime);
+        player.GetComponent<Player>().CurrentMoney++;
     }
 
     private void Update()
