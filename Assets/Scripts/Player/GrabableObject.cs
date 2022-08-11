@@ -6,6 +6,7 @@ public class GrabableObject : MonoBehaviour
 {
 	[HideInInspector]
 	public XRControllerManager controller;
+	private TouchObject touch;
 	[HideInInspector]
 	public bool isHolding = false;
 	[HideInInspector]
@@ -74,6 +75,7 @@ public class GrabableObject : MonoBehaviour
 						pos = Vector3.zero;
 						isThrowing = true;
 						GetComponent<ItemObject>().IsThrowing = true;
+						touch.touchObject = null;
 					}
 
 					controller = null;
@@ -102,6 +104,7 @@ public class GrabableObject : MonoBehaviour
 				if (controller == null)
 				{
 					controller = other.GetComponent<XRControllerManager>();
+					touch = to;
 				}
 			}
 		}

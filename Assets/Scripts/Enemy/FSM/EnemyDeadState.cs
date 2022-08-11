@@ -7,6 +7,7 @@ public class EnemyDeadState : EnemyStateBase
     public override void Begin(Enemy enemy)
     {
         enemy.spawner.DeadEnemy(enemy.type, enemy.gameObject, 2f);
+        enemy.playerScript.CurrentMoney++;
     }
 
     public override void End(Enemy enemy)

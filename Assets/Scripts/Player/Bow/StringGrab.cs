@@ -166,8 +166,6 @@ public class StringGrab : MonoBehaviour
 					arrowRigid = arrow.GetComponent<Rigidbody>();
 					arrowGO.isHolding = true; //거치 상태로 변경함
 					arrowScript.IsHolding = true;
-
-					arrow.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 				}
 				//관리중인 화살이 있다면
 				else
@@ -178,7 +176,6 @@ public class StringGrab : MonoBehaviour
 							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.explosion;
-							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 
 							Destroy(temp.gameObject);
 						}
@@ -186,7 +183,6 @@ public class StringGrab : MonoBehaviour
 							(arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-물 이라면
 						{
 							arrowScript.ElementType = WeakPointType.steam;
-							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 
 							Destroy(temp.gameObject);
 						}
@@ -194,7 +190,6 @@ public class StringGrab : MonoBehaviour
 							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.water))) //두 화살간의 속성이 물-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.lightningStorm;
-							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
 
 							Destroy(temp.gameObject);
 						}

@@ -47,6 +47,7 @@ public class Enemy : MonoBehaviour
     public Transform hpBarGauge; //HP바 게이지 이미지
     [SerializeField] private Transform hpBarBackground; //HP바 배경 이미지
     private Transform player;
+    [HideInInspector] public Player playerScript;
     public Transform target;
     [HideInInspector] public EnemySpawner spawner;
     [HideInInspector] public EnemySpawner.EnemyType type;
@@ -77,6 +78,7 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         player = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
+        playerScript = player.parent.parent.parent.GetComponent<Player>();
 
         ChangeState(idleState);
 	}
@@ -251,13 +253,6 @@ public class Enemy : MonoBehaviour
     }
     public bool IsMinimumDistance() { return GetTargetDistance() < minimumDistance; }
     public bool IsInAttackRange() { return GetTargetDistance() <= attackDistance; }
-
-    // Action
-    public void AnimationEnded()
-    {
-        spawner.DeadEnemy(type, gameObject, decayTime);
-        player.GetComponent<Player>().CurrentMoney++;
-    }
 
     private void Update()
     {

@@ -196,7 +196,7 @@ public class Player : MonoBehaviour
 
 		List<SoundManager.SoundData> sounds1 = new List<SoundManager.SoundData>();
 		List<SoundManager.SoundData> sounds2 = new List<SoundManager.SoundData>();
-		SoundPlayer temp = new SoundPlayer();
+		SoundPlayer temp = new();
 
 		for(int i = 0; i < gruntPlayer.audioClipList.Length; i++)
         {
