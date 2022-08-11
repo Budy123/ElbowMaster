@@ -33,7 +33,20 @@ public class StringGrab : MonoBehaviour
 	[SerializeField]
 	private float arrowSize;
 
-	//[SerializeField]private SoundPlayer sound;
+	private bool isBowPulled = false; public bool IsBowPulled
+	{
+		get { return isBowPulled; }
+		set 
+		{
+			isBowPulled = value;
+
+			if(isBowPulled)
+			{
+				SoundManager.Instance.Play(bowPullSound);
+			}
+		}
+	}
+
 	[SerializeField] private SoundManager.SoundData bowReadySound;
 	[SerializeField] private SoundManager.SoundData bowPullSound;
 	[SerializeField] private SoundManager.SoundData bowPullCancelSound;
@@ -43,7 +56,6 @@ public class StringGrab : MonoBehaviour
 	void Start()
 	{
 		bow = transform.parent.gameObject;
-		//pullData = sound.ClipToSD(sound.audioClipList[1]);
 	}
 
 	// Update is called once per frame
@@ -70,20 +82,20 @@ public class StringGrab : MonoBehaviour
 		if (controller != null && 
 			(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 		{
+			if (!IsBowPulled) { IsBowPulled = true; }
 			if (controller.GetComponent<TouchObject>().touchObject == null)
 			{
 				if (Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
 				{
 					//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
 					this.transform.position = controller.transform.position;
-					//if (pullData.usingSource == null)
-						//SoundManager.Instance.Play(pullData);
 				}
 			}
 		}
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		else
 		{
+			IsBowPulled = false;
 			Vector3 origin = OriginPosition.localPosition;
 			Vector3 grab = transform.localPosition;
 
@@ -95,12 +107,10 @@ public class StringGrab : MonoBehaviour
 			grab.z = (float)Math.Round(grab.z, 3);
 
 			float distance = Vector3.Distance(origin, grab);
-			//SoundManager.Instance.Stop(pullData);
 			if (origin.z - grab.z < -0.1f)
             {
 				if (distance <= 0.1f)
 				{
-					//SoundManager.Instance.Play(bowPullCancelSound);
 					Destroy(arrow);
 				}
 			}
@@ -123,7 +133,6 @@ public class StringGrab : MonoBehaviour
 						arrowScript = null;
 						arrow = null; //화살의 관리를 종료함
 						SoundManager.Instance.Play(bowShootSound);
-						//SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[2]));
 					}
 				}
 			}
@@ -149,7 +158,6 @@ public class StringGrab : MonoBehaviour
 			if (controller == null)
 			{
 				controller = other.GetComponent<XRControllerManager>();
-				SoundManager.Instance.Play(bowPullSound);
 			}
 		}
 
@@ -202,7 +210,6 @@ public class StringGrab : MonoBehaviour
 						}
 					}
 				}
-				///SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[0]));
 			}
 		}
 	}

@@ -36,7 +36,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		} 
 	}
-    private bool isThrowing = false; public bool IsThrowing
+    private bool isThrowing = false; public virtual bool IsThrowing
 	{
 		get { return isThrowing; }
 		set
