@@ -198,16 +198,11 @@ public class Player : MonoBehaviour
 		List<SoundManager.SoundData> sounds2 = new List<SoundManager.SoundData>();
 		SoundPlayer temp = new();
 
-		for(int i = 0; i < gruntPlayer.audioClipList.Length; i++)
-        {
-			sounds1.Add(gruntPlayer.ClipToSD(gruntPlayer.audioClipList[i]));
-		}
+
+		sounds1 = gruntPlayer.ClipsToSDList();
 		gruntKey = SoundManager.Instance.RegisterMGEControl(sounds1);
 
-		for (int i = 0; i < effectPlayer.audioClipList.Length; i++)
-		{
-			sounds2.Add(effectPlayer.ClipToSD(effectPlayer.audioClipList[i]));
-		}
+		sounds2 = effectPlayer.ClipsToSDList();
 		effectKey = SoundManager.Instance.RegisterMGEControl(sounds2);
 
 		deathEffect = temp.ClipToSD(deathEffect.clip);
