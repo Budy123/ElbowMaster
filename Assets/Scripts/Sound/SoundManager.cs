@@ -43,11 +43,13 @@ public class SoundManager : MonoBehaviour
         sources = new List<AudioSource>();
         bgsounds = new Dictionary<string, BGSoundData>();
         mgeControl = new Dictionary<string, MGESoundData>();
+        keygen = new KeyCertifiedSystem<SoundData>();
     }
     #endregion
     /// <summary>
     /// 재생할 사운드 정보
     /// </summary>
+    [System.Serializable]
     public class SoundData
     {
         public string name;

@@ -553,7 +553,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4689678964522945665}
-  - component: {fileID: 6870949201014776409}
   - component: {fileID: -2962501865107270302}
   - component: {fileID: 1358078509265663609}
   - component: {fileID: 3704935476012776454}
@@ -582,38 +581,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6870949201014776409
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4689678964522945670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0c88c9ab57076f46a5fb35449a2a4b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealthPoint: 100
-  currentHealthPoint: 0
-  walkSpeed: 0.3
-  slowSpeed: 0
-  weakPointType: 0
-  damage: 1
-  attackDistance: 3
-  minimumDistance: 0.5
-  decayTime: 0.5
-  hpBarGauge: {fileID: 1892916148883160370}
-  hpBarBackground: {fileID: 956059036414256499}
-  target: {fileID: 0}
-  spawner: {fileID: 0}
-  type: 0
-  damageSetup: {fileID: 11400000, guid: 9c53ef0180d93914aa24c184382e32cb, type: 2}
-  damageTextPrefab: {fileID: 103420175721896101, guid: 6fd3d4dd81e4b3f4da2320172c5f8586,
-    type: 3}
-  attackCollider:
-  - {fileID: 7575375254666437407}
-  - {fileID: 4689678965188689333}
 --- !u!54 &-2962501865107270302
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -687,6 +654,7 @@ MonoBehaviour:
   attackDistance: 3
   minimumDistance: 0.5
   decayTime: 0.5
+  anim: {fileID: 0}
   hpBarGauge: {fileID: 1892916148883160370}
   hpBarBackground: {fileID: 956059036414256499}
   target: {fileID: 0}
@@ -701,6 +669,7 @@ MonoBehaviour:
   runDistance: 10
   runSpeed: 3.75
   animation: {fileID: 3704935476012776454}
+  isRaged: 0
 --- !u!1 &4689678964638852512
 GameObject:
   m_ObjectHideFlags: 0

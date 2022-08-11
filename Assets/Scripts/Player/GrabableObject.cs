@@ -56,10 +56,10 @@ public class GrabableObject : MonoBehaviour
 					transform.rotation = controller.controllerObject.interactPos.rotation;
 
 					pos = controller.XR3DAxies[UnityEngine.XR.CommonUsages.deviceVelocity].value;
-					if (controller.GetComponent<TouchObject>().touchBow != null)
+					/*if (controller.GetComponent<TouchObject>().touchBow != null)
 					{
 						pos = Vector3.zero;
-					}
+					}*/
 				}
 				else //히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 				{
@@ -70,7 +70,7 @@ public class GrabableObject : MonoBehaviour
 					if (!pos.Equals(Vector3.zero))
 					{
 						rb.AddForce(pos * 100.0f);
-						rb.AddRelativeTorque(Vector3.right * 100f);
+						rb.AddRelativeTorque(pos * 100f);
 						pos = Vector3.zero;
 						isThrowing = true;
 						GetComponent<ItemObject>().IsThrowing = true;

@@ -629,6 +629,38 @@ Transform:
   m_Father: {fileID: 3829759932681909191}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5162021410296085
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8478925968504175502}
+  m_Layer: 0
+  m_Name: Sounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8478925968504175502
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5162021410296085}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3845116449949645554}
+  m_Father: {fileID: 6768401781665350976}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &398195962606979507
 GameObject:
   m_ObjectHideFlags: 0
@@ -905,8 +937,23 @@ MonoBehaviour:
   hmd: {fileID: 3829759932681909191}
   speed: 100
   hitBox: {fileID: 8514023043732377954}
-  gruntPlayer: {fileID: 0}
-  effectPlayer: {fileID: 0}
+  gracePeriod: 1
+  gruntPlayer: {fileID: 2565425922824429099}
+  effectPlayer: {fileID: 2437572500425506356}
+  deathGrunt:
+    name: 
+    clip: {fileID: 8300000, guid: 1ee0abb1cb3b10a4cb9fb2cacf8abec1, type: 3}
+    volume: 0
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  deathEffect:
+    name: 
+    clip: {fileID: 8300000, guid: 9eb23d213c75fb5419decaf6675114df, type: 3}
+    volume: 0
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
 --- !u!54 &126029558
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1148,6 +1195,73 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1094897822094258959
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3845116449949645554}
+  - component: {fileID: 2565425922824429099}
+  - component: {fileID: 2437572500425506356}
+  m_Layer: 0
+  m_Name: Hurt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3845116449949645554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094897822094258959}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8478925968504175502}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2565425922824429099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094897822094258959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6812650553a10324e871774a98641e94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundName: Hurt_Grunt
+  audioClipList:
+  - {fileID: 8300000, guid: ea86f2f5a3d24334580832cad131eee8, type: 3}
+  - {fileID: 8300000, guid: 85f61bd3b3228754ca94bc52592dde75, type: 3}
+  - {fileID: 8300000, guid: d70a60cc8d0283a4c8bb9cdfe5ff9121, type: 3}
+--- !u!114 &2437572500425506356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094897822094258959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6812650553a10324e871774a98641e94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundName: Hurt_Effect
+  audioClipList:
+  - {fileID: 8300000, guid: 5d2b4ab7d5f35d247b5b4a47b993c0f1, type: 3}
+  - {fileID: 8300000, guid: bb4bc45905942664b939891b34cae6a7, type: 3}
+  - {fileID: 8300000, guid: 163731d65a8b5ab4c94a80d9af7da9b6, type: 3}
 --- !u!1 &1253558703030364657
 GameObject:
   m_ObjectHideFlags: 0

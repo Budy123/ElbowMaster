@@ -178,22 +178,25 @@ public class StringGrab : MonoBehaviour
 							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.explosion;
-							Destroy(temp.gameObject);
 							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
+
+							Destroy(temp.gameObject);
 						}
 						else if ((arrowScript.ElementType.Equals(WeakPointType.fire) && tempArrow.ElementType.Equals(WeakPointType.water)) ||
 							(arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.fire))) //두 화살간의 속성이 불-물 이라면
 						{
 							arrowScript.ElementType = WeakPointType.steam;
-							Destroy(temp.gameObject);
 							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
+
+							Destroy(temp.gameObject);
 						}
 						else if ((arrowScript.ElementType.Equals(WeakPointType.water) && tempArrow.ElementType.Equals(WeakPointType.thunder)) ||
 							(arrowScript.ElementType.Equals(WeakPointType.thunder) && tempArrow.ElementType.Equals(WeakPointType.water))) //두 화살간의 속성이 물-전기 라면
 						{
 							arrowScript.ElementType = WeakPointType.lightningStorm;
-							Destroy(temp.gameObject);
 							temp.GetComponent<GrabableObject>().controller.GetComponent<TouchObject>().touchObject = null;
+
+							Destroy(temp.gameObject);
 						}
 					}
 				}

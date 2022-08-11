@@ -38,7 +38,7 @@ public class Player : MonoBehaviour
 		get { return currentHealthPoint; }
 		set
 		{
-			if(isInvincible == true)
+			if(isInvincible)
 			{
 				if(value > currentHealthPoint)
 				{
@@ -51,7 +51,7 @@ public class Player : MonoBehaviour
 
 				return;
 			}
-			if (isInvincible == false)
+			else
 			{
 				if (value > maxHealthPoint)
 				{
@@ -60,6 +60,7 @@ public class Player : MonoBehaviour
 				else if (value < 0)
 				{
 					currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
+					PlayerDead();
 				}
 				else
 				{
@@ -168,11 +169,20 @@ public class Player : MonoBehaviour
 	private BowSwap bowSwap;
 	[SerializeField] private Transform hitBox;
 
+	[SerializeField] private float gracePeriod;
+	private float currentTime = 0;
+	private bool isGrace = false;
+
+	[Header("Sounds")]
 	// hurt sound
 	[SerializeField] private SoundPlayer gruntPlayer;
 	[SerializeField] private SoundPlayer effectPlayer;
 	private string gruntKey;
 	private string effectKey;
+
+	// death sound
+	[SerializeField] private SoundManager.SoundData deathGrunt;
+	[SerializeField] private SoundManager.SoundData deathEffect;
 
 	void Start()
 	{
@@ -184,8 +194,10 @@ public class Player : MonoBehaviour
 		
 		bowSwap = GetComponent<BowSwap>();
 
-		/*List<SoundManager.SoundData> sounds1 = new List<SoundManager.SoundData>();
+		List<SoundManager.SoundData> sounds1 = new List<SoundManager.SoundData>();
 		List<SoundManager.SoundData> sounds2 = new List<SoundManager.SoundData>();
+		SoundPlayer temp = new SoundPlayer();
+
 		for(int i = 0; i < gruntPlayer.audioClipList.Length; i++)
         {
 			sounds1.Add(gruntPlayer.ClipToSD(gruntPlayer.audioClipList[i]));
@@ -196,7 +208,10 @@ public class Player : MonoBehaviour
 		{
 			sounds2.Add(effectPlayer.ClipToSD(effectPlayer.audioClipList[i]));
 		}
-		effectKey = SoundManager.Instance.RegisterMGEControl(sounds2);*/
+		effectKey = SoundManager.Instance.RegisterMGEControl(sounds2);
+
+		deathEffect = temp.ClipToSD(deathEffect.clip);
+		deathGrunt = temp.ClipToSD(deathGrunt.clip);
 	}
 
 	void Update()
@@ -247,6 +262,16 @@ public class Player : MonoBehaviour
 		}
 
 		hitBox.transform.position = transform.position;
+
+        if (isGrace)
+        {
+			currentTime += Time.deltaTime;
+			if(currentTime > gracePeriod)
+            {
+				isGrace = false;
+				currentTime = 0;
+            }
+        }
 	}
 
 	private void ChangeUIBarSize()
@@ -283,23 +308,28 @@ public class Player : MonoBehaviour
 		tempExpText.text = "Lv." + CurrentLevel + " " + CurrentExperiencePoint;
 	}
 
+	private void PlayerDead()
+    {
+		SoundManager.Instance.Play(deathGrunt);
+		SoundManager.Instance.Play(deathEffect);
+    }
+
 	private void OnTriggerEnter(Collider other)
 	{
-		if (other.CompareTag("EnemyAttack"))
-		{
-			Transform temp = other.transform.parent;
-			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
+        if (!isGrace)
+        {
+			if (other.CompareTag("EnemyAttack"))
+			{
+				Transform temp = other.transform.parent;
+				while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
 
-			CurrentHealthPoint = CurrentHealthPoint - temp.GetComponent<Enemy>().damage;
-			
-			//SoundManager.Instance.MGEPlay()
-		}
-	}
-	private void OnTriggerStay(Collider other)
-	{
-		if (other.CompareTag("EnemyAttack"))
-		{
-			DebugLogs.GameLog("Enemy Hitting");
+				CurrentHealthPoint -= temp.GetComponent<Enemy>().damage;
+
+				SoundManager.Instance.MGEPlay(gruntKey);
+				SoundManager.Instance.MGEPlay(effectKey);
+
+				isGrace = true;
+			}
 		}
 	}
 }

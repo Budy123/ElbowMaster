@@ -15,7 +15,7 @@ public class KeyCertifiedSystem<T>
 
     public string GenerateKey(List<T> data, string methodName, string className)
     {
-        string key = "<" + methodName + ">";
+        string key = keys.Count.ToString() + "<" + methodName + ">";
         for (int i = 0; i < data.Count; i++)
         {
             key += i + "_" + data[i].ToString() + "|";

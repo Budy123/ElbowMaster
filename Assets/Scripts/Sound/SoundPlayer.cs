@@ -5,6 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class SoundPlayer : MonoBehaviour
 {
+    [SerializeField] private string soundName;
     public AudioClip[] audioClipList;
 
     /// <summary>

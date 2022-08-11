@@ -51,5 +51,9 @@ public class EnemyStunState : EnemyStateBase
 
     public override void Update(Enemy enemy)
     {
+        if (!enemy.IsAlive())
+        {
+            enemy.ChangeState(enemy.deadState);
+        }
     }
 }
