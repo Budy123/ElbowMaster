@@ -6,12 +6,13 @@ public class EnemyDeadState : EnemyStateBase
 {
     public override void Begin(Enemy enemy)
     {
-        enemy.spawner.DeadEnemy(enemy.type, enemy.gameObject, 2f);
+        enemy.spawner.DeadEnemy(enemy.type, enemy.gameObject, enemy.decayTime);
         enemy.playerScript.CurrentMoney++;
     }
 
     public override void End(Enemy enemy)
     {
+       
     }
 
     public override void OnTriggerEnter(Enemy enemy, Collider coll)

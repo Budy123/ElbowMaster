@@ -222,16 +222,16 @@ public class Player : MonoBehaviour
 			{
 				moveVec *= -1;
 
-				if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
+				if ((transform.position + moveVec).magnitude < controlManager.moveRadius)
 				{
-					transform.Translate(moveVec * Time.deltaTime);
+					transform.Translate(moveVec);
 				}
 			}
 			else if (controller[i].XRButtons[UnityEngine.XR.CommonUsages.secondaryButton].isActive)
 			{
-				if (Vector3.Distance(Vector3.zero, transform.position + moveVec) < controlManager.moveRadius)
+				if ((transform.position + moveVec).magnitude < controlManager.moveRadius)
 				{
-					transform.Translate(moveVec * Time.deltaTime);
+					transform.Translate(moveVec);
 				}
 			}
 		}
@@ -255,7 +255,7 @@ public class Player : MonoBehaviour
 			rightBow.SetActive(false);
 		}
 
-		hitBox.transform.position = transform.position;
+		hitBox.transform.position = hmd.transform.position;
 
         if (isGrace)
         {

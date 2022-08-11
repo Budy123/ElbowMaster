@@ -87,10 +87,11 @@ MonoBehaviour:
   damage: 1
   attackDistance: 0.7
   minimumDistance: 0.3
-  decayTime: 0.5
+  decayTime: 2
   anim: {fileID: 6669651185860468300}
   hpBarGauge: {fileID: 8243397703409901175}
   hpBarBackground: {fileID: 535501160526201205}
+  playerScript: {fileID: 0}
   target: {fileID: 0}
   spawner: {fileID: 0}
   type: 0

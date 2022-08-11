@@ -10,7 +10,7 @@ public class Enemy_Ghoul : Enemy
     public readonly EnemyRunState runState = new EnemyRunState();
     public readonly EnemyRageState rageState = new EnemyRageState();
 
-    [SerializeField] private Animation animation;
+    [SerializeField] private Animation ghoulAnim;
 
     public bool isRaged;
 
@@ -20,9 +20,9 @@ public class Enemy_Ghoul : Enemy
         string nextParam = GetStateParameterName(nextState);
 
         if (!curParam.Equals(""))
-            animation.Stop(curParam);
+            ghoulAnim.Stop(curParam);
         if (!nextParam.Equals(""))
-            animation.Play(nextParam);
+            ghoulAnim.Play(nextParam);
     }
 
     public override float GetSpeed()

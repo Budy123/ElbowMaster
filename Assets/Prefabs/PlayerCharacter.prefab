@@ -1112,7 +1112,7 @@ MonoBehaviour:
   - {fileID: 2036758423638967354}
   controlManager: {fileID: 4711504700949590536}
   hmd: {fileID: 3829759932681909191}
-  speed: 100
+  speed: 6
   hitBox: {fileID: 8514023043732377954}
   gracePeriod: 1
   gruntPlayer: {fileID: 3216064871614422667}
@@ -4814,7 +4814,7 @@ PrefabInstance:
     - target: {fileID: 5770461670763067778, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
       propertyPath: moveRadius
-      value: 18
+      value: 19
       objectReference: {fileID: 0}
     - target: {fileID: 5770461670763067779, guid: 52a82f6e937198549941754dbdc447e4,
         type: 3}
@@ -5087,9 +5087,19 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: a6a38d5862ac25b429d7169e47d0dec2, type: 3}
     - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
+      propertyPath: idle.Array.data[0].type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
       propertyPath: idle.Array.data[1].clip
       value: 
       objectReference: {fileID: 8300000, guid: 375f5c2c833c18a4f9c035a0e5f619d3, type: 3}
+    - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
+        type: 3}
+      propertyPath: idle.Array.data[1].type
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3629288805629218294, guid: 3e263d1ba360e884a8d5497574959398,
         type: 3}
       propertyPath: arrows.Array.data[0].name

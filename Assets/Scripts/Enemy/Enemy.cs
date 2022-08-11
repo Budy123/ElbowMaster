@@ -39,7 +39,7 @@ public class Enemy : MonoBehaviour
     //public float transDealy = 0.1f;
 
     // Time
-    [SerializeField] private float decayTime = 0.5f;
+    public float decayTime = 0.5f;
 
     // reference
     [SerializeField] private Animator anim;
@@ -253,6 +253,12 @@ public class Enemy : MonoBehaviour
     }
     public bool IsMinimumDistance() { return GetTargetDistance() < minimumDistance; }
     public bool IsInAttackRange() { return GetTargetDistance() <= attackDistance; }
+
+    // Action
+   /* public void AnimationEnded()
+    {
+        spawner.DeadEnemy(type, gameObject, decayTime);
+    }*/
 
     private void Update()
     {

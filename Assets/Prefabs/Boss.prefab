@@ -555,7 +555,6 @@ GameObject:
   - component: {fileID: 4689678964522945665}
   - component: {fileID: -2962501865107270302}
   - component: {fileID: 1358078509265663609}
-  - component: {fileID: 3704935476012776454}
   - component: {fileID: 623822806182551122}
   m_Layer: 0
   m_Name: Boss
@@ -611,28 +610,6 @@ CapsuleCollider:
   m_Height: 0.1
   m_Direction: 1
   m_Center: {x: 0, y: 0.1, z: 0}
---- !u!111 &3704935476012776454
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4689678964522945670}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400012, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  m_Animations:
-  - {fileID: 7400000, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  - {fileID: 7400002, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  - {fileID: 7400004, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  - {fileID: 7400006, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  - {fileID: 7400008, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  - {fileID: 7400010, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  - {fileID: 7400012, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 1
 --- !u!114 &623822806182551122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -657,6 +634,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   hpBarGauge: {fileID: 1892916148883160370}
   hpBarBackground: {fileID: 956059036414256499}
+  playerScript: {fileID: 0}
   target: {fileID: 0}
   spawner: {fileID: 0}
   type: 0
@@ -668,7 +646,7 @@ MonoBehaviour:
   - {fileID: 4689678965188689333}
   runDistance: 10
   runSpeed: 3.75
-  animation: {fileID: 3704935476012776454}
+  anim: {fileID: 4654942414121525138}
   isRaged: 0
 --- !u!1 &4689678964638852512
 GameObject:
@@ -1871,9 +1849,14 @@ PrefabInstance:
       propertyPath: m_Animation
       value: 
       objectReference: {fileID: 7400012, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
-    m_RemovedComponents:
-    - {fileID: 111670102475343736, guid: 227ee07e9e5b7914ba8fbb8f430be9a5, type: 3}
+    m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 227ee07e9e5b7914ba8fbb8f430be9a5, type: 3}
+--- !u!111 &4654942414121525138 stripped
+Animation:
+  m_CorrespondingSourceObject: {fileID: 111670102475343736, guid: 227ee07e9e5b7914ba8fbb8f430be9a5,
+    type: 3}
+  m_PrefabInstance: {fileID: 4689678963693312234}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4684891977327600080 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4787570554681658, guid: 227ee07e9e5b7914ba8fbb8f430be9a5,
