@@ -100,7 +100,7 @@ public class StringGrab : MonoBehaviour
             {
 				if (distance <= 0.1f)
 				{
-					SoundManager.Instance.Play(bowPullCancelSound);
+					//SoundManager.Instance.Play(bowPullCancelSound);
 					Destroy(arrow);
 				}
 			}
