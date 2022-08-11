@@ -299,6 +299,34 @@ public class SoundManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Clip To Sound Data
+    /// </summary>
+    /// <param name="clip">사용할 클립</param>
+    /// <param name="volumn">설정할 볼륨</param>
+    /// <param name="loop">반복 여부</param>
+    /// <param name="name">클립 이름</param>
+    /// <returns>Sound Data</returns>
+    public SoundManager.SoundData ClipToSD(AudioClip clip, float volumn = 1, bool isSE = true, bool loop = false, string name = "")
+    {
+        SoundManager.SoundData soundData = new SoundManager.SoundData();
+        if (name.Equals(""))
+        {
+            soundData.name = clip.name;
+        }
+        else
+        {
+            soundData.name = name;
+        }
+        soundData.clip = clip;
+        soundData.volume = volumn;
+        soundData.loop = loop;
+        soundData.isSE = isSE;
+        soundData.usingSource = null;
+
+        return soundData;
+    }
+
     private void CheckStoppedSound()
     {
         if (sounds.Count <= 0) return;

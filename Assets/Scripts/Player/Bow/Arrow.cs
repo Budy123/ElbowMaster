@@ -107,10 +107,17 @@ public class Arrow : ItemObject
 	private GameObject effect;
 
 	// sounds
+	[System.Serializable]
+	public struct ArrowSound
+	{
+		public AudioClip clip;
+		public WeakPointType type;
+	}
 	[SerializeField] private AudioClip[] hitTarget = new AudioClip[2];
-	private SoundManager.SoundData[] hitTargetSD = new SoundManager.SoundData[2]; 
-
-    protected override void Awake()
+	private SoundManager.SoundData[] hitTargetSD = new SoundManager.SoundData[2];
+	[HideInInspector] public SoundManager.SoundData idleSD;
+	[HideInInspector] public SoundManager.SoundData hitSD;
+	protected override void Awake()
     {
 		base.Awake();
 
@@ -121,12 +128,11 @@ public class Arrow : ItemObject
 		effect = transform.GetChild(models.Length).gameObject;
 
 		// sound
-		SoundPlayer player = new();
-		for(int i = 0; i < hitTarget.Length; i++)
-        {
-			hitTargetSD[i] = player.ClipToSD(hitTarget[i]);
-        }
-    }
+		for (int i = 0; i < hitTarget.Length; i++)
+		{
+			hitTargetSD[i] = SoundManager.Instance.ClipToSD(hitTarget[i]);
+		}
+	}
 
     public void ModelActive(bool isActive)
     {
@@ -136,23 +142,36 @@ public class Arrow : ItemObject
 		}
 	}
 
-	public void effectActive(bool isActive)
+	public void EffectActive(bool isActive)
 	{
 		effect.SetActive(isActive);
 	}
 
-	protected override void OnDisable()
+    private void OnEnable()
+    {
+        if (idleSD != null)
+        {
+			SoundManager.Instance.Play(idleSD);
+        }
+    }
+
+    protected override void OnDisable()
 	{
 		base.OnDisable();
 
 		ElementType = WeakPointType.normal; //화살의 속성을 일반 화살로 변경
 		ModelActive(false);
 		models[0].SetActive(true);
-		effectActive(false); //조합 화살의 스킬 이펙트를 비활성화함
+		EffectActive(false); //조합 화살의 스킬 이펙트를 비활성화함
 		models[0].GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1); //기본 화살에 해당하는 색상으로 변경함
+
+		if (idleSD != null)
+		{
+			SoundManager.Instance.Stop(idleSD);
+		}
 	}
 
-	protected override void OnTriggerEnter(Collider other)
+    protected override void OnTriggerEnter(Collider other)
 	{
 		base.OnTriggerEnter(other);
 
@@ -180,9 +199,14 @@ public class Arrow : ItemObject
                 {
 					SoundManager.Instance.Play(hitTargetSD[0]);
                 }
-                else
+                else if(other.CompareTag("Map"))
                 {
 					SoundManager.Instance.Play(hitTargetSD[1]);
+				}
+
+                if (hitSD != null)
+                {
+					SoundManager.Instance.Play(hitSD);
 				}
 			}
 			else
@@ -224,6 +248,15 @@ public class Arrow : ItemObject
 						effect.SetActive(true); //스킬 이펙트를 활성화함
 						effect.transform.localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
 					}
+				}
+				// sound
+				if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
+				{
+					SoundManager.Instance.Play(hitTargetSD[0]);
+				}
+				else if (collision.gameObject.CompareTag("Map"))
+				{
+					SoundManager.Instance.Play(hitTargetSD[1]);
 				}
 			}
 			else

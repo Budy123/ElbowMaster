@@ -49,10 +49,10 @@ public class XRUIInteractor : MonoBehaviour
 		line.SetPosition(0, transform.position);
 		line.SetPosition(1, transform.position - transform.up * 10.0f);
 
-		Debug.DrawRay(transform.position, -transform.up, Color.red, 10f);
+		//Debug.DrawRay(transform.position, -transform.up, Color.red, 10f);
 		if (Physics.Raycast(transform.position, -transform.up, out RaycastHit hit, 10.0f))
 		{
-			DebugLogs.GameLog(hit.transform.name);
+			//DebugLogs.GameLog(hit.transform.name);
 			line.SetPosition(1, hit.point);
 			if (hit.transform.CompareTag("Button"))
 			{

@@ -93,7 +93,7 @@ public class GrabableObject : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		DebugLogs.GameLog("Item Name : " + name + ", GO Name : " + other.tag);
+		//DebugLogs.GameLog("Item Name : " + name + ", GO Name : " + other.tag);
 		//충돌한 오브젝트가 Controller라면
 		if (other.CompareTag("GameController"))
 		{

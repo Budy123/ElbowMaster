@@ -29,22 +29,31 @@ public class Quiver : MonoBehaviour
 	private Inventory inventory;
 
 	// sound
-	[System.Serializable]
-	public struct ArrowSound
-	{
-		public AudioClip clip;
-		public WeakPointType type;
-	}
 	private const int elementArrowCount = 3;
-	[SerializeField] private ArrowSound[] arrowPullout = new ArrowSound[elementArrowCount];
+	[SerializeField] private Arrow.ArrowSound[] arrowPullout = new Arrow.ArrowSound[elementArrowCount];
 	private Dictionary<WeakPointType, SoundManager.SoundData> arrowPulloutSD = new Dictionary<WeakPointType, SoundManager.SoundData>();
 
-    private void Start()
+	[SerializeField] private Arrow.ArrowSound[] idle = new Arrow.ArrowSound[2];
+	private Dictionary<WeakPointType, SoundManager.SoundData> idleSD = new Dictionary<WeakPointType, SoundManager.SoundData>();
+
+	[SerializeField] private Arrow.ArrowSound[] hit = new Arrow.ArrowSound[3];
+	private Dictionary<WeakPointType, SoundManager.SoundData> hitSD = new Dictionary<WeakPointType, SoundManager.SoundData>();
+
+	private void Start()
     {
-		SoundPlayer player = new();
 		for (int i = 0; i < elementArrowCount; i++)
 		{
-			arrowPulloutSD.Add(arrowPullout[i].type, player.ClipToSD(arrowPullout[i].clip));
+			arrowPulloutSD.Add(arrowPullout[i].type, SoundManager.Instance.ClipToSD(arrowPullout[i].clip));
+		}
+
+		// sound
+		for (int i = 0; i < idle.Length; i++)
+		{
+			idleSD.Add(idle[i].type, SoundManager.Instance.ClipToSD(idle[i].clip, 1, true, true));
+		}
+		for (int i = 0; i < hit.Length; i++)
+		{
+			hitSD.Add(hit[i].type, SoundManager.Instance.ClipToSD(hit[i].clip));
 		}
 	}
 
@@ -168,10 +177,14 @@ public class Quiver : MonoBehaviour
 								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 								arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
 
+								arrowScript.hitSD = hitSD.ContainsKey(arrowElement) ? hitSD[arrowElement] : null;
+								arrowScript.idleSD = idleSD.ContainsKey(arrowElement) ? idleSD[arrowElement] : null;
+								SoundManager.Instance.Play(arrowPulloutSD[arrowElement]);
+
 								arrowElement = WeakPointType.normal;
 
 								inventory.Item[itemName].Count -= 1;
-								SoundManager.Instance.Play(arrowPulloutSD[arrowElement]);
+								
 							}
 						}
 					}

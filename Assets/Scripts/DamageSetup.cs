@@ -38,6 +38,7 @@ public class DamageSetup : ScriptableObject
 
 	public float WeakPointSystem(WeakPointType weakType, WeakPointType elementType) //데미지 배수 계산 시스템
 	{
+		DebugLogs.GameLog(weakType.ToString() + elementType.ToString());
 		float multiplyDamage = 1;
 
 		int attackerIndex = 0;

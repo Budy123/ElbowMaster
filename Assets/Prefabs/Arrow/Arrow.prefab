@@ -175,6 +175,27 @@ MonoBehaviour:
   stunTime: 5
   repulsiveForce: 10
   effectRange: 5
+  hitTarget:
+  - {fileID: 8300000, guid: fc97de456d8464842b61651659e83ae5, type: 3}
+  - {fileID: 8300000, guid: bd6e791d60840394b8fed423b1b17c64, type: 3}
+  idle:
+  - clip: {fileID: 8300000, guid: a6a38d5862ac25b429d7169e47d0dec2, type: 3}
+    type: 0
+  - clip: {fileID: 8300000, guid: 375f5c2c833c18a4f9c035a0e5f619d3, type: 3}
+    type: 0
+  hit:
+  - clip: {fileID: 8300000, guid: cc291fb710cbbf94abfb6f5bd7ade784, type: 3}
+    type: 1
+  - clip: {fileID: 8300000, guid: 974eebf47ed4a2e4e9539da6a4c9893d, type: 3}
+    type: 2
+  - clip: {fileID: 8300000, guid: 5d605e11ea1222a4081c70635f096245, type: 3}
+    type: 3
+  - clip: {fileID: 8300000, guid: 9f28900daefbc03478458b67114ad518, type: 3}
+    type: 5
+  - clip: {fileID: 8300000, guid: 3ffefb3ea8987c04d8bdb1db9e8ff0de, type: 3}
+    type: 6
+  - clip: {fileID: 8300000, guid: cf351fc254362284cac9793735822233, type: 3}
+    type: 4
 --- !u!114 &-442786219566569679
 MonoBehaviour:
   m_ObjectHideFlags: 0
