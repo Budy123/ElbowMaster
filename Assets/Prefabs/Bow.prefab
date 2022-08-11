@@ -268,28 +268,28 @@ MonoBehaviour:
   bowReadySound:
     name: 
     clip: {fileID: 8300000, guid: 02b4d4c72a56e6a4082c1089c4563ba7, type: 3}
-    volume: 0
+    volume: 1
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
   bowPullSound:
     name: 
     clip: {fileID: 8300000, guid: 5a6daa2ed3492a04a89cc2142fcd2c65, type: 3}
-    volume: 0
+    volume: 1
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
   bowPullCancelSound:
     name: 
     clip: {fileID: 0}
-    volume: 0
+    volume: 1
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
   bowShootSound:
     name: 
     clip: {fileID: 8300000, guid: 07f01f43227e0884088cbe8adc646dec, type: 3}
-    volume: 0
+    volume: 1
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}

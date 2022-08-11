@@ -6,7 +6,7 @@ public class Bag : MonoBehaviour
 {
 	[System.Serializable]
 	public class ItemData
-    {
+	{
 		public string name;
 		public SpriteRenderer slectionUISlot;
 		public Color slotColor;
@@ -25,33 +25,34 @@ public class Bag : MonoBehaviour
 	[SerializeField]
 	private Inventory inventory;
 
+	[SerializeField] private SoundManager.SoundData itemPotionPullout;
+	[SerializeField] private SoundManager.SoundData itemDaggerPullout;
+
 	const int segment = 4; //선택지 갯수
 
-    private void Start()
-    {
+	private void Start()
+	{
 		for(int i = 0; i < items.Length; i++)
-        {
+		{
 			string key = ObjectPoolManager.Instance.AddObjectPool(items[i].name, items[i].prefab);
 			itemObjPools[i] = ObjectPoolManager.Instance.GetObjectPool(key);
 		}
-        
-    }
+	}
 
-    private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
-    {
+	private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
+	{
 		for(int i = 0; i < items.Length; i++)
-        {
-            if (target.Equals(i) || target.Equals(-1))
-            {
+		{
+			if (target.Equals(i) || target.Equals(-1))
+			{
 				items[i].slotColor.a = targetAlpha;
 			}
 			else
-            {
+			{
 				items[i].slotColor.a = defaultAlpha;
-            }
+			}
 
 			items[i].slectionUISlot.color = items[i].slotColor;
-
 		}
 	}
 
@@ -113,6 +114,10 @@ public class Bag : MonoBehaviour
 						//뽑으려고 하는 아이템이 인벤토리에 1개 이상 남아있다면
 						if (inventory.Item[itemName].Count > 0)
 						{
+							
+							if (itemNumber == 0 || itemNumber == 1 || itemNumber == 2) { SoundManager.Instance.Play(itemPotionPullout); }
+							else { SoundManager.Instance.Play(itemDaggerPullout); }
+
 							item = itemObjPools[itemNumber].ActiveObject();
 							itemGO = item.GetComponent<GrabableObject>();
 							Item itemScript = item.GetComponent<Item>();

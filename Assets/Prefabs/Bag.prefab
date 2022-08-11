@@ -76,8 +76,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemSelectionUI: {fileID: 0}
-  itemPrefab:
-  - {fileID: 7093530103826666425, guid: 4b7489f53512d9c49be4c534218ab34f, type: 3}
-  - {fileID: 2140472137865652442, guid: a4418e80b5217cd409df1d4c966279ca, type: 3}
-  - {fileID: 1280341639371203410, guid: c17702878f66dd445a0a14cb888334ee, type: 3}
-  - {fileID: 2364881806896006505, guid: 87444b0cd0e7d1b45b838c47f1871210, type: 3}
+  nameText: {fileID: 0}
+  items: []
+  inventory: {fileID: 0}
+  itemPotionPullout:
+    name: 
+    clip: {fileID: 8300000, guid: 9c78941674037b443961d64d49939d63, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  itemDaggerPullout:
+    name: 
+    clip: {fileID: 8300000, guid: 986dfdfc82550cb4cb8f20574746576b, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
