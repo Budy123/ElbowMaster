@@ -84,8 +84,6 @@ public class StringGrab : MonoBehaviour
 		//히트박스에 컨트롤러가 없거나 그립버튼이 안눌려있다면
 		else
 		{
-			SoundManager.Instance.Stop(bowPullSound);
-
 			Vector3 origin = OriginPosition.localPosition;
 			Vector3 grab = transform.localPosition;
 
@@ -151,7 +149,6 @@ public class StringGrab : MonoBehaviour
 			if (controller == null)
 			{
 				controller = other.GetComponent<XRControllerManager>();
-				bowPullSound.loop = true;
 				SoundManager.Instance.Play(bowPullSound);
 			}
 		}
