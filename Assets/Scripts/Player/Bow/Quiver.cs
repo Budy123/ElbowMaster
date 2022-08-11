@@ -28,7 +28,27 @@ public class Quiver : MonoBehaviour
 	[SerializeField]
 	private Inventory inventory;
 
-	private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
+	// sound
+	[System.Serializable]
+	public struct ArrowSound
+	{
+		public AudioClip clip;
+		public WeakPointType type;
+	}
+	private const int elementArrowCount = 3;
+	[SerializeField] private ArrowSound[] arrowPullout = new ArrowSound[elementArrowCount];
+	private Dictionary<WeakPointType, SoundManager.SoundData> arrowPulloutSD = new Dictionary<WeakPointType, SoundManager.SoundData>();
+
+    private void Start()
+    {
+		SoundPlayer player = new();
+		for (int i = 0; i < elementArrowCount; i++)
+		{
+			arrowPulloutSD.Add(arrowPullout[i].type, player.ClipToSD(arrowPullout[i].clip));
+		}
+	}
+
+    private void ColorChange(float targetAlpha, float defaultAlpha = 0f, int target = -1)
 	{
 		for (int i = 0; i < arrows.Length; i++)
 		{
@@ -101,7 +121,7 @@ public class Quiver : MonoBehaviour
 				if (arrow == null && controllerTouch.touchObject == null && controllerTouch.touchBow == null)
 				{
 					//뽑으려고 하는 화살이 일반 화살이라면
-					if (arrowElement == WeakPointType.normal)
+					if (arrowElement.Equals(WeakPointType.normal))
 					{
 						//만약 활 시위에 화살이 걸려있지 않다면
 						if (SG.arrowScript == null)
@@ -131,9 +151,9 @@ public class Quiver : MonoBehaviour
 						{
 							string itemName;
 							//뽑으려고 하는 화살이 불 화살이라면
-							if (arrowElement == WeakPointType.fire) {itemName = "fireArrow";}
+							if (arrowElement.Equals(WeakPointType.fire)) {itemName = "fireArrow";}
 							//뽑으려고 하는 화살이 물 화살이라면
-							else if (arrowElement == WeakPointType.water) { itemName = "waterArrow"; }
+							else if (arrowElement.Equals(WeakPointType.water)) { itemName = "waterArrow"; }
 							//뽑으려고 하는 화살이 전기 화살이라면
 							else { itemName = "thunderArrow"; }
 
@@ -151,6 +171,7 @@ public class Quiver : MonoBehaviour
 								arrowElement = WeakPointType.normal;
 
 								inventory.Item[itemName].Count -= 1;
+								SoundManager.Instance.Play(arrowPulloutSD[arrowElement]);
 							}
 						}
 					}
