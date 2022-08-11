@@ -33,8 +33,11 @@ public class StringGrab : MonoBehaviour
 	[SerializeField]
 	private float arrowSize;
 
-	[SerializeField]private SoundPlayer sound;
-	private SoundManager.SoundData pullData;
+	//[SerializeField]private SoundPlayer sound;
+	[SerializeField] private SoundManager.SoundData bowReadySound;
+	[SerializeField] private SoundManager.SoundData bowPullSound;
+	[SerializeField] private SoundManager.SoundData bowPullCancelSound;
+	[SerializeField] private SoundManager.SoundData bowShootSound;
 
 
 	void Start()
@@ -97,6 +100,7 @@ public class StringGrab : MonoBehaviour
             {
 				if (distance <= 0.1f)
 				{
+					SoundManager.Instance.Play(bowPullCancelSound);
 					Destroy(arrow);
 				}
 			}
@@ -118,6 +122,7 @@ public class StringGrab : MonoBehaviour
 						arrowGO = null;
 						arrowScript = null;
 						arrow = null; //화살의 관리를 종료함
+						SoundManager.Instance.Play(bowShootSound);
 						//SoundManager.Instance.Play(sound.ClipToSD(sound.audioClipList[2]));
 					}
 				}
@@ -144,6 +149,8 @@ public class StringGrab : MonoBehaviour
 			if (controller == null)
 			{
 				controller = other.GetComponent<XRControllerManager>();
+				bowPullSound.loop = true;
+				SoundManager.Instance.Play(bowPullSound);
 			}
 		}
 
@@ -166,6 +173,7 @@ public class StringGrab : MonoBehaviour
 					arrowRigid = arrow.GetComponent<Rigidbody>();
 					arrowGO.isHolding = true; //거치 상태로 변경함
 					arrowScript.IsHolding = true;
+					SoundManager.Instance.Play(bowReadySound);
 				}
 				//관리중인 화살이 있다면
 				else
@@ -210,6 +218,7 @@ public class StringGrab : MonoBehaviour
 				if (other.gameObject.Equals(controller.gameObject))
 				{
 					controller = null;
+					SoundManager.Instance.Stop(bowPullSound);
 				}
 			}
 		}
