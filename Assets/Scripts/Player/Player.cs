@@ -255,7 +255,8 @@ public class Player : MonoBehaviour
 			rightBow.SetActive(false);
 		}
 
-		hitBox.transform.position = hmd.transform.position;
+		Vector3 noYVec = new Vector3(hmd.transform.position.x, hitBox.transform.position.y, hmd.transform.position.z);
+		hitBox.transform.position = noYVec;
 
         if (isGrace)
         {

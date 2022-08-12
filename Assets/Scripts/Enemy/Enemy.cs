@@ -67,6 +67,7 @@ public class Enemy : MonoBehaviour
     private Item decoy;
     [SerializeField] private GameObject damageTextPrefab;
     public GameObject[] attackCollider;
+    [SerializeField] public GameObject collisionObject;
 
     private void Awake()
     {
@@ -209,6 +210,7 @@ public class Enemy : MonoBehaviour
                     rb.AddForce(vec.normalized * (pow / vec.magnitude), ForceMode.Impulse);
                 break;
         }
+        collisionObject = arrow.gameObject;
     }
 
     public void ProcHitItem(Item item, Vector3 hitPos)
