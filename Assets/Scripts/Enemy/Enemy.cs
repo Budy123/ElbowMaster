@@ -69,6 +69,15 @@ public class Enemy : MonoBehaviour
     public GameObject[] attackCollider;
     [SerializeField] public GameObject collisionObject;
 
+    // sound
+    public struct EnemySound
+    {
+        public SoundManager.SoundData sd;
+        public EnemySpawner.EnemyType type;
+    }
+    [SerializeField] private EnemySound[] arrowPullout = new EnemySound[2];
+    private Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData> arrowPulloutSD = new Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData>();
+
     private void Awake()
     {
         anim = transform.GetChild(0).GetComponent<Animator>();

@@ -194,7 +194,7 @@ PrefabInstance:
     - target: {fileID: 4711504700949590536, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: moveRadius
-      value: 4
+      value: 3.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6a7f94dff33474fb5dd11434629e12, type: 3}

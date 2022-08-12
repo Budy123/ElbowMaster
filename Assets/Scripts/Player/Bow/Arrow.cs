@@ -106,6 +106,8 @@ public class Arrow : ItemObject
 	private GameObject[] models = new GameObject[3];
 	private GameObject effect;
 
+	private bool isActive;
+
 	// sounds
 	[System.Serializable]
 	public struct ArrowSound
@@ -153,7 +155,9 @@ public class Arrow : ItemObject
         {
 			SoundManager.Instance.Play(idleSD);
         }
-    }
+		isActive = true;
+
+	}
 
     protected override void OnDisable()
 	{
@@ -176,9 +180,10 @@ public class Arrow : ItemObject
 		base.OnTriggerEnter(other);
 
 		//화살이 땅에 충돌한 상황이라면
-		if (IsGrounded)
+		if (IsGrounded && isActive)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
+			isActive = false;
 
 			if(IsShooting)
 			{
@@ -231,9 +236,10 @@ public class Arrow : ItemObject
 		base.OnCollisionEnter(collision);
 
 		//화살이 땅에 충돌한 상황이라면
-		if (IsGrounded)
+		if (IsGrounded && isActive)
 		{
 			RB.velocity = Vector3.zero; //화살의 속도를 0으로 만듬
+			isActive = false;
 			DebugLogs.GameLog(IsShooting);
 			if (IsShooting)
 			{
@@ -257,6 +263,10 @@ public class Arrow : ItemObject
 				else if (collision.gameObject.CompareTag("Map"))
 				{
 					SoundManager.Instance.Play(hitTargetSD[1]);
+				}
+				if (hitSD != null)
+				{
+					SoundManager.Instance.Play(hitSD);
 				}
 			}
 			else

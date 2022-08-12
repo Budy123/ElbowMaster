@@ -169,9 +169,9 @@ public class SoundManager : MonoBehaviour
             {
                 if (sources[index] != null)
                 {
-                    if (source.usingSource.Equals(sources[index]))
+                    if (source.usingSource != null && source.usingSource.Equals(sources[index]))
                     {
-                        if(source.clip.Equals(sources[index].clip) && sources[index].isPlaying)
+                        if (source.clip != null && source.clip.Equals(sources[index].clip) && sources[index].isPlaying)
                         {
                             usingSource = sources[index];
                             break;
