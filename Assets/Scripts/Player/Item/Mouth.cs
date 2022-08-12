@@ -31,8 +31,11 @@ public class Mouth : MonoBehaviour
 			Vector3.Dot(item.transform.up, Vector3.down) > -0.1f && //포션의 상하 각도
 			Vector3.Dot(-item.transform.up, transform.parent.forward) > -0.1f) //포션의 좌우 각도
 		{
-			EatBar.transform.parent.gameObject.SetActive(true);
-			SoundManager.Instance.Play(itemPotionDrink);
+			if (!EatBar.transform.parent.gameObject.activeSelf)
+			{ 
+				EatBar.transform.parent.gameObject.SetActive(true);
+				SoundManager.Instance.Play(itemPotionDrink);
+			}
 
 			drinkingTime += Time.deltaTime;
 			EatBar.transform.localScale = new Vector3(drinkingTime / 2.0f, EatBar.transform.localScale.y, EatBar.transform.localScale.z);
