@@ -100,6 +100,8 @@ public class EnemySpawner : MonoBehaviour
 		{
 			gameManager.GameEnd(f);
 			isGameEnd = true;
+
+			UnityEngine.SceneManagement.SceneManager.LoadScene("CreditScene");
 		}
 		else
 		{
