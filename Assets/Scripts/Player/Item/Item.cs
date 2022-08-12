@@ -90,45 +90,34 @@ public class Item : ItemObject
 	{
 		base.OnTriggerEnter(other);
 
-		if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
-		{
-			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
-		}
-
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
-			string itemName = "";
-			switch (itemType)
+			//현재 아이템이 미끼라면
+			if (itemType.Equals(ItemType.decoy))
 			{
-				case ItemType.decoy:
-					//현재 아이템이 미끼라면
-					if (itemType == ItemType.decoy)
-					{
-						transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
-						transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
-						transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
+				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
+				if (!transform.GetChild(1).gameObject.activeSelf)
+				{
+					transform.GetChild(1).gameObject.SetActive(true);
+					SoundManager.Instance.Play(itemPotionBreak);
+				}
+				transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
 
-						RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
-					}
-					else
-					{
-						RemoveItem(gameObject); //충돌하자 마자 삭제
-					}
-					break;
-				case ItemType.HP_Potion:
-					itemName = "HP_Potion";
-					inventory.Item[itemName].Count += 1;
-					break;
-				case ItemType.holy_Water:
-					itemName = "HolyWater";
-					inventory.Item[itemName].Count += 1;
-					break;
+				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
 			}
-
-			if (!itemType.Equals(ItemType.dagger))
+			else
 			{
-				SoundManager.Instance.Play(itemPotionBreak);
+				if (!itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemPotionBreak); }
+
+				RemoveItem(gameObject); //충돌하자 마자 삭제
+			}
+		}
+		else
+		{
+			if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+			{
+				if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
 			}
 		}
 	}
@@ -137,11 +126,6 @@ public class Item : ItemObject
 	{
 		base.OnCollisionEnter(collision);
 
-		if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
-		{
-			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
-		}
-
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
@@ -149,19 +133,27 @@ public class Item : ItemObject
 			if (itemType.Equals(ItemType.decoy))
 			{
 				transform.GetChild(0).gameObject.SetActive(false); //미끼 아이템의 모델링을 비활성화함
-				transform.GetChild(1).gameObject.SetActive(true); //스킬 이펙트를 활성화함
+				if (!transform.GetChild(1).gameObject.activeSelf)
+				{
+					transform.GetChild(1).gameObject.SetActive(true);
+					SoundManager.Instance.Play(itemPotionBreak);
+				}
 				transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
 
 				RemoveItem(gameObject, aggroTime); //[aggroTime]초 후 삭제
 			}
 			else
 			{
+				if (!itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemPotionBreak); }
+
 				RemoveItem(gameObject); //충돌하자 마자 삭제
 			}
-
-			if (!itemType.Equals(ItemType.dagger))
+		}
+		else
+		{
+			if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
 			{
-				SoundManager.Instance.Play(itemPotionBreak);
+				if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
 			}
 		}
 	}
