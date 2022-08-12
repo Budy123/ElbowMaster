@@ -5,6 +5,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
 	public static GameManager instance = null;
+	public int targetFrameRate = 60;
 
 	private void Awake()
 	{
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
 				Destroy(this.gameObject);
 			}
 		}
+
+		Application.targetFrameRate = targetFrameRate;
 	}
 
 	[HideInInspector] public XRControlManager controlManager;
