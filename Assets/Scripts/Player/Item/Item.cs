@@ -79,29 +79,29 @@ public class Item : ItemObject
 			transform.GetChild(0).gameObject.SetActive(true); //미끼 아이템의 모델링을 활성화함
 			transform.GetChild(1).gameObject.SetActive(false); //스킬 이펙트를 비활성화함
 		}
+
+		if (itemType.Equals(ItemType.dagger))
+		{
+			SoundManager.Instance.Play(itemDaggerBreak);
+		}
+		else
+		{
+			SoundManager.Instance.Play(itemPotionBreak);
+		}
 	}
 
 	protected override void OnTriggerEnter(Collider other)
 	{
 		base.OnTriggerEnter(other);
 
-		//if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
-		//{
-		//	if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
-		//}
+		if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+		{
+			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
+		}
 
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
-			if (itemType.Equals(ItemType.dagger))
-			{
-				SoundManager.Instance.Play(itemDaggerBreak);
-			}
-			else
-			{
-				SoundManager.Instance.Play(itemPotionBreak);
-			}
-
 			string itemName = "";
 			switch (itemType)
 			{
@@ -136,23 +136,14 @@ public class Item : ItemObject
 	{
 		base.OnCollisionEnter(collision);
 
-		//if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
-		//{
-		//	if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
-		//}
+		if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
+		{
+			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
+		}
 
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
 		{
-			if (itemType.Equals(ItemType.dagger))
-			{
-				SoundManager.Instance.Play(itemDaggerBreak);
-			}
-			else
-			{
-				SoundManager.Instance.Play(itemPotionBreak);
-			}
-
 			//현재 아이템이 미끼라면
 			if (itemType.Equals(ItemType.decoy))
 			{
