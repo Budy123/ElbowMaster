@@ -136,8 +136,6 @@ public class Shop : MonoBehaviour
 
 	public void BuyItem(XRControllerManager tempController)
 	{
-		DebugLogs.GameLog(tempController);
-
 		if(!isClicked)
 		{
 			if (itemSelection >= 0)
