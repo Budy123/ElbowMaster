@@ -82,11 +82,15 @@ public class StringGrab : MonoBehaviour
 		if (controller != null && 
 			(controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
 		{
-			if (!IsBowPulled) { IsBowPulled = true; }
 			if (controller.GetComponent<TouchObject>().touchObject == null)
 			{
 				if (Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
 				{
+					if(Vector3.Distance(bow.transform.position, transform.position) > 0.1f)
+					{
+						if (!IsBowPulled) { IsBowPulled = true; }
+					}
+
 					//활 시위를 컨트롤러의 위치와 같게함(활 시위를 당김)
 					this.transform.position = controller.transform.position;
 				}

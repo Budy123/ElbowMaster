@@ -141,6 +141,7 @@ public class Quiver : MonoBehaviour
 								arrow = Instantiate(arrowPrefab); //화살을 새로 생성함
 								arrowScript = arrow.GetComponent<Arrow>();
 								arrowGO = arrow.GetComponent<GrabableObject>();
+								controllerTouch.touchObject = arrowGO;
 								arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 								arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
@@ -173,6 +174,7 @@ public class Quiver : MonoBehaviour
 								arrowScript = arrow.GetComponent<Arrow>();
 								arrowScript.inventory = inventory;
 								arrowGO = arrow.GetComponent<GrabableObject>();
+								controllerTouch.touchObject = arrowGO;
 								arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 								arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
@@ -184,7 +186,6 @@ public class Quiver : MonoBehaviour
 								arrowElement = WeakPointType.normal;
 
 								inventory.Item[itemName].Count -= 1;
-								
 							}
 						}
 					}
@@ -214,18 +215,18 @@ public class Quiver : MonoBehaviour
 		}
 
 		//충돌한 오브젝트가 Arrow라면
-		if (other.CompareTag("Arrow"))
-		{
-			Transform temp = other.transform;
-			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
-
-			if (arrow == null)
-			{
-				arrow = temp.gameObject;
-				arrowScript = arrow.GetComponent<Arrow>();
-				arrowGO = arrow.GetComponent<GrabableObject>();
-			}
-		}
+		//if (other.CompareTag("Arrow"))
+		//{
+		//	Transform temp = other.transform;
+		//	while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
+		//
+		//	if (arrow == null)
+		//	{
+		//		arrow = temp.gameObject;
+		//		arrowScript = arrow.GetComponent<Arrow>();
+		//		arrowGO = arrow.GetComponent<GrabableObject>();
+		//	}
+		//}
 	}
 
 	private void OnTriggerExit(Collider other)
@@ -244,20 +245,20 @@ public class Quiver : MonoBehaviour
 		}
 
 		//벗어난 오브젝트가 Arrow라면
-		if (other.CompareTag("Arrow"))
-		{
-			Transform temp = other.transform;
-			while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
-
-			if (arrow != null)
-			{
-				if (temp.gameObject.Equals(arrow.gameObject))
-				{
-					arrow = null;
-					arrowGO = null;
-					arrowScript = null;
-				}
-			}
-		}
+		//if (other.CompareTag("Arrow"))
+		//{
+		//	Transform temp = other.transform;
+		//	while (temp.parent != null && temp.parent.GetComponent<ObjectPool>() == null) { temp = temp.parent; }
+		//
+		//	if (arrow != null)
+		//	{
+		//		if (temp.gameObject.Equals(arrow.gameObject))
+		//		{
+		//			arrow = null;
+		//			arrowGO = null;
+		//			arrowScript = null;
+		//		}
+		//	}
+		//}
 	}
 }
