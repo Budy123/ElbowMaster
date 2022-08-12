@@ -290,7 +290,7 @@ public class Enemy : MonoBehaviour
         float flowTime = 0;
         while(flowTime < burnTime)
         {
-            HitDamage((int)(arrow.damage * arrow.burnDamageConf * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)), transform.position);
+            HitDamage((int)(arrow.damage * arrow.burnDamageCoef * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)), transform.position);
             yield return new WaitForSeconds(loopTime);
             flowTime += loopTime;
         }
