@@ -97,6 +97,7 @@ public class Arrow : ItemObject
 	}
 	public float damage; //화살 데미지
 	public float burnTime; //불 화살 효과 지속시간
+	public float burnDamageCoef; // 불 화살 도트 뎀 (곱 연산)
 	public float slowTime; //물 화살 효과 지속시간
 	public float slowSpeed; //물 화살 효과
 	public float stunTime; //전기 화살 효과 지속시간
