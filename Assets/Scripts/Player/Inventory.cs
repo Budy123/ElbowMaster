@@ -74,7 +74,8 @@ public class Inventory : MonoBehaviour
 	{
 		for(int i = 0; i < displayItemCount.Length; i = i + 1)
 		{
-			displayItemCount[i].text = Item[items[i].itemName].Count + "";
+			if(items[i].itemName == "normalArrow") { displayItemCount[i].text = "¡Ä"; }
+			else { displayItemCount[i].text = Item[items[i].itemName].Count + ""; }
 		}
 	}
 
