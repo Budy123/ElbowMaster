@@ -84,10 +84,6 @@ public class Item : ItemObject
 		{
 			SoundManager.Instance.Play(itemDaggerBreak);
 		}
-		else
-		{
-			SoundManager.Instance.Play(itemPotionBreak);
-		}
 	}
 
 	protected override void OnTriggerEnter(Collider other)
@@ -129,6 +125,11 @@ public class Item : ItemObject
 					inventory.Item[itemName].Count += 1;
 					break;
 			}
+
+			if (!itemType.Equals(ItemType.dagger))
+			{
+				SoundManager.Instance.Play(itemPotionBreak);
+			}
 		}
 	}
 
@@ -156,6 +157,11 @@ public class Item : ItemObject
 			else
 			{
 				RemoveItem(gameObject); //충돌하자 마자 삭제
+			}
+
+			if (!itemType.Equals(ItemType.dagger))
+			{
+				SoundManager.Instance.Play(itemPotionBreak);
 			}
 		}
 	}
