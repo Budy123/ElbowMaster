@@ -52,7 +52,7 @@ public class XRUIInteractor : MonoBehaviour
 		//Debug.DrawRay(transform.position, -transform.up, Color.red, 10f);
 		if (Physics.Raycast(transform.position, -transform.up, out RaycastHit hit, 10.0f))
 		{
-			DebugLogs.GameLog(hit.transform.name);
+			//DebugLogs.GameLog(hit.transform.name);
 			line.SetPosition(1, hit.point);
 			if (hit.transform.CompareTag("Button"))
 			{
