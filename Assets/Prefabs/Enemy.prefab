@@ -101,6 +101,32 @@ MonoBehaviour:
   attackCollider:
   - {fileID: 8683142355482929565}
   - {fileID: 5206465464464333843}
+  collisionObject: {fileID: 0}
+  enemyWalk:
+  - name: Monster_Walk1
+    clip: {fileID: 8300000, guid: 9688c90895dcb1a4694a260759f7981f, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+  - name: Monster_Walk2
+    clip: {fileID: 8300000, guid: f38f96aae97976e4cadd572d8a5ca8e5, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+  - name: Monster_Walk3
+    clip: {fileID: 8300000, guid: 3af5900c950176943a9b31b14634d51c, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+  - name: Monster_Walk4
+    clip: {fileID: 8300000, guid: 4322da4e117595641b2960113357edee, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
 --- !u!1 &4369604696139352628
 GameObject:
   m_ObjectHideFlags: 0

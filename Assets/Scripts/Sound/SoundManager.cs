@@ -54,10 +54,10 @@ public class SoundManager : MonoBehaviour
     {
         public string name;
         public AudioClip clip;
-        public float volume;
-        public bool loop;
-        public bool isSE;
-        public AudioSource usingSource;
+        public float volume = 1;
+        public bool loop = false;
+        public bool isSE = true;
+        [HideInInspector] public AudioSource usingSource;
     }
 
     /// <summary>
@@ -92,6 +92,8 @@ public class SoundManager : MonoBehaviour
         // machineGunEffect 전용
         public int prevValue; // 이전 랜덤 선택 값
         public Range<int> randRange;
+
+        public bool playAfterPlayEnded;
 
         public BGSoundData()
         {
@@ -212,7 +214,7 @@ public class SoundManager : MonoBehaviour
     /// <param name="sounds">재생할 사운드 리스트(단일 사운드 가능)</param>
     /// <param name="delay">재생 간격. 범위 지정 가능.</param>
     /// <returns>정지용 Key값</returns>
-    public string RandomCyclePlay(List<SoundData> sounds, Range<float> delay)
+    public string RandomCyclePlay(List<SoundData> sounds, Range<float> delay, bool playAfterPlayEnded)
     {
         for(int i = 0; i < sounds.Count; i++)
             sounds[i].loop = false;
@@ -222,7 +224,7 @@ public class SoundManager : MonoBehaviour
         rndData.timer.curTime = 0;
         rndData.randRange = new Range<int>(0, sounds.Count - 1);
         rndData.delayRange = delay;
-
+        rndData.playAfterPlayEnded = playAfterPlayEnded;
         string key = keygen.GenerateKey(sounds, "RandomCyclePlay", "SoundManager");
         bgsounds.Add(key, rndData);
 
@@ -372,21 +374,47 @@ public class SoundManager : MonoBehaviour
     {
         foreach(KeyValuePair<string, BGSoundData> data in bgsounds)
         {
-            data.Value.timer.curTime += deltaTime;
-            if (data.Value.timer.curTime >= data.Value.timer.targetTime)
+            if (data.Value.playAfterPlayEnded)
             {
-                data.Value.timer.curTime = 0;
+                AudioSource source = data.Value.sounds[data.Value.prevValue].usingSource;
+                if (source == null || !source.isPlaying)
+                {
+                    data.Value.timer.curTime += deltaTime;
+                    if (data.Value.timer.curTime >= data.Value.timer.targetTime)
+                    {
+                        data.Value.timer.curTime = 0;
 
-                int rnd;
-                Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
+                        int rnd;
+                        Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
 
-                rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
+                        rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
 
-                data.Value.prevValue = rnd;
+                        data.Value.prevValue = rnd;
 
-                data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
-                Play(data.Value.sounds[rnd]);
+                        data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
+                        Play(data.Value.sounds[rnd]);
+                    }
+                }
             }
+            else
+            {
+                data.Value.timer.curTime += deltaTime;
+                if (data.Value.timer.curTime >= data.Value.timer.targetTime)
+                {
+                    data.Value.timer.curTime = 0;
+
+                    int rnd;
+                    Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
+
+                    rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
+
+                    data.Value.prevValue = rnd;
+
+                    data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
+                    Play(data.Value.sounds[rnd]);
+                }
+            }
+           
         }
     }
 

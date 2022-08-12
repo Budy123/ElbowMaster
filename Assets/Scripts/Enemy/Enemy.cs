@@ -67,7 +67,7 @@ public class Enemy : MonoBehaviour
     private Item decoy;
     [SerializeField] private GameObject damageTextPrefab;
     public GameObject[] attackCollider;
-    [SerializeField] public GameObject collisionObject;
+    [HideInInspector] public GameObject collisionObject;
 
     // sound
     public struct EnemySound
@@ -75,14 +75,19 @@ public class Enemy : MonoBehaviour
         public SoundManager.SoundData sd;
         public EnemySpawner.EnemyType type;
     }
-    [SerializeField] private EnemySound[] arrowPullout = new EnemySound[2];
-    private Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData> arrowPulloutSD = new Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData>();
+    public List<SoundManager.SoundData> enemyWalk;
+    //private Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData> enemyWalkSD = new Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData>();
 
     private void Awake()
     {
         anim = transform.GetChild(0).GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
 		currentState = idleState;
+
+        /*for (int i = 0; i < enemyWalk.Length; i++)
+        {
+            enemyWalkSD.Add(enemyWalk[i].type, SoundManager.Instance.ClipToSD(enemyWalk[i].clip, 1, true, true));
+        }*/
     }
 
     private void Start()

@@ -71,9 +71,9 @@ public class soundTest : MonoBehaviour
         d1.Add(sounds[0]);
         d2.Add(sounds[1]);
         d3.Add(sounds[2]);
-        string k1 = SoundManager.Instance.RandomCyclePlay(d1, range);
-        string k2 = SoundManager.Instance.RandomCyclePlay(d2, range);
-        string k3 = SoundManager.Instance.RandomCyclePlay(d3, range);
+        string k1 = SoundManager.Instance.RandomCyclePlay(d1, range, true);
+        string k2 = SoundManager.Instance.RandomCyclePlay(d2, range, false);
+        string k3 = SoundManager.Instance.RandomCyclePlay(d3, range, false);
 
         yield return new WaitForSeconds(10f);
 
@@ -85,7 +85,7 @@ public class soundTest : MonoBehaviour
 
         // RandomCycle Test
         DebugLogs.GameLog("Random Test Start");
-        string key = SoundManager.Instance.RandomCyclePlay(sounds, range);
+        string key = SoundManager.Instance.RandomCyclePlay(sounds, range, false);
 
         yield return new WaitForSeconds(10f);
 

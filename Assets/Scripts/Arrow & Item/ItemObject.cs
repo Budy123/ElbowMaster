@@ -36,7 +36,7 @@ public abstract class ItemObject : MonoBehaviour
 			}
 		} 
 	}
-    private bool isThrowing = false; public virtual bool IsThrowing
+    [SerializeField] private bool isThrowing = false; public virtual bool IsThrowing
 	{
 		get { return isThrowing; }
 		set

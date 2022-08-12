@@ -4,12 +4,15 @@ using UnityEngine;
 
 public class EnemyWalkState : EnemyStateBase
 {
+    private string walkKey;
     public override void Begin(Enemy enemy)
     {
+        walkKey = SoundManager.Instance.RandomCyclePlay(enemy.enemyWalk, new SoundManager.Range<float>(0.5f, 1f), true);
     }
 
     public override void End(Enemy enemy)
     {
+        SoundManager.Instance.RandomCycleStop(walkKey);
     }
 
     public override void OnTriggerEnter(Enemy enemy, Collider coll)

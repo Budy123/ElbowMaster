@@ -14,7 +14,7 @@ public class Arrow : ItemObject
 		}
 	}
 #endif
-	private bool isShooting; public bool IsShooting
+	[SerializeField] private bool isShooting; public bool IsShooting
 	{
 		get { return isShooting; }
 		set
