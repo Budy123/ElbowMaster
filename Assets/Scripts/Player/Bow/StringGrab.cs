@@ -86,7 +86,7 @@ public class StringGrab : MonoBehaviour
 			{
 				if (Vector3.Distance(bow.transform.position, transform.position) < arrowSize)
 				{
-					if(Vector3.Distance(bow.transform.position, transform.position) > 0.1f)
+					if(Vector3.Distance(OriginPosition.position, transform.position) > 0.1f)
 					{
 						if (!IsBowPulled) { IsBowPulled = true; }
 					}

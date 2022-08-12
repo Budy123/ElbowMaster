@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Shop : MonoBehaviour
@@ -138,6 +136,8 @@ public class Shop : MonoBehaviour
 
 	public void BuyItem(XRControllerManager tempController)
 	{
+		DebugLogs.GameLog(tempController);
+
 		if(!isClicked)
 		{
 			if (itemSelection >= 0)
