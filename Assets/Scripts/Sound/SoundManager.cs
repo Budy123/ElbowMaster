@@ -169,10 +169,13 @@ public class SoundManager : MonoBehaviour
             {
                 if (sources[index] != null)
                 {
-                    if (sources[index].isPlaying)
+                    if (source.usingSource.Equals(sources[index]))
                     {
-                        usingSource = sources[index];
-                        break;
+                        if(source.clip.Equals(sources[index].clip) && sources[index].isPlaying)
+                        {
+                            usingSource = sources[index];
+                            break;
+                        }
                     }
                 }
             }
@@ -369,6 +372,7 @@ public class SoundManager : MonoBehaviour
     {
         foreach(KeyValuePair<string, BGSoundData> data in bgsounds)
         {
+            data.Value.timer.curTime += deltaTime;
             if (data.Value.timer.curTime >= data.Value.timer.targetTime)
             {
                 data.Value.timer.curTime = 0;
@@ -383,8 +387,6 @@ public class SoundManager : MonoBehaviour
                 data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
                 Play(data.Value.sounds[rnd]);
             }
-
-            data.Value.timer.curTime += deltaTime;
         }
     }
 

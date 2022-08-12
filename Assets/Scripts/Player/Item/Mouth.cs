@@ -43,6 +43,7 @@ public class Mouth : MonoBehaviour
 
 			if (drinkingTime >= 2.0f)
 			{
+				SoundManager.Instance.Stop(itemPotionDrink);
 				SoundManager.Instance.Play(itemPotionDrinkEnd);
 
 				if (item.itemType.Equals(ItemType.HP_Potion))
