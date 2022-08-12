@@ -74,7 +74,7 @@ public class GrabableObject : MonoBehaviour
 						rb.AddRelativeTorque(pos * 100f);
 						pos = Vector3.zero;
 						isThrowing = true;
-						GetComponent<ItemObject>().IsThrowing = true;
+						if (!GetComponent<ItemObject>().IsThrowing) { GetComponent<ItemObject>().IsThrowing = true; }
 						touch.touchObject = null;
 					}
 

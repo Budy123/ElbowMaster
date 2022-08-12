@@ -85,10 +85,10 @@ public class Item : ItemObject
 	{
 		base.OnTriggerEnter(other);
 
-		if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
-		{
-			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
-		}
+		//if (other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
+		//{
+		//	if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
+		//}
 
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
@@ -136,10 +136,10 @@ public class Item : ItemObject
 	{
 		base.OnCollisionEnter(collision);
 
-		if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
-		{
-			if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
-		}
+		//if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
+		//{
+		//	if (itemType.Equals(ItemType.dagger)) { SoundManager.Instance.Play(itemDaggerSwing); }
+		//}
 
 		//아이템이 땅에 충돌한 상황이라면
 		if (IsGrounded)
