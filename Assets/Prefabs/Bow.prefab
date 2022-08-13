@@ -272,6 +272,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 8810898549580421903}
+    sources: []
   bowPullSound:
     name: 
     clip: {fileID: 8300000, guid: 5a6daa2ed3492a04a89cc2142fcd2c65, type: 3}
@@ -279,6 +281,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 8810898548512407916}
+    sources: []
   bowPullCancelSound:
     name: 
     clip: {fileID: 0}
@@ -286,6 +290,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 0}
+    sources: []
   bowShootSound:
     name: 
     clip: {fileID: 8300000, guid: 07f01f43227e0884088cbe8adc646dec, type: 3}
@@ -293,6 +299,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 8810898549580421903}
+    sources: []
 --- !u!114 &5330185487845975671
 MonoBehaviour:
   m_ObjectHideFlags: 0

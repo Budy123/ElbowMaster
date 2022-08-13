@@ -16,24 +16,9 @@ public class SoundPlayer : MonoBehaviour
     /// <param name="loop">반복 여부</param>
     /// <param name="name">클립 이름</param>
     /// <returns>Sound Data</returns>
-    public SoundManager.SoundData ClipToSD(int index, float volumn = 1,bool isSE = true, bool loop = false, string name = "")
+    public SoundManager.SoundData ClipToSD(int index, GameObject targetObj, float volumn = 1,bool isSE = true, bool loop = false, string name = "")
     {
-        SoundManager.SoundData soundData = new SoundManager.SoundData();
-        if (name.Equals(""))
-        {
-            soundData.name = audioClipList[index].name;
-        }
-        else
-        {
-            soundData.name = name;
-        }
-        soundData.clip = audioClipList[index]; 
-        soundData.volume = volumn;
-        soundData.loop = loop;
-        soundData.isSE = isSE;
-        soundData.usingSource = null;
-
-        return soundData;
+        return SoundManager.Instance.ClipToSD(audioClipList[index], targetObj, volumn, isSE, loop, name);
     }
     /// <summary>
     /// Clip To Sound Data
@@ -43,26 +28,12 @@ public class SoundPlayer : MonoBehaviour
     /// <param name="loop">반복 여부</param>
     /// <param name="name">클립 이름</param>
     /// <returns>Sound Data</returns>
-    public List<SoundManager.SoundData> ClipsToSDList(float volumn = 1, bool isSE = true, bool loop = false, string name = "")
+    public List<SoundManager.SoundData> ClipsToSDList(GameObject targetObj, float volumn = 1, bool isSE = true, bool loop = false, string name = "")
     {
         List<SoundManager.SoundData> soundDatas = new List<SoundManager.SoundData>();
         for (int i = 0; i < audioClipList.Length; i++)
         {
-            SoundManager.SoundData soundData = new SoundManager.SoundData();
-            if (name.Equals(""))
-            {
-                soundData.name = audioClipList[i].name;
-            }
-            else
-            {
-                soundData.name = name;
-            }
-            soundData.clip = audioClipList[i];
-            soundData.volume = volumn;
-            soundData.loop = loop;
-            soundData.isSE = isSE;
-            soundData.usingSource = null;
-            soundDatas.Add(soundData);
+            soundDatas.Add(SoundManager.Instance.ClipToSD(audioClipList[i], targetObj, volumn, isSE, loop, name));
         }
 
         return soundDatas;

@@ -109,82 +109,109 @@ MonoBehaviour:
     loop: 0
     isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
   - name: Monster_Walk2
     clip: {fileID: 8300000, guid: f38f96aae97976e4cadd572d8a5ca8e5, type: 3}
     volume: 1
     loop: 0
     isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
   - name: Monster_Walk3
     clip: {fileID: 8300000, guid: 3af5900c950176943a9b31b14634d51c, type: 3}
     volume: 1
     loop: 0
     isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
   - name: Monster_Walk4
     clip: {fileID: 8300000, guid: 4322da4e117595641b2960113357edee, type: 3}
     volume: 1
     loop: 0
     isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
   monsterZombieIdle:
-  - name: 
+  - name: Monster_Zombie_Idle
     clip: {fileID: 8300000, guid: db9031e5309d83c4a9bf2750c6e2da34, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
   monsterZombieHurt:
-  - name: 
+  - name: Monster_Zombie_Hurt1
     clip: {fileID: 8300000, guid: f650e2d13a8822043949b7878a1aaeee, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
-  - name: 
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
+  - name: Monster_Zombie_Hurt2
     clip: {fileID: 8300000, guid: a47b0860250e29c48bc4fc6d849d9088, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
-  - name: 
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
+  - name: Monster_Zombie_Hurt3
     clip: {fileID: 8300000, guid: 929145cc1adb5784c936eb982cd7af0c, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
   monsterZombieAttack:
-  - name: 
+  - name: Monster_Zombie_Attack1
     clip: {fileID: 8300000, guid: 436bf84c573937c468e67757abaa6809, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
-  - name: 
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
+  - name: Monster_Zombie_Attack2
     clip: {fileID: 8300000, guid: d4887c6e19fd5bb45832250f165abdf7, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
-  - name: 
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
+  - name: Monster_Zombie_Attack3
     clip: {fileID: 8300000, guid: 5ee36f879c0c4604ba942d4444d63be5, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
   monsterZombieDeath:
-  - name: 
+  - name: Monster_Zombie_Death1
     clip: {fileID: 8300000, guid: d47179797feb938429a4cc89e11f8c33, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
-  - name: 
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
+  - name: Monster_Zombie_Death2
     clip: {fileID: 8300000, guid: 4c1b2821a1421214db0c818c4c4ea5d2, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
+    targetObj: {fileID: 4028776773841131746}
+    sources: []
+  deadSoundKey: 
 --- !u!1 &4369604696139352628
 GameObject:
   m_ObjectHideFlags: 0

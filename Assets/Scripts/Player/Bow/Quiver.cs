@@ -43,17 +43,17 @@ public class Quiver : MonoBehaviour
     {
 		for (int i = 0; i < elementArrowCount; i++)
 		{
-			arrowPulloutSD.Add(arrowPullout[i].type, SoundManager.Instance.ClipToSD(arrowPullout[i].clip));
+			arrowPulloutSD.Add(arrowPullout[i].type, SoundManager.Instance.ClipToSD(arrowPullout[i].clip, null));
 		}
 
 		// sound
 		for (int i = 0; i < idle.Length; i++)
 		{
-			idleSD.Add(idle[i].type, SoundManager.Instance.ClipToSD(idle[i].clip, 1, true, true));
+			idleSD.Add(idle[i].type, SoundManager.Instance.ClipToSD(idle[i].clip, null, 1, true, true));
 		}
 		for (int i = 0; i < hit.Length; i++)
 		{
-			hitSD.Add(hit[i].type, SoundManager.Instance.ClipToSD(hit[i].clip));
+			hitSD.Add(hit[i].type, SoundManager.Instance.ClipToSD(hit[i].clip, null));
 		}
 	}
 
@@ -181,8 +181,19 @@ public class Quiver : MonoBehaviour
 								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 								arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
 
-								arrowScript.hitSD = hitSD.ContainsKey(arrowElement) ? hitSD[arrowElement] : null;
-								arrowScript.idleSD = idleSD.ContainsKey(arrowElement) ? idleSD[arrowElement] : null;
+                                if (hitSD.ContainsKey(arrowElement))
+                                {
+									hitSD[arrowElement].targetObj = arrow;
+									arrowScript.hitSD = hitSD[arrowElement];
+								}
+
+                                if (idleSD.ContainsKey(arrowElement))
+								{
+									idleSD[arrowElement].targetObj = arrow;
+									arrowScript.idleSD = idleSD[arrowElement];
+								}
+
+								arrowPulloutSD[arrowElement].targetObj = arrow;
 								SoundManager.Instance.Play(arrowPulloutSD[arrowElement]);
 
 								arrowElement = WeakPointType.normal;

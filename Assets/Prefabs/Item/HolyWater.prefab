@@ -160,6 +160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6799b3ea9b61514cb752537349923dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isThrowing: 0
   controller: {fileID: 0}
   RB: {fileID: 0}
   inventory: {fileID: 0}
@@ -178,6 +179,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 2140472137865652442}
+    sources: []
   itemPotionBreak:
     name: 
     clip: {fileID: 8300000, guid: 7da14ca037d2e864eb8476e6f1101f07, type: 3}
@@ -185,6 +188,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 2140472137865652442}
+    sources: []
   itemDaggerThrow:
     name: 
     clip: {fileID: 8300000, guid: 281e22c42b3db0646aa68d7af1021e7a, type: 3}
@@ -192,6 +197,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 2140472137865652442}
+    sources: []
   itemDaggerSwing:
     name: 
     clip: {fileID: 8300000, guid: 0b464a43ef9cdea44a7223f46e3c30e0, type: 3}
@@ -199,6 +206,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 2140472137865652442}
+    sources: []
   itemDaggerBreak:
     name: 
     clip: {fileID: 8300000, guid: 2ee8baafa8676d246a95c2ce71a6ac3c, type: 3}
@@ -206,6 +215,8 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 2140472137865652442}
+    sources: []
 --- !u!114 &-369634148411889084
 MonoBehaviour:
   m_ObjectHideFlags: 0

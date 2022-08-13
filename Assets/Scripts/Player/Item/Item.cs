@@ -74,7 +74,7 @@ public class Item : ItemObject
 		base.OnDisable();
 
 		//현재 아이템이 미끼라면
-		if (itemType == ItemType.decoy)
+		if (itemType.Equals(ItemType.decoy))
 		{
 			transform.GetChild(0).gameObject.SetActive(true); //미끼 아이템의 모델링을 활성화함
 			transform.GetChild(1).gameObject.SetActive(false); //스킬 이펙트를 비활성화함

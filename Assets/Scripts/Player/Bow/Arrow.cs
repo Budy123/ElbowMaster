@@ -133,7 +133,7 @@ public class Arrow : ItemObject
 		// sound
 		for (int i = 0; i < hitTarget.Length; i++)
 		{
-			hitTargetSD[i] = SoundManager.Instance.ClipToSD(hitTarget[i]);
+			hitTargetSD[i] = SoundManager.Instance.ClipToSD(hitTarget[i], gameObject);
 		}
 	}
 
