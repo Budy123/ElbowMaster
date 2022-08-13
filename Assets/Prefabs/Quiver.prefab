@@ -78,3 +78,37 @@ MonoBehaviour:
   arrowSelectionUI: {fileID: 0}
   arrowPrefab: {fileID: 3297987500010491035, guid: 15022f10cb1b19345bec6193acd7cd71,
     type: 3}
+  nameText: {fileID: 0}
+  arrows: []
+  LSG: {fileID: 0}
+  RSG: {fileID: 0}
+  inventory: {fileID: 0}
+  arrowPullout:
+  - clip: {fileID: 0}
+    type: 0
+  - clip: {fileID: 0}
+    type: 0
+  - clip: {fileID: 0}
+    type: 0
+  idle:
+  - clip: {fileID: 0}
+    type: 0
+  - clip: {fileID: 0}
+    type: 0
+  hit:
+  - clip: {fileID: 0}
+    type: 0
+  - clip: {fileID: 0}
+    type: 0
+  - clip: {fileID: 0}
+    type: 0
+  UI_InventorySelect:
+    name: 
+    clip: {fileID: 8300000, guid: fbe733658fcab2a47ba2a11bfe748bc2, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 3629288805629218295}
+    willBeDestroyed: 0
+    sources: []

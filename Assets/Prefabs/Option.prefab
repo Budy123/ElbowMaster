@@ -294,6 +294,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &902686697243171877
@@ -416,6 +417,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &1154667741674351715
@@ -538,6 +540,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &1585178885977971935
@@ -2106,6 +2109,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513148562851684}
+    willBeDestroyed: 0
     sources: []
   type: 10
 --- !u!1 &2033513148575340670
@@ -2228,6 +2232,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513148575340670}
+    willBeDestroyed: 0
     sources: []
   type: 8
 --- !u!1 &2033513148664371454
@@ -2470,6 +2475,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513148688310483}
+    willBeDestroyed: 0
     sources: []
   type: 5
 --- !u!1 &2033513148728143822
@@ -2592,6 +2598,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513148728143822}
+    willBeDestroyed: 0
     sources: []
   type: 3
 --- !u!1 &2033513148728430231
@@ -3310,6 +3317,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513149092728953}
+    willBeDestroyed: 0
     sources: []
   type: 7
 --- !u!1 &2033513149254106599
@@ -3432,6 +3440,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513149254106599}
+    willBeDestroyed: 0
     sources: []
   type: 9
 --- !u!1 &2033513149287409292
@@ -3674,6 +3683,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513149330019482}
+    willBeDestroyed: 0
     sources: []
   type: 4
 --- !u!1 &2033513149358028746
@@ -3796,6 +3806,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2033513149358028746}
+    willBeDestroyed: 0
     sources: []
   type: 6
 --- !u!1 &2033513149524078703
@@ -3893,6 +3904,7 @@ GameObject:
   - component: {fileID: 570095291903075449}
   - component: {fileID: 6595102824479833073}
   - component: {fileID: 6555868691166169693}
+  - component: {fileID: 4510469241394945610}
   m_Layer: 5
   m_Name: OptionBackGroundPanel
   m_TagString: Untagged
@@ -3985,6 +3997,38 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 0.001}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4510469241394945610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076363710365776801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce174f94db3c8b54a8e16e052c1372ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UI_Open:
+    name: 
+    clip: {fileID: 8300000, guid: 14c4ada1ec45c484dbd641943fa2055b, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 2076363710365776801}
+    willBeDestroyed: 0
+    sources: []
+  UI_Close:
+    name: 
+    clip: {fileID: 8300000, guid: f4f6c3133b70ea848be1a42d74f1b333, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 2076363710365776801}
+    willBeDestroyed: 0
+    sources: []
 --- !u!1 &3610970657364939842
 GameObject:
   m_ObjectHideFlags: 0
@@ -4561,6 +4605,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &4263939572060107807
@@ -4857,6 +4902,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &4766155097301527251
@@ -5153,6 +5199,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &5528378868028612718
@@ -5275,6 +5322,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &6021675185320111209
@@ -5397,6 +5445,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &7505693411298131822
@@ -5519,6 +5568,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &8261053285716988203
@@ -5813,6 +5863,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 0}
+    willBeDestroyed: 0
     sources: []
   type: 0
 --- !u!1 &9184845800298719105
