@@ -7,14 +7,14 @@ public class EnemyAttackState : EnemyStateBase
 	private string soundKey;
 	public override void Begin(Enemy enemy)
 	{
-		soundKey = SoundManager.Instance.RandomCyclePlay(enemy.monsterZombieAttack, new SoundManager.Range<float>(0.5f, 1f), true);
+		//soundKey = SoundManager.Instance.RandomCyclePlay(enemy.monsterZombieAttack, new SoundManager.Range<float>(0.5f, 1f), true);
 
 		for (int i = 0; i < enemy.attackCollider.Length; i = i + 1) { enemy.attackCollider[i].tag = "EnemyAttack"; }
 	}
 
 	public override void End(Enemy enemy)
 	{
-		SoundManager.Instance.RandomCycleStop(soundKey);
+		//SoundManager.Instance.RandomCycleStop(soundKey);
 		// 공격 콜라이더 태그 변경
 		for (int i = 0; i < enemy.attackCollider.Length; i = i + 1) { enemy.attackCollider[i].tag = "Enemy"; }
 	}

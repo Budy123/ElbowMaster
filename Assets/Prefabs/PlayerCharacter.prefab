@@ -1124,6 +1124,9 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 733981431587442318}
+    willBeDestroyed: 0
+    sources: []
   deathEffect:
     name: 
     clip: {fileID: 8300000, guid: 9eb23d213c75fb5419decaf6675114df, type: 3}
@@ -1131,6 +1134,9 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 733981431587442318}
+    willBeDestroyed: 0
+    sources: []
 --- !u!54 &126029558
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2781,9 +2787,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundName: Hurt_Grunt
   audioClipList:
-  - {fileID: 8300000, guid: ea86f2f5a3d24334580832cad131eee8, type: 3}
-  - {fileID: 8300000, guid: 85f61bd3b3228754ca94bc52592dde75, type: 3}
-  - {fileID: 8300000, guid: d70a60cc8d0283a4c8bb9cdfe5ff9121, type: 3}
+  - {fileID: 8300000, guid: 8dbad5d913354b24d833ad542fc44bb6, type: 3}
+  - {fileID: 8300000, guid: 428e74f7b1543144f93dcd3c5ffa4316, type: 3}
+  - {fileID: 8300000, guid: 1aee3336fbd9f4040a27f1cf78486e27, type: 3}
 --- !u!1 &4808773065578599382
 GameObject:
   m_ObjectHideFlags: 0
@@ -4315,6 +4321,9 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 0}
+    willBeDestroyed: 0
+    sources: []
   itemPotionDrinkEnd:
     name: 
     clip: {fileID: 8300000, guid: f160748d910233142a4526fb514f3d8d, type: 3}
@@ -4322,6 +4331,9 @@ MonoBehaviour:
     loop: 0
     isSE: 0
     usingSource: {fileID: 0}
+    targetObj: {fileID: 0}
+    willBeDestroyed: 0
+    sources: []
 --- !u!54 &353969952144366544
 Rigidbody:
   m_ObjectHideFlags: 0

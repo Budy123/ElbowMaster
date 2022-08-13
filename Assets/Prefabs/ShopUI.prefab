@@ -3805,7 +3805,7 @@ MonoBehaviour:
   itemSelection: -1
   systemRoundStart:
     name: 
-    clip: {fileID: 8300000, guid: 88a463c5555830646a5c6468ca9c11a6, type: 3}
+    clip: {fileID: 8300000, guid: a57a084b5d2df3242889442e40a7862e, type: 3}
     volume: 1
     loop: 0
     isSE: 1
@@ -3821,7 +3821,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 5494076054400329690}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   systemShopBuy:
     name: 
