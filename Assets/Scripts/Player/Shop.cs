@@ -8,7 +8,9 @@ public class Shop : MonoBehaviour
 	[SerializeField] private int[] itemPrice;
 	[SerializeField] private GameObject[] displayItem;
 	[SerializeField] private TMPro.TextMeshPro[] displayPrice;
+	[SerializeField] private string[] displayDesc;
 	[SerializeField] private TMPro.TextMeshPro displayItemName;
+	[SerializeField] private TMPro.TextMeshPro displayItemDesc;
 	[SerializeField] private Player playerCharacter;
 
 	[HideInInspector] public int itemSelection = -1;
@@ -83,6 +85,7 @@ public class Shop : MonoBehaviour
 			}
 
 			displayMoney.text = playerCharacter.CurrentMoney + "G";
+			displayItemDesc.text = displayDesc[itemSelection];
 		}
 	}
 
