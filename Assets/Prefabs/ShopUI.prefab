@@ -3768,14 +3768,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c864418327ce5bd4cac405801d08fd43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  s: {fileID: 0}
+  spawner: {fileID: 0}
   displayMoney: {fileID: 1824110279097366588}
   itemPrice: 0100000001000000010000000100000001000000010000000100000001000000
   displayItem:
   - {fileID: 3506743148309840844}
   - {fileID: 7552926324876777742}
   - {fileID: 7069881000976456253}
-  - {fileID: 0}
+  - {fileID: 8925883333316077256, guid: 9b8feefb92880294f90c30174162a3ac, type: 3}
   - {fileID: 6420859680729952005}
   - {fileID: 7629960762794011458}
   - {fileID: 4948961878646437360}
