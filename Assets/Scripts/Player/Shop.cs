@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Shop : MonoBehaviour
 {
-	[SerializeField] private EnemySpawner s;
+	[SerializeField] private EnemySpawner spawner;
 
 	[SerializeField] private TMPro.TextMeshPro displayMoney;
 	[SerializeField] private int[] itemPrice;
@@ -50,7 +50,7 @@ public class Shop : MonoBehaviour
 					displayItemName.text = "Thunder Arrow";
 					break;
 				case 3:
-					displayItemName.text = "Experience Point";
+					displayItemName.text = "Heal";
 					break;
 				case 4:
 					displayItemName.text = "HP Potion";
@@ -73,8 +73,7 @@ public class Shop : MonoBehaviour
 					displayItem[i].SetActive(false);
 					if (itemSelection.Equals(i))
 					{
-						if (!i.Equals(3))
-							displayItem[i].SetActive(true);
+						displayItem[i].SetActive(true);
 					}
 				}
 			}
@@ -84,7 +83,7 @@ public class Shop : MonoBehaviour
 	}
 	private void OnDisable()
 	{
-		s.WaveStart();
+		spawner.WaveStart();
 	}
 
 	public void BuyItem(XRControllerManager tempController)
@@ -107,6 +106,7 @@ public class Shop : MonoBehaviour
 							playerCharacter.GetComponent<Inventory>().Item["thunderArrow"].Count++;
 							break;
 						case 3:
+							playerCharacter.CurrentHealthPoint = playerCharacter.maxHealthPoint;
 							break;
 						case 4:
 							playerCharacter.GetComponent<Inventory>().Item["HP_Potion"].Count++;

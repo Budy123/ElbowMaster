@@ -61,7 +61,7 @@ public class SoundManager : MonoBehaviour
 		[Tooltip("해당 오브젝트가 삭제될 가능성 있는 오브젝트인지 여부")] public bool willBeDestroyed;
 		[HideInInspector] public List<AudioSource> sources = new List<AudioSource>();
 
-		public AudioSource GetPlayableAudio()
+		public AudioSource GetPlayableAudio(GameObject parentObj)
 		{
 			AudioSource source = null;
 
@@ -78,7 +78,15 @@ public class SoundManager : MonoBehaviour
 
 				if (source == null)
 				{
-					source = targetObj.AddComponent<AudioSource>();
+                    if (willBeDestroyed)
+                    {
+						source = parentObj.AddComponent<AudioSource>();
+					}
+                    else
+                    {
+						source = targetObj.AddComponent<AudioSource>();
+					}
+					
 					source.spatialBlend = 1.0f;
 					source.spread = 360f;
 					source.rolloffMode = AudioRolloffMode.Linear;
@@ -156,7 +164,7 @@ public class SoundManager : MonoBehaviour
 		AudioSource usingSource = null;
 		if (source.clip != null)
 		{
-			usingSource = source.GetPlayableAudio();
+			usingSource = source.GetPlayableAudio(audioSourceObj);
 			usingSource.clip = source.clip;
 			usingSource.loop = source.loop;
 			usingSource.volume = source.volume;
@@ -170,6 +178,7 @@ public class SoundManager : MonoBehaviour
 		}
 		return false;
 	}
+
 	/// <summary>
 	/// 아직 재생중인 사운드 파일 정지
 	/// </summary>
@@ -314,7 +323,7 @@ public class SoundManager : MonoBehaviour
 	/// <param name="loop">반복 여부</param>
 	/// <param name="name">클립 이름</param>
 	/// <returns>Sound Data</returns>
-	public SoundData ClipToSD(AudioClip clip, GameObject targetObj, float volumn = 1, bool isSE = true, bool loop = false, string name = "")
+	public SoundData ClipToSD(AudioClip clip, GameObject targetObj, bool willBeDestroyed = false, float volumn = 1, bool isSE = true, bool loop = false, string name = "")
 	{
 		SoundData soundData = new SoundData();
 		if (name.Equals(""))
@@ -331,6 +340,7 @@ public class SoundManager : MonoBehaviour
 		soundData.isSE = isSE;
 		soundData.usingSource = null;
 		soundData.targetObj = targetObj;
+		soundData.willBeDestroyed = willBeDestroyed;
 
 		return soundData;
 	}

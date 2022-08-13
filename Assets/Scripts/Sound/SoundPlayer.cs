@@ -16,9 +16,9 @@ public class SoundPlayer : MonoBehaviour
     /// <param name="loop">반복 여부</param>
     /// <param name="name">클립 이름</param>
     /// <returns>Sound Data</returns>
-    public SoundManager.SoundData ClipToSD(int index, GameObject targetObj, float volumn = 1,bool isSE = true, bool loop = false, string name = "")
+    public SoundManager.SoundData ClipToSD(int index, GameObject targetObj, bool willBeDestroyed = false, float volumn = 1,bool isSE = true, bool loop = false, string name = "")
     {
-        return SoundManager.Instance.ClipToSD(audioClipList[index], targetObj, volumn, isSE, loop, name);
+        return SoundManager.Instance.ClipToSD(audioClipList[index], targetObj, willBeDestroyed, volumn, isSE, loop, name);
     }
     /// <summary>
     /// Clip To Sound Data
@@ -28,12 +28,12 @@ public class SoundPlayer : MonoBehaviour
     /// <param name="loop">반복 여부</param>
     /// <param name="name">클립 이름</param>
     /// <returns>Sound Data</returns>
-    public List<SoundManager.SoundData> ClipsToSDList(GameObject targetObj, float volumn = 1, bool isSE = true, bool loop = false, string name = "")
+    public List<SoundManager.SoundData> ClipsToSDList(GameObject targetObj, bool willBeDestroyed = false, float volumn = 1, bool isSE = true, bool loop = false, string name = "")
     {
         List<SoundManager.SoundData> soundDatas = new List<SoundManager.SoundData>();
         for (int i = 0; i < audioClipList.Length; i++)
         {
-            soundDatas.Add(SoundManager.Instance.ClipToSD(audioClipList[i], targetObj, volumn, isSE, loop, name));
+            soundDatas.Add(SoundManager.Instance.ClipToSD(audioClipList[i], targetObj, willBeDestroyed, volumn, isSE, loop, name));
         }
 
         return soundDatas;

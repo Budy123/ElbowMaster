@@ -197,7 +197,6 @@ public class Player : MonoBehaviour
 		List<SoundManager.SoundData> sounds1 = new List<SoundManager.SoundData>();
 		List<SoundManager.SoundData> sounds2 = new List<SoundManager.SoundData>();
 
-
 		sounds1 = gruntPlayer.ClipsToSDList(gameObject);
 		gruntKey = SoundManager.Instance.RegisterMGEControl(sounds1);
 

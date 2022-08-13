@@ -43,17 +43,17 @@ public class Quiver : MonoBehaviour
     {
 		for (int i = 0; i < elementArrowCount; i++)
 		{
-			arrowPulloutSD.Add(arrowPullout[i].type, SoundManager.Instance.ClipToSD(arrowPullout[i].clip, null));
+			arrowPulloutSD.Add(arrowPullout[i].type, SoundManager.Instance.ClipToSD(arrowPullout[i].clip, null, true));
 		}
 
 		// sound
 		for (int i = 0; i < idle.Length; i++)
 		{
-			idleSD.Add(idle[i].type, SoundManager.Instance.ClipToSD(idle[i].clip, null, 1, true, true));
+			idleSD.Add(idle[i].type, SoundManager.Instance.ClipToSD(idle[i].clip, null, true, 1, true, true));
 		}
 		for (int i = 0; i < hit.Length; i++)
 		{
-			hitSD.Add(hit[i].type, SoundManager.Instance.ClipToSD(hit[i].clip, null));
+			hitSD.Add(hit[i].type, SoundManager.Instance.ClipToSD(hit[i].clip, null, true));
 		}
 	}
 
