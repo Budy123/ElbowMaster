@@ -43,9 +43,9 @@ public class EnemySpawner : MonoBehaviour
 	private int monsterSpawnCount; // 현재 생성된 몬스터량
 	private int monsterDeathCount; // 현재 사망한 몬스터량
 	private int monsterLeftSpawnAmount; // 총 생성 필요량 - 현재 생성된 몬스터량
-	private const int maxSpawnCount = 20; // 한 맵에 존재할 수 있는 최대 몬스터 수
+	private const int maxSpawnCount = 25; // 한 맵에 존재할 수 있는 최대 몬스터 수
 
-	private const int minSpecialSpawnCondition = 3; // 스페셜 몬스터가 생성되기 위한 조건 값의 최소 수치
+	private const int minSpecialSpawnCondition = 5; // 스페셜 몬스터가 생성되기 위한 조건 값의 최소 수치
 	private int validDeadEnemyCount; // 스페셜 몬스터 생성용. 해당 몬스터 생성에 반영되지 않은 수치(죽은 몬스터 수).
 
 	private ObjectPool[] op; // 오브젝트 풀
@@ -53,7 +53,7 @@ public class EnemySpawner : MonoBehaviour
 	// Spawn Cycle
 	private float curSpawnCycle; // 현재 스폰 사이클. 현재 경과 시간.
 	private const float maxSpawnCycle = 3f; // 스폰 사이클 최댓값.
-	private const float minSpawnCycle = 0.5f; // 스폰 사이클 최솟값.
+	private const float minSpawnCycle = 1f; // 스폰 사이클 최솟값.
 	private float enemySpawnCycle; // 몬스터 생성 주기
 	public float EnemySpawnCycle
 	{
@@ -210,7 +210,7 @@ public class EnemySpawner : MonoBehaviour
         {
 			case EnemyType.Normal:
 				if(!monsterLeftSpawnAmount.Equals(0))
-					result = 3 - (20 / monsterLeftSpawnAmount);
+					result = 3 - (15 / monsterLeftSpawnAmount);
 				break;
 			case EnemyType.Special:
 				result = (int)(10f - (0.1f * monsterDeathCount));

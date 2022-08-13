@@ -1364,11 +1364,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waveInformation:
   - waveNumber: 1
-    waveSpawnTotalAmount: 20
+    waveSpawnTotalAmount: 25
   - waveNumber: 2
     waveSpawnTotalAmount: 40
   - waveNumber: 3
-    waveSpawnTotalAmount: 50
+    waveSpawnTotalAmount: 60
   monsters:
   - name: Ghoul
     enemyPrefab: {fileID: 4689678964522945670, guid: ad781472c1de13342ab1d7a7f8c488a9,
