@@ -51,13 +51,14 @@ public class SoundManager : MonoBehaviour
 	[System.Serializable]
 	public class SoundData
 	{
-		public string name;
-		public AudioClip clip;
-		public float volume = 1;
-		public bool loop = false;
-		public bool isSE = true;
+		[Tooltip("사운드 이름")] public string name;
+		[Tooltip("출력할 사운드")] public AudioClip clip;
+		[Tooltip("사운드 볼륨")] public float volume = 1;
+		[Tooltip("반복 플레이 여부")] public bool loop = false;
+		[Tooltip("사운드 이펙트인지 여부")] public bool isSE = true;
 		[HideInInspector] public AudioSource usingSource;
-		public GameObject targetObj;
+		[Tooltip("사운드가 출력될 오브젝트")] public GameObject targetObj; // 사운드가 출력될 오브젝트
+		[Tooltip("해당 오브젝트가 삭제될 가능성 있는 오브젝트인지 여부")] public bool willBeDestroyed;
 		[HideInInspector] public List<AudioSource> sources = new List<AudioSource>();
 
 		public AudioSource GetPlayableAudio()
