@@ -3793,6 +3793,36 @@ MonoBehaviour:
   displayItemName: {fileID: 9218492295661775638}
   playerCharacter: {fileID: 0}
   itemSelection: -1
+  systemRoundStart:
+    name: 
+    clip: {fileID: 8300000, guid: 88a463c5555830646a5c6468ca9c11a6, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 5494076054400329690}
+    willBeDestroyed: 1
+    sources: []
+  systemRoundEnd:
+    name: 
+    clip: {fileID: 8300000, guid: af61bda97b8d1b24bb5870063aa050a5, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 5494076054400329690}
+    willBeDestroyed: 0
+    sources: []
+  systemShopBuy:
+    name: 
+    clip: {fileID: 8300000, guid: 16354285a521d2f4ab5d1e90a5d36091, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 5494076054400329690}
+    willBeDestroyed: 0
+    sources: []
 --- !u!1 &6074881090352142476
 GameObject:
   m_ObjectHideFlags: 0
