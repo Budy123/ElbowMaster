@@ -739,5 +739,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4510469241394945610, guid: df7695bf3d6c33f4a87606cf3a329e0d,
+        type: 3}
+      propertyPath: UI_Close.willBeDestroyed
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: df7695bf3d6c33f4a87606cf3a329e0d, type: 3}
