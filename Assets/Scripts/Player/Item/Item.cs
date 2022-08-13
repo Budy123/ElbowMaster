@@ -100,6 +100,7 @@ public class Item : ItemObject
 				if (!transform.GetChild(1).gameObject.activeSelf)
 				{
 					transform.GetChild(1).gameObject.SetActive(true);
+					transform.GetChild(1).GetChild(0).GetComponent<ParticleSystem>().Play();
 					SoundManager.Instance.Play(itemPotionBreak);
 				}
 				transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);
@@ -136,6 +137,7 @@ public class Item : ItemObject
 				if (!transform.GetChild(1).gameObject.activeSelf)
 				{
 					transform.GetChild(1).gameObject.SetActive(true);
+					transform.GetChild(1).GetChild(0).GetComponent<ParticleSystem>().Play();
 					SoundManager.Instance.Play(itemPotionBreak);
 				}
 				transform.GetChild(1).localScale = new Vector3(aggroRange * 2, aggroRange * 2, aggroRange * 2);

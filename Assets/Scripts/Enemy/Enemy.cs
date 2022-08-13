@@ -83,6 +83,10 @@ public class Enemy : MonoBehaviour
 	public List<SoundManager.SoundData> monsterZombieDeath;
 	[HideInInspector] public string deadSoundKey;
 
+	[SerializeField] private GameObject burnEffect;
+	[SerializeField] private GameObject slowEffect;
+	[SerializeField] private GameObject stunEffect;
+
 	private void Awake()
 	{
 		anim = transform.GetChild(0).GetComponent<Animator>();
@@ -293,6 +297,8 @@ public class Enemy : MonoBehaviour
 	//불화살 데미지
 	IEnumerator Burn(Arrow arrow, float loopTime, float burnTime)
 	{
+		burnEffect.SetActive(true);
+		burnEffect.GetComponent<ParticleSystem>().Play();
 		float flowTime = 0;
 		while(flowTime < burnTime)
 		{
@@ -300,22 +306,29 @@ public class Enemy : MonoBehaviour
 			yield return new WaitForSeconds(loopTime);
 			flowTime += loopTime;
 		}
+		burnEffect.SetActive(false);
 	}
 
 	//물화살 디버프 해제
 	IEnumerator SlowTimeOver(float _slowSpeed, float _time)
 	{
+		slowEffect.SetActive(true);
+		slowEffect.GetComponent<ParticleSystem>().Play();
 		slowSpeed = _slowSpeed;
 		yield return new WaitForSeconds(_time);
 		slowSpeed = 0;
+		slowEffect.SetActive(false);
 	}
 
 	//전기화살, 전기폭풍화살 디버프 해제
 	IEnumerator StunTimeOver(float time)
 	{
+		stunEffect.SetActive(true);
+		stunEffect.GetComponent<ParticleSystem>().Play();
 		ChangeState(stunState);
 		yield return new WaitForSeconds(time);
 		ChangeState(idleState);
+		stunEffect.SetActive(false);
 	}
 
 	private void OnTriggerEnter(Collider other)

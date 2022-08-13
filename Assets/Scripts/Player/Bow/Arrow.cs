@@ -47,21 +47,36 @@ public class Arrow : ItemObject
 				if (elementType == WeakPointType.normal)
 				{
 					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1); //기본 화살에 해당하는 색상으로 변경함
+					transform.GetChild(0).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(0).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(0).GetChild(2).gameObject.SetActive(false);
 				}
 				//화살의 속성이 불 화살로 변경되었다면
 				else if (elementType == WeakPointType.fire)
 				{
 					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 1); //불 화살에 해당하는 색상으로 변경함
+					transform.GetChild(0).GetChild(0).gameObject.SetActive(true);
+					transform.GetChild(0).GetChild(0).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(0).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(0).GetChild(2).gameObject.SetActive(false);
 				}
 				//화살의 속성이 물 화살로 변경되었다면
 				else if (elementType == WeakPointType.water)
 				{
 					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1); //물 화살에 해당하는 색상으로 변경함
+					transform.GetChild(0).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(0).GetChild(1).gameObject.SetActive(true);
+					transform.GetChild(0).GetChild(1).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(0).GetChild(2).gameObject.SetActive(false);
 				}
 				//화살의 속성이 전기 화살로 변경되었다면
 				else if (elementType == WeakPointType.thunder)
 				{
 					transform.GetChild(0).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 1); //전기 화살에 해당하는 색상으로 변경함
+					transform.GetChild(0).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(0).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(0).GetChild(2).gameObject.SetActive(true);
+					transform.GetChild(0).GetChild(2).GetComponent<ParticleSystem>().Play();
 				}
 			}
 			//화살의 속성이 조합 화살로 변경되었다면
@@ -75,22 +90,55 @@ public class Arrow : ItemObject
 				if (elementType == WeakPointType.explosion)
 				{
 					transform.GetChild(1).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 1); //불 화살에 해당하는 색상으로 변경함
+					transform.GetChild(1).GetChild(0).gameObject.SetActive(true);
+					transform.GetChild(1).GetChild(0).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(1).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(1).GetChild(2).gameObject.SetActive(false);
 					transform.GetChild(2).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 1); //전기 화살에 해당하는 색상으로 변경함
+					transform.GetChild(2).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(2).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(2).GetChild(2).gameObject.SetActive(true);
+					transform.GetChild(2).GetChild(2).GetComponent<ParticleSystem>().Play();
 					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.25f); //이펙트의 색상을 폭발 화살에 해당하는 색상으로 변경함
+					transform.GetChild(3).GetChild(0).gameObject.SetActive(true);
+					transform.GetChild(3).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(3).GetChild(2).gameObject.SetActive(false);
 				}
 				//화살의 속성이 증기 화살로 변경되었다면
 				else if (elementType == WeakPointType.steam)
 				{
 					transform.GetChild(1).GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 1); //불 화살에 해당하는 색상으로 변경함
+					transform.GetChild(1).GetChild(0).gameObject.SetActive(true);
+					transform.GetChild(1).GetChild(0).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(1).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(1).GetChild(2).gameObject.SetActive(false);
 					transform.GetChild(2).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1); //물 화살에 해당하는 색상으로 변경함
+					transform.GetChild(2).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(2).GetChild(1).gameObject.SetActive(true);
+					transform.GetChild(2).GetChild(1).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(2).GetChild(2).gameObject.SetActive(false);
 					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 0.25f); //이펙트의 색상을 증기 화살에 해당하는 색상으로 변경함
+					transform.GetChild(3).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(3).GetChild(1).gameObject.SetActive(true);
+					transform.GetChild(3).GetChild(2).gameObject.SetActive(false);
 				}
 				//화살의 속성이 전기폭풍 화살로 변경되었다면
 				else if (elementType == WeakPointType.lightningStorm)
 				{
 					transform.GetChild(1).GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1); //물 화살에 해당하는 색상으로 변경함
+					transform.GetChild(1).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(1).GetChild(1).gameObject.SetActive(true);
+					transform.GetChild(1).GetChild(1).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(1).GetChild(2).gameObject.SetActive(false);
 					transform.GetChild(2).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 1); //전기 화살에 해당하는 색상으로 변경함
+					transform.GetChild(2).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(2).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(2).GetChild(2).gameObject.SetActive(true);
+					transform.GetChild(2).GetChild(2).GetComponent<ParticleSystem>().Play();
 					transform.GetChild(3).GetComponent<MeshRenderer>().material.color = new Color(0, 1, 0, 0.25f); //이펙트의 색상을 전기폭풍 화살에 해당하는 색상으로 변경함
+					transform.GetChild(3).GetChild(0).gameObject.SetActive(false);
+					transform.GetChild(3).GetChild(1).gameObject.SetActive(false);
+					transform.GetChild(3).GetChild(2).gameObject.SetActive(true);
 				}
 			}
 		}
@@ -197,6 +245,9 @@ public class Arrow : ItemObject
 					{
 						effect.SetActive(true); //스킬 이펙트를 활성화함
 						effect.transform.localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+						effect.transform.GetChild(0).GetComponent<ParticleSystem>().Play();
+						effect.transform.GetChild(1).GetComponent<ParticleSystem>().Play();
+						effect.transform.GetChild(2).GetComponent<ParticleSystem>().Play();
 					}
 				}
 
@@ -204,10 +255,17 @@ public class Arrow : ItemObject
 				if(other.CompareTag("Enemy") || other.CompareTag("EnemyAttack"))
                 {
 					SoundManager.Instance.Play(hitTargetSD[0]);
-                }
+					transform.GetChild(4).gameObject.SetActive(true);
+					transform.GetChild(4).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(5).gameObject.SetActive(false);
+
+				}
                 else if(other.CompareTag("Map"))
                 {
 					SoundManager.Instance.Play(hitTargetSD[1]);
+					transform.GetChild(4).gameObject.SetActive(false);
+					transform.GetChild(5).gameObject.SetActive(true);
+					transform.GetChild(5).GetComponent<ParticleSystem>().Play();
 				}
 
                 if (hitSD != null)
@@ -254,16 +312,25 @@ public class Arrow : ItemObject
 					{
 						effect.SetActive(true); //스킬 이펙트를 활성화함
 						effect.transform.localScale = new Vector3(effectRange * 2, effectRange * 2, effectRange * 2); //스킬 이펙트의 크기를 조정함
+						effect.transform.GetChild(0).GetComponent<ParticleSystem>().Play();
+						effect.transform.GetChild(1).GetComponent<ParticleSystem>().Play();
+						effect.transform.GetChild(2).GetComponent<ParticleSystem>().Play();
 					}
 				}
 				// sound
 				if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("EnemyAttack"))
 				{
 					SoundManager.Instance.Play(hitTargetSD[0]);
+					transform.GetChild(4).gameObject.SetActive(true);
+					transform.GetChild(4).GetComponent<ParticleSystem>().Play();
+					transform.GetChild(5).gameObject.SetActive(false);
 				}
 				else if (collision.gameObject.CompareTag("Map"))
 				{
 					SoundManager.Instance.Play(hitTargetSD[1]);
+					transform.GetChild(4).gameObject.SetActive(false);
+					transform.GetChild(5).gameObject.SetActive(true);
+					transform.GetChild(5).GetComponent<ParticleSystem>().Play();
 				}
 				if (hitSD != null)
 				{
