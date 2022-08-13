@@ -128,11 +128,11 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
   monsterZombieIdle:
-    name: 
+  - name: 
     clip: {fileID: 8300000, guid: db9031e5309d83c4a9bf2750c6e2da34, type: 3}
     volume: 1
     loop: 0
-    isSE: 1
+    isSE: 0
     usingSource: {fileID: 0}
   monsterZombieHurt:
   - name: 

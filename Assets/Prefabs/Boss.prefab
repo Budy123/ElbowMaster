@@ -644,9 +644,96 @@ MonoBehaviour:
   attackCollider:
   - {fileID: 7575375254666437407}
   - {fileID: 4689678965188689333}
+  collisionObject: {fileID: 0}
+  enemyWalk:
+  - name: 
+    clip: {fileID: 8300000, guid: 9688c90895dcb1a4694a260759f7981f, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: f38f96aae97976e4cadd572d8a5ca8e5, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: 3af5900c950176943a9b31b14634d51c, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: 4322da4e117595641b2960113357edee, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  monsterZombieIdle: []
+  monsterZombieHurt:
+  - name: 
+    clip: {fileID: 8300000, guid: cc556b6d2c491ce4c84f73ba7f53d91d, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: b85d05997c8748b42a306bc2c7766b21, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: 7095c13890aa378418075254aa0182ad, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  monsterZombieAttack:
+  - name: 
+    clip: {fileID: 8300000, guid: 7d55d0880b692d943bbf4aae4266c0b3, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  monsterZombieDeath:
+  - name: 
+    clip: {fileID: 8300000, guid: 8c196175b249d394c902eadf66252f25, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  deadSoundKey: 
+  monsterGhoulRage:
+  - name: 
+    clip: {fileID: 8300000, guid: 7bd57ba26266ffc4d88b0ac7337ff384, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  monsterGhoulRageIdle:
+  - name: 
+    clip: {fileID: 8300000, guid: 86a613fcd56a14a4e8fdf2d89816941c, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: dc90d6d444c8cd6468e64583ed6bb15a, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: aed14ce2b53a9ef4aa826a8234f525de, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
   runDistance: 10
   runSpeed: 3.75
-  anim: {fileID: 4654942414121525138}
+  ghoulAnim: {fileID: 0}
   isRaged: 0
 --- !u!1 &4689678964638852512
 GameObject:
@@ -1851,12 +1938,6 @@ PrefabInstance:
       objectReference: {fileID: 7400012, guid: ce65fa103f0e84b4289374b2a4bf93f8, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 227ee07e9e5b7914ba8fbb8f430be9a5, type: 3}
---- !u!111 &4654942414121525138 stripped
-Animation:
-  m_CorrespondingSourceObject: {fileID: 111670102475343736, guid: 227ee07e9e5b7914ba8fbb8f430be9a5,
-    type: 3}
-  m_PrefabInstance: {fileID: 4689678963693312234}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4684891977327600080 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4787570554681658, guid: 227ee07e9e5b7914ba8fbb8f430be9a5,

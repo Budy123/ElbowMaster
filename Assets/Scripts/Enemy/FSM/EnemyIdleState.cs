@@ -4,14 +4,17 @@ using UnityEngine;
 
 public class EnemyIdleState : EnemyStateBase
 {
+    private string soundKey;
     public override void Begin(Enemy enemy)
     {
+        soundKey = SoundManager.Instance.RandomCyclePlay(enemy.monsterZombieIdle, new SoundManager.Range<float>(0.5f, 1f), true);
         enemy.SetTarget();
         enemy.ChangeState(enemy.walkState);
     }
 
     public override void End(Enemy enemy)
     {
+        SoundManager.Instance.RandomCycleStop(soundKey);
     }
 
     public override void OnTriggerEnter(Enemy enemy, Collider coll)
@@ -35,13 +38,16 @@ public class EnemyIdleState : EnemyStateBase
                 //화살이 발사된 상태라면
                 if (arrow.IsShooting)
                 {
-                    enemy.HitDamage
+                    if (enemy.collisionObject == null || !enemy.collisionObject.Equals(arrow.gameObject))
+                    {
+                        enemy.HitDamage
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
                         arrow.transform.position);
 
-                    enemy.ProcHitArrow(arrow, coll.tag);
+                        enemy.ProcHitArrow(arrow, coll.tag);
 
-                    arrow.ModelActive(false);
+                        arrow.ModelActive(false);
+                    }
                 }
             }
         }

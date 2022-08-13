@@ -77,10 +77,11 @@ public class Enemy : MonoBehaviour
 	}
 	public List<SoundManager.SoundData> enemyWalk;
 	//private Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData> enemyWalkSD = new Dictionary<EnemySpawner.EnemyType, SoundManager.SoundData>();
-	[SerializeField] private SoundManager.SoundData monsterZombieIdle;
-	[SerializeField] private List<SoundManager.SoundData> monsterZombieHurt;
-	[SerializeField] private List<SoundManager.SoundData> monsterZombieAttack;
-	[SerializeField] private List<SoundManager.SoundData> monsterZombieDeath;
+	public List<SoundManager.SoundData> monsterZombieIdle;
+	public List<SoundManager.SoundData> monsterZombieHurt;
+	public List<SoundManager.SoundData> monsterZombieAttack;
+	public List<SoundManager.SoundData> monsterZombieDeath;
+	[HideInInspector] public string deadSoundKey;
 
 	private void Awake()
 	{
@@ -100,6 +101,7 @@ public class Enemy : MonoBehaviour
 		playerScript = player.parent.parent.parent.GetComponent<Player>();
 
 		ChangeState(idleState);
+		deadSoundKey = SoundManager.Instance.RegisterMGEControl(monsterZombieDeath);
 	}
 
 	private void OnEnable()

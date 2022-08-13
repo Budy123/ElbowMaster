@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class Enemy_Ghoul : Enemy
 { 
+    public List<SoundManager.SoundData> monsterGhoulRage;
+    public List<SoundManager.SoundData> monsterGhoulRageIdle;
+
     public float runDistance = 10.0f;
     public float runSpeed = 3.75f;
 
