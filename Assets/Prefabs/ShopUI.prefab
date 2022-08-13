@@ -285,6 +285,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 221014473350006484}
+    willBeDestroyed: 0
+    sources: []
   type: 21
 --- !u!1 &320448040833900084
 GameObject:
@@ -397,6 +407,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 320448040833900084}
+    willBeDestroyed: 0
+    sources: []
   type: 20
 --- !u!1 &557841256955876547
 GameObject:
@@ -510,6 +530,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 557841256955876547}
+    willBeDestroyed: 0
+    sources: []
   type: 12
 --- !u!1 &558541798595724872
 GameObject:
@@ -1194,6 +1224,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 1393679715259866958}
+    willBeDestroyed: 0
+    sources: []
   type: 17
 --- !u!1 &1759876399930360497
 GameObject:
@@ -1900,6 +1940,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 2205265409671592807}
+    willBeDestroyed: 0
+    sources: []
   type: 16
 --- !u!1 &2209758918578254772
 GameObject:
@@ -2223,6 +2273,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 2466359715300397959}
+    willBeDestroyed: 0
+    sources: []
   type: 18
 --- !u!1 &2635627291353506856
 GameObject:
@@ -3194,6 +3254,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 4156306189154913969}
+    willBeDestroyed: 0
+    sources: []
   type: 15
 --- !u!1 &4293846850534970440
 GameObject:
@@ -4035,6 +4105,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 6660048511169816238}
+    willBeDestroyed: 0
+    sources: []
   type: 13
 --- !u!1 &6670288783740071881
 GameObject:
@@ -4353,6 +4433,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 6704062648803355913}
+    willBeDestroyed: 0
+    sources: []
   type: 14
 --- !u!1 &6828543890772161764
 GameObject:
@@ -4551,6 +4641,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 6866489004329191869}
+    willBeDestroyed: 0
+    sources: []
   type: 19
 --- !u!1 &6905221008353067150
 GameObject:

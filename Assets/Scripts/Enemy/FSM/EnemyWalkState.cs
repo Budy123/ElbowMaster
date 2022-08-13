@@ -4,14 +4,17 @@ using UnityEngine;
 
 public class EnemyWalkState : EnemyStateBase
 {
+    private string soundKey;
     private string walkKey;
     public override void Begin(Enemy enemy)
     {
+        soundKey = SoundManager.Instance.RandomCyclePlay(enemy.monsterZombieIdle, new SoundManager.Range<float>(0.5f, 1f), true);
         walkKey = SoundManager.Instance.RandomCyclePlay(enemy.enemyWalk, new SoundManager.Range<float>(0.5f, 1f), true);
     }
 
     public override void End(Enemy enemy)
     {
+        SoundManager.Instance.RandomCycleStop(soundKey);
         SoundManager.Instance.RandomCycleStop(walkKey);
     }
 

@@ -342,6 +342,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 240505492}
+    willBeDestroyed: 0
+    sources: []
   type: 0
 --- !u!65 &240505495
 BoxCollider:
@@ -2220,6 +2230,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 806602271}
+    willBeDestroyed: 0
+    sources: []
   type: 1
 --- !u!65 &806602274
 BoxCollider:
@@ -2713,6 +2733,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1bee92b1e3774da5e7986430ce86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UI_ButtonSelect:
+    name: 
+    clip: {fileID: 8300000, guid: dfa507d485009ee4fa4954b58939f0b7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+    targetObj: {fileID: 1219337680}
+    willBeDestroyed: 0
+    sources: []
   type: 2
 --- !u!65 &1219337683
 BoxCollider:
