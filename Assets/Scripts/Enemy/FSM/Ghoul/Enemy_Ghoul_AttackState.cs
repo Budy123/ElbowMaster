@@ -19,6 +19,7 @@ public class Enemy_Ghoul_AttackState : EnemyAttackState
                 if (_enemy.IsInRunRange() || _enemy.IsNotMaxHP())
                 {
                     _enemy.ChangeState(_enemy.rageState);
+                    _enemy.isRaged = true;
                 }
             }
         }
