@@ -64,7 +64,6 @@ public class EnemySpawner : MonoBehaviour
 	// Reference
 	private GameManager gameManager;
 	[SerializeField] private GameObject waveUI;
-	[SerializeField] private GameObject f;
 
 	//////////////
 	// ~Method~ //
@@ -98,10 +97,8 @@ public class EnemySpawner : MonoBehaviour
 	{
 		if (curWave >= waveInformation.Length) // 준비한 웨이브가 모두 끝났다면
 		{
-			gameManager.GameEnd(f);
+			gameManager.GameEnd();
 			isGameEnd = true;
-
-			UnityEngine.SceneManagement.SceneManager.LoadScene("CreditScene");
 		}
 		else
 		{

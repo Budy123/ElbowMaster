@@ -42,8 +42,8 @@ public class GameManager : MonoBehaviour
 		}
 	}
 
-	public void GameEnd(GameObject obj)
+	public void GameEnd()
     {
-		obj.SetActive(true);
+		UnityEngine.SceneManagement.SceneManager.LoadScene("CreditScene");
 	}
 }
