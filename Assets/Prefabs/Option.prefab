@@ -4017,7 +4017,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 2076363710365776801}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   UI_Close:
     name: 

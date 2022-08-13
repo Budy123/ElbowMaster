@@ -1122,7 +1122,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 1ee0abb1cb3b10a4cb9fb2cacf8abec1, type: 3}
     volume: 0
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 733981431587442318}
     willBeDestroyed: 0
@@ -1132,7 +1132,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 9eb23d213c75fb5419decaf6675114df, type: 3}
     volume: 0
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 733981431587442318}
     willBeDestroyed: 0
