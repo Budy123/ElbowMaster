@@ -175,12 +175,12 @@ MonoBehaviour:
   inventory: {fileID: 0}
   isShooting: 0
   elementType: 0
-  damage: 5
+  damage: 50
   burnTime: 5
-  burnDamageCoef: 0
-  slowTime: 5
-  slowSpeed: 1
-  stunTime: 5
+  burnDamageCoef: 0.4
+  slowTime: 10
+  slowSpeed: 0.6
+  stunTime: 2
   repulsiveForce: 10
   effectRange: 5
   hitTarget:
