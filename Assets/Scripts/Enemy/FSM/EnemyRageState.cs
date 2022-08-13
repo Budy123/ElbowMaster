@@ -6,6 +6,7 @@ public class EnemyRageState : EnemyStateBase
 {
     public override void Begin(Enemy enemy)
     {
+        SoundManager.Instance.Play(((Enemy_Ghoul)enemy).monsterGhoulRage[0]);
         Enemy_Ghoul _enemy = enemy as Enemy_Ghoul;
         if (_enemy == null)
             DebugLogs.GameError("Enemy is not Ghoul");

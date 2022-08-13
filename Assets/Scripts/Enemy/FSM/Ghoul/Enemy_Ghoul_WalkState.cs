@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Enemy_Ghoul_WalkState : EnemyWalkState
 {
-    public override void Update(Enemy enemy)
+	public override void Update(Enemy enemy)
     {
         base.Update(enemy);
         Enemy_Ghoul _enemy = enemy as Enemy_Ghoul;
