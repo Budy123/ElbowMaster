@@ -625,12 +625,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0145e601fc1113c4ea5fc40589c2c6b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealthPoint: 100
+  maxHealthPoint: 300
   currentHealthPoint: 0
-  walkSpeed: 0.3
+  walkSpeed: 0.5
   slowSpeed: 0
   weakPointType: 0
-  damage: 1
+  damage: 30
   attackDistance: 3
   minimumDistance: 0.5
   decayTime: 0.5
