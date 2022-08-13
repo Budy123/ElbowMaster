@@ -13,16 +13,7 @@ public class Quiver : MonoBehaviour
 	private XRControllerManager controller;
 	private TouchObject controllerTouch;
 	public GameObject arrowSelectionUI;
-	private WeakPointType arrowElement = WeakPointType.normal; public WeakPointType ArrowElement
-	{
-		get { return arrowElement; }
-		set 
-		{
-			arrowElement = value;
-
-			SoundManager.Instance.Play(UI_InventorySelect);
-		}
-	}
+	private WeakPointType arrowElement = WeakPointType.normal;
 	public GameObject arrowPrefab;
 	private GameObject arrow;
 	private Arrow arrowScript;
@@ -47,7 +38,6 @@ public class Quiver : MonoBehaviour
 
 	[SerializeField] private Arrow.ArrowSound[] hit = new Arrow.ArrowSound[3];
 	private Dictionary<WeakPointType, SoundManager.SoundData> hitSD = new Dictionary<WeakPointType, SoundManager.SoundData>();
-	[SerializeField] private SoundManager.SoundData UI_InventorySelect;
 
 	private void Start()
     {
@@ -128,7 +118,7 @@ public class Quiver : MonoBehaviour
 
 				int rangeIndex = (int)range;
 				ColorChange(0.75f, 0.25f, rangeIndex);
-				if (ArrowElement != arrows[rangeIndex].type) { ArrowElement = arrows[rangeIndex].type; }
+				arrowElement = arrows[rangeIndex].type;
 				nameText.text = arrows[rangeIndex].name;
 			}
 

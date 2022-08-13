@@ -79,33 +79,17 @@ MonoBehaviour:
   nameText: {fileID: 0}
   items: []
   inventory: {fileID: 0}
-  UI_InventorySelect:
-    name: 
-    clip: {fileID: 8300000, guid: fbe733658fcab2a47ba2a11bfe748bc2, type: 3}
-    volume: 1
-    loop: 0
-    isSE: 1
-    usingSource: {fileID: 0}
-    targetObj: {fileID: 5820321617946756769}
-    willBeDestroyed: 0
-    sources: []
   itemPotionPullout:
     name: 
     clip: {fileID: 8300000, guid: 9c78941674037b443961d64d49939d63, type: 3}
     volume: 1
     loop: 0
-    isSE: 1
+    isSE: 0
     usingSource: {fileID: 0}
-    targetObj: {fileID: 5820321617946756769}
-    willBeDestroyed: 0
-    sources: []
   itemDaggerPullout:
     name: 
     clip: {fileID: 8300000, guid: 986dfdfc82550cb4cb8f20574746576b, type: 3}
     volume: 1
     loop: 0
-    isSE: 1
+    isSE: 0
     usingSource: {fileID: 0}
-    targetObj: {fileID: 5820321617946756769}
-    willBeDestroyed: 0
-    sources: []

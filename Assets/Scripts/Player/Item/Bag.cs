@@ -17,19 +17,7 @@ public class Bag : MonoBehaviour
 	public GameObject itemSelectionUI;
 	[SerializeField] private TMPro.TextMeshPro nameText;
 	[SerializeField] ItemData[] items;
-	private int itemNumber = -1; public int ItemNumber
-	{ 
-		get { return itemNumber; }
-		set 
-		{ 
-			itemNumber = value;
-
-			if(itemNumber != -1)
-			{
-				SoundManager.Instance.Play(UI_InventorySelect);
-			}
-		} 
-	}
+	private int itemNumber = -1;
 	private GameObject item;
 	private GrabableObject itemGO;
 
@@ -37,7 +25,6 @@ public class Bag : MonoBehaviour
 	[SerializeField]
 	private Inventory inventory;
 
-	[SerializeField] private SoundManager.SoundData UI_InventorySelect;
 	[SerializeField] private SoundManager.SoundData itemPotionPullout;
 	[SerializeField] private SoundManager.SoundData itemDaggerPullout;
 
@@ -101,7 +88,7 @@ public class Bag : MonoBehaviour
 
 				nameText.text = items[rangeCase].name;
 				ColorChange(0.75f, 0.25f, rangeCase);
-				if (ItemNumber != rangeCase) { ItemNumber = rangeCase; }
+				itemNumber = rangeCase;
 			}
 
 			//아이템 꺼내기
@@ -112,15 +99,15 @@ public class Bag : MonoBehaviour
 				if (item == null && controllerTouch.touchObject == null)
 				{
 					//목록에 있는 아이템이 선택되었다면
-					if(ItemNumber >= 0)
+					if(itemNumber >= 0)
 					{
 						string itemName;
 						//뽑으려고 하는 아이템이 회복포션이라면
-						if (ItemNumber == 0) { itemName = "HP_Potion"; }
+						if (itemNumber == 0) { itemName = "HP_Potion"; }
 						//뽑으려고 하는 아이템이 성수라면
-						else if (ItemNumber == 1) { itemName = "HolyWater"; }
+						else if (itemNumber == 1) { itemName = "HolyWater"; }
 						//뽑으려고 하는 아이템이 미끼라면
-						else if (ItemNumber == 2) { itemName = "Decoy"; }
+						else if (itemNumber == 2) { itemName = "Decoy"; }
 						//뽑으려고 하는 아이템이 단검이라면
 						else { itemName = "Dagger"; }
 
@@ -128,21 +115,21 @@ public class Bag : MonoBehaviour
 						if (inventory.Item[itemName].Count > 0)
 						{
 							
-							if (ItemNumber == 0 || ItemNumber == 1 || ItemNumber == 2) { SoundManager.Instance.Play(itemPotionPullout); }
+							if (itemNumber == 0 || itemNumber == 1 || itemNumber == 2) { SoundManager.Instance.Play(itemPotionPullout); }
 							else { SoundManager.Instance.Play(itemDaggerPullout); }
 
-							item = itemObjPools[ItemNumber].ActiveObject();
+							item = itemObjPools[itemNumber].ActiveObject();
 							itemGO = item.GetComponent<GrabableObject>();
 							Item itemScript = item.GetComponent<Item>();
 							itemScript.inventory = inventory;
-							itemScript.pool = itemObjPools[ItemNumber];
+							itemScript.pool = itemObjPools[itemNumber];
 							itemScript.controllerTouch = controllerTouch;
 							item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 							item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 
 							ColorChange(0.75f);
 							nameText.text = "Item";
-							ItemNumber = -1;
+							itemNumber = -1;
 
 							inventory.Item[itemName].Count -= 1;
 						}

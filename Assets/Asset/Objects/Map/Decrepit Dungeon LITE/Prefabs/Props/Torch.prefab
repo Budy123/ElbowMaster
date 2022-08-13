@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 3304676}
   - component: {fileID: 2396346}
   - component: {fileID: 6459726}
-  - component: {fileID: 2304760461349362319}
   m_Layer: 0
   m_Name: Torch
   m_TagString: Untagged
@@ -101,28 +100,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300520, guid: 628e5212ccbe5044ba8b70740d37394e, type: 3}
---- !u!114 &2304760461349362319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 115752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29667d2aadbf1a34b849309f333fe565, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  torchSound:
-    name: AMB_Torch
-    clip: {fileID: 8300000, guid: 0eab19601e66c7040bc4ab7f614b721a, type: 3}
-    volume: 0.2
-    loop: 1
-    isSE: 1
-    usingSource: {fileID: 0}
-    targetObj: {fileID: 115752}
-    willBeDestroyed: 0
-    sources: []
 --- !u!1 &119998
 GameObject:
   m_ObjectHideFlags: 0

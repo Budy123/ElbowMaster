@@ -81,16 +81,13 @@ public class SoundManager : MonoBehaviour
                     if (willBeDestroyed)
                     {
 						source = parentObj.AddComponent<AudioSource>();
-						source.spatialBlend = 0.0f;
 					}
                     else
                     {
 						source = targetObj.AddComponent<AudioSource>();
-						source.spatialBlend = 1.0f;
 					}
 					
-					
-					
+					source.spatialBlend = 1.0f;
 					source.spread = 360f;
 					source.rolloffMode = AudioRolloffMode.Linear;
 					source.maxDistance = 100f;

@@ -8,18 +8,12 @@ public class Shop : MonoBehaviour
 	[SerializeField] private int[] itemPrice;
 	[SerializeField] private GameObject[] displayItem;
 	[SerializeField] private TMPro.TextMeshPro[] displayPrice;
-	[SerializeField] private string[] displayDesc;
 	[SerializeField] private TMPro.TextMeshPro displayItemName;
-	[SerializeField] private TMPro.TextMeshPro displayItemDesc;
 	[SerializeField] private Player playerCharacter;
 
 	[HideInInspector] public int itemSelection = -1;
 	private bool isClicked = false;
 	private XRControllerManager controller;
-
-	[SerializeField] private SoundManager.SoundData systemRoundStart;
-	[SerializeField] private SoundManager.SoundData systemRoundEnd;
-	[SerializeField] private SoundManager.SoundData systemShopBuy;
 
 	void Start()
 	{
@@ -85,19 +79,11 @@ public class Shop : MonoBehaviour
 			}
 
 			displayMoney.text = playerCharacter.CurrentMoney + "G";
-			displayItemDesc.text = displayDesc[itemSelection];
 		}
 	}
-
-	private void OnEnable()
-	{
-		SoundManager.Instance.Play(systemRoundEnd);
-	}
-
 	private void OnDisable()
 	{
 		spawner.WaveStart();
-		SoundManager.Instance.Play(systemRoundStart);
 	}
 
 	public void BuyItem(XRControllerManager tempController)
@@ -111,70 +97,32 @@ public class Shop : MonoBehaviour
                     switch (itemSelection)
                     {
 						case 0:
-							if(!playerCharacter.GetComponent<Inventory>().Item["fireArrow"].isMax())
-							{
-								playerCharacter.GetComponent<Inventory>().Item["fireArrow"].Count++;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.GetComponent<Inventory>().Item["fireArrow"].Count++;
 							break;
 						case 1:
-							if (!playerCharacter.GetComponent<Inventory>().Item["waterArrow"].isMax())
-							{
-								playerCharacter.GetComponent<Inventory>().Item["waterArrow"].Count++;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.GetComponent<Inventory>().Item["waterArrow"].Count++;
 							break;
 						case 2:
-							if (!playerCharacter.GetComponent<Inventory>().Item["thunderArrow"].isMax())
-							{
-								playerCharacter.GetComponent<Inventory>().Item["thunderArrow"].Count++;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.GetComponent<Inventory>().Item["thunderArrow"].Count++;
 							break;
 						case 3:
-							if (playerCharacter.CurrentHealthPoint < playerCharacter.maxHealthPoint)
-							{
-								playerCharacter.CurrentHealthPoint = playerCharacter.maxHealthPoint;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.CurrentHealthPoint = playerCharacter.maxHealthPoint;
 							break;
 						case 4:
-							if (!playerCharacter.GetComponent<Inventory>().Item["HP_Potion"].isMax())
-							{
-								playerCharacter.GetComponent<Inventory>().Item["HP_Potion"].Count++;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.GetComponent<Inventory>().Item["HP_Potion"].Count++;
 							break;
 						case 5:
-							if (!playerCharacter.GetComponent<Inventory>().Item["HolyWater"].isMax())
-							{
-								playerCharacter.GetComponent<Inventory>().Item["HolyWater"].Count++;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.GetComponent<Inventory>().Item["HolyWater"].Count++;
 							break;
 						case 6:
-							if (!playerCharacter.GetComponent<Inventory>().Item["Decoy"].isMax())
-							{
-								playerCharacter.GetComponent<Inventory>().Item["Decoy"].Count++;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.GetComponent<Inventory>().Item["Decoy"].Count++;
 							break;
 						case 7:
-							if (!playerCharacter.GetComponent<Inventory>().Item["Dagger"].isMax())
-							{
-								playerCharacter.GetComponent<Inventory>().Item["Dagger"].Count++;
-								SoundManager.Instance.Play(systemShopBuy);
-								playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-							}
+							playerCharacter.GetComponent<Inventory>().Item["Dagger"].Count++;
 							break;
 					}
+
+					playerCharacter.CurrentMoney -= itemPrice[itemSelection];
 				}
 			}
 

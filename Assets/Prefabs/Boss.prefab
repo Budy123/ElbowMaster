@@ -624,7 +624,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealthPoint: 100
   currentHealthPoint: 0
-  walkSpeed: 0.3
+  walkSpeed: 0.5
   slowSpeed: 0
   weakPointType: 0
   damage: 1

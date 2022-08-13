@@ -291,44 +291,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetFrameRate: 45
-  windSound:
-    name: AMB_Cave_Wind
-    clip: {fileID: 8300000, guid: 5e4b4bcb6c819ea46910dfa4df03ac82, type: 3}
-    volume: 0.5
-    loop: 1
-    isSE: 1
-    usingSource: {fileID: 0}
-    targetObj: {fileID: 620461665}
-    willBeDestroyed: 0
-    sources: []
-  dripSound:
-  - name: AMB_Cave_Drip1
-    clip: {fileID: 8300000, guid: 7e901f9ab4d206b4f950d094e693dca5, type: 3}
-    volume: 1
-    loop: 0
-    isSE: 1
-    usingSource: {fileID: 0}
-    targetObj: {fileID: 620461665}
-    willBeDestroyed: 0
-    sources: []
-  - name: AMB_Cave_Drip2
-    clip: {fileID: 8300000, guid: 07690b1f7cb07e748a279fb0e0017795, type: 3}
-    volume: 1
-    loop: 0
-    isSE: 1
-    usingSource: {fileID: 0}
-    targetObj: {fileID: 620461665}
-    willBeDestroyed: 0
-    sources: []
-  - name: AMB_Cave_Drip3
-    clip: {fileID: 8300000, guid: f616c40b149af7a479e2760c10761290, type: 3}
-    volume: 1
-    loop: 0
-    isSE: 1
-    usingSource: {fileID: 0}
-    targetObj: {fileID: 620461665}
-    willBeDestroyed: 0
-    sources: []
   controlManager: {fileID: 0}
 --- !u!1 &226956354
 GameObject:
@@ -654,11 +616,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4510469241394945610, guid: df7695bf3d6c33f4a87606cf3a329e0d,
-        type: 3}
-      propertyPath: UI_Close.willBeDestroyed
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: df7695bf3d6c33f4a87606cf3a329e0d, type: 3}
