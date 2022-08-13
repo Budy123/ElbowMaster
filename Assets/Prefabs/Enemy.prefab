@@ -127,6 +127,64 @@ MonoBehaviour:
     loop: 0
     isSE: 1
     usingSource: {fileID: 0}
+  monsterZombieIdle:
+    name: 
+    clip: {fileID: 8300000, guid: db9031e5309d83c4a9bf2750c6e2da34, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 1
+    usingSource: {fileID: 0}
+  monsterZombieHurt:
+  - name: 
+    clip: {fileID: 8300000, guid: f650e2d13a8822043949b7878a1aaeee, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: a47b0860250e29c48bc4fc6d849d9088, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: 929145cc1adb5784c936eb982cd7af0c, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  monsterZombieAttack:
+  - name: 
+    clip: {fileID: 8300000, guid: 436bf84c573937c468e67757abaa6809, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: d4887c6e19fd5bb45832250f165abdf7, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: 5ee36f879c0c4604ba942d4444d63be5, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  monsterZombieDeath:
+  - name: 
+    clip: {fileID: 8300000, guid: d47179797feb938429a4cc89e11f8c33, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
+  - name: 
+    clip: {fileID: 8300000, guid: 4c1b2821a1421214db0c818c4c4ea5d2, type: 3}
+    volume: 1
+    loop: 0
+    isSE: 0
+    usingSource: {fileID: 0}
 --- !u!1 &4369604696139352628
 GameObject:
   m_ObjectHideFlags: 0
