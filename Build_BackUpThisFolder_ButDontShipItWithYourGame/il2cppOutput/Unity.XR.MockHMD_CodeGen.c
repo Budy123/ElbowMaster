@@ -53,18 +53,18 @@ static Il2CppMethodPointer s_methodPointers[12] =
 };
 static const int32_t s_InvokerIndices[12] = 
 {
-	7128,
-	6542,
-	7135,
-	7619,
-	5046,
-	5046,
-	4849,
-	4849,
-	4849,
-	4849,
-	5046,
-	7660,
+	6971,
+	6391,
+	6978,
+	7453,
+	4928,
+	4928,
+	4733,
+	4733,
+	4733,
+	4733,
+	4928,
+	7493,
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_Unity_XR_MockHMD_CodeGenModule;
 const Il2CppCodeGenModule g_Unity_XR_MockHMD_CodeGenModule = 

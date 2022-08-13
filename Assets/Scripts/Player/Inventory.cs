@@ -43,6 +43,11 @@ public class Inventory : MonoBehaviour
 			maxCount = max;
 			count = setCount;
 		}
+
+		public bool isMax()
+		{
+			return (count >= maxCount);
+		}
 	}
 	private Dictionary<string, CustomCount> item;
 	public Dictionary<string, CustomCount> Item 

@@ -57,8 +57,6 @@ struct Dictionary_2_t537C219508D3353F95FFA200189E7D92811C0B58;
 struct Dictionary_2_t3754C9E1B78ABB3D0EAF04D6444955588CAAAE11;
 // System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>,XRControllerManager/XRAxis2DInput>
 struct Dictionary_2_tAB40E7745D63F1F83B76901B1F7D6F38451B46ED;
-// System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,System.Object>
-struct Dictionary_2_t2284E39593BAE7105262B3F6088174BEC990A029;
 // System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput>
 struct Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028;
 // System.Collections.Generic.Dictionary`2<UnityEngine.AudioSource,SoundManager/SoundData>
@@ -91,8 +89,6 @@ struct Func_3_t6F6D9932638EA1A5A45303C6626C818C25D164E5;
 struct IEqualityComparer_1_t9CAE9322376099F95A03901C55AECB3B174D39E9;
 // System.Collections.Generic.IEqualityComparer`1<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>>
 struct IEqualityComparer_1_t1AB9BA04D85127D35DE0388BBE906ACA13FCCDD8;
-// System.Collections.Generic.IEqualityComparer`1<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>>
-struct IEqualityComparer_1_tF55CEA6BBBF101A38250789636A7312B2A65F4ED;
 // System.Collections.Generic.IEqualityComparer`1<UnityEngine.AudioSource>
 struct IEqualityComparer_1_tEA530A1B95AEBD6B88D1D5064F4A3297D66DD109;
 // System.Collections.Generic.IEqualityComparer`1<System.String>
@@ -107,8 +103,6 @@ struct KeyCertifiedSystem_1_t44A48C921C824E577C5BC48BDBBFF462BA1AB2D2;
 struct KeyCollection_tB9FA564DF7FD955DD733F9F33CD6F19906081818;
 // System.Collections.Generic.Dictionary`2/KeyCollection<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>,XRControllerManager/XRAxis2DInput>
 struct KeyCollection_t38F93CEC7CC840CFE38858926F83CC34F45A9AFA;
-// System.Collections.Generic.Dictionary`2/KeyCollection<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput>
-struct KeyCollection_tF0E6555F59620DAA151595309B02600254355562;
 // System.Collections.Generic.Dictionary`2/KeyCollection<UnityEngine.AudioSource,SoundManager/SoundData>
 struct KeyCollection_t1BA21E205CEAC4E2F725BDA1F0E555094A81C114;
 // System.Collections.Generic.Dictionary`2/KeyCollection<System.String,System.Collections.Generic.Dictionary`2<System.String,Reporter/Log>>
@@ -163,8 +157,6 @@ struct UnityEvent_1_t8ABE5544759145B8D7A09F1C54FFCB6907EDD56E;
 struct ValueCollection_t6E6FA93839DD4F4256935A8BC35DBF7FA93E1F2C;
 // System.Collections.Generic.Dictionary`2/ValueCollection<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>,XRControllerManager/XRAxis2DInput>
 struct ValueCollection_t3CB4F39339065B1D42576CCA7B1FFAB95E4CEA91;
-// System.Collections.Generic.Dictionary`2/ValueCollection<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput>
-struct ValueCollection_t6C34E86DE2C18FEDF38FE1810185D54D771E1F38;
 // System.Collections.Generic.Dictionary`2/ValueCollection<UnityEngine.AudioSource,SoundManager/SoundData>
 struct ValueCollection_t8C429BA8D932D878CD4F4195FB398E80F12B0546;
 // System.Collections.Generic.Dictionary`2/ValueCollection<System.String,System.Collections.Generic.Dictionary`2<System.String,Reporter/Log>>
@@ -183,8 +175,6 @@ struct ValueCollection_t09548E9AD096DF12237138E13C99BD0487CFB969;
 struct EntryU5BU5D_tA5A420ED7FBD1D2C1121A5291B443C393FE63168;
 // System.Collections.Generic.Dictionary`2/Entry<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>,XRControllerManager/XRAxis2DInput>[]
 struct EntryU5BU5D_tD294059B151D877825AAFE60B2777F998AA63B2C;
-// System.Collections.Generic.Dictionary`2/Entry<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput>[]
-struct EntryU5BU5D_tBE0F4BBCB91C1DEC7EA24CBE4B9D2D4D74C9976F;
 // System.Collections.Generic.Dictionary`2/Entry<UnityEngine.AudioSource,SoundManager/SoundData>[]
 struct EntryU5BU5D_t454F3250F76EF78C53B7F65A2BB9F0BC451B88C4;
 // System.Collections.Generic.Dictionary`2/Entry<System.String,System.Collections.Generic.Dictionary`2<System.String,Reporter/Log>>[]
@@ -519,8 +509,6 @@ struct MGESoundData_t8969DD6DFF5FA1D11FB2A16F39F44C81B15543C0;
 struct SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49;
 // XRControllerManager/XRAxis2DInput
 struct XRAxis2DInput_t6055631883737165714C3CCE59497DFED6D46482;
-// XRControllerManager/XRAxis3DInput
-struct XRAxis3DInput_t998E7CAB0751BFFD45F00BCCFBBA911F844862D3;
 // XRControllerManager/XRButtonInput
 struct XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870;
 // soundTest/<soundCoroutine>d__4
@@ -706,12 +694,10 @@ IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisBowSwap_tE9AD8EA9
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisEnemy_t10DB314C96B1CE78B8D967CD3B39F05126409BBB_m0D3B0DBB86B84B475D762380E70C964C3B464E11_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisGrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072_m63055A4ECA84AE96B590A88D0AAD8B558C98EB9F_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisItem_tFAF77888D49883A321EB596A7D93CB5615D37E95_m8E6E2A53CA2682AD8983B9921D11717FB223A8FD_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisLineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D_m4F17B3CA1E7FFB03C7682312A59B9185E0F67C49_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81F126082_m5EB6F266EF15CF6D0850AE09743CFC5692E03D2F_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisPlayer_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74_m8F699A0050226AECAE02DCAAB9B8B34D1D602CB3_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisRigidbody_t268697F5A994213ED97393309870968BC1C7393C_m4B5CAD64B52D153BEA96432633CA9A45FA523DD8_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisStringGrab_tA734A491A62984CBA3257BDC5D108D6DE6782986_mB722967F2A7A6FD7D3A9745E73299E15BBE238E9_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisTouchObject_tEB05956A439551AB14350D16300240DD005D67E6_m7E4540A216AB61548ECAC08FF80026A36CD5AE82_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisXRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524_mEB0D117BDE231F2C331E825413EDCD776D0C58BD_RuntimeMethod_var;
@@ -740,7 +726,6 @@ IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Count_m17069EE947A3074D98C
 IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Count_m4209B589DFA321DE03C3DB9DFA868704FB501C60_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Item_m0ED16485C51B636AC526DEE86DC7E2437205694A_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Item_m5F83841825BB1EB3588077FB90E70F50EA49F21C_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Item_m6676BD85D12780762D0AC805AAE72276E40B7B35_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Item_mAF914C73AED50840D3E0862025F914B1A104DE41_RuntimeMethod_var;
@@ -891,31 +876,6 @@ struct Dictionary_2_tAB40E7745D63F1F83B76901B1F7D6F38451B46ED  : public RuntimeO
 	KeyCollection_t38F93CEC7CC840CFE38858926F83CC34F45A9AFA* ____keys_7;
 	// System.Collections.Generic.Dictionary`2/ValueCollection<TKey,TValue> System.Collections.Generic.Dictionary`2::_values
 	ValueCollection_t3CB4F39339065B1D42576CCA7B1FFAB95E4CEA91* ____values_8;
-	// System.Object System.Collections.Generic.Dictionary`2::_syncRoot
-	RuntimeObject* ____syncRoot_9;
-};
-
-// System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput>
-struct Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028  : public RuntimeObject
-{
-	// System.Int32[] System.Collections.Generic.Dictionary`2::_buckets
-	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets_0;
-	// System.Collections.Generic.Dictionary`2/Entry<TKey,TValue>[] System.Collections.Generic.Dictionary`2::_entries
-	EntryU5BU5D_tBE0F4BBCB91C1DEC7EA24CBE4B9D2D4D74C9976F* ____entries_1;
-	// System.Int32 System.Collections.Generic.Dictionary`2::_count
-	int32_t ____count_2;
-	// System.Int32 System.Collections.Generic.Dictionary`2::_freeList
-	int32_t ____freeList_3;
-	// System.Int32 System.Collections.Generic.Dictionary`2::_freeCount
-	int32_t ____freeCount_4;
-	// System.Int32 System.Collections.Generic.Dictionary`2::_version
-	int32_t ____version_5;
-	// System.Collections.Generic.IEqualityComparer`1<TKey> System.Collections.Generic.Dictionary`2::_comparer
-	RuntimeObject* ____comparer_6;
-	// System.Collections.Generic.Dictionary`2/KeyCollection<TKey,TValue> System.Collections.Generic.Dictionary`2::_keys
-	KeyCollection_tF0E6555F59620DAA151595309B02600254355562* ____keys_7;
-	// System.Collections.Generic.Dictionary`2/ValueCollection<TKey,TValue> System.Collections.Generic.Dictionary`2::_values
-	ValueCollection_t6C34E86DE2C18FEDF38FE1810185D54D771E1F38* ____values_8;
 	// System.Object System.Collections.Generic.Dictionary`2::_syncRoot
 	RuntimeObject* ____syncRoot_9;
 };
@@ -2550,17 +2510,6 @@ struct XRInput_1_t0C9E579B019F885ABA0CF121F62D13E0E87114F2  : public RuntimeObje
 	InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD ___device_2;
 };
 
-// XRControllerManager/XRInput`1<UnityEngine.Vector3>
-struct XRInput_1_t5AACE529E13AAE24640A75F2386FCCD14B8BC2DA  : public RuntimeObject
-{
-	// System.String XRControllerManager/XRInput`1::inputName
-	String_t* ___inputName_0;
-	// UnityEngine.XR.InputFeatureUsage`1<T> XRControllerManager/XRInput`1::usages
-	InputFeatureUsage_1_t2E901FA41650EB29399194768CAA93D477CEBC58 ___usages_1;
-	// UnityEngine.XR.InputDevice XRControllerManager/XRInput`1::device
-	InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD ___device_2;
-};
-
 // UnityEngine.Collision
 struct Collision_tBCC6AEBD9A63E6DA2E50660DAC03CDCB1FF7A9B0  : public RuntimeObject
 {
@@ -3094,8 +3043,6 @@ struct BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B  : public RuntimeOb
 	int32_t ___prevValue_3;
 	// SoundManager/Range`1<System.Int32> SoundManager/BGSoundData::randRange
 	Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* ___randRange_4;
-	// System.Boolean SoundManager/BGSoundData::playAfterPlayEnded
-	bool ___playAfterPlayEnded_5;
 };
 
 // TMPro.TMP_TextProcessingStack`1<TMPro.HighlightState>
@@ -3314,13 +3261,6 @@ struct XRAxis2DInput_t6055631883737165714C3CCE59497DFED6D46482  : public XRInput
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___value_3;
 };
 
-// XRControllerManager/XRAxis3DInput
-struct XRAxis3DInput_t998E7CAB0751BFFD45F00BCCFBBA911F844862D3  : public XRInput_1_t5AACE529E13AAE24640A75F2386FCCD14B8BC2DA
-{
-	// UnityEngine.Vector3 XRControllerManager/XRAxis3DInput::value
-	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___value_3;
-};
-
 // XRControllerManager/XRButtonInput
 struct XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870  : public XRInput_1_t3832F01CE301859C42D6F9FDD8381B49E6DAA4AE
 {
@@ -3434,11 +3374,6 @@ struct NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A  : public
 
 // UnityEngine.Renderer
 struct Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF  : public Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3
-{
-};
-
-// UnityEngine.Rigidbody
-struct Rigidbody_t268697F5A994213ED97393309870968BC1C7393C  : public Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3
 {
 };
 
@@ -3884,18 +3819,6 @@ struct Enemy_t10DB314C96B1CE78B8D967CD3B39F05126409BBB  : public MonoBehaviour_t
 	GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* ___attackCollider_33;
 	// UnityEngine.GameObject Enemy::collisionObject
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___collisionObject_34;
-	// System.Collections.Generic.List`1<SoundManager/SoundData> Enemy::enemyWalk
-	List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___enemyWalk_35;
-	// System.Collections.Generic.List`1<SoundManager/SoundData> Enemy::monsterZombieIdle
-	List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___monsterZombieIdle_36;
-	// System.Collections.Generic.List`1<SoundManager/SoundData> Enemy::monsterZombieHurt
-	List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___monsterZombieHurt_37;
-	// System.Collections.Generic.List`1<SoundManager/SoundData> Enemy::monsterZombieAttack
-	List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___monsterZombieAttack_38;
-	// System.Collections.Generic.List`1<SoundManager/SoundData> Enemy::monsterZombieDeath
-	List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___monsterZombieDeath_39;
-	// System.String Enemy::deadSoundKey
-	String_t* ___deadSoundKey_40;
 };
 
 // EnemySpawner
@@ -3937,8 +3860,10 @@ struct EnemySpawner_tBA941A38B8AC67CF1D99E92E3BB0CC9C7A14A177  : public MonoBeha
 	GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* ___gameManager_24;
 	// UnityEngine.GameObject EnemySpawner::waveUI
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___waveUI_25;
+	// UnityEngine.GameObject EnemySpawner::f
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___f_26;
 	// System.Boolean EnemySpawner::isGameEnd
-	bool ___isGameEnd_26;
+	bool ___isGameEnd_27;
 };
 
 // GameManager
@@ -4693,32 +4618,28 @@ struct Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF  : public ItemObject_t755
 	float ___damage_13;
 	// System.Single Arrow::burnTime
 	float ___burnTime_14;
-	// System.Single Arrow::burnDamageCoef
-	float ___burnDamageCoef_15;
 	// System.Single Arrow::slowTime
-	float ___slowTime_16;
+	float ___slowTime_15;
 	// System.Single Arrow::slowSpeed
-	float ___slowSpeed_17;
+	float ___slowSpeed_16;
 	// System.Single Arrow::stunTime
-	float ___stunTime_18;
+	float ___stunTime_17;
 	// System.Single Arrow::repulsiveForce
-	float ___repulsiveForce_19;
+	float ___repulsiveForce_18;
 	// System.Single Arrow::effectRange
-	float ___effectRange_20;
+	float ___effectRange_19;
 	// UnityEngine.GameObject[] Arrow::models
-	GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* ___models_21;
+	GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* ___models_20;
 	// UnityEngine.GameObject Arrow::effect
-	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___effect_22;
-	// System.Boolean Arrow::isActive
-	bool ___isActive_23;
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___effect_21;
 	// UnityEngine.AudioClip[] Arrow::hitTarget
-	AudioClipU5BU5D_t916722468F7EDCFA833318C35CD7D41097D75D31* ___hitTarget_24;
+	AudioClipU5BU5D_t916722468F7EDCFA833318C35CD7D41097D75D31* ___hitTarget_22;
 	// SoundManager/SoundData[] Arrow::hitTargetSD
-	SoundDataU5BU5D_t2944BCEE8E07CDA0417D7406233A23F2BF992BD2* ___hitTargetSD_25;
+	SoundDataU5BU5D_t2944BCEE8E07CDA0417D7406233A23F2BF992BD2* ___hitTargetSD_23;
 	// SoundManager/SoundData Arrow::idleSD
-	SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* ___idleSD_26;
+	SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* ___idleSD_24;
 	// SoundManager/SoundData Arrow::hitSD
-	SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* ___hitSD_27;
+	SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* ___hitSD_25;
 };
 
 // UnityEngine.UI.Graphic
@@ -5868,12 +5789,6 @@ struct Vector2U5BU5D_tFEBBC94BCC6C9C88277BA04047D2B3FDB6ED7FDA  : public Runtime
 };
 
 
-// T UnityEngine.Component::GetComponent<System.Object>()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
-// TValue System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,System.Object>::get_Item(TKey)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Dictionary_2_get_Item_mC3016996BD541EB6C3C83E87F651A6DD7CE5944E_gshared (Dictionary_2_t3052C3E8F29AE8DE7A523BCC88C8D0D0F3870D6B* __this, InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 ___key0, const RuntimeMethod* method) ;
-// TValue System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,System.Object>::get_Item(TKey)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Dictionary_2_get_Item_mF91C3791373B290ABE9DC507A5177ECF7A88A4A5_gshared (Dictionary_2_t2284E39593BAE7105262B3F6088174BEC990A029* __this, InputFeatureUsage_1_t2E901FA41650EB29399194768CAA93D477CEBC58 ___key0, const RuntimeMethod* method) ;
 // System.Void System.Collections.Generic.Dictionary`2<System.Object,System.Object>::.ctor()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Dictionary_2__ctor_m5B32FBC624618211EB461D59CFBB10E987FD1329_gshared (Dictionary_2_t14FE4A752A83D53771C584E4C8D14E01F2AFD7BA* __this, const RuntimeMethod* method) ;
 // System.Void System.Collections.Generic.Dictionary`2<System.Object,System.Object>::Add(TKey,TValue)
@@ -5882,8 +5797,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Dictionary_2_Add_m93FFFABE8FCE7FA9793F09
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Dictionary_2_get_Item_m4AAAECBE902A211BF2126E6AFA280AEF73A3E0D6_gshared (Dictionary_2_t14FE4A752A83D53771C584E4C8D14E01F2AFD7BA* __this, RuntimeObject* ___key0, const RuntimeMethod* method) ;
 // TValue System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector2>,System.Object>::get_Item(TKey)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Dictionary_2_get_Item_mE69323DD41B4C193AE808EE92FC170889A522C13_gshared (Dictionary_2_t3754C9E1B78ABB3D0EAF04D6444955588CAAAE11* __this, InputFeatureUsage_1_tEB160A05BCDCCA4F96072CBA0866498D06B9A27C ___key0, const RuntimeMethod* method) ;
+// TValue System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,System.Object>::get_Item(TKey)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Dictionary_2_get_Item_mC3016996BD541EB6C3C83E87F651A6DD7CE5944E_gshared (Dictionary_2_t3052C3E8F29AE8DE7A523BCC88C8D0D0F3870D6B* __this, InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 ___key0, const RuntimeMethod* method) ;
 // T UnityEngine.GameObject::GetComponent<System.Object>()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* GameObject_GetComponent_TisRuntimeObject_m6EAED4AA356F0F48288F67899E5958792395563B_gshared (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method) ;
+// T UnityEngine.Component::GetComponent<System.Object>()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
 // System.Void System.Collections.Generic.List`1<System.Object>::.ctor()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1__ctor_m7F078BB342729BDF11327FD89D7872265328F690_gshared (List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D* __this, const RuntimeMethod* method) ;
 // T UnityEngine.Object::FindObjectOfType<System.Object>()
@@ -5959,89 +5878,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MultiKeyDictionary_3__ctor_mC2E30614B92C
 // System.Void System.Collections.Generic.List`1<UnityEngine.Vector2>::.ctor()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1__ctor_m88C4BD8AC607DB3585552068F4DC437406358D5F_gshared (List_1_t8F3790B7F8C471B3A1336522C7415FB0AC36D47B* __this, const RuntimeMethod* method) ;
 
-// T UnityEngine.Component::GetComponent<UnityEngine.Rigidbody>()
-inline Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* Component_GetComponent_TisRigidbody_t268697F5A994213ED97393309870968BC1C7393C_m4B5CAD64B52D153BEA96432633CA9A45FA523DD8 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
-{
-	return ((  Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
-}
-// UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline (const RuntimeMethod* method) ;
-// UnityEngine.GameObject UnityEngine.Component::get_gameObject()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
-// System.Boolean UnityEngine.GameObject::CompareTag(System.String)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GameObject_CompareTag_m6378BE50D009A93D46036F74CC3F7E2ECB0636E5 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, String_t* ___tag0, const RuntimeMethod* method) ;
-// T UnityEngine.Component::GetComponent<Arrow>()
-inline Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF* Component_GetComponent_TisArrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF_m47249214B9532CCD58B3D83E399F89700E0BA73E (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
-{
-	return ((  Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
-}
-// System.Boolean Arrow::get_IsShooting()
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Arrow_get_IsShooting_m5319A5E8D2CC9EF01EC86972D5895B1F7C21F153_inline (Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF* __this, const RuntimeMethod* method) ;
-// System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602 (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___x0, Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___y1, const RuntimeMethod* method) ;
-// System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,XRControllerManager/XRButtonInput> XRControllerManager::get_XRButtons()
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D_inline (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* __this, const RuntimeMethod* method) ;
-// TValue System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,XRControllerManager/XRButtonInput>::get_Item(TKey)
-inline XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870* Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72 (Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* __this, InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 ___key0, const RuntimeMethod* method)
-{
-	return ((  XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870* (*) (Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3*, InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637, const RuntimeMethod*))Dictionary_2_get_Item_mC3016996BD541EB6C3C83E87F651A6DD7CE5944E_gshared)(__this, ___key0, method);
-}
-// T UnityEngine.Component::GetComponent<ItemObject>()
-inline ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
-{
-	return ((  ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
-}
-// System.Void ItemObject::set_IsGrabbing(System.Boolean)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ItemObject_set_IsGrabbing_mAA60BD1CBF67636EAB8792E0EBCA8E8736F8A76A (ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* __this, bool ___value0, const RuntimeMethod* method) ;
-// System.Boolean UnityEngine.Rigidbody::get_isKinematic()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Rigidbody_get_isKinematic_mC20906CA5A89983DE06EAC6E3AFC5BC012F90CA1 (Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* __this, const RuntimeMethod* method) ;
-// System.Void UnityEngine.Rigidbody::set_isKinematic(System.Boolean)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rigidbody_set_isKinematic_m6C3FD3EA358DADA3B191F2449CF1C4F8B22695ED (Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* __this, bool ___value0, const RuntimeMethod* method) ;
-// System.Boolean UnityEngine.Rigidbody::get_useGravity()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Rigidbody_get_useGravity_mBDA227BDCB0F9A81B61A6592929EE43EDDEE7D16 (Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* __this, const RuntimeMethod* method) ;
-// System.Void UnityEngine.Rigidbody::set_useGravity(System.Boolean)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rigidbody_set_useGravity_m1B1B22E093F9DC92D7BEEBBE6B02642B3B6C4389 (Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* __this, bool ___value0, const RuntimeMethod* method) ;
-// UnityEngine.Transform UnityEngine.Component::get_transform()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
-// UnityEngine.Vector3 UnityEngine.Transform::get_position()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
-// System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___value0, const RuntimeMethod* method) ;
-// UnityEngine.Quaternion UnityEngine.Transform::get_rotation()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 Transform_get_rotation_m32AF40CA0D50C797DA639A696F8EAEC7524C179C (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
-// System.Void UnityEngine.Transform::set_rotation(UnityEngine.Quaternion)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Transform_set_rotation_m61340DE74726CF0F9946743A727C4D444397331D (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 ___value0, const RuntimeMethod* method) ;
-// System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput> XRControllerManager::get_XR3DAxies()
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028* XRControllerManager_get_XR3DAxies_m3B392E18F7549DFF4CD06BACACC487FB17667CF9_inline (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* __this, const RuntimeMethod* method) ;
-// TValue System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<UnityEngine.Vector3>,XRControllerManager/XRAxis3DInput>::get_Item(TKey)
-inline XRAxis3DInput_t998E7CAB0751BFFD45F00BCCFBBA911F844862D3* Dictionary_2_get_Item_m6676BD85D12780762D0AC805AAE72276E40B7B35 (Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028* __this, InputFeatureUsage_1_t2E901FA41650EB29399194768CAA93D477CEBC58 ___key0, const RuntimeMethod* method)
-{
-	return ((  XRAxis3DInput_t998E7CAB0751BFFD45F00BCCFBBA911F844862D3* (*) (Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028*, InputFeatureUsage_1_t2E901FA41650EB29399194768CAA93D477CEBC58, const RuntimeMethod*))Dictionary_2_get_Item_mF91C3791373B290ABE9DC507A5177ECF7A88A4A5_gshared)(__this, ___key0, method);
-}
-// System.Boolean UnityEngine.Vector3::Equals(UnityEngine.Vector3)
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Vector3_Equals_mEDEAF86793D229455BBF9BA5B30DDF438D6CABC1_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___other0, const RuntimeMethod* method) ;
-// UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3,System.Single)
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a0, float ___d1, const RuntimeMethod* method) ;
-// System.Void UnityEngine.Rigidbody::AddForce(UnityEngine.Vector3)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rigidbody_AddForce_m7A3EEEED21F986917107CBA6CC0106DCBC212198 (Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___force0, const RuntimeMethod* method) ;
-// System.Void UnityEngine.Rigidbody::AddRelativeTorque(UnityEngine.Vector3)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rigidbody_AddRelativeTorque_m8A4883737B7F8BDC0B25144986F74C4B9F789311 (Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___torque0, const RuntimeMethod* method) ;
-// System.Boolean UnityEngine.Component::CompareTag(System.String)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Component_CompareTag_mE6F8897E84F12DF12D302FFC4D58204D51096FC5 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, String_t* ___tag0, const RuntimeMethod* method) ;
-// T UnityEngine.Component::GetComponent<TouchObject>()
-inline TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* Component_GetComponent_TisTouchObject_tEB05956A439551AB14350D16300240DD005D67E6_m7E4540A216AB61548ECAC08FF80026A36CD5AE82 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
-{
-	return ((  TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
-}
-// System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605 (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___x0, Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___y1, const RuntimeMethod* method) ;
-// T UnityEngine.Component::GetComponent<XRControllerManager>()
-inline XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* Component_GetComponent_TisXRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524_mEB0D117BDE231F2C331E825413EDCD776D0C58BD (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
-{
-	return ((  XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
-}
-// System.Void UnityEngine.MonoBehaviour::.ctor()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E (MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71* __this, const RuntimeMethod* method) ;
 // System.Void System.Collections.Generic.Dictionary`2<System.String,Inventory/CustomCount>::.ctor()
 inline void Dictionary_2__ctor_mB91F92EAC74406B590992DCD50D8D732E53E37A7 (Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* __this, const RuntimeMethod* method)
 {
@@ -6069,6 +5905,8 @@ inline CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* Dictionary_2_get_I
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline (CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* __this, const RuntimeMethod* method) ;
 // System.String System.Int32::ToString()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5 (int32_t* __this, const RuntimeMethod* method) ;
+// System.Void UnityEngine.MonoBehaviour::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E (MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71* __this, const RuntimeMethod* method) ;
 // System.Void System.Object::.ctor()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2 (RuntimeObject* __this, const RuntimeMethod* method) ;
 // ObjectPoolManager ObjectPoolManager::get_Instance()
@@ -6081,16 +5919,22 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Int32_Equals_mC819D19A661B95BE253FB1769FD4D91961D20722 (int32_t* __this, int32_t ___obj0, const RuntimeMethod* method) ;
 // System.Void UnityEngine.SpriteRenderer::set_color(UnityEngine.Color)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SpriteRenderer_set_color_mB0EEC2845A0347E296C01C831F967731D2804546 (SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___value0, const RuntimeMethod* method) ;
+// System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602 (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___x0, Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___y1, const RuntimeMethod* method) ;
 // UnityEngine.GameObject UnityEngine.GameObject::get_gameObject()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* GameObject_get_gameObject_m0878015B8CF7F5D432B583C187725810D27B57DC (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method) ;
 // System.Boolean UnityEngine.GameObject::get_activeSelf()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GameObject_get_activeSelf_m4F3E5240E138B66AAA080EA30759A3D0517DA368 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method) ;
+// System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605 (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___x0, Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* ___y1, const RuntimeMethod* method) ;
 // System.Void UnityEngine.GameObject::SetActive(System.Boolean)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, bool ___value0, const RuntimeMethod* method) ;
 // UnityEngine.Transform UnityEngine.GameObject::get_transform()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method) ;
 // UnityEngine.Vector3 UnityEngine.Transform::get_localPosition()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_localPosition_mA9C86B990DF0685EA1061A120218993FDCC60A95 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
+// UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline (const RuntimeMethod* method) ;
 // UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Subtraction_mE42023FF80067CB44A1D4A27EB7CF2B24CABB828_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___b1, const RuntimeMethod* method) ;
 // UnityEngine.Quaternion UnityEngine.Quaternion::LookRotation(UnityEngine.Vector3)
@@ -6112,6 +5956,13 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Vector2_op_Inequality_mBEA93
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_get_magnitude_m5C59B4056420AEFDB291AD0914A3F675330A75CE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, const RuntimeMethod* method) ;
 // System.Void Bag::ColorChange(System.Single,System.Single,System.Int32)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Bag_ColorChange_mC0AE911A41FEC0C08075D9A844C235D7FF444884 (Bag_t759F2562BA584F6FFA75088DAA57F43D9A0CD270* __this, float ___targetAlpha0, float ___defaultAlpha1, int32_t ___target2, const RuntimeMethod* method) ;
+// System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,XRControllerManager/XRButtonInput> XRControllerManager::get_XRButtons()
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D_inline (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* __this, const RuntimeMethod* method) ;
+// TValue System.Collections.Generic.Dictionary`2<UnityEngine.XR.InputFeatureUsage`1<System.Boolean>,XRControllerManager/XRButtonInput>::get_Item(TKey)
+inline XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870* Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72 (Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* __this, InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 ___key0, const RuntimeMethod* method)
+{
+	return ((  XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870* (*) (Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3*, InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637, const RuntimeMethod*))Dictionary_2_get_Item_mC3016996BD541EB6C3C83E87F651A6DD7CE5944E_gshared)(__this, ___key0, method);
+}
 // SoundManager SoundManager::get_Instance()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* SoundManager_get_Instance_mE37BC6A788B14F6895B2B50A4E461F8C7895BAEA (const RuntimeMethod* method) ;
 // System.Boolean SoundManager::Play(SoundManager/SoundData)
@@ -6128,10 +5979,32 @@ inline Item_tFAF77888D49883A321EB596A7D93CB5615D37E95* GameObject_GetComponent_T
 {
 	return ((  Item_tFAF77888D49883A321EB596A7D93CB5615D37E95* (*) (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*, const RuntimeMethod*))GameObject_GetComponent_TisRuntimeObject_m6EAED4AA356F0F48288F67899E5958792395563B_gshared)(__this, method);
 }
+// UnityEngine.Transform UnityEngine.Component::get_transform()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
 // UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* Transform_GetChild_mE686DF0C7AAC1F7AEF356967B1C04D8B8E240EAF (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, int32_t ___index0, const RuntimeMethod* method) ;
+// UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
+// System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___value0, const RuntimeMethod* method) ;
+// UnityEngine.Quaternion UnityEngine.Transform::get_rotation()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 Transform_get_rotation_m32AF40CA0D50C797DA639A696F8EAEC7524C179C (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
+// System.Void UnityEngine.Transform::set_rotation(UnityEngine.Quaternion)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Transform_set_rotation_m61340DE74726CF0F9946743A727C4D444397331D (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 ___value0, const RuntimeMethod* method) ;
 // System.Void Inventory/CustomCount::set_Count(System.Int32)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A (CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* __this, int32_t ___value0, const RuntimeMethod* method) ;
+// System.Boolean UnityEngine.Component::CompareTag(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Component_CompareTag_mE6F8897E84F12DF12D302FFC4D58204D51096FC5 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, String_t* ___tag0, const RuntimeMethod* method) ;
+// T UnityEngine.Component::GetComponent<XRControllerManager>()
+inline XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* Component_GetComponent_TisXRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524_mEB0D117BDE231F2C331E825413EDCD776D0C58BD (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
+{
+	return ((  XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
+}
+// T UnityEngine.Component::GetComponent<TouchObject>()
+inline TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* Component_GetComponent_TisTouchObject_tEB05956A439551AB14350D16300240DD005D67E6_m7E4540A216AB61548ECAC08FF80026A36CD5AE82 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
+{
+	return ((  TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
+}
 // UnityEngine.Transform UnityEngine.Transform::get_parent()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* Transform_get_parent_m65354E28A4C94EC00EBCF03532F7B0718380791E (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
 // T UnityEngine.Component::GetComponent<ObjectPool>()
@@ -6139,6 +6012,8 @@ inline ObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81F126082* Component_GetCompon
 {
 	return ((  ObjectPool_t7FEF06A8B5BAB66D5B574214EAD804D81F126082* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
 }
+// UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
 // System.Boolean ItemObject::get_IsThrowing()
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool ItemObject_get_IsThrowing_m44E9D4545793F863B0EB23356C76739E1D4FEB54_inline (ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* __this, const RuntimeMethod* method) ;
 // System.Void ItemObject::set_IsThrowing(System.Boolean)
@@ -6169,6 +6044,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Item_RemoveItem_m420D02B40C9A9EF9E55EF91
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ItemObject_OnCollisionEnter_mFCD41C86FE022AEA5DD962C1A5519B398144038E (ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* __this, Collision_tBCC6AEBD9A63E6DA2E50660DAC03CDCB1FF7A9B0* ___collision0, const RuntimeMethod* method) ;
 // UnityEngine.GameObject UnityEngine.Collision::get_gameObject()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* Collision_get_gameObject_m846FADBCA43E1849D3FE4D5EA44C02D055A70B3E (Collision_tBCC6AEBD9A63E6DA2E50660DAC03CDCB1FF7A9B0* __this, const RuntimeMethod* method) ;
+// System.Boolean UnityEngine.GameObject::CompareTag(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GameObject_CompareTag_m6378BE50D009A93D46036F74CC3F7E2ECB0636E5 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, String_t* ___tag0, const RuntimeMethod* method) ;
 // System.Void ItemObject::.ctor()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ItemObject__ctor_m083E3F08AB9F0B57931DB8BD73D9C43E709C841E (ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* __this, const RuntimeMethod* method) ;
 // System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
@@ -6239,6 +6116,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Player_ChangeUIBarSize_m356B1F9907378A931D03DB73D60E5BB5A3FA57E2 (Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* __this, const RuntimeMethod* method) ;
 // UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(System.Single,UnityEngine.Vector3)
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Multiply_m7F3B0FA9256CE368D7636558EFEFC4AB0E1A0F41_inline (float ___d0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a1, const RuntimeMethod* method) ;
+// UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3,System.Single)
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a0, float ___d1, const RuntimeMethod* method) ;
 // UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___b1, const RuntimeMethod* method) ;
 // System.Single UnityEngine.Vector3::get_magnitude()
@@ -6563,12 +6442,17 @@ inline void Range_1__ctor_m2951AC646CCA289DDD96AF235974DD060E2AD33F (Range_1_t44
 {
 	((  void (*) (Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E*, float, float, const RuntimeMethod*))Range_1__ctor_m2951AC646CCA289DDD96AF235974DD060E2AD33F_gshared)(__this, ___m0, ___M1, method);
 }
-// System.String SoundManager::RandomCyclePlay(System.Collections.Generic.List`1<SoundManager/SoundData>,SoundManager/Range`1<System.Single>,System.Boolean)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* SoundManager_RandomCyclePlay_mD65B5957DFF36FBEF92A44A2AB3DE502E1DA2098 (SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* __this, List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___sounds0, Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* ___delay1, bool ___playAfterPlayEnded2, const RuntimeMethod* method) ;
+// System.String SoundManager::RandomCyclePlay(System.Collections.Generic.List`1<SoundManager/SoundData>,SoundManager/Range`1<System.Single>)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* SoundManager_RandomCyclePlay_m0F96488869A5CE6D84A0E5BAE831D972A86BF014 (SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* __this, List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___sounds0, Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* ___delay1, const RuntimeMethod* method) ;
 // System.Boolean SoundManager::RandomCycleStop(System.String)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SoundManager_RandomCycleStop_m8AFBF56964F6BE57AF544054F46B12A32FC9740A (SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* __this, String_t* ___key0, const RuntimeMethod* method) ;
 // System.Boolean SoundManager::UnregisterationMGEControl(System.String)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SoundManager_UnregisterationMGEControl_m544B4E19B42427DB351FD28A7CA18B01D0D4FE52 (SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* __this, String_t* ___key0, const RuntimeMethod* method) ;
+// T UnityEngine.Component::GetComponent<Arrow>()
+inline Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF* Component_GetComponent_TisArrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF_m47249214B9532CCD58B3D83E399F89700E0BA73E (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
+{
+	return ((  Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
+}
 // System.Int32 Enemy::get_CurrentHealthPoint()
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Enemy_get_CurrentHealthPoint_m1C8A77599CB31130C880CF3E495C3002DFA5E25D_inline (Enemy_t10DB314C96B1CE78B8D967CD3B39F05126409BBB* __this, const RuntimeMethod* method) ;
 // WeakPointType Arrow::get_ElementType()
@@ -7145,521 +7029,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E40E562F267AF
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___r0, float ___g1, float ___b2, float ___a3, const RuntimeMethod* method) ;
 // System.Void System.Array::Clear(System.Array,System.Int32,System.Int32)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Array_Clear_m50BAA3751899858B097D3FF2ED31F284703FE5CB (RuntimeArray* ___array0, int32_t ___index1, int32_t ___length2, const RuntimeMethod* method) ;
-#ifdef __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Winvalid-offsetof"
-#pragma clang diagnostic ignored "-Wunused-variable"
-#endif
-// System.Void GrabableObject::Start()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GrabableObject_Start_m95343EFF5FC62EB8FD620AC1E2BB83B472A98176 (GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072* __this, const RuntimeMethod* method) 
-{
-	static bool s_Il2CppMethodInitialized;
-	if (!s_Il2CppMethodInitialized)
-	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisRigidbody_t268697F5A994213ED97393309870968BC1C7393C_m4B5CAD64B52D153BEA96432633CA9A45FA523DD8_RuntimeMethod_var);
-		s_Il2CppMethodInitialized = true;
-	}
-	{
-		// rb = GetComponent<Rigidbody>();
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_0;
-		L_0 = Component_GetComponent_TisRigidbody_t268697F5A994213ED97393309870968BC1C7393C_m4B5CAD64B52D153BEA96432633CA9A45FA523DD8(__this, Component_GetComponent_TisRigidbody_t268697F5A994213ED97393309870968BC1C7393C_m4B5CAD64B52D153BEA96432633CA9A45FA523DD8_RuntimeMethod_var);
-		__this->___rb_9 = L_0;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___rb_9), (void*)L_0);
-		// }
-		return;
-	}
-}
-// System.Void GrabableObject::OnDisable()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GrabableObject_OnDisable_mA31154A096382AA53F390395CFFF2AA90D35E194 (GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072* __this, const RuntimeMethod* method) 
-{
-	{
-		// isThrowing = false;
-		__this->___isThrowing_7 = (bool)0;
-		// isHolding = false;
-		__this->___isHolding_6 = (bool)0;
-		// pos = Vector3.zero;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_0;
-		L_0 = Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline(NULL);
-		__this->___pos_8 = L_0;
-		// controller = null;
-		__this->___controller_4 = (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524*)NULL;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___controller_4), (void*)(XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524*)NULL);
-		// }
-		return;
-	}
-}
-// System.Void GrabableObject::Update()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GrabableObject_Update_mECAF0F3ACEDE2AA3710DAE475338B1B1B95812E9 (GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072* __this, const RuntimeMethod* method) 
-{
-	static bool s_Il2CppMethodInitialized;
-	if (!s_Il2CppMethodInitialized)
-	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisArrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF_m47249214B9532CCD58B3D83E399F89700E0BA73E_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_get_Item_m6676BD85D12780762D0AC805AAE72276E40B7B35_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral40F5431A5203B1B661E92C45EF446F7D326E2C50);
-		s_Il2CppMethodInitialized = true;
-	}
-	{
-		// if(gameObject.CompareTag("Arrow"))
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0;
-		L_0 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(__this, NULL);
-		NullCheck(L_0);
-		bool L_1;
-		L_1 = GameObject_CompareTag_m6378BE50D009A93D46036F74CC3F7E2ECB0636E5(L_0, _stringLiteral40F5431A5203B1B661E92C45EF446F7D326E2C50, NULL);
-		if (!L_1)
-		{
-			goto IL_0020;
-		}
-	}
-	{
-		// if(GetComponent<Arrow>().IsShooting)
-		Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF* L_2;
-		L_2 = Component_GetComponent_TisArrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF_m47249214B9532CCD58B3D83E399F89700E0BA73E(__this, Component_GetComponent_TisArrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF_m47249214B9532CCD58B3D83E399F89700E0BA73E_RuntimeMethod_var);
-		NullCheck(L_2);
-		bool L_3;
-		L_3 = Arrow_get_IsShooting_m5319A5E8D2CC9EF01EC86972D5895B1F7C21F153_inline(L_2, NULL);
-		if (!L_3)
-		{
-			goto IL_0020;
-		}
-	}
-	{
-		// return;
-		return;
-	}
-
-IL_0020:
-	{
-		// if(!isThrowing)
-		bool L_4 = __this->___isThrowing_7;
-		if (L_4)
-		{
-			goto IL_0224;
-		}
-	}
-	{
-		// if (!isHolding)
-		bool L_5 = __this->___isHolding_6;
-		if (L_5)
-		{
-			goto IL_01e6;
-		}
-	}
-	{
-		// if (controller != null && (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive))
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_6 = __this->___controller_4;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_7;
-		L_7 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_6, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_7)
-		{
-			goto IL_0121;
-		}
-	}
-	{
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_8 = __this->___controller_4;
-		NullCheck(L_8);
-		Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* L_9;
-		L_9 = XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D_inline(L_8, NULL);
-		il2cpp_codegen_runtime_class_init_inline(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
-		InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 L_10 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___triggerButton_6;
-		NullCheck(L_9);
-		XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870* L_11;
-		L_11 = Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72(L_9, L_10, Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72_RuntimeMethod_var);
-		NullCheck(L_11);
-		bool L_12 = L_11->___isActive_3;
-		if (L_12)
-		{
-			goto IL_0082;
-		}
-	}
-	{
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_13 = __this->___controller_4;
-		NullCheck(L_13);
-		Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* L_14;
-		L_14 = XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D_inline(L_13, NULL);
-		il2cpp_codegen_runtime_class_init_inline(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
-		InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 L_15 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___gripButton_5;
-		NullCheck(L_14);
-		XRButtonInput_tAA5BC28DF2076BBD7B4AE74284A43ACF69E34870* L_16;
-		L_16 = Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72(L_14, L_15, Dictionary_2_get_Item_m78ED54527CC362AD9FA44FEC50455D00A6B86D72_RuntimeMethod_var);
-		NullCheck(L_16);
-		bool L_17 = L_16->___isActive_3;
-		if (!L_17)
-		{
-			goto IL_0121;
-		}
-	}
-
-IL_0082:
-	{
-		// GetComponent<ItemObject>().IsGrabbing = true;
-		ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* L_18;
-		L_18 = Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25(__this, Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25_RuntimeMethod_var);
-		NullCheck(L_18);
-		ItemObject_set_IsGrabbing_mAA60BD1CBF67636EAB8792E0EBCA8E8736F8A76A(L_18, (bool)1, NULL);
-		// if (!rb.isKinematic) { rb.isKinematic = true; } //???????? ???? ????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_19 = __this->___rb_9;
-		NullCheck(L_19);
-		bool L_20;
-		L_20 = Rigidbody_get_isKinematic_mC20906CA5A89983DE06EAC6E3AFC5BC012F90CA1(L_19, NULL);
-		if (L_20)
-		{
-			goto IL_00a7;
-		}
-	}
-	{
-		// if (!rb.isKinematic) { rb.isKinematic = true; } //???????? ???? ????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_21 = __this->___rb_9;
-		NullCheck(L_21);
-		Rigidbody_set_isKinematic_m6C3FD3EA358DADA3B191F2449CF1C4F8B22695ED(L_21, (bool)1, NULL);
-	}
-
-IL_00a7:
-	{
-		// if (rb.useGravity) { rb.useGravity = false; } //????? ???????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_22 = __this->___rb_9;
-		NullCheck(L_22);
-		bool L_23;
-		L_23 = Rigidbody_get_useGravity_mBDA227BDCB0F9A81B61A6592929EE43EDDEE7D16(L_22, NULL);
-		if (!L_23)
-		{
-			goto IL_00c0;
-		}
-	}
-	{
-		// if (rb.useGravity) { rb.useGravity = false; } //????? ???????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_24 = __this->___rb_9;
-		NullCheck(L_24);
-		Rigidbody_set_useGravity_m1B1B22E093F9DC92D7BEEBBE6B02642B3B6C4389(L_24, (bool)0, NULL);
-	}
-
-IL_00c0:
-	{
-		// transform.position = controller.controllerObject.interactPos.position;
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_25;
-		L_25 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_26 = __this->___controller_4;
-		NullCheck(L_26);
-		ControllerObject_t11F84516F14CA29A687EA25502AF3553F3790D68* L_27 = L_26->___controllerObject_8;
-		NullCheck(L_27);
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_28 = L_27->___interactPos_4;
-		NullCheck(L_28);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_29;
-		L_29 = Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1(L_28, NULL);
-		NullCheck(L_25);
-		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_25, L_29, NULL);
-		// transform.rotation = controller.controllerObject.interactPos.rotation;
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_30;
-		L_30 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_31 = __this->___controller_4;
-		NullCheck(L_31);
-		ControllerObject_t11F84516F14CA29A687EA25502AF3553F3790D68* L_32 = L_31->___controllerObject_8;
-		NullCheck(L_32);
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_33 = L_32->___interactPos_4;
-		NullCheck(L_33);
-		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_34;
-		L_34 = Transform_get_rotation_m32AF40CA0D50C797DA639A696F8EAEC7524C179C(L_33, NULL);
-		NullCheck(L_30);
-		Transform_set_rotation_m61340DE74726CF0F9946743A727C4D444397331D(L_30, L_34, NULL);
-		// pos = controller.XR3DAxies[UnityEngine.XR.CommonUsages.deviceVelocity].value;
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_35 = __this->___controller_4;
-		NullCheck(L_35);
-		Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028* L_36;
-		L_36 = XRControllerManager_get_XR3DAxies_m3B392E18F7549DFF4CD06BACACC487FB17667CF9_inline(L_35, NULL);
-		il2cpp_codegen_runtime_class_init_inline(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
-		InputFeatureUsage_1_t2E901FA41650EB29399194768CAA93D477CEBC58 L_37 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___deviceVelocity_24;
-		NullCheck(L_36);
-		XRAxis3DInput_t998E7CAB0751BFFD45F00BCCFBBA911F844862D3* L_38;
-		L_38 = Dictionary_2_get_Item_m6676BD85D12780762D0AC805AAE72276E40B7B35(L_36, L_37, Dictionary_2_get_Item_m6676BD85D12780762D0AC805AAE72276E40B7B35_RuntimeMethod_var);
-		NullCheck(L_38);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_39 = L_38->___value_3;
-		__this->___pos_8 = L_39;
-		return;
-	}
-
-IL_0121:
-	{
-		// GetComponent<ItemObject>().IsGrabbing = false;
-		ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* L_40;
-		L_40 = Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25(__this, Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25_RuntimeMethod_var);
-		NullCheck(L_40);
-		ItemObject_set_IsGrabbing_mAA60BD1CBF67636EAB8792E0EBCA8E8736F8A76A(L_40, (bool)0, NULL);
-		// if (rb.isKinematic) { rb.isKinematic = false; } //???????? ???? ??
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_41 = __this->___rb_9;
-		NullCheck(L_41);
-		bool L_42;
-		L_42 = Rigidbody_get_isKinematic_mC20906CA5A89983DE06EAC6E3AFC5BC012F90CA1(L_41, NULL);
-		if (!L_42)
-		{
-			goto IL_0146;
-		}
-	}
-	{
-		// if (rb.isKinematic) { rb.isKinematic = false; } //???????? ???? ??
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_43 = __this->___rb_9;
-		NullCheck(L_43);
-		Rigidbody_set_isKinematic_m6C3FD3EA358DADA3B191F2449CF1C4F8B22695ED(L_43, (bool)0, NULL);
-	}
-
-IL_0146:
-	{
-		// if (!rb.useGravity) { rb.useGravity = true; } //????? ??????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_44 = __this->___rb_9;
-		NullCheck(L_44);
-		bool L_45;
-		L_45 = Rigidbody_get_useGravity_mBDA227BDCB0F9A81B61A6592929EE43EDDEE7D16(L_44, NULL);
-		if (L_45)
-		{
-			goto IL_015f;
-		}
-	}
-	{
-		// if (!rb.useGravity) { rb.useGravity = true; } //????? ??????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_46 = __this->___rb_9;
-		NullCheck(L_46);
-		Rigidbody_set_useGravity_m1B1B22E093F9DC92D7BEEBBE6B02642B3B6C4389(L_46, (bool)1, NULL);
-	}
-
-IL_015f:
-	{
-		// if (!pos.Equals(Vector3.zero))
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* L_47 = (&__this->___pos_8);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_48;
-		L_48 = Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline(NULL);
-		bool L_49;
-		L_49 = Vector3_Equals_mEDEAF86793D229455BBF9BA5B30DDF438D6CABC1_inline(L_47, L_48, NULL);
-		if (L_49)
-		{
-			goto IL_01de;
-		}
-	}
-	{
-		// rb.AddForce(pos * 100.0f);
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_50 = __this->___rb_9;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_51 = __this->___pos_8;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_52;
-		L_52 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_51, (100.0f), NULL);
-		NullCheck(L_50);
-		Rigidbody_AddForce_m7A3EEEED21F986917107CBA6CC0106DCBC212198(L_50, L_52, NULL);
-		// rb.AddRelativeTorque(pos * 100f);
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_53 = __this->___rb_9;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_54 = __this->___pos_8;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_55;
-		L_55 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_54, (100.0f), NULL);
-		NullCheck(L_53);
-		Rigidbody_AddRelativeTorque_m8A4883737B7F8BDC0B25144986F74C4B9F789311(L_53, L_55, NULL);
-		// pos = Vector3.zero;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_56;
-		L_56 = Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline(NULL);
-		__this->___pos_8 = L_56;
-		// isThrowing = true;
-		__this->___isThrowing_7 = (bool)1;
-		// if (!GetComponent<ItemObject>().IsThrowing) { GetComponent<ItemObject>().IsThrowing = true; }
-		ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* L_57;
-		L_57 = Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25(__this, Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25_RuntimeMethod_var);
-		NullCheck(L_57);
-		bool L_58;
-		L_58 = VirtualFuncInvoker0< bool >::Invoke(4 /* System.Boolean ItemObject::get_IsThrowing() */, L_57);
-		if (L_58)
-		{
-			goto IL_01d2;
-		}
-	}
-	{
-		// if (!GetComponent<ItemObject>().IsThrowing) { GetComponent<ItemObject>().IsThrowing = true; }
-		ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* L_59;
-		L_59 = Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25(__this, Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25_RuntimeMethod_var);
-		NullCheck(L_59);
-		VirtualActionInvoker1< bool >::Invoke(5 /* System.Void ItemObject::set_IsThrowing(System.Boolean) */, L_59, (bool)1);
-	}
-
-IL_01d2:
-	{
-		// touch.touchObject = null;
-		TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* L_60 = __this->___touch_5;
-		NullCheck(L_60);
-		L_60->___touchObject_5 = (GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072*)NULL;
-		Il2CppCodeGenWriteBarrier((void**)(&L_60->___touchObject_5), (void*)(GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072*)NULL);
-	}
-
-IL_01de:
-	{
-		// controller = null;
-		__this->___controller_4 = (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524*)NULL;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___controller_4), (void*)(XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524*)NULL);
-		return;
-	}
-
-IL_01e6:
-	{
-		// GetComponent<ItemObject>().IsGrabbing = false;
-		ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* L_61;
-		L_61 = Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25(__this, Component_GetComponent_TisItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0_mF00D6DB0A92C78AF55F80EAC5F94C4BC8274CE25_RuntimeMethod_var);
-		NullCheck(L_61);
-		ItemObject_set_IsGrabbing_mAA60BD1CBF67636EAB8792E0EBCA8E8736F8A76A(L_61, (bool)0, NULL);
-		// if (!rb.isKinematic) { rb.isKinematic = true; } //???????? ???? ????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_62 = __this->___rb_9;
-		NullCheck(L_62);
-		bool L_63;
-		L_63 = Rigidbody_get_isKinematic_mC20906CA5A89983DE06EAC6E3AFC5BC012F90CA1(L_62, NULL);
-		if (L_63)
-		{
-			goto IL_020b;
-		}
-	}
-	{
-		// if (!rb.isKinematic) { rb.isKinematic = true; } //???????? ???? ????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_64 = __this->___rb_9;
-		NullCheck(L_64);
-		Rigidbody_set_isKinematic_m6C3FD3EA358DADA3B191F2449CF1C4F8B22695ED(L_64, (bool)1, NULL);
-	}
-
-IL_020b:
-	{
-		// if (rb.useGravity) { rb.useGravity = false; } //????? ???????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_65 = __this->___rb_9;
-		NullCheck(L_65);
-		bool L_66;
-		L_66 = Rigidbody_get_useGravity_mBDA227BDCB0F9A81B61A6592929EE43EDDEE7D16(L_65, NULL);
-		if (!L_66)
-		{
-			goto IL_0224;
-		}
-	}
-	{
-		// if (rb.useGravity) { rb.useGravity = false; } //????? ???????? ????
-		Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* L_67 = __this->___rb_9;
-		NullCheck(L_67);
-		Rigidbody_set_useGravity_m1B1B22E093F9DC92D7BEEBBE6B02642B3B6C4389(L_67, (bool)0, NULL);
-	}
-
-IL_0224:
-	{
-		// }
-		return;
-	}
-}
-// System.Void GrabableObject::OnTriggerEnter(UnityEngine.Collider)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GrabableObject_OnTriggerEnter_mD72EDF497AFC34EC67C9E11A4334757B23F7CC70 (GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072* __this, Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* ___other0, const RuntimeMethod* method) 
-{
-	static bool s_Il2CppMethodInitialized;
-	if (!s_Il2CppMethodInitialized)
-	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisTouchObject_tEB05956A439551AB14350D16300240DD005D67E6_m7E4540A216AB61548ECAC08FF80026A36CD5AE82_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisXRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524_mEB0D117BDE231F2C331E825413EDCD776D0C58BD_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralE77F01078A5DB9C4085488D582D8669D837FD2C4);
-		s_Il2CppMethodInitialized = true;
-	}
-	TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* V_0 = NULL;
-	{
-		// if (other.CompareTag("GameController"))
-		Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* L_0 = ___other0;
-		NullCheck(L_0);
-		bool L_1;
-		L_1 = Component_CompareTag_mE6F8897E84F12DF12D302FFC4D58204D51096FC5(L_0, _stringLiteralE77F01078A5DB9C4085488D582D8669D837FD2C4, NULL);
-		if (!L_1)
-		{
-			goto IL_0064;
-		}
-	}
-	{
-		// TouchObject to = other.GetComponent<TouchObject>();
-		Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* L_2 = ___other0;
-		NullCheck(L_2);
-		TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* L_3;
-		L_3 = Component_GetComponent_TisTouchObject_tEB05956A439551AB14350D16300240DD005D67E6_m7E4540A216AB61548ECAC08FF80026A36CD5AE82(L_2, Component_GetComponent_TisTouchObject_tEB05956A439551AB14350D16300240DD005D67E6_m7E4540A216AB61548ECAC08FF80026A36CD5AE82_RuntimeMethod_var);
-		V_0 = L_3;
-		// if (to != null && to.touchObject != null && to.touchObject.gameObject.Equals(gameObject)) // ??? ???? ???????? ???? ??????
-		TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* L_4 = V_0;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_5;
-		L_5 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_4, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_5)
-		{
-			goto IL_0064;
-		}
-	}
-	{
-		TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* L_6 = V_0;
-		NullCheck(L_6);
-		GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072* L_7 = L_6->___touchObject_5;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_8;
-		L_8 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_7, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_8)
-		{
-			goto IL_0064;
-		}
-	}
-	{
-		TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* L_9 = V_0;
-		NullCheck(L_9);
-		GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072* L_10 = L_9->___touchObject_5;
-		NullCheck(L_10);
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_11;
-		L_11 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_10, NULL);
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_12;
-		L_12 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(__this, NULL);
-		NullCheck(L_11);
-		bool L_13;
-		L_13 = VirtualFuncInvoker1< bool, RuntimeObject* >::Invoke(0 /* System.Boolean System.Object::Equals(System.Object) */, L_11, L_12);
-		if (!L_13)
-		{
-			goto IL_0064;
-		}
-	}
-	{
-		// if (controller == null)
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_14 = __this->___controller_4;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_15;
-		L_15 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_14, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_15)
-		{
-			goto IL_0064;
-		}
-	}
-	{
-		// controller = other.GetComponent<XRControllerManager>();
-		Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* L_16 = ___other0;
-		NullCheck(L_16);
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_17;
-		L_17 = Component_GetComponent_TisXRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524_mEB0D117BDE231F2C331E825413EDCD776D0C58BD(L_16, Component_GetComponent_TisXRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524_mEB0D117BDE231F2C331E825413EDCD776D0C58BD_RuntimeMethod_var);
-		__this->___controller_4 = L_17;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___controller_4), (void*)L_17);
-		// touch = to;
-		TouchObject_tEB05956A439551AB14350D16300240DD005D67E6* L_18 = V_0;
-		__this->___touch_5 = L_18;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___touch_5), (void*)L_18);
-	}
-
-IL_0064:
-	{
-		// }
-		return;
-	}
-}
-// System.Void GrabableObject::.ctor()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GrabableObject__ctor_m6F78A58259DB26154C4762CD1932AC6377BFE41F (GrabableObject_tF29370AB3786ACD44F5810BB463E13C9A95AD072* __this, const RuntimeMethod* method) 
-{
-	{
-		// public Vector3 pos = Vector3.zero;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_0;
-		L_0 = Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline(NULL);
-		__this->___pos_8 = L_0;
-		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E(__this, NULL);
-		return;
-	}
-}
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
@@ -11843,7 +11212,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Shop_Start_mF1084EC30E8CFE8BA2F37507C0E8
 		s_Il2CppMethodInitialized = true;
 	}
 	int32_t V_0 = 0;
-	int32_t V_1 = 0;
 	{
 		// playerCharacter = FindObjectOfType<Player>();
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -11890,19 +11258,6 @@ IL_003b:
 		}
 	}
 	{
-		// displayMoney.text = playerCharacter.CurrentMoney + "G";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_12 = __this->___displayMoney_5;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_13 = __this->___playerCharacter_10;
-		NullCheck(L_13);
-		int32_t L_14;
-		L_14 = Player_get_CurrentMoney_mAFC3577C1CF61648C2E61BFDF447760421DDC0C3_inline(L_13, NULL);
-		V_1 = L_14;
-		String_t* L_15;
-		L_15 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_1), NULL);
-		String_t* L_16;
-		L_16 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_15, _stringLiteral3DCC6243286938BE75C3FA773B9BA71160A2E869, NULL);
-		NullCheck(L_12);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_12, L_16);
 		// }
 		return;
 	}
@@ -11928,9 +11283,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Shop_Update_mE0B7030006E21777E86235E0CCB
 		s_Il2CppMethodInitialized = true;
 	}
 	int32_t V_0 = 0;
-	int32_t V_1 = 0;
 	{
-		// if (controller != null && !controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive && !controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
+		// if(controller != null && !controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive && !controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_0 = __this->___controller_13;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -11984,234 +11338,546 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Shop_Update_mE0B7030006E21777E86235E0CCB
 
 IL_0054:
 	{
-		// if (itemSelection >= 0)
+		// if(itemSelection >= 0)
 		int32_t L_12 = __this->___itemSelection_11;
 		if ((((int32_t)L_12) < ((int32_t)0)))
 		{
-			goto IL_019f;
+			goto IL_044e;
 		}
 	}
 	{
-		// switch (itemSelection)
+		// if(itemSelection == 0)
 		int32_t L_13 = __this->___itemSelection_11;
-		V_0 = L_13;
-		int32_t L_14 = V_0;
-		switch (L_14)
+		if (L_13)
 		{
-			case 0:
-			{
-				goto IL_0092;
-			}
-			case 1:
-			{
-				goto IL_00a4;
-			}
-			case 2:
-			{
-				goto IL_00b6;
-			}
-			case 3:
-			{
-				goto IL_00c8;
-			}
-			case 4:
-			{
-				goto IL_00da;
-			}
-			case 5:
-			{
-				goto IL_00ec;
-			}
-			case 6:
-			{
-				goto IL_00fe;
-			}
-			case 7:
-			{
-				goto IL_0110;
-			}
+			goto IL_00df;
 		}
 	}
-	{
-		goto IL_0120;
-	}
-
-IL_0092:
 	{
 		// displayItemName.text = "Fire Arrow";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_15 = __this->___displayItemName_9;
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_14 = __this->___displayItemName_9;
+		NullCheck(L_14);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_14, _stringLiteral940940232CF4A594B19DD72231BB656D12B98741);
+		// displayItem[0].SetActive(true);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_15 = __this->___displayItem_7;
 		NullCheck(L_15);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_15, _stringLiteral940940232CF4A594B19DD72231BB656D12B98741);
-		// break;
-		goto IL_0120;
+		int32_t L_16 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_17 = (L_15)->GetAt(static_cast<il2cpp_array_size_t>(L_16));
+		NullCheck(L_17);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_17, (bool)1, NULL);
+		// displayItem[1].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_18 = __this->___displayItem_7;
+		NullCheck(L_18);
+		int32_t L_19 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20 = (L_18)->GetAt(static_cast<il2cpp_array_size_t>(L_19));
+		NullCheck(L_20);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_20, (bool)0, NULL);
+		// displayItem[2].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_21 = __this->___displayItem_7;
+		NullCheck(L_21);
+		int32_t L_22 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_23 = (L_21)->GetAt(static_cast<il2cpp_array_size_t>(L_22));
+		NullCheck(L_23);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_23, (bool)0, NULL);
+		// displayItem[3].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_24 = __this->___displayItem_7;
+		NullCheck(L_24);
+		int32_t L_25 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_26 = (L_24)->GetAt(static_cast<il2cpp_array_size_t>(L_25));
+		NullCheck(L_26);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_26, (bool)0, NULL);
+		// displayItem[4].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_27 = __this->___displayItem_7;
+		NullCheck(L_27);
+		int32_t L_28 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_29 = (L_27)->GetAt(static_cast<il2cpp_array_size_t>(L_28));
+		NullCheck(L_29);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_29, (bool)0, NULL);
+		// displayItem[5].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_30 = __this->___displayItem_7;
+		NullCheck(L_30);
+		int32_t L_31 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_32 = (L_30)->GetAt(static_cast<il2cpp_array_size_t>(L_31));
+		NullCheck(L_32);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_32, (bool)0, NULL);
+		// displayItem[6].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_33 = __this->___displayItem_7;
+		NullCheck(L_33);
+		int32_t L_34 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_35 = (L_33)->GetAt(static_cast<il2cpp_array_size_t>(L_34));
+		NullCheck(L_35);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_35, (bool)0, NULL);
+		goto IL_044e;
 	}
 
-IL_00a4:
+IL_00df:
+	{
+		// else if(itemSelection == 1)
+		int32_t L_36 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_36) == ((uint32_t)1))))
+		{
+			goto IL_015f;
+		}
+	}
 	{
 		// displayItemName.text = "Water Arrow";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_16 = __this->___displayItemName_9;
-		NullCheck(L_16);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_16, _stringLiteral61C6C4AB95742FE05A5988633ED5D6CABD77933F);
-		// break;
-		goto IL_0120;
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_37 = __this->___displayItemName_9;
+		NullCheck(L_37);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_37, _stringLiteral61C6C4AB95742FE05A5988633ED5D6CABD77933F);
+		// displayItem[0].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_38 = __this->___displayItem_7;
+		NullCheck(L_38);
+		int32_t L_39 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_40 = (L_38)->GetAt(static_cast<il2cpp_array_size_t>(L_39));
+		NullCheck(L_40);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_40, (bool)0, NULL);
+		// displayItem[1].SetActive(true);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_41 = __this->___displayItem_7;
+		NullCheck(L_41);
+		int32_t L_42 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_43 = (L_41)->GetAt(static_cast<il2cpp_array_size_t>(L_42));
+		NullCheck(L_43);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_43, (bool)1, NULL);
+		// displayItem[2].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_44 = __this->___displayItem_7;
+		NullCheck(L_44);
+		int32_t L_45 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_46 = (L_44)->GetAt(static_cast<il2cpp_array_size_t>(L_45));
+		NullCheck(L_46);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_46, (bool)0, NULL);
+		// displayItem[3].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_47 = __this->___displayItem_7;
+		NullCheck(L_47);
+		int32_t L_48 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_49 = (L_47)->GetAt(static_cast<il2cpp_array_size_t>(L_48));
+		NullCheck(L_49);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_49, (bool)0, NULL);
+		// displayItem[4].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_50 = __this->___displayItem_7;
+		NullCheck(L_50);
+		int32_t L_51 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_52 = (L_50)->GetAt(static_cast<il2cpp_array_size_t>(L_51));
+		NullCheck(L_52);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_52, (bool)0, NULL);
+		// displayItem[5].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_53 = __this->___displayItem_7;
+		NullCheck(L_53);
+		int32_t L_54 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_55 = (L_53)->GetAt(static_cast<il2cpp_array_size_t>(L_54));
+		NullCheck(L_55);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_55, (bool)0, NULL);
+		// displayItem[6].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_56 = __this->___displayItem_7;
+		NullCheck(L_56);
+		int32_t L_57 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_58 = (L_56)->GetAt(static_cast<il2cpp_array_size_t>(L_57));
+		NullCheck(L_58);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_58, (bool)0, NULL);
+		goto IL_044e;
 	}
 
-IL_00b6:
+IL_015f:
+	{
+		// else if (itemSelection == 2)
+		int32_t L_59 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_59) == ((uint32_t)2))))
+		{
+			goto IL_01df;
+		}
+	}
 	{
 		// displayItemName.text = "Thunder Arrow";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_17 = __this->___displayItemName_9;
-		NullCheck(L_17);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_17, _stringLiteral33F52B46CB34D700502D2E14198DEC24B9FF08D1);
-		// break;
-		goto IL_0120;
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_60 = __this->___displayItemName_9;
+		NullCheck(L_60);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_60, _stringLiteral33F52B46CB34D700502D2E14198DEC24B9FF08D1);
+		// displayItem[0].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_61 = __this->___displayItem_7;
+		NullCheck(L_61);
+		int32_t L_62 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_63 = (L_61)->GetAt(static_cast<il2cpp_array_size_t>(L_62));
+		NullCheck(L_63);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_63, (bool)0, NULL);
+		// displayItem[1].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_64 = __this->___displayItem_7;
+		NullCheck(L_64);
+		int32_t L_65 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_66 = (L_64)->GetAt(static_cast<il2cpp_array_size_t>(L_65));
+		NullCheck(L_66);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_66, (bool)0, NULL);
+		// displayItem[2].SetActive(true);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_67 = __this->___displayItem_7;
+		NullCheck(L_67);
+		int32_t L_68 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_69 = (L_67)->GetAt(static_cast<il2cpp_array_size_t>(L_68));
+		NullCheck(L_69);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_69, (bool)1, NULL);
+		// displayItem[3].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_70 = __this->___displayItem_7;
+		NullCheck(L_70);
+		int32_t L_71 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_72 = (L_70)->GetAt(static_cast<il2cpp_array_size_t>(L_71));
+		NullCheck(L_72);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_72, (bool)0, NULL);
+		// displayItem[4].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_73 = __this->___displayItem_7;
+		NullCheck(L_73);
+		int32_t L_74 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_75 = (L_73)->GetAt(static_cast<il2cpp_array_size_t>(L_74));
+		NullCheck(L_75);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_75, (bool)0, NULL);
+		// displayItem[5].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_76 = __this->___displayItem_7;
+		NullCheck(L_76);
+		int32_t L_77 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_78 = (L_76)->GetAt(static_cast<il2cpp_array_size_t>(L_77));
+		NullCheck(L_78);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_78, (bool)0, NULL);
+		// displayItem[6].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_79 = __this->___displayItem_7;
+		NullCheck(L_79);
+		int32_t L_80 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_81 = (L_79)->GetAt(static_cast<il2cpp_array_size_t>(L_80));
+		NullCheck(L_81);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_81, (bool)0, NULL);
+		goto IL_044e;
 	}
 
-IL_00c8:
+IL_01df:
+	{
+		// else if (itemSelection == 3)
+		int32_t L_82 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_82) == ((uint32_t)3))))
+		{
+			goto IL_025f;
+		}
+	}
 	{
 		// displayItemName.text = "Experience Point";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_18 = __this->___displayItemName_9;
-		NullCheck(L_18);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_18, _stringLiteralEF7CDA48F315A3B9B528ECB7905B38B7E3298549);
-		// break;
-		goto IL_0120;
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_83 = __this->___displayItemName_9;
+		NullCheck(L_83);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_83, _stringLiteralEF7CDA48F315A3B9B528ECB7905B38B7E3298549);
+		// displayItem[0].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_84 = __this->___displayItem_7;
+		NullCheck(L_84);
+		int32_t L_85 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_86 = (L_84)->GetAt(static_cast<il2cpp_array_size_t>(L_85));
+		NullCheck(L_86);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_86, (bool)0, NULL);
+		// displayItem[1].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_87 = __this->___displayItem_7;
+		NullCheck(L_87);
+		int32_t L_88 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_89 = (L_87)->GetAt(static_cast<il2cpp_array_size_t>(L_88));
+		NullCheck(L_89);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_89, (bool)0, NULL);
+		// displayItem[2].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_90 = __this->___displayItem_7;
+		NullCheck(L_90);
+		int32_t L_91 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_92 = (L_90)->GetAt(static_cast<il2cpp_array_size_t>(L_91));
+		NullCheck(L_92);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_92, (bool)0, NULL);
+		// displayItem[3].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_93 = __this->___displayItem_7;
+		NullCheck(L_93);
+		int32_t L_94 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_95 = (L_93)->GetAt(static_cast<il2cpp_array_size_t>(L_94));
+		NullCheck(L_95);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_95, (bool)0, NULL);
+		// displayItem[4].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_96 = __this->___displayItem_7;
+		NullCheck(L_96);
+		int32_t L_97 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_98 = (L_96)->GetAt(static_cast<il2cpp_array_size_t>(L_97));
+		NullCheck(L_98);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_98, (bool)0, NULL);
+		// displayItem[5].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_99 = __this->___displayItem_7;
+		NullCheck(L_99);
+		int32_t L_100 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_101 = (L_99)->GetAt(static_cast<il2cpp_array_size_t>(L_100));
+		NullCheck(L_101);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_101, (bool)0, NULL);
+		// displayItem[6].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_102 = __this->___displayItem_7;
+		NullCheck(L_102);
+		int32_t L_103 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_104 = (L_102)->GetAt(static_cast<il2cpp_array_size_t>(L_103));
+		NullCheck(L_104);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_104, (bool)0, NULL);
+		goto IL_044e;
 	}
 
-IL_00da:
+IL_025f:
+	{
+		// else if (itemSelection == 4)
+		int32_t L_105 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_105) == ((uint32_t)4))))
+		{
+			goto IL_02df;
+		}
+	}
 	{
 		// displayItemName.text = "HP Potion";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_19 = __this->___displayItemName_9;
-		NullCheck(L_19);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_19, _stringLiteral579D08A74AA192D79C5C184EB07AF5A34AEFF43C);
-		// break;
-		goto IL_0120;
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_106 = __this->___displayItemName_9;
+		NullCheck(L_106);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_106, _stringLiteral579D08A74AA192D79C5C184EB07AF5A34AEFF43C);
+		// displayItem[0].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_107 = __this->___displayItem_7;
+		NullCheck(L_107);
+		int32_t L_108 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_109 = (L_107)->GetAt(static_cast<il2cpp_array_size_t>(L_108));
+		NullCheck(L_109);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_109, (bool)0, NULL);
+		// displayItem[1].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_110 = __this->___displayItem_7;
+		NullCheck(L_110);
+		int32_t L_111 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_112 = (L_110)->GetAt(static_cast<il2cpp_array_size_t>(L_111));
+		NullCheck(L_112);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_112, (bool)0, NULL);
+		// displayItem[2].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_113 = __this->___displayItem_7;
+		NullCheck(L_113);
+		int32_t L_114 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_115 = (L_113)->GetAt(static_cast<il2cpp_array_size_t>(L_114));
+		NullCheck(L_115);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_115, (bool)0, NULL);
+		// displayItem[3].SetActive(true);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_116 = __this->___displayItem_7;
+		NullCheck(L_116);
+		int32_t L_117 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_118 = (L_116)->GetAt(static_cast<il2cpp_array_size_t>(L_117));
+		NullCheck(L_118);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_118, (bool)1, NULL);
+		// displayItem[4].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_119 = __this->___displayItem_7;
+		NullCheck(L_119);
+		int32_t L_120 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_121 = (L_119)->GetAt(static_cast<il2cpp_array_size_t>(L_120));
+		NullCheck(L_121);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_121, (bool)0, NULL);
+		// displayItem[5].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_122 = __this->___displayItem_7;
+		NullCheck(L_122);
+		int32_t L_123 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_124 = (L_122)->GetAt(static_cast<il2cpp_array_size_t>(L_123));
+		NullCheck(L_124);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_124, (bool)0, NULL);
+		// displayItem[6].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_125 = __this->___displayItem_7;
+		NullCheck(L_125);
+		int32_t L_126 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_127 = (L_125)->GetAt(static_cast<il2cpp_array_size_t>(L_126));
+		NullCheck(L_127);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_127, (bool)0, NULL);
+		goto IL_044e;
 	}
 
-IL_00ec:
+IL_02df:
+	{
+		// else if (itemSelection == 5)
+		int32_t L_128 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_128) == ((uint32_t)5))))
+		{
+			goto IL_035f;
+		}
+	}
 	{
 		// displayItemName.text = "Holy Water";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_20 = __this->___displayItemName_9;
-		NullCheck(L_20);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_20, _stringLiteral77AB5EF33E9AC60C424120EDACA0230A04A430F7);
-		// break;
-		goto IL_0120;
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_129 = __this->___displayItemName_9;
+		NullCheck(L_129);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_129, _stringLiteral77AB5EF33E9AC60C424120EDACA0230A04A430F7);
+		// displayItem[0].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_130 = __this->___displayItem_7;
+		NullCheck(L_130);
+		int32_t L_131 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_132 = (L_130)->GetAt(static_cast<il2cpp_array_size_t>(L_131));
+		NullCheck(L_132);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_132, (bool)0, NULL);
+		// displayItem[1].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_133 = __this->___displayItem_7;
+		NullCheck(L_133);
+		int32_t L_134 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_135 = (L_133)->GetAt(static_cast<il2cpp_array_size_t>(L_134));
+		NullCheck(L_135);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_135, (bool)0, NULL);
+		// displayItem[2].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_136 = __this->___displayItem_7;
+		NullCheck(L_136);
+		int32_t L_137 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_138 = (L_136)->GetAt(static_cast<il2cpp_array_size_t>(L_137));
+		NullCheck(L_138);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_138, (bool)0, NULL);
+		// displayItem[3].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_139 = __this->___displayItem_7;
+		NullCheck(L_139);
+		int32_t L_140 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_141 = (L_139)->GetAt(static_cast<il2cpp_array_size_t>(L_140));
+		NullCheck(L_141);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_141, (bool)0, NULL);
+		// displayItem[4].SetActive(true);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_142 = __this->___displayItem_7;
+		NullCheck(L_142);
+		int32_t L_143 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_144 = (L_142)->GetAt(static_cast<il2cpp_array_size_t>(L_143));
+		NullCheck(L_144);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_144, (bool)1, NULL);
+		// displayItem[5].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_145 = __this->___displayItem_7;
+		NullCheck(L_145);
+		int32_t L_146 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_147 = (L_145)->GetAt(static_cast<il2cpp_array_size_t>(L_146));
+		NullCheck(L_147);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_147, (bool)0, NULL);
+		// displayItem[6].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_148 = __this->___displayItem_7;
+		NullCheck(L_148);
+		int32_t L_149 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_150 = (L_148)->GetAt(static_cast<il2cpp_array_size_t>(L_149));
+		NullCheck(L_150);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_150, (bool)0, NULL);
+		goto IL_044e;
 	}
 
-IL_00fe:
+IL_035f:
+	{
+		// else if (itemSelection == 6)
+		int32_t L_151 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_151) == ((uint32_t)6))))
+		{
+			goto IL_03dc;
+		}
+	}
 	{
 		// displayItemName.text = "Decoy";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_21 = __this->___displayItemName_9;
-		NullCheck(L_21);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_21, _stringLiteral90BBDDD8810471201EA6C94F3A7F94E63AF4BA6E);
-		// break;
-		goto IL_0120;
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_152 = __this->___displayItemName_9;
+		NullCheck(L_152);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_152, _stringLiteral90BBDDD8810471201EA6C94F3A7F94E63AF4BA6E);
+		// displayItem[0].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_153 = __this->___displayItem_7;
+		NullCheck(L_153);
+		int32_t L_154 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_155 = (L_153)->GetAt(static_cast<il2cpp_array_size_t>(L_154));
+		NullCheck(L_155);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_155, (bool)0, NULL);
+		// displayItem[1].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_156 = __this->___displayItem_7;
+		NullCheck(L_156);
+		int32_t L_157 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_158 = (L_156)->GetAt(static_cast<il2cpp_array_size_t>(L_157));
+		NullCheck(L_158);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_158, (bool)0, NULL);
+		// displayItem[2].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_159 = __this->___displayItem_7;
+		NullCheck(L_159);
+		int32_t L_160 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_161 = (L_159)->GetAt(static_cast<il2cpp_array_size_t>(L_160));
+		NullCheck(L_161);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_161, (bool)0, NULL);
+		// displayItem[3].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_162 = __this->___displayItem_7;
+		NullCheck(L_162);
+		int32_t L_163 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_164 = (L_162)->GetAt(static_cast<il2cpp_array_size_t>(L_163));
+		NullCheck(L_164);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_164, (bool)0, NULL);
+		// displayItem[4].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_165 = __this->___displayItem_7;
+		NullCheck(L_165);
+		int32_t L_166 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_167 = (L_165)->GetAt(static_cast<il2cpp_array_size_t>(L_166));
+		NullCheck(L_167);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_167, (bool)0, NULL);
+		// displayItem[5].SetActive(true);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_168 = __this->___displayItem_7;
+		NullCheck(L_168);
+		int32_t L_169 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_170 = (L_168)->GetAt(static_cast<il2cpp_array_size_t>(L_169));
+		NullCheck(L_170);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_170, (bool)1, NULL);
+		// displayItem[6].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_171 = __this->___displayItem_7;
+		NullCheck(L_171);
+		int32_t L_172 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_173 = (L_171)->GetAt(static_cast<il2cpp_array_size_t>(L_172));
+		NullCheck(L_173);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_173, (bool)0, NULL);
+		goto IL_044e;
 	}
 
-IL_0110:
+IL_03dc:
 	{
 		// displayItemName.text = "Dagger";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_22 = __this->___displayItemName_9;
-		NullCheck(L_22);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_22, _stringLiteralC1BFF256BA8CF39112BB5FF332533C98AAA87404);
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_174 = __this->___displayItemName_9;
+		NullCheck(L_174);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_174, _stringLiteralC1BFF256BA8CF39112BB5FF332533C98AAA87404);
+		// displayItem[0].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_175 = __this->___displayItem_7;
+		NullCheck(L_175);
+		int32_t L_176 = 0;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_177 = (L_175)->GetAt(static_cast<il2cpp_array_size_t>(L_176));
+		NullCheck(L_177);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_177, (bool)0, NULL);
+		// displayItem[1].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_178 = __this->___displayItem_7;
+		NullCheck(L_178);
+		int32_t L_179 = 1;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_180 = (L_178)->GetAt(static_cast<il2cpp_array_size_t>(L_179));
+		NullCheck(L_180);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_180, (bool)0, NULL);
+		// displayItem[2].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_181 = __this->___displayItem_7;
+		NullCheck(L_181);
+		int32_t L_182 = 2;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_183 = (L_181)->GetAt(static_cast<il2cpp_array_size_t>(L_182));
+		NullCheck(L_183);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_183, (bool)0, NULL);
+		// displayItem[3].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_184 = __this->___displayItem_7;
+		NullCheck(L_184);
+		int32_t L_185 = 3;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_186 = (L_184)->GetAt(static_cast<il2cpp_array_size_t>(L_185));
+		NullCheck(L_186);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_186, (bool)0, NULL);
+		// displayItem[4].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_187 = __this->___displayItem_7;
+		NullCheck(L_187);
+		int32_t L_188 = 4;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_189 = (L_187)->GetAt(static_cast<il2cpp_array_size_t>(L_188));
+		NullCheck(L_189);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_189, (bool)0, NULL);
+		// displayItem[5].SetActive(false);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_190 = __this->___displayItem_7;
+		NullCheck(L_190);
+		int32_t L_191 = 5;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_192 = (L_190)->GetAt(static_cast<il2cpp_array_size_t>(L_191));
+		NullCheck(L_192);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_192, (bool)0, NULL);
+		// displayItem[6].SetActive(true);
+		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_193 = __this->___displayItem_7;
+		NullCheck(L_193);
+		int32_t L_194 = 6;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_195 = (L_193)->GetAt(static_cast<il2cpp_array_size_t>(L_194));
+		NullCheck(L_195);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_195, (bool)1, NULL);
 	}
 
-IL_0120:
-	{
-		// for (int i = 0; i < displayItem.Length; i++)
-		V_1 = 0;
-		goto IL_016c;
-	}
-
-IL_0124:
-	{
-		// if(displayItem[i] != null)
-		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_23 = __this->___displayItem_7;
-		int32_t L_24 = V_1;
-		NullCheck(L_23);
-		int32_t L_25 = L_24;
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_26 = (L_23)->GetAt(static_cast<il2cpp_array_size_t>(L_25));
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_27;
-		L_27 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_26, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_27)
-		{
-			goto IL_0168;
-		}
-	}
-	{
-		// displayItem[i].SetActive(false);
-		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_28 = __this->___displayItem_7;
-		int32_t L_29 = V_1;
-		NullCheck(L_28);
-		int32_t L_30 = L_29;
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_31 = (L_28)->GetAt(static_cast<il2cpp_array_size_t>(L_30));
-		NullCheck(L_31);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_31, (bool)0, NULL);
-		// if (itemSelection.Equals(i))
-		int32_t* L_32 = (&__this->___itemSelection_11);
-		int32_t L_33 = V_1;
-		bool L_34;
-		L_34 = Int32_Equals_mC819D19A661B95BE253FB1769FD4D91961D20722(L_32, L_33, NULL);
-		if (!L_34)
-		{
-			goto IL_0168;
-		}
-	}
-	{
-		// if (!i.Equals(3))
-		bool L_35;
-		L_35 = Int32_Equals_mC819D19A661B95BE253FB1769FD4D91961D20722((&V_1), 3, NULL);
-		if (L_35)
-		{
-			goto IL_0168;
-		}
-	}
-	{
-		// displayItem[i].SetActive(true);
-		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_36 = __this->___displayItem_7;
-		int32_t L_37 = V_1;
-		NullCheck(L_36);
-		int32_t L_38 = L_37;
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_39 = (L_36)->GetAt(static_cast<il2cpp_array_size_t>(L_38));
-		NullCheck(L_39);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_39, (bool)1, NULL);
-	}
-
-IL_0168:
-	{
-		// for (int i = 0; i < displayItem.Length; i++)
-		int32_t L_40 = V_1;
-		V_1 = ((int32_t)il2cpp_codegen_add(L_40, 1));
-	}
-
-IL_016c:
-	{
-		// for (int i = 0; i < displayItem.Length; i++)
-		int32_t L_41 = V_1;
-		GameObjectU5BU5D_tFF67550DFCE87096D7A3734EA15B75896B2722CF* L_42 = __this->___displayItem_7;
-		NullCheck(L_42);
-		if ((((int32_t)L_41) < ((int32_t)((int32_t)(((RuntimeArray*)L_42)->max_length)))))
-		{
-			goto IL_0124;
-		}
-	}
+IL_044e:
 	{
 		// displayMoney.text = playerCharacter.CurrentMoney + "G";
-		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_43 = __this->___displayMoney_5;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_44 = __this->___playerCharacter_10;
-		NullCheck(L_44);
-		int32_t L_45;
-		L_45 = Player_get_CurrentMoney_mAFC3577C1CF61648C2E61BFDF447760421DDC0C3_inline(L_44, NULL);
-		V_0 = L_45;
-		String_t* L_46;
-		L_46 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_0), NULL);
-		String_t* L_47;
-		L_47 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_46, _stringLiteral3DCC6243286938BE75C3FA773B9BA71160A2E869, NULL);
-		NullCheck(L_43);
-		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_43, L_47);
-	}
-
-IL_019f:
-	{
+		TextMeshPro_t4560AB28A3EAF503895A781A9C625273D833270E* L_196 = __this->___displayMoney_5;
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_197 = __this->___playerCharacter_10;
+		NullCheck(L_197);
+		int32_t L_198;
+		L_198 = Player_get_CurrentMoney_mAFC3577C1CF61648C2E61BFDF447760421DDC0C3_inline(L_197, NULL);
+		V_0 = L_198;
+		String_t* L_199;
+		L_199 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_0), NULL);
+		String_t* L_200;
+		L_200 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_199, _stringLiteral3DCC6243286938BE75C3FA773B9BA71160A2E869, NULL);
+		NullCheck(L_196);
+		VirtualActionInvoker1< String_t* >::Invoke(66 /* System.Void TMPro.TMP_Text::set_text(System.String) */, L_196, L_200);
 		// }
 		return;
 	}
@@ -12246,13 +11912,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Shop_BuyItem_m84019566C191CF9AFA8621FD7E
 		s_Il2CppMethodInitialized = true;
 	}
 	int32_t V_0 = 0;
-	int32_t V_1 = 0;
 	{
 		// if(!isClicked)
 		bool L_0 = __this->___isClicked_12;
 		if (L_0)
 		{
-			goto IL_01c7;
+			goto IL_01d9;
 		}
 	}
 	{
@@ -12260,11 +11925,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Shop_BuyItem_m84019566C191CF9AFA8621FD7E
 		int32_t L_1 = __this->___itemSelection_11;
 		if ((((int32_t)L_1) < ((int32_t)0)))
 		{
-			goto IL_01b9;
+			goto IL_01cb;
 		}
 	}
 	{
-		// if (itemPrice[itemSelection] <= playerCharacter.CurrentMoney)
+		// if (itemPrice[itemSelection] < playerCharacter.CurrentMoney)
 		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_2 = __this->___itemPrice_6;
 		int32_t L_3 = __this->___itemSelection_11;
 		NullCheck(L_2);
@@ -12274,82 +11939,51 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Shop_BuyItem_m84019566C191CF9AFA8621FD7E
 		NullCheck(L_6);
 		int32_t L_7;
 		L_7 = Player_get_CurrentMoney_mAFC3577C1CF61648C2E61BFDF447760421DDC0C3_inline(L_6, NULL);
-		if ((((int32_t)L_5) > ((int32_t)L_7)))
+		if ((((int32_t)L_5) >= ((int32_t)L_7)))
 		{
-			goto IL_01b9;
+			goto IL_01cb;
 		}
 	}
 	{
-		// switch (itemSelection)
+		// if (itemSelection == 0)
 		int32_t L_8 = __this->___itemSelection_11;
-		V_0 = L_8;
-		int32_t L_9 = V_0;
-		switch (L_9)
+		if (L_8)
 		{
-			case 0:
-			{
-				goto IL_0066;
-			}
-			case 1:
-			{
-				goto IL_0094;
-			}
-			case 2:
-			{
-				goto IL_00c2;
-			}
-			case 3:
-			{
-				goto IL_019a;
-			}
-			case 4:
-			{
-				goto IL_00f0;
-			}
-			case 5:
-			{
-				goto IL_011b;
-			}
-			case 6:
-			{
-				goto IL_0146;
-			}
-			case 7:
-			{
-				goto IL_0171;
-			}
+			goto IL_006a;
 		}
 	}
-	{
-		goto IL_019a;
-	}
-
-IL_0066:
 	{
 		// playerCharacter.GetComponent<Inventory>().Item["fireArrow"].Count++;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_10 = __this->___playerCharacter_10;
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_9 = __this->___playerCharacter_10;
+		NullCheck(L_9);
+		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_10;
+		L_10 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_9, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
 		NullCheck(L_10);
-		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_11;
-		L_11 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_10, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
+		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_11;
+		L_11 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_10, NULL);
 		NullCheck(L_11);
-		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_12;
-		L_12 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_11, NULL);
-		NullCheck(L_12);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_13;
-		L_13 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_12, _stringLiteralB1E8644A1BDD909822593CCA49BA2B6FC5AEF410, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_14 = L_13;
-		NullCheck(L_14);
-		int32_t L_15;
-		L_15 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_14, NULL);
-		V_1 = L_15;
-		int32_t L_16 = V_1;
-		NullCheck(L_14);
-		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_14, ((int32_t)il2cpp_codegen_add(L_16, 1)), NULL);
-		// break;
-		goto IL_019a;
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_12;
+		L_12 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_11, _stringLiteralB1E8644A1BDD909822593CCA49BA2B6FC5AEF410, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_13 = L_12;
+		NullCheck(L_13);
+		int32_t L_14;
+		L_14 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_13, NULL);
+		V_0 = L_14;
+		int32_t L_15 = V_0;
+		NullCheck(L_13);
+		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_13, ((int32_t)il2cpp_codegen_add(L_15, 1)), NULL);
+		goto IL_01ac;
 	}
 
-IL_0094:
+IL_006a:
+	{
+		// else if (itemSelection == 1)
+		int32_t L_16 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_16) == ((uint32_t)1))))
+		{
+			goto IL_00a1;
+		}
+	}
 	{
 		// playerCharacter.GetComponent<Inventory>().Item["waterArrow"].Count++;
 		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_17 = __this->___playerCharacter_10;
@@ -12366,165 +12000,200 @@ IL_0094:
 		NullCheck(L_21);
 		int32_t L_22;
 		L_22 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_21, NULL);
-		V_1 = L_22;
-		int32_t L_23 = V_1;
+		V_0 = L_22;
+		int32_t L_23 = V_0;
 		NullCheck(L_21);
 		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_21, ((int32_t)il2cpp_codegen_add(L_23, 1)), NULL);
-		// break;
-		goto IL_019a;
+		goto IL_01ac;
 	}
 
-IL_00c2:
+IL_00a1:
+	{
+		// else if (itemSelection == 2)
+		int32_t L_24 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_24) == ((uint32_t)2))))
+		{
+			goto IL_00d8;
+		}
+	}
 	{
 		// playerCharacter.GetComponent<Inventory>().Item["thunderArrow"].Count++;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_24 = __this->___playerCharacter_10;
-		NullCheck(L_24);
-		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_25;
-		L_25 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_24, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_25 = __this->___playerCharacter_10;
 		NullCheck(L_25);
-		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_26;
-		L_26 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_25, NULL);
+		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_26;
+		L_26 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_25, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
 		NullCheck(L_26);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_27;
-		L_27 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_26, _stringLiteralC092022427CE90D8F4756558FF0B68422B62D792, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_28 = L_27;
-		NullCheck(L_28);
-		int32_t L_29;
-		L_29 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_28, NULL);
-		V_1 = L_29;
-		int32_t L_30 = V_1;
-		NullCheck(L_28);
-		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_28, ((int32_t)il2cpp_codegen_add(L_30, 1)), NULL);
-		// break;
-		goto IL_019a;
+		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_27;
+		L_27 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_26, NULL);
+		NullCheck(L_27);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_28;
+		L_28 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_27, _stringLiteralC092022427CE90D8F4756558FF0B68422B62D792, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_29 = L_28;
+		NullCheck(L_29);
+		int32_t L_30;
+		L_30 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_29, NULL);
+		V_0 = L_30;
+		int32_t L_31 = V_0;
+		NullCheck(L_29);
+		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_29, ((int32_t)il2cpp_codegen_add(L_31, 1)), NULL);
+		goto IL_01ac;
 	}
 
-IL_00f0:
+IL_00d8:
+	{
+		// else if (itemSelection == 3)
+		int32_t L_32 = __this->___itemSelection_11;
+		if ((((int32_t)L_32) == ((int32_t)3)))
+		{
+			goto IL_01ac;
+		}
+	}
+	{
+		// else if (itemSelection == 4)
+		int32_t L_33 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_33) == ((uint32_t)4))))
+		{
+			goto IL_011b;
+		}
+	}
 	{
 		// playerCharacter.GetComponent<Inventory>().Item["HP_Potion"].Count++;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_31 = __this->___playerCharacter_10;
-		NullCheck(L_31);
-		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_32;
-		L_32 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_31, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
-		NullCheck(L_32);
-		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_33;
-		L_33 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_32, NULL);
-		NullCheck(L_33);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_34;
-		L_34 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_33, _stringLiteral1F3E3F13FCA0748EC12FEB4D883EB3FE0C2D5432, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_35 = L_34;
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_34 = __this->___playerCharacter_10;
+		NullCheck(L_34);
+		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_35;
+		L_35 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_34, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
 		NullCheck(L_35);
-		int32_t L_36;
-		L_36 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_35, NULL);
-		V_1 = L_36;
-		int32_t L_37 = V_1;
-		NullCheck(L_35);
-		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_35, ((int32_t)il2cpp_codegen_add(L_37, 1)), NULL);
-		// break;
-		goto IL_019a;
+		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_36;
+		L_36 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_35, NULL);
+		NullCheck(L_36);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_37;
+		L_37 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_36, _stringLiteral1F3E3F13FCA0748EC12FEB4D883EB3FE0C2D5432, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_38 = L_37;
+		NullCheck(L_38);
+		int32_t L_39;
+		L_39 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_38, NULL);
+		V_0 = L_39;
+		int32_t L_40 = V_0;
+		NullCheck(L_38);
+		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_38, ((int32_t)il2cpp_codegen_add(L_40, 1)), NULL);
+		goto IL_01ac;
 	}
 
 IL_011b:
 	{
+		// else if (itemSelection == 5)
+		int32_t L_41 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_41) == ((uint32_t)5))))
+		{
+			goto IL_014f;
+		}
+	}
+	{
 		// playerCharacter.GetComponent<Inventory>().Item["HolyWater"].Count++;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_38 = __this->___playerCharacter_10;
-		NullCheck(L_38);
-		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_39;
-		L_39 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_38, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
-		NullCheck(L_39);
-		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_40;
-		L_40 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_39, NULL);
-		NullCheck(L_40);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_41;
-		L_41 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_40, _stringLiteral5756B38EA0E8A56DA05FFA559BA4CC5D029EE391, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_42 = L_41;
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_42 = __this->___playerCharacter_10;
 		NullCheck(L_42);
-		int32_t L_43;
-		L_43 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_42, NULL);
-		V_1 = L_43;
-		int32_t L_44 = V_1;
-		NullCheck(L_42);
-		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_42, ((int32_t)il2cpp_codegen_add(L_44, 1)), NULL);
-		// break;
-		goto IL_019a;
+		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_43;
+		L_43 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_42, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
+		NullCheck(L_43);
+		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_44;
+		L_44 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_43, NULL);
+		NullCheck(L_44);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_45;
+		L_45 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_44, _stringLiteral5756B38EA0E8A56DA05FFA559BA4CC5D029EE391, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_46 = L_45;
+		NullCheck(L_46);
+		int32_t L_47;
+		L_47 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_46, NULL);
+		V_0 = L_47;
+		int32_t L_48 = V_0;
+		NullCheck(L_46);
+		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_46, ((int32_t)il2cpp_codegen_add(L_48, 1)), NULL);
+		goto IL_01ac;
 	}
 
-IL_0146:
+IL_014f:
+	{
+		// else if (itemSelection == 6)
+		int32_t L_49 = __this->___itemSelection_11;
+		if ((!(((uint32_t)L_49) == ((uint32_t)6))))
+		{
+			goto IL_0183;
+		}
+	}
 	{
 		// playerCharacter.GetComponent<Inventory>().Item["Decoy"].Count++;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_45 = __this->___playerCharacter_10;
-		NullCheck(L_45);
-		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_46;
-		L_46 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_45, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
-		NullCheck(L_46);
-		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_47;
-		L_47 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_46, NULL);
-		NullCheck(L_47);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_48;
-		L_48 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_47, _stringLiteral90BBDDD8810471201EA6C94F3A7F94E63AF4BA6E, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_49 = L_48;
-		NullCheck(L_49);
-		int32_t L_50;
-		L_50 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_49, NULL);
-		V_1 = L_50;
-		int32_t L_51 = V_1;
-		NullCheck(L_49);
-		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_49, ((int32_t)il2cpp_codegen_add(L_51, 1)), NULL);
-		// break;
-		goto IL_019a;
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_50 = __this->___playerCharacter_10;
+		NullCheck(L_50);
+		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_51;
+		L_51 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_50, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
+		NullCheck(L_51);
+		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_52;
+		L_52 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_51, NULL);
+		NullCheck(L_52);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_53;
+		L_53 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_52, _stringLiteral90BBDDD8810471201EA6C94F3A7F94E63AF4BA6E, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_54 = L_53;
+		NullCheck(L_54);
+		int32_t L_55;
+		L_55 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_54, NULL);
+		V_0 = L_55;
+		int32_t L_56 = V_0;
+		NullCheck(L_54);
+		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_54, ((int32_t)il2cpp_codegen_add(L_56, 1)), NULL);
+		goto IL_01ac;
 	}
 
-IL_0171:
+IL_0183:
 	{
 		// playerCharacter.GetComponent<Inventory>().Item["Dagger"].Count++;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_52 = __this->___playerCharacter_10;
-		NullCheck(L_52);
-		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_53;
-		L_53 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_52, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
-		NullCheck(L_53);
-		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_54;
-		L_54 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_53, NULL);
-		NullCheck(L_54);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_55;
-		L_55 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_54, _stringLiteralC1BFF256BA8CF39112BB5FF332533C98AAA87404, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
-		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_56 = L_55;
-		NullCheck(L_56);
-		int32_t L_57;
-		L_57 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_56, NULL);
-		V_1 = L_57;
-		int32_t L_58 = V_1;
-		NullCheck(L_56);
-		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_56, ((int32_t)il2cpp_codegen_add(L_58, 1)), NULL);
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_57 = __this->___playerCharacter_10;
+		NullCheck(L_57);
+		Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* L_58;
+		L_58 = Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1(L_57, Component_GetComponent_TisInventory_tF939A06B3A6FC9605B83740B581334D9DB672574_m59EAC85AD2C47550DC027E4D4E81631FA08156C1_RuntimeMethod_var);
+		NullCheck(L_58);
+		Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* L_59;
+		L_59 = Inventory_get_Item_m8C9D442F2C1D50496C69EDB29CB9BC495BA747DC_inline(L_58, NULL);
+		NullCheck(L_59);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_60;
+		L_60 = Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598(L_59, _stringLiteralC1BFF256BA8CF39112BB5FF332533C98AAA87404, Dictionary_2_get_Item_m704F1089B7CC0927205F092B2141F8D5065AC598_RuntimeMethod_var);
+		CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42* L_61 = L_60;
+		NullCheck(L_61);
+		int32_t L_62;
+		L_62 = CustomCount_get_Count_m932E17B2022828684F63AEA5D1D6171EEF22ABE3_inline(L_61, NULL);
+		V_0 = L_62;
+		int32_t L_63 = V_0;
+		NullCheck(L_61);
+		CustomCount_set_Count_m51D7C6B99EB188FAC4AF7C285B2C4205DF219C3A(L_61, ((int32_t)il2cpp_codegen_add(L_63, 1)), NULL);
 	}
 
-IL_019a:
+IL_01ac:
 	{
 		// playerCharacter.CurrentMoney -= itemPrice[itemSelection];
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_59 = __this->___playerCharacter_10;
-		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_60 = L_59;
-		NullCheck(L_60);
-		int32_t L_61;
-		L_61 = Player_get_CurrentMoney_mAFC3577C1CF61648C2E61BFDF447760421DDC0C3_inline(L_60, NULL);
-		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_62 = __this->___itemPrice_6;
-		int32_t L_63 = __this->___itemSelection_11;
-		NullCheck(L_62);
-		int32_t L_64 = L_63;
-		int32_t L_65 = (L_62)->GetAt(static_cast<il2cpp_array_size_t>(L_64));
-		NullCheck(L_60);
-		Player_set_CurrentMoney_m2179AD44BDB0F836CA2148983ACFAF301042F0A2(L_60, ((int32_t)il2cpp_codegen_subtract(L_61, L_65)), NULL);
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_64 = __this->___playerCharacter_10;
+		Player_tF98BD09D3495D2FF1922E5D34866AEAC6AE2DF74* L_65 = L_64;
+		NullCheck(L_65);
+		int32_t L_66;
+		L_66 = Player_get_CurrentMoney_mAFC3577C1CF61648C2E61BFDF447760421DDC0C3_inline(L_65, NULL);
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_67 = __this->___itemPrice_6;
+		int32_t L_68 = __this->___itemSelection_11;
+		NullCheck(L_67);
+		int32_t L_69 = L_68;
+		int32_t L_70 = (L_67)->GetAt(static_cast<il2cpp_array_size_t>(L_69));
+		NullCheck(L_65);
+		Player_set_CurrentMoney_m2179AD44BDB0F836CA2148983ACFAF301042F0A2(L_65, ((int32_t)il2cpp_codegen_subtract(L_66, L_70)), NULL);
 	}
 
-IL_01b9:
+IL_01cb:
 	{
 		// controller = tempController;
-		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_66 = ___tempController0;
-		__this->___controller_13 = L_66;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___controller_13), (void*)L_66);
+		XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* L_71 = ___tempController0;
+		__this->___controller_13 = L_71;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___controller_13), (void*)L_71);
 		// isClicked = true;
 		__this->___isClicked_12 = (bool)1;
 	}
 
-IL_01c7:
+IL_01d9:
 	{
 		// }
 		return;
@@ -13370,16 +13039,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SoundManager_Stop_m3B367BC6A885CD61A52F0
 		L_2 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_1, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_2)
 		{
-			goto IL_00d8;
+			goto IL_00b6;
 		}
 	}
 	{
 		// for (index = 0; index < sources.Count; index++)
 		V_1 = 0;
-		goto IL_00a7;
+		goto IL_0088;
 	}
 
-IL_001a:
+IL_0017:
 	{
 		// if (sources[index] != null)
 		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_3 = __this->___sources_5;
@@ -13392,129 +13061,105 @@ IL_001a:
 		L_6 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_5, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_6)
 		{
-			goto IL_00a3;
+			goto IL_0084;
 		}
 	}
 	{
-		// if (source.usingSource != null && source.usingSource.Equals(sources[index]))
+		// if (source.usingSource.Equals(sources[index]))
 		SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_7 = ___source0;
 		NullCheck(L_7);
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_8 = L_7->___usingSource_5;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_9;
-		L_9 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_8, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_9)
+		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_9 = __this->___sources_5;
+		int32_t L_10 = V_1;
+		NullCheck(L_9);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_11;
+		L_11 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_9, L_10, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
+		NullCheck(L_8);
+		bool L_12;
+		L_12 = VirtualFuncInvoker1< bool, RuntimeObject* >::Invoke(0 /* System.Boolean System.Object::Equals(System.Object) */, L_8, L_11);
+		if (!L_12)
 		{
-			goto IL_00a3;
+			goto IL_0084;
 		}
 	}
 	{
-		SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_10 = ___source0;
-		NullCheck(L_10);
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_11 = L_10->___usingSource_5;
-		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_12 = __this->___sources_5;
-		int32_t L_13 = V_1;
-		NullCheck(L_12);
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_14;
-		L_14 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_12, L_13, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
-		NullCheck(L_11);
-		bool L_15;
-		L_15 = VirtualFuncInvoker1< bool, RuntimeObject* >::Invoke(0 /* System.Boolean System.Object::Equals(System.Object) */, L_11, L_14);
-		if (!L_15)
+		// if(source.clip.Equals(sources[index].clip) && sources[index].isPlaying)
+		SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_13 = ___source0;
+		NullCheck(L_13);
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_14 = L_13->___clip_1;
+		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_15 = __this->___sources_5;
+		int32_t L_16 = V_1;
+		NullCheck(L_15);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_17;
+		L_17 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_15, L_16, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
+		NullCheck(L_17);
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_18;
+		L_18 = AudioSource_get_clip_m4F5027066F9FC44B44192713142B0C277BB418FE(L_17, NULL);
+		NullCheck(L_14);
+		bool L_19;
+		L_19 = VirtualFuncInvoker1< bool, RuntimeObject* >::Invoke(0 /* System.Boolean System.Object::Equals(System.Object) */, L_14, L_18);
+		if (!L_19)
 		{
-			goto IL_00a3;
+			goto IL_0084;
 		}
 	}
 	{
-		// if (source.clip != null && source.clip.Equals(sources[index].clip) && sources[index].isPlaying)
-		SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_16 = ___source0;
-		NullCheck(L_16);
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_17 = L_16->___clip_1;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_18;
-		L_18 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_17, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_18)
-		{
-			goto IL_00a3;
-		}
-	}
-	{
-		SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_19 = ___source0;
-		NullCheck(L_19);
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_20 = L_19->___clip_1;
-		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_21 = __this->___sources_5;
-		int32_t L_22 = V_1;
-		NullCheck(L_21);
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_23;
-		L_23 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_21, L_22, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
-		NullCheck(L_23);
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_24;
-		L_24 = AudioSource_get_clip_m4F5027066F9FC44B44192713142B0C277BB418FE(L_23, NULL);
+		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_20 = __this->___sources_5;
+		int32_t L_21 = V_1;
 		NullCheck(L_20);
-		bool L_25;
-		L_25 = VirtualFuncInvoker1< bool, RuntimeObject* >::Invoke(0 /* System.Boolean System.Object::Equals(System.Object) */, L_20, L_24);
-		if (!L_25)
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_22;
+		L_22 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_20, L_21, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
+		NullCheck(L_22);
+		bool L_23;
+		L_23 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_22, NULL);
+		if (!L_23)
 		{
-			goto IL_00a3;
-		}
-	}
-	{
-		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_26 = __this->___sources_5;
-		int32_t L_27 = V_1;
-		NullCheck(L_26);
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_28;
-		L_28 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_26, L_27, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
-		NullCheck(L_28);
-		bool L_29;
-		L_29 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_28, NULL);
-		if (!L_29)
-		{
-			goto IL_00a3;
+			goto IL_0084;
 		}
 	}
 	{
 		// usingSource = sources[index];
-		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_30 = __this->___sources_5;
-		int32_t L_31 = V_1;
-		NullCheck(L_30);
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_32;
-		L_32 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_30, L_31, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
-		V_0 = L_32;
+		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_24 = __this->___sources_5;
+		int32_t L_25 = V_1;
+		NullCheck(L_24);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_26;
+		L_26 = List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6(L_24, L_25, List_1_get_Item_m819B6C1A78476CF0262F3D90C612006783F22EB6_RuntimeMethod_var);
+		V_0 = L_26;
 		// break;
-		goto IL_00b8;
+		goto IL_0096;
 	}
 
-IL_00a3:
+IL_0084:
 	{
 		// for (index = 0; index < sources.Count; index++)
-		int32_t L_33 = V_1;
-		V_1 = ((int32_t)il2cpp_codegen_add(L_33, 1));
+		int32_t L_27 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_27, 1));
 	}
 
-IL_00a7:
+IL_0088:
 	{
 		// for (index = 0; index < sources.Count; index++)
-		int32_t L_34 = V_1;
-		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_35 = __this->___sources_5;
-		NullCheck(L_35);
-		int32_t L_36;
-		L_36 = List_1_get_Count_m7B789802BC75721DA5E775D38FEA0F4B1494F612_inline(L_35, List_1_get_Count_m7B789802BC75721DA5E775D38FEA0F4B1494F612_RuntimeMethod_var);
-		if ((((int32_t)L_34) < ((int32_t)L_36)))
+		int32_t L_28 = V_1;
+		List_1_t0EDD1795F87849390F5CA17CBABE75183BE4E235* L_29 = __this->___sources_5;
+		NullCheck(L_29);
+		int32_t L_30;
+		L_30 = List_1_get_Count_m7B789802BC75721DA5E775D38FEA0F4B1494F612_inline(L_29, List_1_get_Count_m7B789802BC75721DA5E775D38FEA0F4B1494F612_RuntimeMethod_var);
+		if ((((int32_t)L_28) < ((int32_t)L_30)))
 		{
-			goto IL_001a;
+			goto IL_0017;
 		}
 	}
 
-IL_00b8:
+IL_0096:
 	{
 		// if (usingSource == null)
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_37 = V_0;
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_31 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_38;
-		L_38 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_37, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_38)
+		bool L_32;
+		L_32 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_31, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_32)
 		{
-			goto IL_00c3;
+			goto IL_00a1;
 		}
 	}
 	{
@@ -13522,23 +13167,23 @@ IL_00b8:
 		return (bool)0;
 	}
 
-IL_00c3:
+IL_00a1:
 	{
 		// usingSource.Stop();
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_39 = V_0;
-		NullCheck(L_39);
-		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_39, NULL);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_33 = V_0;
+		NullCheck(L_33);
+		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_33, NULL);
 		// sounds.Remove(usingSource);
-		Dictionary_2_t6A854DC9C79409B4E73FC338AA4B24FB9B1C3F73* L_40 = __this->___sounds_10;
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_41 = V_0;
-		NullCheck(L_40);
-		bool L_42;
-		L_42 = Dictionary_2_Remove_mBB5141FC1C3C4C76D9BD887DAA6F9967A162F738(L_40, L_41, Dictionary_2_Remove_mBB5141FC1C3C4C76D9BD887DAA6F9967A162F738_RuntimeMethod_var);
+		Dictionary_2_t6A854DC9C79409B4E73FC338AA4B24FB9B1C3F73* L_34 = __this->___sounds_10;
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_35 = V_0;
+		NullCheck(L_34);
+		bool L_36;
+		L_36 = Dictionary_2_Remove_mBB5141FC1C3C4C76D9BD887DAA6F9967A162F738(L_34, L_35, Dictionary_2_Remove_mBB5141FC1C3C4C76D9BD887DAA6F9967A162F738_RuntimeMethod_var);
 		// return true;
 		return (bool)1;
 	}
 
-IL_00d8:
+IL_00b6:
 	{
 		// return false;
 		return (bool)0;
@@ -13597,8 +13242,8 @@ IL_001a:
 		return L_14;
 	}
 }
-// System.String SoundManager::RandomCyclePlay(System.Collections.Generic.List`1<SoundManager/SoundData>,SoundManager/Range`1<System.Single>,System.Boolean)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* SoundManager_RandomCyclePlay_mD65B5957DFF36FBEF92A44A2AB3DE502E1DA2098 (SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* __this, List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___sounds0, Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* ___delay1, bool ___playAfterPlayEnded2, const RuntimeMethod* method) 
+// System.String SoundManager::RandomCyclePlay(System.Collections.Generic.List`1<SoundManager/SoundData>,SoundManager/Range`1<System.Single>)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* SoundManager_RandomCyclePlay_m0F96488869A5CE6D84A0E5BAE831D972A86BF014 (SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* __this, List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* ___sounds0, Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* ___delay1, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -13686,27 +13331,22 @@ IL_0015:
 		NullCheck(L_16);
 		L_16->___delayRange_2 = L_17;
 		Il2CppCodeGenWriteBarrier((void**)(&L_16->___delayRange_2), (void*)L_17);
-		// rndData.playAfterPlayEnded = playAfterPlayEnded;
-		BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_18 = V_0;
-		bool L_19 = ___playAfterPlayEnded2;
-		NullCheck(L_18);
-		L_18->___playAfterPlayEnded_5 = L_19;
 		// string key = keygen.GenerateKey(sounds, "RandomCyclePlay", "SoundManager");
-		KeyCertifiedSystem_1_t44A48C921C824E577C5BC48BDBBFF462BA1AB2D2* L_20 = __this->___keygen_9;
-		List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_21 = ___sounds0;
-		NullCheck(L_20);
-		String_t* L_22;
-		L_22 = KeyCertifiedSystem_1_GenerateKey_mD70757AEC3CB72D414284AF4628C245D2E20029F(L_20, L_21, _stringLiteralFE693349EEF0D0F34DA86462803F295BD2646322, _stringLiteral62480A630F2BB993948C975A3D0E82E56909C2FD, KeyCertifiedSystem_1_GenerateKey_mD70757AEC3CB72D414284AF4628C245D2E20029F_RuntimeMethod_var);
-		V_1 = L_22;
+		KeyCertifiedSystem_1_t44A48C921C824E577C5BC48BDBBFF462BA1AB2D2* L_18 = __this->___keygen_9;
+		List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_19 = ___sounds0;
+		NullCheck(L_18);
+		String_t* L_20;
+		L_20 = KeyCertifiedSystem_1_GenerateKey_mD70757AEC3CB72D414284AF4628C245D2E20029F(L_18, L_19, _stringLiteralFE693349EEF0D0F34DA86462803F295BD2646322, _stringLiteral62480A630F2BB993948C975A3D0E82E56909C2FD, KeyCertifiedSystem_1_GenerateKey_mD70757AEC3CB72D414284AF4628C245D2E20029F_RuntimeMethod_var);
+		V_1 = L_20;
 		// bgsounds.Add(key, rndData);
-		Dictionary_2_t11556B5C0F00EB1D2047BD49B34761DBCDAEF890* L_23 = __this->___bgsounds_6;
-		String_t* L_24 = V_1;
-		BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_25 = V_0;
-		NullCheck(L_23);
-		Dictionary_2_Add_m0BAD0B72FE5A89CEB197C8FD9654BA3CD91DFB02(L_23, L_24, L_25, Dictionary_2_Add_m0BAD0B72FE5A89CEB197C8FD9654BA3CD91DFB02_RuntimeMethod_var);
+		Dictionary_2_t11556B5C0F00EB1D2047BD49B34761DBCDAEF890* L_21 = __this->___bgsounds_6;
+		String_t* L_22 = V_1;
+		BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_23 = V_0;
+		NullCheck(L_21);
+		Dictionary_2_Add_m0BAD0B72FE5A89CEB197C8FD9654BA3CD91DFB02(L_21, L_22, L_23, Dictionary_2_Add_m0BAD0B72FE5A89CEB197C8FD9654BA3CD91DFB02_RuntimeMethod_var);
 		// return key;
-		String_t* L_26 = V_1;
-		return L_26;
+		String_t* L_24 = V_1;
+		return L_24;
 	}
 }
 // System.Boolean SoundManager::RandomCycleStop(System.String)
@@ -14330,7 +13970,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SoundManager_BGSoundProc_m3B9036127CD8ED
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Enumerator_get_Current_m4A3102DC1A320CC407A6A55DD2E053FC78448595_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Range_1__ctor_m8353C29B1AF1DCFA50EADE419015A9722867DC45_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
@@ -14339,11 +13978,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SoundManager_BGSoundProc_m3B9036127CD8ED
 	memset((&V_0), 0, sizeof(V_0));
 	KeyValuePair_2_t5CFD0CB6BF506FF5907B39F76EDC7CB04ECC197F V_1;
 	memset((&V_1), 0, sizeof(V_1));
-	AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* V_2 = NULL;
-	int32_t V_3 = 0;
-	Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* V_4 = NULL;
-	int32_t V_5 = 0;
-	Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* V_6 = NULL;
+	int32_t V_2 = 0;
+	Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* V_3 = NULL;
 	{
 		// foreach(KeyValuePair<string, BGSoundData> data in bgsounds)
 		Dictionary_2_t11556B5C0F00EB1D2047BD49B34761DBCDAEF890* L_0 = __this->___bgsounds_6;
@@ -14356,7 +13992,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SoundManager_BGSoundProc_m3B9036127CD8ED
 		auto __finallyBlock = il2cpp::utils::Finally([&]
 		{
 
-FINALLY_0255:
+FINALLY_0114:
 			{// begin finally (depth: 1)
 				Enumerator_Dispose_m1F4A301DE940780E74FE0C3E76776F8DCF95CBB0((&V_0), Enumerator_Dispose_m1F4A301DE940780E74FE0C3E76776F8DCF95CBB0_RuntimeMethod_var);
 				return;
@@ -14365,7 +14001,7 @@ FINALLY_0255:
 		try
 		{// begin try (depth: 1)
 			{
-				goto IL_0247_1;
+				goto IL_0106_1;
 			}
 
 IL_0011_1:
@@ -14374,266 +14010,116 @@ IL_0011_1:
 				KeyValuePair_2_t5CFD0CB6BF506FF5907B39F76EDC7CB04ECC197F L_2;
 				L_2 = Enumerator_get_Current_m4A3102DC1A320CC407A6A55DD2E053FC78448595_inline((&V_0), Enumerator_get_Current_m4A3102DC1A320CC407A6A55DD2E053FC78448595_RuntimeMethod_var);
 				V_1 = L_2;
-				// if (data.Value.playAfterPlayEnded)
+				// data.Value.timer.curTime += deltaTime;
 				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_3;
 				L_3 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
 				NullCheck(L_3);
-				bool L_4 = L_3->___playAfterPlayEnded_5;
-				if (!L_4)
-				{
-					goto IL_0155_1;
-				}
-			}
-			{
-				// AudioSource source = data.Value.sounds[data.Value.prevValue].usingSource;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_5;
-				L_5 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_5);
-				List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_6 = L_5->___sounds_0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_7;
-				L_7 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_7);
-				int32_t L_8 = L_7->___prevValue_3;
-				NullCheck(L_6);
-				SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_9;
-				L_9 = List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C(L_6, L_8, List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C_RuntimeMethod_var);
+				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_4 = (&L_3->___timer_1);
+				float* L_5 = (&L_4->___curTime_0);
+				float* L_6 = L_5;
+				float L_7 = *((float*)L_6);
+				float L_8 = ___deltaTime0;
+				*((float*)L_6) = (float)((float)il2cpp_codegen_add(L_7, L_8));
+				// if (data.Value.timer.curTime >= data.Value.timer.targetTime)
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_9;
+				L_9 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
 				NullCheck(L_9);
-				AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_10 = L_9->___usingSource_5;
-				V_2 = L_10;
-				// if (source == null || !source.isPlaying)
-				AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_11 = V_2;
-				il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-				bool L_12;
-				L_12 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_11, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-				if (L_12)
+				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_10 = (&L_9->___timer_1);
+				float L_11 = L_10->___curTime_0;
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_12;
+				L_12 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
+				NullCheck(L_12);
+				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_13 = (&L_12->___timer_1);
+				float L_14 = L_13->___targetTime_1;
+				if ((!(((float)L_11) >= ((float)L_14))))
 				{
-					goto IL_0061_1;
+					goto IL_0106_1;
 				}
 			}
 			{
-				AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_13 = V_2;
-				NullCheck(L_13);
-				bool L_14;
-				L_14 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_13, NULL);
-				if (L_14)
-				{
-					goto IL_0247_1;
-				}
-			}
-
-IL_0061_1:
-			{
-				// data.Value.timer.curTime += deltaTime;
+				// data.Value.timer.curTime = 0;
 				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_15;
 				L_15 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
 				NullCheck(L_15);
 				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_16 = (&L_15->___timer_1);
-				float* L_17 = (&L_16->___curTime_0);
-				float* L_18 = L_17;
-				float L_19 = *((float*)L_18);
-				float L_20 = ___deltaTime0;
-				*((float*)L_18) = (float)((float)il2cpp_codegen_add(L_19, L_20));
-				// if (data.Value.timer.curTime >= data.Value.timer.targetTime)
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_21;
-				L_21 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_21);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_22 = (&L_21->___timer_1);
-				float L_23 = L_22->___curTime_0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_24;
-				L_24 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_24);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_25 = (&L_24->___timer_1);
-				float L_26 = L_25->___targetTime_1;
-				if ((!(((float)L_23) >= ((float)L_26))))
-				{
-					goto IL_0247_1;
-				}
-			}
-			{
-				// data.Value.timer.curTime = 0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_27;
-				L_27 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_27);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_28 = (&L_27->___timer_1);
-				L_28->___curTime_0 = (0.0f);
+				L_16->___curTime_0 = (0.0f);
 				// Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_29;
-				L_29 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_29);
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_30 = L_29->___randRange_4;
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_17;
+				L_17 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
+				NullCheck(L_17);
+				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_18 = L_17->___randRange_4;
+				NullCheck(L_18);
+				int32_t L_19 = L_18->___min_0;
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_20;
+				L_20 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
+				NullCheck(L_20);
+				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_21 = L_20->___randRange_4;
+				NullCheck(L_21);
+				int32_t L_22 = L_21->___max_1;
+				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_23 = (Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C*)il2cpp_codegen_object_new(Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C_il2cpp_TypeInfo_var);
+				NullCheck(L_23);
+				Range_1__ctor_m8353C29B1AF1DCFA50EADE419015A9722867DC45(L_23, L_19, L_22, Range_1__ctor_m8353C29B1AF1DCFA50EADE419015A9722867DC45_RuntimeMethod_var);
+				V_3 = L_23;
+				// rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
+				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_24 = V_3;
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_25;
+				L_25 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
+				NullCheck(L_25);
+				int32_t L_26 = L_25->___prevValue_3;
+				int32_t L_27;
+				L_27 = SoundManager_ExclusiveRandomSelect_mC06F9D9611BBEE8AF1733A40D686E33A0B11A03E(__this, L_24, L_26, NULL);
+				V_2 = L_27;
+				// data.Value.prevValue = rnd;
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_28;
+				L_28 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
+				int32_t L_29 = V_2;
+				NullCheck(L_28);
+				L_28->___prevValue_3 = L_29;
+				// data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_30;
+				L_30 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
 				NullCheck(L_30);
-				int32_t L_31 = L_30->___min_0;
+				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_31 = (&L_30->___timer_1);
 				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_32;
 				L_32 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
 				NullCheck(L_32);
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_33 = L_32->___randRange_4;
+				Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_33 = L_32->___delayRange_2;
 				NullCheck(L_33);
-				int32_t L_34 = L_33->___max_1;
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_35 = (Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C*)il2cpp_codegen_object_new(Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C_il2cpp_TypeInfo_var);
+				float L_34 = L_33->___min_0;
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_35;
+				L_35 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
 				NullCheck(L_35);
-				Range_1__ctor_m8353C29B1AF1DCFA50EADE419015A9722867DC45(L_35, L_31, L_34, Range_1__ctor_m8353C29B1AF1DCFA50EADE419015A9722867DC45_RuntimeMethod_var);
-				V_4 = L_35;
-				// rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_36 = V_4;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_37;
-				L_37 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_37);
-				int32_t L_38 = L_37->___prevValue_3;
-				int32_t L_39;
-				L_39 = SoundManager_ExclusiveRandomSelect_mC06F9D9611BBEE8AF1733A40D686E33A0B11A03E(__this, L_36, L_38, NULL);
-				V_3 = L_39;
-				// data.Value.prevValue = rnd;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_40;
-				L_40 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				int32_t L_41 = V_3;
+				Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_36 = L_35->___delayRange_2;
+				NullCheck(L_36);
+				float L_37 = L_36->___max_1;
+				float L_38;
+				L_38 = Random_Range_m5236C99A7D8AE6AC9190592DC66016652A2D2494(L_34, L_37, NULL);
+				L_31->___targetTime_1 = L_38;
+				// Play(data.Value.sounds[rnd]);
+				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_39;
+				L_39 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
+				NullCheck(L_39);
+				List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_40 = L_39->___sounds_0;
+				int32_t L_41 = V_2;
 				NullCheck(L_40);
-				L_40->___prevValue_3 = L_41;
-				// data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_42;
-				L_42 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_42);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_43 = (&L_42->___timer_1);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_44;
-				L_44 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_44);
-				Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_45 = L_44->___delayRange_2;
-				NullCheck(L_45);
-				float L_46 = L_45->___min_0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_47;
-				L_47 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_47);
-				Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_48 = L_47->___delayRange_2;
-				NullCheck(L_48);
-				float L_49 = L_48->___max_1;
-				float L_50;
-				L_50 = Random_Range_m5236C99A7D8AE6AC9190592DC66016652A2D2494(L_46, L_49, NULL);
-				L_43->___targetTime_1 = L_50;
-				// Play(data.Value.sounds[rnd]);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_51;
-				L_51 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_51);
-				List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_52 = L_51->___sounds_0;
-				int32_t L_53 = V_3;
-				NullCheck(L_52);
-				SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_54;
-				L_54 = List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C(L_52, L_53, List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C_RuntimeMethod_var);
-				bool L_55;
-				L_55 = SoundManager_Play_m41FB6CE6FC6908D704EC01F5D4929249EFFB1F4C(__this, L_54, NULL);
-				goto IL_0247_1;
+				SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_42;
+				L_42 = List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C(L_40, L_41, List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C_RuntimeMethod_var);
+				bool L_43;
+				L_43 = SoundManager_Play_m41FB6CE6FC6908D704EC01F5D4929249EFFB1F4C(__this, L_42, NULL);
 			}
 
-IL_0155_1:
-			{
-				// data.Value.timer.curTime += deltaTime;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_56;
-				L_56 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_56);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_57 = (&L_56->___timer_1);
-				float* L_58 = (&L_57->___curTime_0);
-				float* L_59 = L_58;
-				float L_60 = *((float*)L_59);
-				float L_61 = ___deltaTime0;
-				*((float*)L_59) = (float)((float)il2cpp_codegen_add(L_60, L_61));
-				// if (data.Value.timer.curTime >= data.Value.timer.targetTime)
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_62;
-				L_62 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_62);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_63 = (&L_62->___timer_1);
-				float L_64 = L_63->___curTime_0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_65;
-				L_65 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_65);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_66 = (&L_65->___timer_1);
-				float L_67 = L_66->___targetTime_1;
-				if ((!(((float)L_64) >= ((float)L_67))))
-				{
-					goto IL_0247_1;
-				}
-			}
-			{
-				// data.Value.timer.curTime = 0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_68;
-				L_68 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_68);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_69 = (&L_68->___timer_1);
-				L_69->___curTime_0 = (0.0f);
-				// Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_70;
-				L_70 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_70);
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_71 = L_70->___randRange_4;
-				NullCheck(L_71);
-				int32_t L_72 = L_71->___min_0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_73;
-				L_73 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_73);
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_74 = L_73->___randRange_4;
-				NullCheck(L_74);
-				int32_t L_75 = L_74->___max_1;
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_76 = (Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C*)il2cpp_codegen_object_new(Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C_il2cpp_TypeInfo_var);
-				NullCheck(L_76);
-				Range_1__ctor_m8353C29B1AF1DCFA50EADE419015A9722867DC45(L_76, L_72, L_75, Range_1__ctor_m8353C29B1AF1DCFA50EADE419015A9722867DC45_RuntimeMethod_var);
-				V_6 = L_76;
-				// rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
-				Range_1_t4924D8CAECB6A18FAD28ECF90D608C207C64A53C* L_77 = V_6;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_78;
-				L_78 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_78);
-				int32_t L_79 = L_78->___prevValue_3;
-				int32_t L_80;
-				L_80 = SoundManager_ExclusiveRandomSelect_mC06F9D9611BBEE8AF1733A40D686E33A0B11A03E(__this, L_77, L_79, NULL);
-				V_5 = L_80;
-				// data.Value.prevValue = rnd;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_81;
-				L_81 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				int32_t L_82 = V_5;
-				NullCheck(L_81);
-				L_81->___prevValue_3 = L_82;
-				// data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_83;
-				L_83 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_83);
-				Timer_tD7A868AC745C2578522356323171EC1246F34714* L_84 = (&L_83->___timer_1);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_85;
-				L_85 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_85);
-				Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_86 = L_85->___delayRange_2;
-				NullCheck(L_86);
-				float L_87 = L_86->___min_0;
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_88;
-				L_88 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_88);
-				Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_89 = L_88->___delayRange_2;
-				NullCheck(L_89);
-				float L_90 = L_89->___max_1;
-				float L_91;
-				L_91 = Random_Range_m5236C99A7D8AE6AC9190592DC66016652A2D2494(L_87, L_90, NULL);
-				L_84->___targetTime_1 = L_91;
-				// Play(data.Value.sounds[rnd]);
-				BGSoundData_t2B4D3C6BD374CDCEE023DE5FB08290B27FE0CA6B* L_92;
-				L_92 = KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_inline((&V_1), KeyValuePair_2_get_Value_m19EE25992347253202F01DB12369C85EFCF552DC_RuntimeMethod_var);
-				NullCheck(L_92);
-				List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_93 = L_92->___sounds_0;
-				int32_t L_94 = V_5;
-				NullCheck(L_93);
-				SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* L_95;
-				L_95 = List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C(L_93, L_94, List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C_RuntimeMethod_var);
-				bool L_96;
-				L_96 = SoundManager_Play_m41FB6CE6FC6908D704EC01F5D4929249EFFB1F4C(__this, L_95, NULL);
-			}
-
-IL_0247_1:
+IL_0106_1:
 			{
 				// foreach(KeyValuePair<string, BGSoundData> data in bgsounds)
-				bool L_97;
-				L_97 = Enumerator_MoveNext_mBD6308CD01B6563C28BBFCCB5EC1B1DD4F3FB19E((&V_0), Enumerator_MoveNext_mBD6308CD01B6563C28BBFCCB5EC1B1DD4F3FB19E_RuntimeMethod_var);
-				if (L_97)
+				bool L_44;
+				L_44 = Enumerator_MoveNext_mBD6308CD01B6563C28BBFCCB5EC1B1DD4F3FB19E((&V_0), Enumerator_MoveNext_mBD6308CD01B6563C28BBFCCB5EC1B1DD4F3FB19E_RuntimeMethod_var);
+				if (L_44)
 				{
 					goto IL_0011_1;
 				}
 			}
 			{
-				goto IL_0263;
+				goto IL_0122;
 			}
 		}// end try (depth: 1)
 		catch(Il2CppExceptionWrapper& e)
@@ -14642,7 +14128,7 @@ IL_0247_1:
 		}
 	}
 
-IL_0263:
+IL_0122:
 	{
 		// }
 		return;
@@ -14711,10 +14197,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SoundManager__ctor_m27816732AF730AF6BEDE
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SoundData__ctor_mEB6D1C657C9A2DA3C2B6EBF6F514BC1D503E8FF1 (SoundData_t1E3AB3653E09CD064DDA2B7A14C0315A9D8CDF49* __this, const RuntimeMethod* method) 
 {
 	{
-		// public float volume = 1;
-		__this->___volume_2 = (1.0f);
-		// public bool isSE = true;
-		__this->___isSE_4 = (bool)1;
 		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
 		return;
 	}
@@ -15296,15 +14778,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CsoundCoroutineU3Ed__4_MoveNext_m135B6
 			}
 			case 4:
 			{
-				goto IL_01f8;
+				goto IL_01f5;
 			}
 			case 5:
 			{
-				goto IL_027c;
+				goto IL_0278;
 			}
 			case 6:
 			{
-				goto IL_02f1;
+				goto IL_02ed;
 			}
 		}
 	}
@@ -15477,34 +14959,34 @@ IL_0105:
 		L_47 = List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C(L_46, 2, List_1_get_Item_m5EEA512C7098BA5DEE8D454FC225093FB6D3DA3C_RuntimeMethod_var);
 		NullCheck(L_44);
 		List_1_Add_m4E7C0E3748E31590A09409329E3FC102E0FB0C27_inline(L_44, L_47, List_1_Add_m4E7C0E3748E31590A09409329E3FC102E0FB0C27_RuntimeMethod_var);
-		// string k1 = SoundManager.Instance.RandomCyclePlay(d1, range, true);
+		// string k1 = SoundManager.Instance.RandomCyclePlay(d1, range);
 		SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* L_48;
 		L_48 = SoundManager_get_Instance_mE37BC6A788B14F6895B2B50A4E461F8C7895BAEA(NULL);
 		List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_49 = V_2;
 		Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_50 = __this->___U3CrangeU3E5__2_3;
 		NullCheck(L_48);
 		String_t* L_51;
-		L_51 = SoundManager_RandomCyclePlay_mD65B5957DFF36FBEF92A44A2AB3DE502E1DA2098(L_48, L_49, L_50, (bool)1, NULL);
+		L_51 = SoundManager_RandomCyclePlay_m0F96488869A5CE6D84A0E5BAE831D972A86BF014(L_48, L_49, L_50, NULL);
 		__this->___U3Ck1U3E5__3_4 = L_51;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3Ck1U3E5__3_4), (void*)L_51);
-		// string k2 = SoundManager.Instance.RandomCyclePlay(d2, range, false);
+		// string k2 = SoundManager.Instance.RandomCyclePlay(d2, range);
 		SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* L_52;
 		L_52 = SoundManager_get_Instance_mE37BC6A788B14F6895B2B50A4E461F8C7895BAEA(NULL);
 		List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_53 = V_3;
 		Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_54 = __this->___U3CrangeU3E5__2_3;
 		NullCheck(L_52);
 		String_t* L_55;
-		L_55 = SoundManager_RandomCyclePlay_mD65B5957DFF36FBEF92A44A2AB3DE502E1DA2098(L_52, L_53, L_54, (bool)0, NULL);
+		L_55 = SoundManager_RandomCyclePlay_m0F96488869A5CE6D84A0E5BAE831D972A86BF014(L_52, L_53, L_54, NULL);
 		__this->___U3Ck2U3E5__4_5 = L_55;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3Ck2U3E5__4_5), (void*)L_55);
-		// string k3 = SoundManager.Instance.RandomCyclePlay(d3, range, false);
+		// string k3 = SoundManager.Instance.RandomCyclePlay(d3, range);
 		SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* L_56;
 		L_56 = SoundManager_get_Instance_mE37BC6A788B14F6895B2B50A4E461F8C7895BAEA(NULL);
 		List_1_tF35E852F22B7C3EFA270D1AAE89DC449E23AA0A0* L_57 = V_4;
 		Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_58 = __this->___U3CrangeU3E5__2_3;
 		NullCheck(L_56);
 		String_t* L_59;
-		L_59 = SoundManager_RandomCyclePlay_mD65B5957DFF36FBEF92A44A2AB3DE502E1DA2098(L_56, L_57, L_58, (bool)0, NULL);
+		L_59 = SoundManager_RandomCyclePlay_m0F96488869A5CE6D84A0E5BAE831D972A86BF014(L_56, L_57, L_58, NULL);
 		__this->___U3Ck3U3E5__5_6 = L_59;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3Ck3U3E5__5_6), (void*)L_59);
 		// yield return new WaitForSeconds(10f);
@@ -15517,7 +14999,7 @@ IL_0105:
 		return (bool)1;
 	}
 
-IL_01f8:
+IL_01f5:
 	{
 		__this->___U3CU3E1__state_0 = (-1);
 		// SoundManager.Instance.RandomCycleStop(k1);
@@ -15545,7 +15027,7 @@ IL_01f8:
 		DebugLogs_GameLog_m8B0EB022892AB57F1EA9451A379315EE4997001E(_stringLiteral50CC1740461075610F18640863AA6A715A69000F, NULL);
 		// DebugLogs.GameLog("Random Test Start");
 		DebugLogs_GameLog_m8B0EB022892AB57F1EA9451A379315EE4997001E(_stringLiteral50594BF9A4933FB56E95AA92A762865CAB3FC475, NULL);
-		// string key = SoundManager.Instance.RandomCyclePlay(sounds, range, false);
+		// string key = SoundManager.Instance.RandomCyclePlay(sounds, range);
 		SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* L_70;
 		L_70 = SoundManager_get_Instance_mE37BC6A788B14F6895B2B50A4E461F8C7895BAEA(NULL);
 		soundTest_t1C3BDC25C06067F4AD98ED18A41407B600A21D4C* L_71 = V_1;
@@ -15554,7 +15036,7 @@ IL_01f8:
 		Range_1_t44D63F38E2042CDCA987B32877B201B68D0D5D2E* L_73 = __this->___U3CrangeU3E5__2_3;
 		NullCheck(L_70);
 		String_t* L_74;
-		L_74 = SoundManager_RandomCyclePlay_mD65B5957DFF36FBEF92A44A2AB3DE502E1DA2098(L_70, L_72, L_73, (bool)0, NULL);
+		L_74 = SoundManager_RandomCyclePlay_m0F96488869A5CE6D84A0E5BAE831D972A86BF014(L_70, L_72, L_73, NULL);
 		__this->___U3CkeyU3E5__6_7 = L_74;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CkeyU3E5__6_7), (void*)L_74);
 		// yield return new WaitForSeconds(10f);
@@ -15567,7 +15049,7 @@ IL_01f8:
 		return (bool)1;
 	}
 
-IL_027c:
+IL_0278:
 	{
 		__this->___U3CU3E1__state_0 = (-1);
 		// SoundManager.Instance.RandomCycleStop(key);
@@ -15594,10 +15076,10 @@ IL_027c:
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CmgeKeyU3E5__7_8), (void*)L_82);
 		// for (int i = 0; i < 5; i++)
 		__this->___U3CiU3E5__8_9 = 0;
-		goto IL_030a;
+		goto IL_0306;
 	}
 
-IL_02c7:
+IL_02c3:
 	{
 		// SoundManager.Instance.MGEPlay(mgeKey);
 		SoundManager_tCA2CCAC5CDF1BA10E525C01C8D1D0DFAC9BE3734* L_83;
@@ -15616,7 +15098,7 @@ IL_02c7:
 		return (bool)1;
 	}
 
-IL_02f1:
+IL_02ed:
 	{
 		__this->___U3CU3E1__state_0 = (-1);
 		// for (int i = 0; i < 5; i++)
@@ -15626,13 +15108,13 @@ IL_02f1:
 		__this->___U3CiU3E5__8_9 = ((int32_t)il2cpp_codegen_add(L_88, 1));
 	}
 
-IL_030a:
+IL_0306:
 	{
 		// for (int i = 0; i < 5; i++)
 		int32_t L_89 = __this->___U3CiU3E5__8_9;
 		if ((((int32_t)L_89) < ((int32_t)5)))
 		{
-			goto IL_02c7;
+			goto IL_02c3;
 		}
 	}
 	{
@@ -27928,126 +27410,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Reporter__ctor_mA165B1C3F3534A08DFE14C78
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline (const RuntimeMethod* method) 
-{
-	static bool s_Il2CppMethodInitialized;
-	if (!s_Il2CppMethodInitialized)
-	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_il2cpp_TypeInfo_var);
-		s_Il2CppMethodInitialized = true;
-	}
-	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
-	memset((&V_0), 0, sizeof(V_0));
-	{
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_0 = ((Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_StaticFields*)il2cpp_codegen_static_fields_for(Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_il2cpp_TypeInfo_var))->___zeroVector_5;
-		V_0 = L_0;
-		goto IL_0009;
-	}
-
-IL_0009:
-	{
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1 = V_0;
-		return L_1;
-	}
-}
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Arrow_get_IsShooting_m5319A5E8D2CC9EF01EC86972D5895B1F7C21F153_inline (Arrow_t7048A6830A9F76E0448BBD44FD9C3C00BC138DBF* __this, const RuntimeMethod* method) 
-{
-	{
-		// get { return isShooting; }
-		bool L_0 = __this->___isShooting_11;
-		return L_0;
-	}
-}
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D_inline (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* __this, const RuntimeMethod* method) 
-{
-	{
-		// public Dictionary<InputFeatureUsage<bool>, XRButtonInput> XRButtons { get { return xRButtons; } }
-		Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* L_0 = __this->___xRButtons_9;
-		return L_0;
-	}
-}
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028* XRControllerManager_get_XR3DAxies_m3B392E18F7549DFF4CD06BACACC487FB17667CF9_inline (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* __this, const RuntimeMethod* method) 
-{
-	{
-		// public Dictionary<InputFeatureUsage<Vector3>, XRAxis3DInput> XR3DAxies { get { return xR3DAxies; } }
-		Dictionary_2_tA65920E9C18CA73194D2F81C46347C34D528E028* L_0 = __this->___xR3DAxies_12;
-		return L_0;
-	}
-}
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Vector3_Equals_mEDEAF86793D229455BBF9BA5B30DDF438D6CABC1_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___other0, const RuntimeMethod* method) 
-{
-	bool V_0 = false;
-	int32_t G_B4_0 = 0;
-	{
-		float L_0 = __this->___x_2;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1 = ___other0;
-		float L_2 = L_1.___x_2;
-		if ((!(((float)L_0) == ((float)L_2))))
-		{
-			goto IL_002d;
-		}
-	}
-	{
-		float L_3 = __this->___y_3;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_4 = ___other0;
-		float L_5 = L_4.___y_3;
-		if ((!(((float)L_3) == ((float)L_5))))
-		{
-			goto IL_002d;
-		}
-	}
-	{
-		float L_6 = __this->___z_4;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_7 = ___other0;
-		float L_8 = L_7.___z_4;
-		G_B4_0 = ((((float)L_6) == ((float)L_8))? 1 : 0);
-		goto IL_002e;
-	}
-
-IL_002d:
-	{
-		G_B4_0 = 0;
-	}
-
-IL_002e:
-	{
-		V_0 = (bool)G_B4_0;
-		goto IL_0031;
-	}
-
-IL_0031:
-	{
-		bool L_9 = V_0;
-		return L_9;
-	}
-}
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a0, float ___d1, const RuntimeMethod* method) 
-{
-	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
-	memset((&V_0), 0, sizeof(V_0));
-	{
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_0 = ___a0;
-		float L_1 = L_0.___x_2;
-		float L_2 = ___d1;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3 = ___a0;
-		float L_4 = L_3.___y_3;
-		float L_5 = ___d1;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_6 = ___a0;
-		float L_7 = L_6.___z_4;
-		float L_8 = ___d1;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_9;
-		memset((&L_9), 0, sizeof(L_9));
-		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&L_9), ((float)il2cpp_codegen_multiply(L_1, L_2)), ((float)il2cpp_codegen_multiply(L_4, L_5)), ((float)il2cpp_codegen_multiply(L_7, L_8)), /*hidden argument*/NULL);
-		V_0 = L_9;
-		goto IL_0021;
-	}
-
-IL_0021:
-	{
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_10 = V_0;
-		return L_10;
-	}
-}
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Inventory_set_Item_m398267F114D23E867C41AF7CBD4F5F16C7AF55E3_inline (Inventory_tF939A06B3A6FC9605B83740B581334D9DB672574* __this, Dictionary_2_t642450F3C80A725116F5DFA52351647B3BB0D3AB* ___value0, const RuntimeMethod* method) 
 {
 	{
@@ -28073,6 +27435,28 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t CustomCount_get_Count_m93
 		// get { return count; }
 		int32_t L_0 = __this->___count_1;
 		return L_0;
+	}
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_0 = ((Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_StaticFields*)il2cpp_codegen_static_fields_for(Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_il2cpp_TypeInfo_var))->___zeroVector_5;
+		V_0 = L_0;
+		goto IL_0009;
+	}
+
+IL_0009:
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1 = V_0;
+		return L_1;
 	}
 }
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Subtraction_mE42023FF80067CB44A1D4A27EB7CF2B24CABB828_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___b1, const RuntimeMethod* method) 
@@ -28178,6 +27562,14 @@ IL_0026:
 	{
 		float L_5 = V_0;
 		return L_5;
+	}
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* XRControllerManager_get_XRButtons_m8226E8CD68134EC49DB745C2D3C673230A95DA6D_inline (XRControllerManager_t9E96C986F3F424C3274247C3DC7BAEA52BE1D524* __this, const RuntimeMethod* method) 
+{
+	{
+		// public Dictionary<InputFeatureUsage<bool>, XRButtonInput> XRButtons { get { return xRButtons; } }
+		Dictionary_2_t02C56A48043D6DBDDDF90E228CCDCA0514D561A3* L_0 = __this->___xRButtons_9;
+		return L_0;
 	}
 }
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool ItemObject_get_IsThrowing_m44E9D4545793F863B0EB23356C76739E1D4FEB54_inline (ItemObject_t755B394AFC69522A556F5EBA9AD67B1D4E2D90C0* __this, const RuntimeMethod* method) 
@@ -28332,6 +27724,33 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_6 = ___a1;
 		float L_7 = L_6.___z_4;
 		float L_8 = ___d0;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_9;
+		memset((&L_9), 0, sizeof(L_9));
+		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&L_9), ((float)il2cpp_codegen_multiply(L_1, L_2)), ((float)il2cpp_codegen_multiply(L_4, L_5)), ((float)il2cpp_codegen_multiply(L_7, L_8)), /*hidden argument*/NULL);
+		V_0 = L_9;
+		goto IL_0021;
+	}
+
+IL_0021:
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_10 = V_0;
+		return L_10;
+	}
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___a0, float ___d1, const RuntimeMethod* method) 
+{
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_0 = ___a0;
+		float L_1 = L_0.___x_2;
+		float L_2 = ___d1;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3 = ___a0;
+		float L_4 = L_3.___y_3;
+		float L_5 = ___d1;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_6 = ___a0;
+		float L_7 = L_6.___z_4;
+		float L_8 = ___d1;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_9;
 		memset((&L_9), 0, sizeof(L_9));
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&L_9), ((float)il2cpp_codegen_multiply(L_1, L_2)), ((float)il2cpp_codegen_multiply(L_4, L_5)), ((float)il2cpp_codegen_multiply(L_7, L_8)), /*hidden argument*/NULL);
