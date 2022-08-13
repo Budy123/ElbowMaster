@@ -194,7 +194,7 @@ PrefabInstance:
     - target: {fileID: 4711504700949590536, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: moveRadius
-      value: 3.8
+      value: 3.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6a7f94dff33474fb5dd11434629e12, type: 3}
@@ -2579,6 +2579,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10852728, guid: 731670d05affd0045a25600d2045889f, type: 3}
       propertyPath: m_BounceIntensity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2304760461349362319, guid: 731670d05affd0045a25600d2045889f,
+        type: 3}
+      propertyPath: torchSound.volume
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

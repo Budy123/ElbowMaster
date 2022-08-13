@@ -3790,7 +3790,17 @@ MonoBehaviour:
   - {fileID: 4454130429078322118}
   - {fileID: 4510763971276457099}
   - {fileID: 8180185369745481961}
+  displayDesc:
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
   displayItemName: {fileID: 9218492295661775638}
+  displayItemDesc: {fileID: 0}
   playerCharacter: {fileID: 0}
   itemSelection: -1
   systemRoundStart:

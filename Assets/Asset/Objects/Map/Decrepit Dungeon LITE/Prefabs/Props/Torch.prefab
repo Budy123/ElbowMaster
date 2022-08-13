@@ -116,7 +116,7 @@ MonoBehaviour:
   torchSound:
     name: AMB_Torch
     clip: {fileID: 8300000, guid: 0eab19601e66c7040bc4ab7f614b721a, type: 3}
-    volume: 1
+    volume: 0.2
     loop: 1
     isSE: 1
     usingSource: {fileID: 0}

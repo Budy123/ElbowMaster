@@ -1714,6 +1714,11 @@ PrefabInstance:
       propertyPath: m_BounceIntensity
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2304760461349362319, guid: 731670d05affd0045a25600d2045889f,
+        type: 3}
+      propertyPath: torchSound.volume
+      value: 0.3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 731670d05affd0045a25600d2045889f, type: 3}
 --- !u!4 &346043961 stripped
