@@ -362,10 +362,46 @@ public class SoundManager : MonoBehaviour
 			}
 		}
 
-		while(sources.Count > 0)
+		List<string> bgSources = new List<string>();
+		foreach (KeyValuePair<string, BGSoundData> kvp in bgsounds)
+		{
+			for(int i = 0; i < kvp.Value.sounds.Count; i++)
+            {
+				if (kvp.Value.sounds[i].targetObj == null)
+				{
+					bgSources.Add(kvp.Key);
+				}
+			}
+		}
+
+		List<string> mgeSources = new List<string>();
+		foreach (KeyValuePair<string, MGESoundData> kvp in mgeControl)
+		{
+			for (int i = 0; i < kvp.Value.sounds.Count; i++)
+			{
+				if (kvp.Value.sounds[i].targetObj == null)
+				{
+					mgeSources.Add(kvp.Key);
+				}
+			}
+		}
+
+		while (sources.Count > 0)
 		{
 			sounds.Remove(sources[0]);
 			sources.RemoveAt(0);
+		}
+
+		while (bgSources.Count > 0)
+        {
+            bgsounds.Remove(bgSources[0]);
+            bgSources.RemoveAt(0);
+		}
+
+		while (mgeSources.Count > 0)
+		{
+			mgeControl.Remove(mgeSources[0]);
+			mgeSources.RemoveAt(0);
 		}
 	}
 

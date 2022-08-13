@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -28,7 +29,10 @@ public class GameManager : MonoBehaviour
 
 	[HideInInspector] public XRControlManager controlManager;
 
+	public FadeScreen fade;
+
 	private string dripKey;
+
 	private void Update()
 	{
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("PrevScene"))
@@ -42,15 +46,40 @@ public class GameManager : MonoBehaviour
 			if (controlManager == null)
             {
 				controlManager = FindObjectOfType<XRControlManager>();
-            }
-
+				fade = controlManager.transform.GetComponentInChildren<FadeScreen>();
+			}
 		}
 	}
 
-	public void GameEnd()
+	private IEnumerator MoveToNextScene(string sceneName)
+    {
+		fade.FadeOut();
+		AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+		//yield return new WaitForSeconds(fade.fadeDuration);
+		operation.allowSceneActivation = false;
+
+		float timer = 0;
+		while(timer <= fade.fadeDuration && !operation.isDone)
+        {
+			timer += Time.deltaTime;
+			yield return null;
+        }
+		operation.allowSceneActivation = true;
+	}
+
+	public void GameEnd(bool isSuccess)
     {
 		SoundManager.Instance.Stop(windSound);
 		SoundManager.Instance.RandomCycleStop(dripKey);
-		UnityEngine.SceneManagement.SceneManager.LoadScene("CreditScene");
+		Time.timeScale = 0;
+		if (isSuccess)
+        {
+			StartCoroutine(MoveToNextScene("CreditScene"));
+		}
+        else
+        {
+			StartCoroutine(MoveToNextScene("LobbyScene"));
+		}
+		
 	}
 }

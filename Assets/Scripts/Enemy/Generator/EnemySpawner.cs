@@ -22,11 +22,13 @@ public class EnemySpawner : MonoBehaviour
 	}
 
 	// 인스펙터에서 채워넣어야 하는 데이터
+	[Header("필수적으로 채워야 할 데이터")]
 	[SerializeField, Tooltip("웨이브 순서대로 작성할 것")] private WaveInformation[] waveInformation;
 	[SerializeField, Tooltip("Special은 구울, Normal은 좀비")] private EnemyData[] monsters;
 	[SerializeField] private Transform[] spawnPoint;
 
 	// wave
+	[Header("웨이브")]
 	private int curWave = 0;
 	private int CurWave
 	{
@@ -92,12 +94,13 @@ public class EnemySpawner : MonoBehaviour
 	{
 		return monsterDeathCount >= waveInformation[curWave - 1].waveSpawnTotalAmount;
 	}
+
 	bool isGameEnd = false;
 	public void WaveStart()
 	{
 		if (curWave >= waveInformation.Length) // 준비한 웨이브가 모두 끝났다면
 		{
-			gameManager.GameEnd();
+			gameManager.GameEnd(true);
 			isGameEnd = true;
 		}
 		else
@@ -105,6 +108,7 @@ public class EnemySpawner : MonoBehaviour
 			waveCoroutineStart = true;
 		}
 	}
+
 	public void WaveEnd()
 	{
 		isWaveEnd = true;

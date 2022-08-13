@@ -108,9 +108,6 @@ public class Quiver : MonoBehaviour
 			{
 				//화살 종류 표시해주는 UI
 				arrowSelectionUI.SetActive(true);
-				ColorChange(0.75f, 0.25f, 0);
-				arrowElement = arrows[0].type;
-				nameText.text = arrows[0].name;
 			}
 			arrowSelectionUI.transform.localRotation = Quaternion.LookRotation(arrowSelectionUI.transform.localPosition - Vector3.zero);
 
@@ -222,6 +219,9 @@ public class Quiver : MonoBehaviour
 			arrow = null;
 			arrowGO = null;
 			arrowScript = null;
+			ColorChange(0.75f, 0.25f, 0);
+			arrowElement = arrows[0].type;
+			nameText.text = arrows[0].name;
 		}
 	}
 

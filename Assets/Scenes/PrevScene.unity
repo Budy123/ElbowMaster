@@ -330,6 +330,7 @@ MonoBehaviour:
     willBeDestroyed: 0
     sources: []
   controlManager: {fileID: 0}
+  fade: {fileID: 0}
 --- !u!1 &226956354
 GameObject:
   m_ObjectHideFlags: 0
