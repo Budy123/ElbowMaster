@@ -5,13 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class LoadingScene : MonoBehaviour
 {
-    private void Awake()
-    {
-		if (GameManager.Instance.fade == null)
-			GameManager.Instance.GetPlayer();
-		GameManager.Instance.fade.SetAlpha(1f);
-	}
-
     private void Start()
     {
 		StartCoroutine(MoveToNextScene(GameManager.NextScene));
