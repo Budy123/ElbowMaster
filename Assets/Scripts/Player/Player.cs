@@ -245,17 +245,11 @@ public class Player : MonoBehaviour
 			bowSwap.SetBowDataPos(Option.instance.IsRight);
 			bowSwap.CheckHand();
 			bowSwap.SetStateUI(true);
-		}
-		else
-		{
-			quiver.SetActive(false);
-			bag.SetActive(false);
-			bowSwap.SetStateUI(false);
-			leftBow.SetActive(false);
-			rightBow.SetActive(false);
-		}
 
-		if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene") || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("CreditScene"))
+			controller[0].transform.GetChild(2).gameObject.SetActive(true);
+			controller[1].transform.GetChild(2).gameObject.SetActive(true);
+		}
+		else if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene") || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("CreditScene"))
 		{
 			controller[0].transform.GetChild(1).gameObject.SetActive(false);
 			controller[0].transform.GetChild(2).gameObject.SetActive(false);
@@ -264,9 +258,13 @@ public class Player : MonoBehaviour
 		}
 		else
 		{
-			controller[0].transform.GetChild(1).gameObject.SetActive(true);
+			quiver.SetActive(false);
+			bag.SetActive(false);
+			bowSwap.SetStateUI(false);
+			leftBow.SetActive(false);
+			rightBow.SetActive(false);
+
 			controller[0].transform.GetChild(2).gameObject.SetActive(true);
-			controller[1].transform.GetChild(1).gameObject.SetActive(true);
 			controller[1].transform.GetChild(2).gameObject.SetActive(true);
 		}
 
