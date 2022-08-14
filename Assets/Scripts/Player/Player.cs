@@ -255,6 +255,21 @@ public class Player : MonoBehaviour
 			rightBow.SetActive(false);
 		}
 
+		if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene") || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("CreditScene"))
+		{
+			controller[0].transform.GetChild(1).gameObject.SetActive(false);
+			controller[0].transform.GetChild(2).gameObject.SetActive(false);
+			controller[1].transform.GetChild(1).gameObject.SetActive(false);
+			controller[1].transform.GetChild(2).gameObject.SetActive(false);
+		}
+		else
+		{
+			controller[0].transform.GetChild(1).gameObject.SetActive(true);
+			controller[0].transform.GetChild(2).gameObject.SetActive(true);
+			controller[1].transform.GetChild(1).gameObject.SetActive(true);
+			controller[1].transform.GetChild(2).gameObject.SetActive(true);
+		}
+
 		Vector3 noYVec = new Vector3(hmd.transform.position.x, hitBox.transform.position.y, hmd.transform.position.z);
 		hitBox.transform.position = noYVec;
 

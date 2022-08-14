@@ -37,7 +37,9 @@ public class XRUIInteractor : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") && !Option.instance.transform.GetChild(0).gameObject.activeSelf && !Option.instance.shop.activeSelf)
+		//만약 현재 씬이 메인 씬이라면 //옵션창이 켜져있지 않다면 //상점 창이 켜져있지 않다면
+		if ((UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") && !Option.instance.transform.GetChild(0).gameObject.activeSelf && !Option.instance.shop.activeSelf) ||
+			UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene") || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("CreditScene"))
 		{
 			line.enabled = false;
 		}
