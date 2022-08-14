@@ -8,7 +8,7 @@ public class XRUIButton : MonoBehaviour
 	//SoundPlayer SP = new SoundPlayer();
 	[SerializeField] private SoundManager.SoundData UI_ButtonSelect;
 
-	public enum ButtonType { startButton, optionButton, exitButton, returnButton, volumeUpButton, volumeDownButton,
+	public enum ButtonType { startButton, optionButton, manualButton, exitButton, returnButton, volumeUpButton, volumeDownButton,
 		leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider, waveStartButton, shopCloseButton,
 		shopButton0, shopButton1, shopButton2, shopButton3, shopButton4, shopButton5, shopButton6, shopButton7, buyButton }
 	public ButtonType type;
@@ -61,6 +61,14 @@ public class XRUIButton : MonoBehaviour
 					Option.instance.transform.position = temp.position;
 					Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
 				}
+			}
+			else if (type.Equals(ButtonType.manualButton))
+			{
+				transform.parent.GetChild(0).gameObject.SetActive(false);
+				transform.parent.GetChild(1).gameObject.SetActive(false);
+				transform.parent.GetChild(2).gameObject.SetActive(false);
+				transform.parent.GetChild(3).gameObject.SetActive(false);
+				transform.parent.GetChild(4).gameObject.SetActive(true);
 			}
 			else if (type.Equals(ButtonType.exitButton))
 			{
