@@ -17577,18 +17577,18 @@ struct NodeEnumerator_tF548404395C7ED6FE1E0DEA14D27A0E6478F1BD6  : public Runtim
 	bool ___start_3;
 };
 
-// LoadingScene/<MoveToNextScene>d__2
-struct U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC  : public RuntimeObject
+// LoadingScene/<MoveToNextScene>d__1
+struct U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D  : public RuntimeObject
 {
-	// System.Int32 LoadingScene/<MoveToNextScene>d__2::<>1__state
+	// System.Int32 LoadingScene/<MoveToNextScene>d__1::<>1__state
 	int32_t ___U3CU3E1__state_0;
-	// System.Object LoadingScene/<MoveToNextScene>d__2::<>2__current
+	// System.Object LoadingScene/<MoveToNextScene>d__1::<>2__current
 	RuntimeObject* ___U3CU3E2__current_1;
-	// System.String LoadingScene/<MoveToNextScene>d__2::sceneName
+	// System.String LoadingScene/<MoveToNextScene>d__1::sceneName
 	String_t* ___sceneName_2;
-	// UnityEngine.AsyncOperation LoadingScene/<MoveToNextScene>d__2::<operation>5__2
+	// UnityEngine.AsyncOperation LoadingScene/<MoveToNextScene>d__1::<operation>5__2
 	AsyncOperation_tD2789250E4B098DEDA92B366A577E500A92D2D3C* ___U3CoperationU3E5__2_3;
-	// System.Single LoadingScene/<MoveToNextScene>d__2::<timer>5__3
+	// System.Single LoadingScene/<MoveToNextScene>d__1::<timer>5__3
 	float ___U3CtimerU3E5__3_4;
 };
 
@@ -83621,7 +83621,7 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize4243 = { sizeof(FadeScreen_t
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4244;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize4244 = { 0, 0, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4245;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize4245 = { sizeof(U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize4245 = { sizeof(U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4246;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize4246 = { sizeof(LoadingScene_tB23063F019538B415FDABC2BCE7883258BC00B3F), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize4247;

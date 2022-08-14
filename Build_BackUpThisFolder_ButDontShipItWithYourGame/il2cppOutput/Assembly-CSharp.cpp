@@ -582,8 +582,8 @@ struct U3CFadeCoroutineU3Ed__9_tF294041C03E5718827A31C22411D116019349972;
 struct U3CMoveToLoadingSceneU3Ed__17_t5B20DF47648A13CFEE64E270A504E9CAA577B3BE;
 // Inventory/CustomCount
 struct CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42;
-// LoadingScene/<MoveToNextScene>d__2
-struct U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC;
+// LoadingScene/<MoveToNextScene>d__1
+struct U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D;
 // UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
 struct CullStateChangedEvent_t6073CD0D951EC1256BF74B8F9107D68FC89B99B8;
 // ObjectPool/<DeactiveTimer>d__13
@@ -650,7 +650,7 @@ IL2CPP_EXTERN_C RuntimeClass* U3CDeactiveTimerU3Ed__13_tC08C166DB6F4E302F52FE89F
 IL2CPP_EXTERN_C RuntimeClass* U3CExtinguishingU3Ed__6_t6ABBF8FA232856A6C56FE105DD1310342F2A5D47_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CFadeCoroutineU3Ed__9_tF294041C03E5718827A31C22411D116019349972_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CMoveToLoadingSceneU3Ed__17_t5B20DF47648A13CFEE64E270A504E9CAA577B3BE_il2cpp_TypeInfo_var;
-IL2CPP_EXTERN_C RuntimeClass* U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CRemoveItemU3Ed__9_t8F1353D2C25EB9AF92774289BE4E1B9865D2E217_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CSlowTimeOverU3Ed__71_tD1BC6A9FB8A909EF7A41840916FCD4B0463C94AE_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CStartU3Ed__1_tB2524FD4D0557BF5CC05183B1650FF248A3A03BD_il2cpp_TypeInfo_var;
@@ -852,7 +852,7 @@ IL2CPP_EXTERN_C const RuntimeMethod* U3CDeactiveTimerU3Ed__13_System_Collections
 IL2CPP_EXTERN_C const RuntimeMethod* U3CExtinguishingU3Ed__6_System_Collections_IEnumerator_Reset_m43E2805A9D4795926B91B16BFD460783303C30B2_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CFadeCoroutineU3Ed__9_System_Collections_IEnumerator_Reset_mA14E9E96DB3A38BFAB913F1714E67F9E58A193F6_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CMoveToLoadingSceneU3Ed__17_System_Collections_IEnumerator_Reset_mA0E6274B6EE00EE72A7EB53DB8294CC219AD3B35_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* U3CMoveToNextSceneU3Ed__2_System_Collections_IEnumerator_Reset_m608B4905B9731FBAAABDC1300099A2747D9A489C_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CMoveToNextSceneU3Ed__1_System_Collections_IEnumerator_Reset_m6B33729827364E9439D1E41AB01FB5EFC25380D4_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CRemoveItemU3Ed__9_System_Collections_IEnumerator_Reset_mCB301497925CFC3FD401833D0E2D8B6BF35F975A_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CSlowTimeOverU3Ed__71_System_Collections_IEnumerator_Reset_m0F508E0E4093A31C677571DD26463B3741B0C37F_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CStartU3Ed__1_System_Collections_IEnumerator_Reset_m30F4CAC79B18143D68555C81236F8369FA147E19_RuntimeMethod_var;
@@ -1439,18 +1439,18 @@ struct CustomCount_t8FD61E63E3710CF802B0BE8A0929170179771F42  : public RuntimeOb
 	int32_t ___count_1;
 };
 
-// LoadingScene/<MoveToNextScene>d__2
-struct U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC  : public RuntimeObject
+// LoadingScene/<MoveToNextScene>d__1
+struct U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D  : public RuntimeObject
 {
-	// System.Int32 LoadingScene/<MoveToNextScene>d__2::<>1__state
+	// System.Int32 LoadingScene/<MoveToNextScene>d__1::<>1__state
 	int32_t ___U3CU3E1__state_0;
-	// System.Object LoadingScene/<MoveToNextScene>d__2::<>2__current
+	// System.Object LoadingScene/<MoveToNextScene>d__1::<>2__current
 	RuntimeObject* ___U3CU3E2__current_1;
-	// System.String LoadingScene/<MoveToNextScene>d__2::sceneName
+	// System.String LoadingScene/<MoveToNextScene>d__1::sceneName
 	String_t* ___sceneName_2;
-	// UnityEngine.AsyncOperation LoadingScene/<MoveToNextScene>d__2::<operation>5__2
+	// UnityEngine.AsyncOperation LoadingScene/<MoveToNextScene>d__1::<operation>5__2
 	AsyncOperation_tD2789250E4B098DEDA92B366A577E500A92D2D3C* ___U3CoperationU3E5__2_3;
-	// System.Single LoadingScene/<MoveToNextScene>d__2::<timer>5__3
+	// System.Single LoadingScene/<MoveToNextScene>d__1::<timer>5__3
 	float ___U3CtimerU3E5__3_4;
 };
 
@@ -7223,16 +7223,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* FadeScreen_FadeCoroutine_m7124
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Material_SetColor_mFAB32FAA44461E46FD707B34184EC080CBB3539F (Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* __this, String_t* ___name0, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___value1, const RuntimeMethod* method) ;
 // System.Void FadeScreen/<FadeCoroutine>d__9::.ctor(System.Int32)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeCoroutineU3Ed__9__ctor_m7765274FAA01C01E29A22EC3184691AA60391149 (U3CFadeCoroutineU3Ed__9_tF294041C03E5718827A31C22411D116019349972* __this, int32_t ___U3CU3E1__state0, const RuntimeMethod* method) ;
-// System.Void GameManager::GetPlayer()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameManager_GetPlayer_m2A049AE7DF0EB5365DE721DEE3CFBDE7FB65ED9A (GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* __this, const RuntimeMethod* method) ;
-// System.Void FadeScreen::SetAlpha(System.Single)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void FadeScreen_SetAlpha_mCE0DC3E572AC9FF679452A4519DA4BB103961D5A (FadeScreen_tC8A4EBDDB57B0BD4D2AF72FCE4EB2A680D5A02D6* __this, float ___alpha0, const RuntimeMethod* method) ;
 // System.String GameManager::get_NextScene()
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* GameManager_get_NextScene_m9FEB99993CD54A8E1DFC6BD276B4DE64F93CDEF8_inline (const RuntimeMethod* method) ;
 // System.Collections.IEnumerator LoadingScene::MoveToNextScene(System.String)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* LoadingScene_MoveToNextScene_m2F987DFF433F1D232B0B9BF8AED1A4617D643B9F (LoadingScene_tB23063F019538B415FDABC2BCE7883258BC00B3F* __this, String_t* ___sceneName0, const RuntimeMethod* method) ;
-// System.Void LoadingScene/<MoveToNextScene>d__2::.ctor(System.Int32)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__2__ctor_m23E5C7B8511FDC27D1268500D947CA9C7E116F07 (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* __this, int32_t ___U3CU3E1__state0, const RuntimeMethod* method) ;
+// System.Void LoadingScene/<MoveToNextScene>d__1::.ctor(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__1__ctor_mB9D8FF723F4B80904A52577C111F0E8033CF424C (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* __this, int32_t ___U3CU3E1__state0, const RuntimeMethod* method) ;
 // UnityEngine.AsyncOperation UnityEngine.SceneManagement.SceneManager::LoadSceneAsync(System.String)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AsyncOperation_tD2789250E4B098DEDA92B366A577E500A92D2D3C* SceneManager_LoadSceneAsync_m84D316B1993A4E69F9E8CDE30531687B701F9300 (String_t* ___sceneName0, const RuntimeMethod* method) ;
 // System.Void UnityEngine.AsyncOperation::set_allowSceneActivation(System.Boolean)
@@ -7255,6 +7251,8 @@ inline GameManagerU5BU5D_tB389A283268CEAB9E4918069F7F053F8D5010617* Object_FindO
 }
 // System.Void UnityEngine.Application::set_targetFrameRate(System.Int32)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Application_set_targetFrameRate_mB90EEA60DAE55CD71C38D4B7DFDBE2B34EA6B46F (int32_t ___value0, const RuntimeMethod* method) ;
+// System.Void GameManager::GetPlayer()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameManager_GetPlayer_m2A049AE7DF0EB5365DE721DEE3CFBDE7FB65ED9A (GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* __this, const RuntimeMethod* method) ;
 // T UnityEngine.Object::FindObjectOfType<XRControlManager>()
 inline XRControlManager_tDE5BC55C4C32171FCEFF8188FE1ADDC8B1F2E787* Object_FindObjectOfType_TisXRControlManager_tDE5BC55C4C32171FCEFF8188FE1ADDC8B1F2E787_m6588EFAE2291E1520CC9F4451230935AB7E54536 (const RuntimeMethod* method)
 {
@@ -21400,50 +21398,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFadeCoroutineU3Ed__9_System
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// System.Void LoadingScene::Awake()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LoadingScene_Awake_m95BADDC40D3A01F2E149152D39D238758C12A5AB (LoadingScene_tB23063F019538B415FDABC2BCE7883258BC00B3F* __this, const RuntimeMethod* method) 
-{
-	static bool s_Il2CppMethodInitialized;
-	if (!s_Il2CppMethodInitialized)
-	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		s_Il2CppMethodInitialized = true;
-	}
-	{
-		// if (GameManager.Instance.fade == null)
-		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_0;
-		L_0 = GameManager_get_Instance_m076FE4D98E785B5AEE0B4C360C7857F824E7FBD0(NULL);
-		NullCheck(L_0);
-		FadeScreen_tC8A4EBDDB57B0BD4D2AF72FCE4EB2A680D5A02D6* L_1 = L_0->___fade_10;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_2;
-		L_2 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_1, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_2)
-		{
-			goto IL_001c;
-		}
-	}
-	{
-		// GameManager.Instance.GetPlayer();
-		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_3;
-		L_3 = GameManager_get_Instance_m076FE4D98E785B5AEE0B4C360C7857F824E7FBD0(NULL);
-		NullCheck(L_3);
-		GameManager_GetPlayer_m2A049AE7DF0EB5365DE721DEE3CFBDE7FB65ED9A(L_3, NULL);
-	}
-
-IL_001c:
-	{
-		// GameManager.Instance.fade.SetAlpha(1f);
-		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_4;
-		L_4 = GameManager_get_Instance_m076FE4D98E785B5AEE0B4C360C7857F824E7FBD0(NULL);
-		NullCheck(L_4);
-		FadeScreen_tC8A4EBDDB57B0BD4D2AF72FCE4EB2A680D5A02D6* L_5 = L_4->___fade_10;
-		NullCheck(L_5);
-		FadeScreen_SetAlpha_mCE0DC3E572AC9FF679452A4519DA4BB103961D5A(L_5, (1.0f), NULL);
-		// }
-		return;
-	}
-}
 // System.Void LoadingScene::Start()
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LoadingScene_Start_m7A3C1585C18ADBBA9309A34449D8D44B3AC192D8 (LoadingScene_tB23063F019538B415FDABC2BCE7883258BC00B3F* __this, const RuntimeMethod* method) 
 {
@@ -21465,14 +21419,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* LoadingScene_MoveToNextScene_m
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* L_0 = (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC*)il2cpp_codegen_object_new(U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC_il2cpp_TypeInfo_var);
+		U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* L_0 = (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D*)il2cpp_codegen_object_new(U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D_il2cpp_TypeInfo_var);
 		NullCheck(L_0);
-		U3CMoveToNextSceneU3Ed__2__ctor_m23E5C7B8511FDC27D1268500D947CA9C7E116F07(L_0, 0, NULL);
-		U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* L_1 = L_0;
+		U3CMoveToNextSceneU3Ed__1__ctor_mB9D8FF723F4B80904A52577C111F0E8033CF424C(L_0, 0, NULL);
+		U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* L_1 = L_0;
 		String_t* L_2 = ___sceneName0;
 		NullCheck(L_1);
 		L_1->___sceneName_2 = L_2;
@@ -21496,8 +21450,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LoadingScene__ctor_m847ACA57C40A36DB4608
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// System.Void LoadingScene/<MoveToNextScene>d__2::.ctor(System.Int32)
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__2__ctor_m23E5C7B8511FDC27D1268500D947CA9C7E116F07 (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* __this, int32_t ___U3CU3E1__state0, const RuntimeMethod* method) 
+// System.Void LoadingScene/<MoveToNextScene>d__1::.ctor(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__1__ctor_mB9D8FF723F4B80904A52577C111F0E8033CF424C (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* __this, int32_t ___U3CU3E1__state0, const RuntimeMethod* method) 
 {
 	{
 		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
@@ -21506,15 +21460,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__2__ctor_m23E5C7B
 		return;
 	}
 }
-// System.Void LoadingScene/<MoveToNextScene>d__2::System.IDisposable.Dispose()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__2_System_IDisposable_Dispose_m0AF48EB41659D14E2DBB9572AADD4A68A1C8EC3A (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* __this, const RuntimeMethod* method) 
+// System.Void LoadingScene/<MoveToNextScene>d__1::System.IDisposable.Dispose()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__1_System_IDisposable_Dispose_m26A0BD528E3747DAA7D3378BA5034FCE1011C0B9 (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* __this, const RuntimeMethod* method) 
 {
 	{
 		return;
 	}
 }
-// System.Boolean LoadingScene/<MoveToNextScene>d__2::MoveNext()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CMoveToNextSceneU3Ed__2_MoveNext_m1A192284D189BD75B259401B7A27299472666ABB (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* __this, const RuntimeMethod* method) 
+// System.Boolean LoadingScene/<MoveToNextScene>d__1::MoveNext()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CMoveToNextSceneU3Ed__1_MoveNext_m1203DFC2D51F942A2C9C430A7A5A538D242DB330 (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -21620,26 +21574,26 @@ IL_0095:
 		return (bool)0;
 	}
 }
-// System.Object LoadingScene/<MoveToNextScene>d__2::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CMoveToNextSceneU3Ed__2_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m63BD630BBC633E389C340594F77EACB90F727A3D (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* __this, const RuntimeMethod* method) 
+// System.Object LoadingScene/<MoveToNextScene>d__1::System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CMoveToNextSceneU3Ed__1_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m8BAE518BBA0B7CE0F18A3349A3C9561AECA45058 (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* __this, const RuntimeMethod* method) 
 {
 	{
 		RuntimeObject* L_0 = __this->___U3CU3E2__current_1;
 		return L_0;
 	}
 }
-// System.Void LoadingScene/<MoveToNextScene>d__2::System.Collections.IEnumerator.Reset()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__2_System_Collections_IEnumerator_Reset_m608B4905B9731FBAAABDC1300099A2747D9A489C (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* __this, const RuntimeMethod* method) 
+// System.Void LoadingScene/<MoveToNextScene>d__1::System.Collections.IEnumerator.Reset()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CMoveToNextSceneU3Ed__1_System_Collections_IEnumerator_Reset_m6B33729827364E9439D1E41AB01FB5EFC25380D4 (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* __this, const RuntimeMethod* method) 
 {
 	{
 		NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A* L_0 = (NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A_il2cpp_TypeInfo_var)));
 		NullCheck(L_0);
 		NotSupportedException__ctor_m1398D0CDE19B36AA3DE9392879738C1EA2439CDF(L_0, NULL);
-		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CMoveToNextSceneU3Ed__2_System_Collections_IEnumerator_Reset_m608B4905B9731FBAAABDC1300099A2747D9A489C_RuntimeMethod_var)));
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CMoveToNextSceneU3Ed__1_System_Collections_IEnumerator_Reset_m6B33729827364E9439D1E41AB01FB5EFC25380D4_RuntimeMethod_var)));
 	}
 }
-// System.Object LoadingScene/<MoveToNextScene>d__2::System.Collections.IEnumerator.get_Current()
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CMoveToNextSceneU3Ed__2_System_Collections_IEnumerator_get_Current_m0528DDF90F7316D38D8EDE4F0D7EB88290F7B52E (U3CMoveToNextSceneU3Ed__2_t905FCC464CF1A62B39E0AA6AC7810A6308A9CFFC* __this, const RuntimeMethod* method) 
+// System.Object LoadingScene/<MoveToNextScene>d__1::System.Collections.IEnumerator.get_Current()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CMoveToNextSceneU3Ed__1_System_Collections_IEnumerator_get_Current_m180DAEC6C0A623DE449544C9844D6B52A8DCC774 (U3CMoveToNextSceneU3Ed__1_t71A1036FC1C7295CFCF723D701E587E67A35C83D* __this, const RuntimeMethod* method) 
 {
 	{
 		RuntimeObject* L_0 = __this->___U3CU3E2__current_1;
