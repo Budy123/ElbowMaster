@@ -37,7 +37,7 @@ public class XRUIButton : MonoBehaviour
 			if (type.Equals(ButtonType.startButton))
 			{
 				GameManager.Instance.LoadScene("MainScene");
-				isClicked = false;
+				//isClicked = false;
 				//UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 			}
 			else if (type.Equals(ButtonType.optionButton))

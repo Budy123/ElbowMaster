@@ -66,8 +66,7 @@ public class GameManager : MonoBehaviour
 		{
 			if (controlManager == null)
             {
-				controlManager = FindObjectOfType<XRControlManager>();
-				fade = controlManager.transform.GetComponentInChildren<FadeScreen>();
+				GetPlayer();
 			}
 		}
 	}
@@ -81,12 +80,25 @@ public class GameManager : MonoBehaviour
 	public void LoadScene(string name)
     {
 		nextScene = name;
-		SceneManager.LoadScene("LoadingScene");
-		controlManager = FindObjectOfType<XRControlManager>();
-		fade = controlManager.transform.GetComponentInChildren<FadeScreen>();
+		StartCoroutine(MoveToLoadingScene());
 	}
 
-	
+	private IEnumerator MoveToLoadingScene()
+	{
+		GameManager.Instance.fade.FadeOut();
+
+		AsyncOperation operation = SceneManager.LoadSceneAsync("LoadingScene");
+		operation.allowSceneActivation = false;
+
+		float timer = 0;
+		while (timer <= GameManager.Instance.fade.fadeDuration && !operation.isDone)
+		{
+			timer += Time.deltaTime;
+			yield return null;
+		}
+
+		operation.allowSceneActivation = true;
+	}
 
 	public void GameEnd(bool isSuccess)
     {
@@ -100,6 +112,5 @@ public class GameManager : MonoBehaviour
         {
 			LoadScene("LobbyScene");
 		}
-		
 	}
 }
