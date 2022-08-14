@@ -27,7 +27,7 @@ public class XRUIButton : MonoBehaviour
 
 	public void OnClick(Vector3 rayHitPosition, XRControllerManager controller)
 	{
-		if(isClicked == false)
+		if(!isClicked)
 		{
 			isClicked = true;
 			this.controller = controller;
@@ -36,7 +36,9 @@ public class XRUIButton : MonoBehaviour
 
 			if (type.Equals(ButtonType.startButton))
 			{
-				UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
+				GameManager.Instance.LoadScene("MainScene");
+				isClicked = false;
+				//UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
 			}
 			else if (type.Equals(ButtonType.optionButton))
 			{
@@ -53,11 +55,11 @@ public class XRUIButton : MonoBehaviour
 				{
 					//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
 					//Time.timeScale = 0.0f;
-					Transform temp = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
+					Transform temp = GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform;
 					while (temp.parent != null) { temp = temp.parent; }
 
 					Option.instance.transform.position = temp.position;
-					Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
+					Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
 				}
 			}
 			else if (type.Equals(ButtonType.exitButton))
@@ -75,7 +77,8 @@ public class XRUIButton : MonoBehaviour
 				Option.instance.transform.GetChild(1).gameObject.SetActive(false);
 				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 				{
-					UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
+					GameManager.Instance.LoadScene("MainScene");
+					isClicked = false;
 				}
 			}
 			else if (type.Equals(ButtonType.volumeUpButton))
@@ -101,23 +104,25 @@ public class XRUIButton : MonoBehaviour
 					Time.timeScale = 1.0f;
 					Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 					Option.instance.transform.GetChild(1).gameObject.SetActive(false);
-					UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
+					GameManager.Instance.LoadScene("MainScene");
+					isClicked = false;
 				}
-				else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
+				/*else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 				{
-					UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
-				}
+					StartCoroutine(GameManager.instance.MoveToNextScene("LobbyScene"));
+				}*/
 			}
 			else if (type.Equals(ButtonType.lobbyButton))
 			{
 				Time.timeScale = 1.0f;
 				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
 				Option.instance.transform.GetChild(1).gameObject.SetActive(false);
-				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainScene")
+				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
 				{
-					UnityEngine.SceneManagement.SceneManager.LoadScene("LobbyScene");
+					GameManager.Instance.LoadScene("LobbyScene");
+					isClicked = false;
 				}
-				else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "LobbyScene")
+				else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 				{
 					Option.instance.menu.SetActive(true);
 				}
