@@ -5889,8 +5889,8 @@ MonoBehaviour:
       \uBC94\uC704 \uB0B4 \uC801\uB4E4\uC744 \uBC00\uCCD0\uB0C5\uB2C8\uB2E4."
     - "\uBD88 \uD654\uC0B4\uACFC \uC804\uAE30 \uD654\uC0B4\uC744 \uC870\uD569\uD558\uBA74
       \uBC94\uC704 \uB0B4 \uC801\uB4E4\uC5D0\uAC8C \uD070 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
-    - "\uBD88 \uD654\uC0B4\uACFC \uC804\uAE30 \uD654\uC0B4\uC744 \uC870\uD569\uD558\uBA74
-      \uBC94\uC704 \uB0B4 \uC801\uB4E4\uC5D0\uAC8C \uD070 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
+    - "\uBB3C \uD654\uC0B4\uACFC \uC804\uAE30 \uD654\uC0B4\uC744 \uC870\uD569\uD558\uBA74
+      \uBC94\uC704 \uB0B4 \uC801\uB4E4\uC744 \uBAA8\uB450 \uACBD\uC9C1\uC2DC\uD0B5\uB2C8\uB2E4."
   itemManual:
     sprite: []
     Text:
@@ -7418,7 +7418,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Manual
+  m_text: Tutorial
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
