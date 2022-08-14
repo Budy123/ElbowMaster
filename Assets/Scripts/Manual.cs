@@ -41,7 +41,7 @@ public class Manual : MonoBehaviour
 		{
 			if(selection == 0)
 			{
-				if(controllerManual.sprite[currentPage - 1] != null) { displayImage.sprite = controllerManual.sprite[currentPage - 1]; }
+				if(controllerManual.sprite.Length > 0 && controllerManual.sprite[currentPage - 1] != null) { displayImage.sprite = controllerManual.sprite[currentPage - 1]; }
 				displayText.text = controllerManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = controllerManual.Text.Length + "";
@@ -49,7 +49,7 @@ public class Manual : MonoBehaviour
 			}
 			else if (selection == 1)
 			{
-				if (moveManual.sprite[currentPage - 1] != null) { displayImage.sprite = moveManual.sprite[currentPage - 1]; }
+				if (moveManual.sprite.Length > 0 && moveManual.sprite[currentPage - 1] != null) { displayImage.sprite = moveManual.sprite[currentPage - 1]; }
 				displayText.text = moveManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = moveManual.Text.Length + "";
@@ -57,7 +57,7 @@ public class Manual : MonoBehaviour
 			}
 			else if (selection == 2)
 			{
-				if (inventoryManual.sprite[currentPage - 1] != null) { displayImage.sprite = inventoryManual.sprite[currentPage - 1]; }
+				if (inventoryManual.sprite.Length > 0 && inventoryManual.sprite[currentPage - 1] != null) { displayImage.sprite = inventoryManual.sprite[currentPage - 1]; }
 				displayText.text = inventoryManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = inventoryManual.Text.Length + "";
@@ -65,7 +65,7 @@ public class Manual : MonoBehaviour
 			}
 			else if (selection == 3)
 			{
-				if (bowManual.sprite[currentPage - 1] != null) { displayImage.sprite = bowManual.sprite[currentPage - 1]; }
+				if (bowManual.sprite.Length > 0 && bowManual.sprite[currentPage - 1] != null) { displayImage.sprite = bowManual.sprite[currentPage - 1]; }
 				displayText.text = bowManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = bowManual.Text.Length + "";
@@ -73,7 +73,7 @@ public class Manual : MonoBehaviour
 			}
 			else if (selection == 4)
 			{
-				if (arrowManual.sprite[currentPage - 1] != null) { displayImage.sprite = arrowManual.sprite[currentPage - 1]; }
+				if (arrowManual.sprite.Length > 0 && arrowManual.sprite[currentPage - 1] != null) { displayImage.sprite = arrowManual.sprite[currentPage - 1]; }
 				displayText.text = arrowManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = arrowManual.Text.Length + "";
@@ -81,7 +81,7 @@ public class Manual : MonoBehaviour
 			}
 			else if (selection == 5)
 			{
-				if (specialArrowManual.sprite[currentPage - 1] != null) { displayImage.sprite = specialArrowManual.sprite[currentPage - 1]; }
+				if (specialArrowManual.sprite.Length > 0 && specialArrowManual.sprite[currentPage - 1] != null) { displayImage.sprite = specialArrowManual.sprite[currentPage - 1]; }
 				displayText.text = specialArrowManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = specialArrowManual.Text.Length + "";
@@ -89,7 +89,7 @@ public class Manual : MonoBehaviour
 			}
 			else if (selection == 6)
 			{
-				if (itemManual.sprite[currentPage - 1] != null) { displayImage.sprite = itemManual.sprite[currentPage - 1]; }
+				if (itemManual.sprite.Length > 0 && itemManual.sprite[currentPage - 1] != null) { displayImage.sprite = itemManual.sprite[currentPage - 1]; }
 				displayText.text = itemManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = itemManual.Text.Length + "";
@@ -97,7 +97,7 @@ public class Manual : MonoBehaviour
 			}
 			else if (selection == 7)
 			{
-				if (gameManual.sprite[currentPage - 1] != null) { displayImage.sprite = gameManual.sprite[currentPage - 1]; }
+				if (gameManual.sprite.Length > 0 && gameManual.sprite[currentPage - 1] != null) { displayImage.sprite = gameManual.sprite[currentPage - 1]; }
 				displayText.text = gameManual.Text[currentPage - 1].Replace("\\n", "\n"); ;
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = gameManual.Text.Length + "";
