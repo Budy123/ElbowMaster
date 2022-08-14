@@ -1202,13 +1202,13 @@ MonoBehaviour:
   - itemName: thunderArrow
     maxCount: 10
   - itemName: HP_Potion
-    maxCount: 10
+    maxCount: 3
   - itemName: HolyWater
-    maxCount: 10
+    maxCount: 3
   - itemName: Decoy
-    maxCount: 10
+    maxCount: 3
   - itemName: Dagger
-    maxCount: 10
+    maxCount: 3
   displayItemCount:
   - {fileID: 7192218992732471819}
   - {fileID: 2528592775899699495}

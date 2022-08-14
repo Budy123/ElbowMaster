@@ -72,7 +72,7 @@ public class Inventory : MonoBehaviour
 
 		for(int i = 0; i < items.Length; i = i + 1)
 		{
-			Item.Add(items[i].itemName, new CustomCount(items[i].maxCount, 10));
+			Item.Add(items[i].itemName, new CustomCount(items[i].maxCount, 0));
 		}
 	}
 	private void Update()

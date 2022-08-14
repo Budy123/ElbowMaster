@@ -101,7 +101,7 @@ public class Player : MonoBehaviour
 	}
 	//소지금
 	public int maxMoney = 10000; //최대 소지금
-	private int currentMoney = 0; //현재 소지금
+	private int currentMoney = 1000; //현재 소지금
 	public int CurrentMoney
 	{
 		get { return currentMoney; }

@@ -271,7 +271,7 @@ public class Enemy : MonoBehaviour
 				}
 				else
 				{
-					item.RemoveItem(item.gameObject, 1.0f);
+					item.RemoveItem(item.gameObject, 2.0f);
 				}
 				break;
 		}
