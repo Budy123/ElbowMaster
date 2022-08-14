@@ -625,13 +625,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0145e601fc1113c4ea5fc40589c2c6b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealthPoint: 300
+  maxHealthPoint: 400
   currentHealthPoint: 0
-  walkSpeed: 0.5
+  walkSpeed: 1.2
   slowSpeed: 0
   weakPointType: 0
   damage: 30
-  gold: 100
+  gold: 150
   attackDistance: 3
   minimumDistance: 0.5
   decayTime: 0.5
@@ -778,7 +778,7 @@ MonoBehaviour:
     willBeDestroyed: 0
     sources: []
   runDistance: 10
-  runSpeed: 3.75
+  runSpeed: 2
   ghoulAnim: {fileID: 4654942414121525138}
   isRaged: 0
 --- !u!1 &4689678964638852512
