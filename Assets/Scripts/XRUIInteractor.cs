@@ -38,7 +38,7 @@ public class XRUIInteractor : MonoBehaviour
 	void Update()
 	{
 		//만약 현재 씬이 메인 씬이라면 //옵션창이 켜져있지 않다면 //상점 창이 켜져있지 않다면
-		if ((UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") && !Option.instance.transform.GetChild(0).gameObject.activeSelf && !Option.instance.shop.activeSelf) ||
+		if ((UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") && !Option.Instance.transform.GetChild(0).gameObject.activeSelf && !Option.Instance.shop.activeSelf) ||
 			UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene") || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("CreditScene"))
 		{
 			line.enabled = false;
@@ -81,26 +81,26 @@ public class XRUIInteractor : MonoBehaviour
 
 	void OnOptionButtonClicked()
 	{
-		bool isActive = Option.instance.transform.GetChild(0).gameObject.activeSelf;
+		bool isActive = Option.Instance.transform.GetChild(0).gameObject.activeSelf;
 
-		Option.instance.transform.GetChild(0).gameObject.SetActive(!isActive);
+		Option.Instance.transform.GetChild(0).gameObject.SetActive(!isActive);
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 		{
-			if (Option.instance.menu == null)
+			if (Option.Instance.menu == null)
 			{
-				Option.instance.menu = GameObject.Find("Menu");
+				Option.Instance.menu = GameObject.Find("Menu");
 			}
-			Option.instance.menu.SetActive(isActive);
+			Option.Instance.menu.SetActive(isActive);
 		}
 		else
 		{
-			//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+			//Option.Instance.transform.GetChild(1).gameObject.SetActive(true);
 			//Time.timeScale = 0.0f;
 			Transform temp = controller.transform;
 			while (temp.parent != null) { temp = temp.parent; }
 
-			Option.instance.transform.position = temp.position;
-			Option.instance.transform.rotation 
+			Option.Instance.transform.position = temp.position;
+			Option.Instance.transform.rotation 
 				= Quaternion.Euler(0, GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
 		}
 	}

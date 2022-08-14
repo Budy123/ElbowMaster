@@ -42,24 +42,24 @@ public class XRUIButton : MonoBehaviour
 			}
 			else if (type.Equals(ButtonType.optionButton))
 			{
-				Option.instance.transform.GetChild(0).gameObject.SetActive(true);
+				Option.Instance.transform.GetChild(0).gameObject.SetActive(true);
 				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 				{
-					if(Option.instance.menu == null)
+					if(Option.Instance.menu == null)
 					{
-						Option.instance.menu = GameObject.Find("Menu");
+						Option.Instance.menu = GameObject.Find("Menu");
 					}
-					Option.instance.menu.SetActive(false);
+					Option.Instance.menu.SetActive(false);
 				}
 				else
 				{
-					//Option.instance.transform.GetChild(1).gameObject.SetActive(true);
+					//Option.Instance.transform.GetChild(1).gameObject.SetActive(true);
 					//Time.timeScale = 0.0f;
 					Transform temp = GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform;
 					while (temp.parent != null) { temp = temp.parent; }
 
-					Option.instance.transform.position = temp.position;
-					Option.instance.transform.rotation = Quaternion.Euler(0, GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
+					Option.Instance.transform.position = temp.position;
+					Option.Instance.transform.rotation = Quaternion.Euler(0, GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
 				}
 			}
 			else if (type.Equals(ButtonType.manualButton))
@@ -81,8 +81,8 @@ public class XRUIButton : MonoBehaviour
 			else if (type.Equals(ButtonType.returnButton))
 			{
 				Time.timeScale = 1.0f;
-				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
-				Option.instance.transform.GetChild(1).gameObject.SetActive(false);
+				Option.Instance.transform.GetChild(0).gameObject.SetActive(false);
+				Option.Instance.transform.GetChild(1).gameObject.SetActive(false);
 				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 				{
 					GameManager.Instance.LoadScene("MainScene");
@@ -110,8 +110,8 @@ public class XRUIButton : MonoBehaviour
 				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
 				{
 					Time.timeScale = 1.0f;
-					Option.instance.transform.GetChild(0).gameObject.SetActive(false);
-					Option.instance.transform.GetChild(1).gameObject.SetActive(false);
+					Option.Instance.transform.GetChild(0).gameObject.SetActive(false);
+					Option.Instance.transform.GetChild(1).gameObject.SetActive(false);
 					GameManager.Instance.LoadScene("MainScene");
 					isClicked = false;
 				}
@@ -123,8 +123,8 @@ public class XRUIButton : MonoBehaviour
 			else if (type.Equals(ButtonType.lobbyButton))
 			{
 				Time.timeScale = 1.0f;
-				Option.instance.transform.GetChild(0).gameObject.SetActive(false);
-				Option.instance.transform.GetChild(1).gameObject.SetActive(false);
+				Option.Instance.transform.GetChild(0).gameObject.SetActive(false);
+				Option.Instance.transform.GetChild(1).gameObject.SetActive(false);
 				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
 				{
 					GameManager.Instance.LoadScene("LobbyScene");
@@ -132,7 +132,7 @@ public class XRUIButton : MonoBehaviour
 				}
 				else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LobbyScene"))
 				{
-					Option.instance.menu.SetActive(true);
+					Option.Instance.menu.SetActive(true);
 				}
 			}
 			else if (type.Equals(ButtonType.soundSlider))
@@ -207,7 +207,7 @@ public class XRUIButton : MonoBehaviour
 		}
 		else if (type.Equals(ButtonType.soundSlider))
 		{
-			Option.instance.Volume = transform.InverseTransformPoint(rayHitPosition).x + 0.5f;
+			Option.Instance.Volume = transform.InverseTransformPoint(rayHitPosition).x + 0.5f;
 		}
 	}
 }

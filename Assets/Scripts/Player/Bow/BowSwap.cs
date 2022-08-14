@@ -26,9 +26,9 @@ public class BowSwap:MonoBehaviour
     {
 		if (!bowDatas.Length.Equals(bowDataNum))
 			DebugLogs.GameWarning("BowDataNumer Is Valid");
-		currentDirIsRight = !Option.instance.IsRight;
-		DebugLogs.GameLog("currentDirIsRight : " + !Option.instance.IsRight);
-		SetBowDataPos(Option.instance.IsRight);
+		currentDirIsRight = !Option.Instance.IsRight;
+		DebugLogs.GameLog("currentDirIsRight : " + !Option.Instance.IsRight);
+		SetBowDataPos(Option.Instance.IsRight);
 
 		for (int i = 0; i < bowDatas.Length; i++)
 			bowDatas[i].toolUI.SetActive(false);
@@ -47,7 +47,7 @@ public class BowSwap:MonoBehaviour
         {
             if (isActive)
             {
-				bowDatas[i].stateUI.SetActive(bowDatas[i].toolDefaultDirIsRight.Equals(Option.instance.IsRight));
+				bowDatas[i].stateUI.SetActive(bowDatas[i].toolDefaultDirIsRight.Equals(Option.Instance.IsRight));
             }
             else
             {
@@ -91,7 +91,7 @@ public class BowSwap:MonoBehaviour
 
 	public void CheckHand()
 	{
-		bool isRight = Option.instance.IsRight;
+		bool isRight = Option.Instance.IsRight;
 		int activeData = isRight ? 1 : 0;
 
 		if (bowDatas[activeData].conTouch.touchObject != null

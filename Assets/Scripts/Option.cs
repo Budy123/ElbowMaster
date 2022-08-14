@@ -4,7 +4,43 @@ using UnityEngine;
 
 public class Option : MonoBehaviour
 {
-	public static Option instance = null;
+	#region SINGLETONE
+	private static Option instance;
+	public static Option Instance
+	{
+		get
+		{
+			if (instance == null)
+			{
+				var obj = FindObjectOfType<Option>();
+				if (obj == null)
+				{
+					var newObj = new GameObject().AddComponent<Option>();
+					instance = newObj;
+				}
+				else instance = obj;
+			}
+			var objs = FindObjectsOfType<Option>();
+			return instance;
+		}
+	}
+
+	private void Awake()
+	{
+		var objs = FindObjectsOfType<Option>();
+		if (objs.Length != 1)
+		{
+#if UNITY_EDITOR
+			Destroy(gameObject);
+#endif
+			DebugLogs.GameError("DuplicatedCreation_SingleTone_Option");
+			return;
+		}
+		IsRight = false;
+		Volume = 1.0f;
+		OptionMenu.SetActive(false);
+	}
+	#endregion
 
 	private float volume;
 	public float Volume
@@ -119,25 +155,6 @@ public class Option : MonoBehaviour
 	private GameObject LobbyButton;
 	[HideInInspector]
 	public GameObject shop;
-
-	private void Awake()
-	{
-		if (instance == null)
-		{
-			instance = this;
-		}
-		else
-		{
-			if (instance != this)
-			{
-				Destroy(this.gameObject);
-			}
-		}
-
-		IsRight = false;
-		Volume = 1.0f;
-		OptionMenu.SetActive(false);
-	}
 
 	private void Update()
 	{

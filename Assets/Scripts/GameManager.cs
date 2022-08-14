@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviour
 #if UNITY_EDITOR
 			Destroy(gameObject);
 #endif
-			DebugLogs.GameError("DuplicatedCreation_SingleTone_SoundManager");
+			DebugLogs.GameError("DuplicatedCreation_SingleTone_GameManager");
 			return;
 		}
 

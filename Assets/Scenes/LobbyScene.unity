@@ -179,7 +179,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 36816377}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 4
 --- !u!65 &36816380
@@ -1294,7 +1294,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 358457142}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 2
 --- !u!65 &358457145
@@ -3045,7 +3045,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 896324787}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 5
 --- !u!65 &896324790
@@ -4569,7 +4569,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1179826268}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 0
 --- !u!65 &1179826271
@@ -4692,7 +4692,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1183213187}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 1
 --- !u!65 &1183213190
@@ -8092,7 +8092,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1975062968}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &1975062971

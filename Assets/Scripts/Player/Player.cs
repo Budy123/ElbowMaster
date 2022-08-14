@@ -238,11 +238,11 @@ public class Player : MonoBehaviour
 		
 
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene") 
-			&& !Option.instance.transform.GetChild(0).gameObject.activeSelf && !Option.instance.shop.activeSelf)
+			&& !Option.Instance.transform.GetChild(0).gameObject.activeSelf && !Option.Instance.shop.activeSelf)
 		{
 			quiver.SetActive(true);
 			bag.SetActive(true);
-			bowSwap.SetBowDataPos(Option.instance.IsRight);
+			bowSwap.SetBowDataPos(Option.Instance.IsRight);
 			bowSwap.CheckHand();
 			bowSwap.SetStateUI(true);
 
@@ -290,7 +290,7 @@ public class Player : MonoBehaviour
 		TMPro.TextMeshPro tempHpText;
 		GameObject tempExpBar;
 		TMPro.TextMeshPro tempExpText;
-		if (!Option.instance.IsRight)
+		if (!Option.Instance.IsRight)
 		{
 			tempHpBar = leftHealthPointBar;
 			tempHpText = leftHealthPointText;

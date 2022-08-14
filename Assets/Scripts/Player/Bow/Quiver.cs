@@ -92,7 +92,7 @@ public class Quiver : MonoBehaviour
 		}
 
 		StringGrab SG;
-		if (!Option.instance.IsRight)
+		if (!Option.Instance.IsRight)
 		{
 			SG = LSG;
 		}

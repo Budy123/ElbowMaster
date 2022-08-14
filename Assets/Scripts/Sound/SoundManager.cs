@@ -171,6 +171,7 @@ public class SoundManager : MonoBehaviour
 			usingSource.clip = source.clip;
 			usingSource.loop = source.loop;
 			usingSource.volume = source.volume;
+			SetSingleVolumn(usingSource, source, Option.Instance.Volume);
 			source.name = "|" + source.clip.name + "|" + source.name;
 			usingSource.Play();
 			source.usingSource = usingSource;
@@ -412,13 +413,18 @@ public class SoundManager : MonoBehaviour
 		{
 			if (kvp.Value.isSE)
 			{
-				kvp.Key.volume = kvp.Value.volume * seVol;
+				SetSingleVolumn(kvp.Key, kvp.Value, seVol);
 			}
 			else
 			{
-				kvp.Key.volume = kvp.Value.volume * bgVol;
+				SetSingleVolumn(kvp.Key, kvp.Value, bgVol);
 			}
 		}
+	}
+
+	private void SetSingleVolumn(AudioSource source, SoundData data, float volumn)
+    {
+		source.volume = data.volume * volumn;
 	}
 
 	private void BGSoundProc(float deltaTime)
@@ -473,6 +479,6 @@ public class SoundManager : MonoBehaviour
 	{
 		BGSoundProc(Time.deltaTime);
 		CheckStoppedSound();
-		SetVolumn(Option.instance.Volume, Option.instance.Volume);
+		SetVolumn(Option.Instance.Volume, Option.Instance.Volume);
 	}
 }
