@@ -1703,7 +1703,7 @@ GameObject:
   - component: {fileID: 451149178}
   - component: {fileID: 451149177}
   m_Layer: 5
-  m_Name: ControllerManual (8)
+  m_Name: GameManual
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1745,7 +1745,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 451149175}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &451149178
@@ -2062,7 +2062,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 498650020}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &498650023
@@ -3661,7 +3661,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1028548247}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &1028548250
@@ -5072,7 +5072,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1241215208}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &1241215211
@@ -5325,7 +5325,7 @@ GameObject:
   - component: {fileID: 1296454433}
   - component: {fileID: 1296454432}
   m_Layer: 5
-  m_Name: ControllerManual (6)
+  m_Name: SpecialArrowManual
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5367,7 +5367,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1296454430}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &1296454433
@@ -6915,7 +6915,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1652214853}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &1652214856
@@ -7576,7 +7576,7 @@ GameObject:
   - component: {fileID: 1905415842}
   - component: {fileID: 1905415841}
   m_Layer: 5
-  m_Name: ControllerManual (7)
+  m_Name: ItemManual
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7618,7 +7618,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1905415839}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &1905415842
@@ -7838,7 +7838,7 @@ MonoBehaviour:
     isSE: 1
     usingSource: {fileID: 0}
     targetObj: {fileID: 1929083167}
-    willBeDestroyed: 0
+    willBeDestroyed: 1
     sources: []
   type: 3
 --- !u!65 &1929083170

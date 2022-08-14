@@ -85,7 +85,7 @@ public class Shop : MonoBehaviour
 			}
 
 			displayMoney.text = playerCharacter.CurrentMoney + "G";
-			displayItemDesc.text = displayDesc[itemSelection];
+			displayItemDesc.text = displayDesc[itemSelection].Replace("\\n", "\n");
 		}
 	}
 
