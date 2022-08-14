@@ -8,7 +8,7 @@ public class EnemyDeadState : EnemyStateBase
     {
         SoundManager.Instance.MGEPlay(enemy.deadSoundKey);
         enemy.spawner.DeadEnemy(enemy.type, enemy.gameObject, enemy.decayTime);
-        enemy.playerScript.CurrentMoney++;
+        enemy.playerScript.CurrentMoney += enemy.gold;
     }
 
     public override void End(Enemy enemy)

@@ -1375,7 +1375,7 @@ MonoBehaviour:
       type: 3}
     type: 1
   - name: Zombie
-    enemyPrefab: {fileID: 4689678964522945670, guid: ad781472c1de13342ab1d7a7f8c488a9,
+    enemyPrefab: {fileID: 4028776773841131746, guid: 64a2b03b1d3a0ce45ab0aa1b7dc6170b,
       type: 3}
     type: 0
   spawnPoint:

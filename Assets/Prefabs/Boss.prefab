@@ -631,6 +631,7 @@ MonoBehaviour:
   slowSpeed: 0
   weakPointType: 0
   damage: 30
+  gold: 100
   attackDistance: 3
   minimumDistance: 0.5
   decayTime: 0.5

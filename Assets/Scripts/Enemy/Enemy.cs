@@ -44,6 +44,7 @@ public class Enemy : MonoBehaviour
 	[HideInInspector] public float slowSpeed = 0;
 	public WeakPointType weakPointType;
 	public int damage = 1;
+	public int gold; // ¶³¾îÆ®¸®´Â °ñµå
 
 	// Distance
 	public float attackDistance = 1.0f;
