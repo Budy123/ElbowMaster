@@ -92,7 +92,7 @@ public class SoundManager : MonoBehaviour
 					
 					
 					source.spread = 360f;
-					source.rolloffMode = AudioRolloffMode.Linear;
+					source.rolloffMode = AudioRolloffMode.Logarithmic;
 					source.maxDistance = 100f;
 					sources.Add(source);
 				}
@@ -431,10 +431,32 @@ public class SoundManager : MonoBehaviour
 	{
 		foreach(KeyValuePair<string, BGSoundData> data in bgsounds)
 		{
-			if (data.Value.playAfterPlayEnded)
-			{
-				AudioSource source = data.Value.sounds[data.Value.prevValue].usingSource;
-				if (source == null || !source.isPlaying)
+			if(data.Value.sounds.Count > 0)
+            {
+				if (data.Value.playAfterPlayEnded)
+				{
+					AudioSource source = data.Value.sounds[data.Value.prevValue].usingSource;
+					if (source == null || !source.isPlaying)
+					{
+						data.Value.timer.curTime += deltaTime;
+						if (data.Value.timer.curTime >= data.Value.timer.targetTime)
+						{
+							data.Value.timer.curTime = 0;
+
+							int rnd;
+							Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
+
+							rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
+
+							data.Value.prevValue = rnd;
+
+							data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
+							Play(data.Value.sounds[rnd]);
+						}
+					}
+
+				}
+				else
 				{
 					data.Value.timer.curTime += deltaTime;
 					if (data.Value.timer.curTime >= data.Value.timer.targetTime)
@@ -453,25 +475,6 @@ public class SoundManager : MonoBehaviour
 					}
 				}
 			}
-			else
-			{
-				data.Value.timer.curTime += deltaTime;
-				if (data.Value.timer.curTime >= data.Value.timer.targetTime)
-				{
-					data.Value.timer.curTime = 0;
-
-					int rnd;
-					Range<int> range = new Range<int>((int)data.Value.randRange.min, (int)data.Value.randRange.max);
-
-					rnd = ExclusiveRandomSelect(range, data.Value.prevValue);
-
-					data.Value.prevValue = rnd;
-
-					data.Value.timer.targetTime = UnityEngine.Random.Range(data.Value.delayRange.min, data.Value.delayRange.max);
-					Play(data.Value.sounds[rnd]);
-				}
-			}
-		   
 		}
 	}
 
