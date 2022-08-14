@@ -114,7 +114,7 @@ public class GameManager : MonoBehaviour
 		}
         else
         {
-			LoadScene("LobbyScene");
+			LoadScene("DeadScene");
 		}
 	}
 }

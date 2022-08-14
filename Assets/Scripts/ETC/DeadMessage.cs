@@ -26,7 +26,7 @@ public class DeadMessage : MonoBehaviour
 	{
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene"))
 		{
-			Destroy(gameObject, 10.0f);
+			StartCoroutine(moveToLobby());
 		}
 		else if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
 		{
@@ -52,4 +52,10 @@ public class DeadMessage : MonoBehaviour
 			}
 		}
 	}
+
+    IEnumerator moveToLobby()
+    {
+		yield return new WaitForSeconds(10f);
+		GameManager.Instance.LoadScene("LobbyScene");
+    }
 }

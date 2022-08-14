@@ -247,12 +247,12 @@ PrefabInstance:
     - target: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4386423651919924817, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8104344782696713403, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}

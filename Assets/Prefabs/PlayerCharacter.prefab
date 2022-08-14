@@ -4418,9 +4418,9 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 6a779622e4a96aa4482be567a379ef47, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
-    targetObj: {fileID: 0}
+    targetObj: {fileID: 8104344782696713403}
     willBeDestroyed: 0
     sources: []
   itemPotionDrinkEnd:
@@ -4428,9 +4428,9 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: f160748d910233142a4526fb514f3d8d, type: 3}
     volume: 1
     loop: 0
-    isSE: 0
+    isSE: 1
     usingSource: {fileID: 0}
-    targetObj: {fileID: 0}
+    targetObj: {fileID: 8104344782696713403}
     willBeDestroyed: 0
     sources: []
 --- !u!54 &353969952144366544

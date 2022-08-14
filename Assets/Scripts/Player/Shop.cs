@@ -29,8 +29,6 @@ public class Shop : MonoBehaviour
 		{
 			displayPrice[i].text = itemPrice[i] + "G";
 		}
-
-		displayMoney.text = playerCharacter.CurrentMoney + "G";
 	}
 
 	// Update is called once per frame
@@ -92,6 +90,7 @@ public class Shop : MonoBehaviour
 	private void OnEnable()
 	{
 		SoundManager.Instance.Play(systemRoundEnd);
+		displayMoney.text = playerCharacter.CurrentMoney + "G";
 	}
 
 	public void BuyItem(XRControllerManager tempController)
