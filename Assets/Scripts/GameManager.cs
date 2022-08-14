@@ -71,7 +71,6 @@ public class GameManager : MonoBehaviour
     {
 		SoundManager.Instance.Stop(windSound);
 		SoundManager.Instance.RandomCycleStop(dripKey);
-		Time.timeScale = 0;
 		if (isSuccess)
         {
 			StartCoroutine(MoveToNextScene("CreditScene"));

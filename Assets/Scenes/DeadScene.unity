@@ -242,7 +242,7 @@ PrefabInstance:
     - target: {fileID: 2564206655865282454, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3721900066386203744, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
@@ -267,7 +267,7 @@ PrefabInstance:
     - target: {fileID: 8498965506563168062, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6a7f94dff33474fb5dd11434629e12, type: 3}

@@ -59,8 +59,9 @@ public class Player : MonoBehaviour
 				}
 				else if (value < 0)
 				{
+					if (currentHealthPoint > 0)
+						PlayerDead();
 					currentHealthPoint = 0; //현재 생명력이 0 아래로 내려가지 않도록 만듬
-					PlayerDead();
 				}
 				else
 				{
