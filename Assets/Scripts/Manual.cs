@@ -39,7 +39,7 @@ public class Manual : MonoBehaviour
 				if (controllerManual.Text.Length > 0) { displayText.text = controllerManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = controllerManual.Text.Length + "";
-				maxPage = controllerManual.Text.Length - 1;
+				maxPage = controllerManual.Text.Length;
 			}
 			else if (selection == 1)
 			{
@@ -47,7 +47,7 @@ public class Manual : MonoBehaviour
 				if (moveManual.Text.Length > 0) { displayText.text = moveManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = moveManual.Text.Length + "";
-				maxPage = moveManual.Text.Length - 1;
+				maxPage = moveManual.Text.Length;
 			}
 			else if (selection == 2)
 			{
@@ -55,7 +55,7 @@ public class Manual : MonoBehaviour
 				if (inventoryManual.Text.Length > 0) { displayText.text = inventoryManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = inventoryManual.Text.Length + "";
-				maxPage = inventoryManual.Text.Length - 1;
+				maxPage = inventoryManual.Text.Length;
 			}
 			else if (selection == 3)
 			{
@@ -63,7 +63,7 @@ public class Manual : MonoBehaviour
 				if (bowManual.Text.Length > 0) { displayText.text = bowManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = bowManual.Text.Length + "";
-				maxPage = bowManual.Text.Length - 1;
+				maxPage = bowManual.Text.Length;
 			}
 			else if (selection == 4)
 			{
@@ -71,7 +71,7 @@ public class Manual : MonoBehaviour
 				if (arrowManual.Text.Length > 0) { displayText.text = arrowManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = arrowManual.Text.Length + "";
-				maxPage = arrowManual.Text.Length - 1;
+				maxPage = arrowManual.Text.Length;
 			}
 			else if (selection == 5)
 			{
@@ -79,7 +79,7 @@ public class Manual : MonoBehaviour
 				if (specialArrowManual.Text.Length > 0) { displayText.text = specialArrowManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = specialArrowManual.Text.Length + "";
-				maxPage = specialArrowManual.Text.Length - 1;
+				maxPage = specialArrowManual.Text.Length;
 			}
 			else if (selection == 6)
 			{
@@ -87,7 +87,7 @@ public class Manual : MonoBehaviour
 				if (itemManual.Text.Length > 0) { displayText.text = itemManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = itemManual.Text.Length + "";
-				maxPage = itemManual.Text.Length - 1;
+				maxPage = itemManual.Text.Length;
 			}
 			else if (selection == 7)
 			{
@@ -95,7 +95,7 @@ public class Manual : MonoBehaviour
 				if (gameManual.Text.Length > 0) { displayText.text = gameManual.Text[currentPage - 1].Replace("\\n", "\n"); }
 				displayCurrentPage.text = currentPage + "/";
 				displayMaxPage.text = gameManual.Text.Length + "";
-				maxPage = gameManual.Text.Length - 1;
+				maxPage = gameManual.Text.Length;
 			}
 		}
 	}

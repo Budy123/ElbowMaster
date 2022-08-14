@@ -216,47 +216,55 @@ public class XRUIButton : MonoBehaviour
 			else if (type.Equals(ButtonType.manualNextPageButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
-				if (manual.currentPage < manual.maxPage - 1) { manual.currentPage++; }
+				if (manual.currentPage < manual.maxPage) { manual.currentPage++; }
 			}
 			else if (type.Equals(ButtonType.controllerManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 0;
+				manual.currentPage = 1;
 			}
 			else if (type.Equals(ButtonType.moveManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 1;
+				manual.currentPage = 1;
 			}
 			else if (type.Equals(ButtonType.inventoryManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 2;
+				manual.currentPage = 1;
 			}
 			else if (type.Equals(ButtonType.bowManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 3;
+				manual.currentPage = 1;
 			}
 			else if (type.Equals(ButtonType.arrowManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 4;
+				manual.currentPage = 1;
 			}
 			else if (type.Equals(ButtonType.specialArrowManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 5;
+				manual.currentPage = 1;
 			}
 			else if (type.Equals(ButtonType.itemManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 6;
+				manual.currentPage = 1;
 			}
 			else if (type.Equals(ButtonType.gameManualButton))
 			{
 				Manual manual = FindObjectOfType<Manual>();
 				manual.selection = 7;
+				manual.currentPage = 1;
 			}
 		}
 
