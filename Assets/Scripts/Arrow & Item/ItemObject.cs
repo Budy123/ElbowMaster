@@ -105,6 +105,10 @@ public abstract class ItemObject : MonoBehaviour
 		RB = GetComponent<Rigidbody>();
 	}
 
+	protected virtual void Update()
+	{
+	}
+
 	protected virtual void OnDisable()
 	{
 		IsGrabbing = false;

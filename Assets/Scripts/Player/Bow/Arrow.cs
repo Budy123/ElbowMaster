@@ -186,7 +186,22 @@ public class Arrow : ItemObject
 		}
 	}
 
-    public void ModelActive(bool isActive)
+	protected override void Update()
+	{
+		base.Update();
+
+		if (FindObjectOfType<Shop>().gameObject.activeSelf == true)
+		{
+			string itemName;
+			if (elementType.Equals(WeakPointType.fire)) { itemName = "fireArrow"; }
+			else if (elementType.Equals(WeakPointType.water)) { itemName = "waterArrow"; }
+			else { itemName = "thunderArrow"; }
+			inventory.Item[itemName].Count += 1;
+			Destroy(gameObject);
+		}
+	}
+
+	public void ModelActive(bool isActive)
     {
 		for (int i = 0; i < models.Length; i++)
 		{

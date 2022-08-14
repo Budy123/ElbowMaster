@@ -75,9 +75,10 @@ public class GrabableObject : MonoBehaviour
 						pos = Vector3.zero;
 						isThrowing = true;
 						if (!GetComponent<ItemObject>().IsThrowing) { GetComponent<ItemObject>().IsThrowing = true; }
-						touch.touchObject = null;
+						if (touch != null) { touch.touchObject = null; }
 					}
 
+					touch = null;
 					controller = null;
 				}
 			}

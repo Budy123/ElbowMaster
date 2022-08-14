@@ -54,6 +54,22 @@ public class Item : ItemObject
 	[SerializeField] private SoundManager.SoundData itemDaggerSwing;
 	[SerializeField] private SoundManager.SoundData itemDaggerBreak;
 
+	protected override void Update()
+	{
+		base.Update();
+
+		if (FindObjectOfType<Shop>().gameObject.activeSelf == true)
+		{
+			string itemName;
+			if (itemType.Equals(ItemType.HP_Potion)) { itemName = "HP_Potion"; }
+			else if (itemType.Equals(ItemType.holy_Water)) { itemName = "HolyWater"; }
+			else if (itemType.Equals(ItemType.decoy)) { itemName = "Decoy"; }
+			else { itemName = "Dagger"; }
+			inventory.Item[itemName].Count += 1;
+			RemoveItem(gameObject);
+		}
+	}
+
 	public void RemoveItem(GameObject obj, float time = 0f)
 	{
 		if (obj.activeSelf)
