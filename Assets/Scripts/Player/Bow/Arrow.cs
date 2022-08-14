@@ -286,7 +286,7 @@ public class Arrow : ItemObject
 				}
 			}
 
-			Destroy(gameObject, 0.2f);
+			Destroy(gameObject, 1.0f);
 		}
 	}
 
@@ -350,7 +350,7 @@ public class Arrow : ItemObject
 				}
 			}
 
-			Destroy(gameObject, 0.2f);
+			Destroy(gameObject, 1.0f);
 		}
 	}
 }

@@ -10,7 +10,10 @@ public class XRUIButton : MonoBehaviour
 
 	public enum ButtonType { startButton, optionButton, manualButton, exitButton, returnButton, volumeUpButton, volumeDownButton,
 		leftHandButton, rightHandButton, restartButton, lobbyButton, soundSlider, waveStartButton, shopCloseButton,
-		shopButton0, shopButton1, shopButton2, shopButton3, shopButton4, shopButton5, shopButton6, shopButton7, buyButton }
+		shopButton0, shopButton1, shopButton2, shopButton3, shopButton4, shopButton5, shopButton6, shopButton7, buyButton,
+		manualClose, manualPrevPageButton, manualNextPageButton, controllerManualButton, moveManualButton,
+		inventoryManualButton, bowManualButton, arrowManualButton, specialArrowManualButton, itemManualButton, gameManualButton
+	}
 	public ButtonType type;
 
 	private bool isClicked = false;
@@ -68,7 +71,8 @@ public class XRUIButton : MonoBehaviour
 				transform.parent.GetChild(1).gameObject.SetActive(false);
 				transform.parent.GetChild(2).gameObject.SetActive(false);
 				transform.parent.GetChild(3).gameObject.SetActive(false);
-				transform.parent.GetChild(4).gameObject.SetActive(true);
+				transform.parent.GetChild(4).gameObject.SetActive(false);
+				transform.parent.GetChild(5).gameObject.SetActive(true);
 			}
 			else if (type.Equals(ButtonType.exitButton))
 			{
@@ -194,6 +198,65 @@ public class XRUIButton : MonoBehaviour
 			{
 				Shop shop = FindObjectOfType<Shop>();
 				shop.BuyItem(controller);
+			}
+			else if (type.Equals(ButtonType.manualClose))
+			{
+				transform.parent.parent.GetChild(0).gameObject.SetActive(true);
+				transform.parent.parent.GetChild(1).gameObject.SetActive(true);
+				transform.parent.parent.GetChild(2).gameObject.SetActive(true);
+				transform.parent.parent.GetChild(3).gameObject.SetActive(true);
+				transform.parent.parent.GetChild(4).gameObject.SetActive(true);
+				transform.parent.parent.GetChild(5).gameObject.SetActive(false);
+			}
+			else if (type.Equals(ButtonType.manualPrevPageButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				if (manual.currentPage > 1) { manual.currentPage--; }
+			}
+			else if (type.Equals(ButtonType.manualNextPageButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				if (manual.currentPage < manual.maxPage - 1) { manual.currentPage++; }
+			}
+			else if (type.Equals(ButtonType.controllerManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 0;
+			}
+			else if (type.Equals(ButtonType.moveManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 1;
+			}
+			else if (type.Equals(ButtonType.inventoryManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 2;
+			}
+			else if (type.Equals(ButtonType.bowManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 3;
+			}
+			else if (type.Equals(ButtonType.arrowManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 4;
+			}
+			else if (type.Equals(ButtonType.specialArrowManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 5;
+			}
+			else if (type.Equals(ButtonType.itemManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 6;
+			}
+			else if (type.Equals(ButtonType.gameManualButton))
+			{
+				Manual manual = FindObjectOfType<Manual>();
+				manual.selection = 7;
 			}
 		}
 
