@@ -633,7 +633,7 @@ MonoBehaviour:
   damage: 30
   gold: 150
   attackDistance: 3
-  minimumDistance: 0.5
+  minimumDistance: 0.4
   decayTime: 0.5
   anim: {fileID: 0}
   hpBarGauge: {fileID: 1892916148883160370}

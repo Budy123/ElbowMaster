@@ -10,17 +10,14 @@ public class Enemy_Ghoul_AttackState : EnemyAttackState
         Enemy_Ghoul _enemy = enemy as Enemy_Ghoul;
         if (_enemy != null)
         {
-            if (_enemy.isRaged)
+            if (_enemy.isRaged && !enemy.IsInAttackRange())
             {
                 _enemy.ChangeState(_enemy.RunState);
             }
-            else
+            if (!_enemy.isRaged && (_enemy.IsInRunRange() || _enemy.IsNotMaxHP()))
             {
-                if (_enemy.IsInRunRange() || _enemy.IsNotMaxHP())
-                {
-                    _enemy.ChangeState(_enemy.RageState);
-                    _enemy.isRaged = true;
-                }
+                _enemy.ChangeState(_enemy.RageState);
+                _enemy.isRaged = true;
             }
         }
     }

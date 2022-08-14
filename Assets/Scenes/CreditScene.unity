@@ -169,6 +169,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerCharacter
       objectReference: {fileID: 0}
+    - target: {fileID: 733981431587442318, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 777742729890158159, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: m_IsActive
@@ -253,6 +258,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7292197731552937151, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8104344782696713403, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
