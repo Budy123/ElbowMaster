@@ -12,8 +12,8 @@ public class FadeScreen : MonoBehaviour
     private void Awake()
     {
         render = GetComponent<Renderer>();
-       /* if (fadeOnStart)
-            FadeIn();*/
+        if (fadeOnStart)
+            FadeIn();
     }
 
     public void FadeIn()

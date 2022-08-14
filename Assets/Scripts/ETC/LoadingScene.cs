@@ -17,22 +17,23 @@ public class LoadingScene : MonoBehaviour
 		StartCoroutine(MoveToNextScene(GameManager.NextScene));
     }
 
-	private IEnumerator MoveToNextScene(string sceneName)
-	{
-		
-		GameManager.Instance.fade.FadeOut();
-		AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
-		//yield return new WaitForSeconds(fade.fadeDuration);
-		operation.allowSceneActivation = false;
+    private IEnumerator MoveToNextScene(string sceneName)
+    {
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+        operation.allowSceneActivation = false;
 
-		float timer = 0;
-		while (timer <= GameManager.Instance.fade.fadeDuration && !operation.isDone)
-		{
-			timer += Time.deltaTime;
-			yield return null;
-		}
-		operation.allowSceneActivation = true;
+        float timer = 0;
 
-		GameManager.Instance.fade.FadeIn();
-	}
+        while (!operation.isDone)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+
+            if (operation.progress >= 0.9f)
+            {
+                operation.allowSceneActivation = true;
+                yield break;
+            }
+        }
+    }
 }
