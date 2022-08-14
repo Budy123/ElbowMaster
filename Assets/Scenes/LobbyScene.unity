@@ -3324,7 +3324,7 @@ Transform:
   m_GameObject: {fileID: 726548635}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.215, z: 0}
-  m_LocalScale: {x: 0.96, y: 0.54, z: 1}
+  m_LocalScale: {x: 0.54, y: 0.54, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1501240074}
@@ -3385,7 +3385,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 3c9975b241f71c24ab2fa98697409a13, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5849,14 +5849,20 @@ MonoBehaviour:
   controllerManual:
     sprite:
     - {fileID: 21300000, guid: b958fad411f7b8c499bcd989cbc0139b, type: 3}
-    Text: []
+    Text:
+    - ' '
   moveManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: c56ad7bbfc5fd874e8901613e1a943fa, type: 3}
+    - {fileID: 21300000, guid: 70d41dde81b2c2544b5bdca00436865d, type: 3}
     Text:
     - "Y/B \uBC84\uD2BC\uC744 \uB20C\uB7EC \uC804\uC9C4\uD569\uB2C8\uB2E4."
     - "X/A \uBC84\uD2BC\uC744 \uB20C\uB7EC \uD6C4\uC9C4\uD569\uB2C8\uB2E4."
   inventoryManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: ef39c48e4fc7cdb45867a5836893c90c, type: 3}
+    - {fileID: 21300000, guid: 0d8a64bb111b3404caf03d8615708274, type: 3}
+    - {fileID: 21300000, guid: 2ba52e06ae32d544c828ebc41d50f165, type: 3}
     Text:
     - "\uC190\uC744 \uC5B4\uAE68 \uB4A4\uB85C \uC774\uB3D9\uD558\uC5EC \uC778\uBCA4\uD1A0\uB9AC\uB97C
       \uD638\uCD9C\uD569\uB2C8\uB2E4."
@@ -5865,7 +5871,11 @@ MonoBehaviour:
     - "\uD2B8\uB9AC\uAC70\uB098 \uADF8\uB9BD\uC744 \uB20C\uB7EC \uC120\uD0DD\uD55C
       \uC544\uC774\uD15C\uC744 \uC778\uBCA4\uD1A0\uB9AC\uC5D0\uC11C \uBE8D\uB2C8\uB2E4."
   bowManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: 883d3595e9ee2144b8b3f5d33ff00960, type: 3}
+    - {fileID: 21300000, guid: ad1586803a245f245b260d46c386c75f, type: 3}
+    - {fileID: 21300000, guid: b6eebf4041dc47142810fa329e808168, type: 3}
+    - {fileID: 21300000, guid: dd8848ee75eaf6d4f8fc41274d603730, type: 3}
     Text:
     - "\uD654\uC0B4\uC744 \uBF51\uC2B5\uB2C8\uB2E4.\\n(\uC778\uBCA4\uD1A0\uB9AC \uC0AC\uC6A9
       \uCC38\uC870)"
@@ -5875,14 +5885,20 @@ MonoBehaviour:
     - "\uC2DC\uC704\uB97C \uB2F9\uAE30\uC9C0 \uC54A\uACE0 \uD2B8\uB9AC\uAC70\uB97C
       \uB193\uC73C\uBA74 \uD654\uC0B4\uC744 \uAC74 \uCC44\uB85C \uC190\uC744 \uB5CD\uB2C8\uB2E4."
   arrowManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: b0c834e8e04afcc46b63360ebd31bb9f, type: 3}
+    - {fileID: 21300000, guid: ad12d7dc5570e4d45ba85e0576005a88, type: 3}
     Text:
     - "\uB9C8\uBC95 \uD654\uC0B4\uC740 \uC801\uC911\uD55C \uC801\uC5D0\uAC8C \uBD80\uC815\uC801\uC778
       \uD6A8\uACFC\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
     - "\uB9C8\uBC95 \uD654\uC0B4\uC740 \uC0C1\uC810\uC744 \uD1B5\uD574 \uAD6C\uB9E4\uD560
       \uC218 \uC788\uC2B5\uB2C8\uB2E4."
   specialArrowManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: 7adc613114426434b80bf822b7a67ae5, type: 3}
+    - {fileID: 21300000, guid: d51e898c22b8d7e45a8efb436079922f, type: 3}
+    - {fileID: 21300000, guid: a11cf79e9ad645c43a8d92c2823ba2fe, type: 3}
+    - {fileID: 21300000, guid: d8ff93910cfa7414d8db890206d6e155, type: 3}
     Text:
     - "\uB9C8\uBC95 \uD654\uC0B4\uC744 2\uC885\uB958 \uAC78\uACE0 \uBC1C\uC0AC\uD558\uBA74
       \uC801\uC911\uC9C0\uC810\uC5D0 \uBC94\uC704 \uD6A8\uACFC\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
@@ -5893,12 +5909,18 @@ MonoBehaviour:
     - "\uBB3C \uD654\uC0B4\uACFC \uC804\uAE30 \uD654\uC0B4\uC744 \uC870\uD569\uD558\uBA74
       \uBC94\uC704 \uB0B4 \uC801\uB4E4\uC744 \uBAA8\uB450 \uACBD\uC9C1\uC2DC\uD0B5\uB2C8\uB2E4."
   itemManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: 37081655846fce446af043eebf6f164e, type: 3}
     Text:
     - "\uCCB4\uB825 \uD3EC\uC158\uACFC \uC131\uC218\uB294 \uC5BC\uAD74\uC5D0 \uAC00\uC838\uB2E4
       \uB300\uACE0 \uAE30\uC6B8\uC5EC\uC11C \uB9C8\uC2E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
   gameManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: 94a9028841202c94d921f82e41f6a61d, type: 3}
+    - {fileID: 21300000, guid: 8acec0881eff788478c6aabee3ab68cb, type: 3}
+    - {fileID: 21300000, guid: f567cadf1514c92428a591e72b966f89, type: 3}
+    - {fileID: 21300000, guid: 0188826986c32ef4a80130e46d04bb4b, type: 3}
+    - {fileID: 21300000, guid: 3ab4d42204d81de46acdfd4e74900551, type: 3}
     Text:
     - "\uAC8C\uC784 \uC2DC\uC791 \uC2DC \uC0C1\uC810\uC744 \uC774\uC6A9\uD560 \uC218
       \uC788\uC2B5\uB2C8\uB2E4."
