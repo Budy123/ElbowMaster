@@ -11,7 +11,7 @@ public class EnemyRageState : EnemyStateBase
         if (_enemy == null)
             DebugLogs.GameError("Enemy is not Ghoul");
         else
-            _enemy.ChangeState(_enemy.runState);
+            _enemy.ChangeState(_enemy.RunState);
     }
 
     public override void End(Enemy enemy)
@@ -24,7 +24,7 @@ public class EnemyRageState : EnemyStateBase
         if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
         {
             Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform.parent : coll.transform;
-            enemy.ChangeState(enemy.hitState);
+            enemy.ChangeState(enemy.HitState);
             if (coll.CompareTag("Item"))
             {
                 Item item = obj.GetComponent<Item>();

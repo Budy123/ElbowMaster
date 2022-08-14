@@ -12,13 +12,13 @@ public class Enemy_Ghoul_StunState : EnemyStunState
         {
             if (_enemy.isRaged)
             {
-                _enemy.ChangeState(_enemy.runState);
+                _enemy.ChangeState(_enemy.RunState);
             }
             else
             {
                 if (_enemy.IsInRunRange() || _enemy.IsNotMaxHP())
                 {
-                    _enemy.ChangeState(_enemy.rageState);
+                    _enemy.ChangeState(_enemy.RageState);
                     _enemy.isRaged = true;
                 }
             }

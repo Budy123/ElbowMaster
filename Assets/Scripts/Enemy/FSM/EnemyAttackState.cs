@@ -25,7 +25,7 @@ public class EnemyAttackState : EnemyStateBase
 		if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
 		{
 			Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform.parent : coll.transform;
-			enemy.ChangeState(enemy.hitState);
+			enemy.ChangeState(enemy.HitState);
 			if (coll.CompareTag("Item"))
 			{
 				Item item = obj.GetComponent<Item>();
@@ -64,7 +64,7 @@ public class EnemyAttackState : EnemyStateBase
 		enemy.SetDirectionToTarget();
 		if (!enemy.IsInAttackRange())
 		{
-			enemy.ChangeState(enemy.walkState);
+			enemy.ChangeState(enemy.WalkState);
 			return;
 		}
 		if (enemy.IsMinimumDistance())

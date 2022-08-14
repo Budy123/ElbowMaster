@@ -18,7 +18,7 @@ public class EnemyStunState : EnemyStateBase
         if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
         {
             Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform.parent : coll.transform;
-            enemy.ChangeState(enemy.hitState);
+            enemy.ChangeState(enemy.HitState);
             if (coll.CompareTag("Item"))
             {
                 Item item = obj.GetComponent<Item>();
@@ -56,7 +56,7 @@ public class EnemyStunState : EnemyStateBase
     {
         if (!enemy.IsAlive())
         {
-            enemy.ChangeState(enemy.deadState);
+            enemy.ChangeState(enemy.DeadState);
         }
     }
 }

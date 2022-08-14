@@ -10,12 +10,23 @@ public class Enemy_Ghoul : Enemy
     public float runDistance = 10.0f;
     public float runSpeed = 3.75f;
 
-    public readonly EnemyRunState runState = new EnemyRunState();
-    public readonly EnemyRageState rageState = new EnemyRageState();
+    protected readonly EnemyRunState runState = new EnemyRunState();
+    public EnemyRunState RunState { get { return runState; } }
+
+    protected readonly EnemyRageState rageState = new EnemyRageState();
+    public EnemyRageState RageState { get { return rageState; } }
 
     [SerializeField] private Animation ghoulAnim;
 
     public bool isRaged;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        attackState = new Enemy_Ghoul_AttackState();
+        walkState = new Enemy_Ghoul_WalkState();
+        stunState = new Enemy_Ghoul_StunState();
+    }
 
     protected override void ChangeAnimation(EnemyStateBase curState, EnemyStateBase nextState)
     {
@@ -36,11 +47,11 @@ public class Enemy_Ghoul : Enemy
     protected override string GetStateParameterName(EnemyStateBase state)
     {
         string parameterName = "";
-        if (state.Equals(walkState))
+        if (state.Equals(WalkState))
             parameterName = "Walk";
-        else if (state.Equals(attackState))
+        else if (state.Equals(AttackState))
             parameterName = "Attack1";
-        else if (state.Equals(deadState))
+        else if (state.Equals(DeadState))
             parameterName = "Death";
         else if (state.Equals(runState))
             parameterName = "Run";

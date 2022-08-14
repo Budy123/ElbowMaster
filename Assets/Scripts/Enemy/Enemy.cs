@@ -7,15 +7,27 @@ public class Enemy : MonoBehaviour
 	// Enemy State
 	protected EnemyStateBase currentState;
 	public EnemyStateBase CurrentState { get { return currentState; } }
+
 	protected EnemyStateBase prevState;
 	public EnemyStateBase PrevState { get { return prevState; } }
 
-	public readonly EnemyWalkState walkState = new EnemyWalkState();
-	public readonly EnemyAttackState attackState = new EnemyAttackState();
-	public readonly EnemyDeadState deadState = new EnemyDeadState();
-	public readonly EnemyIdleState idleState = new EnemyIdleState();
-	public readonly EnemyStunState stunState = new EnemyStunState();
-	public readonly EnemyHitState hitState = new EnemyHitState();
+	protected EnemyWalkState walkState = new EnemyWalkState();
+	public EnemyWalkState WalkState { get { return walkState; } }
+
+	protected EnemyAttackState attackState = new EnemyAttackState();
+	public EnemyAttackState AttackState { get { return attackState; } }
+
+	protected EnemyDeadState deadState = new EnemyDeadState();
+	public EnemyDeadState DeadState { get { return deadState; } }
+
+	protected EnemyIdleState idleState = new EnemyIdleState();
+	public EnemyIdleState IdleState { get { return idleState; } }
+
+	protected EnemyStunState stunState = new EnemyStunState();
+	public EnemyStunState IdleStunState { get { return stunState; } }
+
+	protected EnemyHitState hitState = new EnemyHitState();
+	public EnemyHitState HitState { get { return hitState; } }
 
 	// Enemy Status
 	[SerializeField] protected int maxHealthPoint = 100;
@@ -87,7 +99,7 @@ public class Enemy : MonoBehaviour
 	[SerializeField] private GameObject slowEffect;
 	[SerializeField] private GameObject stunEffect;
 
-	private void Awake()
+	protected virtual void Awake()
 	{
 		anim = transform.GetChild(0).GetComponent<Animator>();
 		rb = GetComponent<Rigidbody>();
@@ -99,7 +111,7 @@ public class Enemy : MonoBehaviour
 		}*/
 	}
 
-	private void Start()
+	protected virtual void Start()
 	{
 		player = GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform;
 		playerScript = player.parent.parent.parent.GetComponent<Player>();

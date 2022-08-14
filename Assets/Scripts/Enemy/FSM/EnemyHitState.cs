@@ -32,7 +32,7 @@ public class EnemyHitState : EnemyStateBase
         }
         else
         {
-            enemy.ChangeState(enemy.deadState);
+            enemy.ChangeState(enemy.DeadState);
         }
     }
 }

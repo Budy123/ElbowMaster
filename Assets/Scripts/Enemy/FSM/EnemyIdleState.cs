@@ -7,7 +7,7 @@ public class EnemyIdleState : EnemyStateBase
     public override void Begin(Enemy enemy)
     {
         enemy.SetTarget();
-        enemy.ChangeState(enemy.walkState);
+        enemy.ChangeState(enemy.WalkState);
     }
 
     public override void End(Enemy enemy)
@@ -20,7 +20,7 @@ public class EnemyIdleState : EnemyStateBase
         if (coll.CompareTag("Arrow") || coll.CompareTag("ArrowSkill") || coll.CompareTag("Item"))
         {
             Transform obj = coll.CompareTag("ArrowSkill") ? coll.transform.parent : coll.transform;
-            enemy.ChangeState(enemy.hitState);
+            enemy.ChangeState(enemy.HitState);
             if (coll.CompareTag("Item"))
             {
                 Item item = obj.GetComponent<Item>();

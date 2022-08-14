@@ -9,6 +9,7 @@
 		Tags{ "Queue" = "Transparent" "RenderType" = "Transparent" }
 		LOD 200
 		Blend One OneMinusSrcAlpha
+		Cull Off Lighting Off ZWrite Off Fog { Mode Off }
 
 		CGPROGRAM
 		// Physically based Standard lighting model, and enable shadows on all light types
