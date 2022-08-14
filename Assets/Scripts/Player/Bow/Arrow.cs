@@ -190,7 +190,7 @@ public class Arrow : ItemObject
 	{
 		base.Update();
 
-		if (FindObjectOfType<Shop>().gameObject.activeSelf == true)
+		if (shop.activeSelf == true)
 		{
 			string itemName;
 			if (elementType.Equals(WeakPointType.fire)) { itemName = "fireArrow"; }

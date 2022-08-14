@@ -100,6 +100,9 @@ public abstract class ItemObject : MonoBehaviour
 	public Rigidbody RB;
 	public Inventory inventory;
 
+
+	[HideInInspector] public GameObject shop;
+
 	protected virtual void Awake()
 	{
 		RB = GetComponent<Rigidbody>();

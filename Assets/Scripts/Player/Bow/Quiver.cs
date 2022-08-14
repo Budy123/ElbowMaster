@@ -49,6 +49,8 @@ public class Quiver : MonoBehaviour
 	private Dictionary<WeakPointType, SoundManager.SoundData> hitSD = new Dictionary<WeakPointType, SoundManager.SoundData>();
 	[SerializeField] private SoundManager.SoundData UI_InventorySelect;
 
+	[SerializeField] private GameObject shop;
+
 	private void Start()
     {
 		for (int i = 0; i < elementArrowCount; i++)
@@ -153,6 +155,7 @@ public class Quiver : MonoBehaviour
 								arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 								arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
+								arrowScript.shop = shop;
 
 								arrowElement = WeakPointType.normal;
 							}
@@ -187,8 +190,9 @@ public class Quiver : MonoBehaviour
 								arrow.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 								arrow.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
 								arrowScript.ElementType = arrowElement; //화살의 속성을 설정함
+								arrowScript.shop = shop;
 
-                                if (hitSD.ContainsKey(arrowElement))
+								if (hitSD.ContainsKey(arrowElement))
                                 {
 									hitSD[arrowElement].targetObj = arrow;
 									arrowScript.hitSD = hitSD[arrowElement];

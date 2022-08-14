@@ -5847,7 +5847,8 @@ MonoBehaviour:
   displayCurrentPage: {fileID: 686706117}
   displayMaxPage: {fileID: 508598404}
   controllerManual:
-    sprite: []
+    sprite:
+    - {fileID: 21300000, guid: b958fad411f7b8c499bcd989cbc0139b, type: 3}
     Text: []
   moveManual:
     sprite: []

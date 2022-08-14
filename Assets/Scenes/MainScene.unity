@@ -7123,11 +7123,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7953856550318043635, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: shop
+      value: 
+      objectReference: {fileID: 225779395}
     - target: {fileID: 8278130540135660370, guid: dc6a7f94dff33474fb5dd11434629e12,
         type: 3}
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8291428768760045884, guid: dc6a7f94dff33474fb5dd11434629e12,
+        type: 3}
+      propertyPath: shop
+      value: 
+      objectReference: {fileID: 225779395}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6a7f94dff33474fb5dd11434629e12, type: 3}
 --- !u!114 &2081074236 stripped

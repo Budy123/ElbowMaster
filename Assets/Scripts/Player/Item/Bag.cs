@@ -41,11 +41,13 @@ public class Bag : MonoBehaviour
 	[SerializeField] private SoundManager.SoundData itemPotionPullout;
 	[SerializeField] private SoundManager.SoundData itemDaggerPullout;
 
+	[SerializeField] private GameObject shop;
+
 	const int segment = 4; //선택지 갯수
 
 	private void Start()
 	{
-		for(int i = 0; i < items.Length; i++)
+		for (int i = 0; i < items.Length; i++)
 		{
 			string key = ObjectPoolManager.Instance.AddObjectPool(items[i].name, items[i].prefab);
 			itemObjPools[i] = ObjectPoolManager.Instance.GetObjectPool(key);
@@ -139,6 +141,7 @@ public class Bag : MonoBehaviour
 							itemScript.controllerTouch = controllerTouch;
 							item.transform.position = controller.controllerObject.transform.GetChild(0).transform.position;
 							item.transform.rotation = controller.controllerObject.transform.GetChild(0).transform.rotation;
+							itemScript.shop = shop;
 
 							ColorChange(0.75f);
 							nameText.text = "Item";

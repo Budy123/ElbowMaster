@@ -58,7 +58,7 @@ public class Item : ItemObject
 	{
 		base.Update();
 
-		if (FindObjectOfType<Shop>().gameObject.activeSelf == true)
+		if (shop.activeSelf == true)
 		{
 			string itemName;
 			if (itemType.Equals(ItemType.HP_Potion)) { itemName = "HP_Potion"; }
