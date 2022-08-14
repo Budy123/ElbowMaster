@@ -32,6 +32,7 @@ public class LoadingScene : MonoBehaviour
             if (operation.progress >= 0.9f)
             {
                 operation.allowSceneActivation = true;
+                GameManager.Instance.sceneIsLoading = false;
                 yield break;
             }
         }

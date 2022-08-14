@@ -49,7 +49,9 @@ public class GameManager : MonoBehaviour
 
 	[HideInInspector] public XRControlManager controlManager;
 
+	// Scene
 	public FadeScreen fade;
+	public bool sceneIsLoading;
 
 	private string dripKey;
 
@@ -80,6 +82,8 @@ public class GameManager : MonoBehaviour
 	public void LoadScene(string name)
     {
 		nextScene = name;
+		sceneIsLoading = true;
+		Option.Instance.transform.GetChild(0).gameObject.SetActive(false);
 		StartCoroutine(MoveToLoadingScene());
 	}
 

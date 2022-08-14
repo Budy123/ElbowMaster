@@ -60,7 +60,10 @@ public class XRUIInteractor : MonoBehaviour
 			{
 				if (controller.XRButtons[UnityEngine.XR.CommonUsages.triggerButton].isActive || controller.XRButtons[UnityEngine.XR.CommonUsages.gripButton].isActive)
 				{
-					hit.transform.GetComponent<XRUIButton>().OnClick(hit.point, controller);
+                    if (!GameManager.Instance.sceneIsLoading)
+                    {
+						hit.transform.GetComponent<XRUIButton>().OnClick(hit.point, controller);
+					}
 				}
 			}
 		}
@@ -68,7 +71,7 @@ public class XRUIInteractor : MonoBehaviour
 		// 옵션 버튼을 누르면 옵션이 뜨도록 하는 임시 코드
 		if (controller.XRButtons[UnityEngine.XR.CommonUsages.menuButton].isActive)
         {
-			if(!OptionButtonclicked)
+			if(!OptionButtonclicked && !GameManager.Instance.sceneIsLoading)
 			{
 				OptionButtonclicked = true;
 			}
