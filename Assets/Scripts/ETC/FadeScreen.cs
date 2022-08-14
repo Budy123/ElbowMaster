@@ -9,11 +9,11 @@ public class FadeScreen : MonoBehaviour
     public Color fadeColor;
     private Renderer render;
 
-    private void Start()
+    private void Awake()
     {
         render = GetComponent<Renderer>();
-        if (fadeOnStart)
-            FadeIn();
+       /* if (fadeOnStart)
+            FadeIn();*/
     }
 
     public void FadeIn()
@@ -29,6 +29,13 @@ public class FadeScreen : MonoBehaviour
     public void Fade(float alphaIn, float alphaOut)
     {
         StartCoroutine(FadeCoroutine(alphaIn, alphaOut));
+    }
+
+    public void SetAlpha(float alpha)
+    {
+        Color color = fadeColor;
+        color.a = alpha;
+        render.material.SetColor("_Color", color);
     }
 
     public IEnumerator FadeCoroutine(float alphaIn, float alphaOut)

@@ -26,6 +26,6 @@ public class DisplayDamage : MonoBehaviour
 	{
 		transform.position = transform.position + (Vector3.up * Time.deltaTime);
 		//transform.LookAt(GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform);
-		transform.rotation = Quaternion.LookRotation(transform.position - GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.position);
+		transform.rotation = Quaternion.LookRotation(transform.position - GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform.position);
 	}
 }

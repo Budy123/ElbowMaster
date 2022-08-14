@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/DeadScene.unity
     guid: 8f312eb776fdc1049bbd22a9395681ba
+  - enabled: 1
+    path: Assets/Scenes/LoadingScene.unity
+    guid: dab07451b3f8f5a4d8b3587db36b24bd
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260,
       type: 2}

@@ -101,7 +101,7 @@ public class Enemy : MonoBehaviour
 
 	private void Start()
 	{
-		player = GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform;
+		player = GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform;
 		playerScript = player.parent.parent.parent.GetComponent<Player>();
 
 		ChangeState(idleState);

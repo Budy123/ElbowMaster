@@ -101,7 +101,7 @@ public class XRUIInteractor : MonoBehaviour
 
 			Option.instance.transform.position = temp.position;
 			Option.instance.transform.rotation 
-				= Quaternion.Euler(0, GameManager.instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
+				= Quaternion.Euler(0, GameManager.Instance.controlManager.FindDevice(DeviceType.HMD).transform.rotation.eulerAngles.y, 0);
 		}
 	}
 }

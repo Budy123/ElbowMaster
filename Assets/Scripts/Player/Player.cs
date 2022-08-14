@@ -249,7 +249,9 @@ public class Player : MonoBehaviour
 			controller[0].transform.GetChild(2).gameObject.SetActive(true);
 			controller[1].transform.GetChild(2).gameObject.SetActive(true);
 		}
-		else if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene") || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("CreditScene"))
+		else if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("DeadScene") 
+			|| UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("CreditScene")
+			|| UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("LoadingScene"))
 		{
 			controller[0].transform.GetChild(1).gameObject.SetActive(false);
 			controller[0].transform.GetChild(2).gameObject.SetActive(false);

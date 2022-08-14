@@ -5,33 +5,54 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-	public static GameManager instance = null;
-	public int targetFrameRate = 60;
-	public SoundManager.SoundData windSound;
-	public List<SoundManager.SoundData> dripSound;
+	#region SINGLETONE
+	private static GameManager instance;
+	public static GameManager Instance
+	{
+		get
+		{
+			if (instance == null)
+			{
+				var obj = FindObjectOfType<GameManager>();
+				if (obj == null)
+				{
+					var newObj = new GameObject().AddComponent<GameManager>();
+					instance = newObj;
+				}
+				else instance = obj;
+			}
+			var objs = FindObjectsOfType<GameManager>();
+			return instance;
+		}
+	}
 
 	private void Awake()
 	{
-		if (instance == null)
+		var objs = FindObjectsOfType<GameManager>();
+		if (objs.Length != 1)
 		{
-			instance = this;
-		}
-		else
-		{
-			if (instance != this)
-			{
-				Destroy(this.gameObject);
-			}
+#if UNITY_EDITOR
+			Destroy(gameObject);
+#endif
+			DebugLogs.GameError("DuplicatedCreation_SingleTone_SoundManager");
+			return;
 		}
 
 		Application.targetFrameRate = targetFrameRate;
 	}
+	#endregion
+	public int targetFrameRate = 60;
+	public SoundManager.SoundData windSound;
+	public List<SoundManager.SoundData> dripSound;
+	private static string nextScene;
+	public static string NextScene { get { return nextScene; } }
 
 	[HideInInspector] public XRControlManager controlManager;
 
 	public FadeScreen fade;
 
 	private string dripKey;
+
 
 	private void Update()
 	{
@@ -51,21 +72,21 @@ public class GameManager : MonoBehaviour
 		}
 	}
 
-	private IEnumerator MoveToNextScene(string sceneName)
+	public void GetPlayer()
     {
-		fade.FadeOut();
-		AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
-		//yield return new WaitForSeconds(fade.fadeDuration);
-		operation.allowSceneActivation = false;
-
-		float timer = 0;
-		while(timer <= fade.fadeDuration && !operation.isDone)
-        {
-			timer += Time.deltaTime;
-			yield return null;
-        }
-		operation.allowSceneActivation = true;
+		controlManager = FindObjectOfType<XRControlManager>();
+		fade = controlManager.transform.GetComponentInChildren<FadeScreen>();
 	}
+
+	public void LoadScene(string name)
+    {
+		nextScene = name;
+		SceneManager.LoadScene("LoadingScene");
+		controlManager = FindObjectOfType<XRControlManager>();
+		fade = controlManager.transform.GetComponentInChildren<FadeScreen>();
+	}
+
+	
 
 	public void GameEnd(bool isSuccess)
     {
@@ -73,11 +94,11 @@ public class GameManager : MonoBehaviour
 		SoundManager.Instance.RandomCycleStop(dripKey);
 		if (isSuccess)
         {
-			StartCoroutine(MoveToNextScene("CreditScene"));
+			LoadScene("CreditScene");
 		}
         else
         {
-			StartCoroutine(MoveToNextScene("LobbyScene"));
+			LoadScene("LobbyScene");
 		}
 		
 	}

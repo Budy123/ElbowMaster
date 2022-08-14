@@ -16,7 +16,7 @@ public class DeadMessage : MonoBehaviour
 			{
 				if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
 				{
-					GameManager.instance.GameEnd(false);
+					GameManager.Instance.GameEnd(false);
 				}
 			}
 		}
@@ -50,14 +50,6 @@ public class DeadMessage : MonoBehaviour
 					GetComponent<UnityEngine.Rendering.PostProcessing.PostProcessVolume>().weight += (0.01f * Time.deltaTime);
 				}
 			}
-		}
-	}
-
-	private void OnDestroy()
-	{
-		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.Equals("MainScene"))
-		{
-			UnityEngine.SceneManagement.SceneManager.LoadScene("DeadScene");
 		}
 	}
 }
