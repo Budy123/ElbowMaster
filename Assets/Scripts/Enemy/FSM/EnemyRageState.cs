@@ -39,13 +39,16 @@ public class EnemyRageState : EnemyStateBase
                 //화살이 발사된 상태라면
                 if (arrow.IsShooting)
                 {
-                    enemy.HitDamage
+                    if (enemy.collisionObject == null || !enemy.collisionObject.Equals(arrow.gameObject))
+                    {
+                        enemy.HitDamage
                         ((int)(arrow.damage * enemy.damageSetup.WeakPointSystem(enemy.weakPointType, arrow.ElementType)),
                         arrow.transform.position);
 
-                    enemy.ProcHitArrow(arrow, coll.tag);
+                        enemy.ProcHitArrow(arrow, coll.tag);
 
-                    arrow.ModelActive(false);
+                        arrow.ModelActive(false);
+                    } 
                 }
             }
         }

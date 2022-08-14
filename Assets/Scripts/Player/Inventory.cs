@@ -65,7 +65,6 @@ public class Inventory : MonoBehaviour
 
 	[SerializeField] private TMPro.TextMeshPro[] displayItemCount;
 
-	// Start is called before the first frame update
 	void Awake()
 	{
 		Item = new Dictionary<string, CustomCount>();

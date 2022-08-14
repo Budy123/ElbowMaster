@@ -316,6 +316,7 @@ public class Enemy : MonoBehaviour
 		while(flowTime < burnTime)
 		{
 			HitDamage((int)(arrow.damage * arrow.burnDamageCoef * damageSetup.WeakPointSystem(weakPointType, arrow.ElementType)), transform.position);
+			ChangeState(HitState);
 			yield return new WaitForSeconds(loopTime);
 			flowTime += loopTime;
 		}
