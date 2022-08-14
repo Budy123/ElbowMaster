@@ -147,6 +147,8 @@ public class XRUIButton : MonoBehaviour
 			{
 				Shop shop = FindObjectOfType<Shop>();
 				shop.gameObject.SetActive(false);
+				shop.spawner.WaveStart();
+				SoundManager.Instance.Play(shop.systemRoundStart);
 			}
 			else if (type.Equals(ButtonType.shopButton0))
 			{

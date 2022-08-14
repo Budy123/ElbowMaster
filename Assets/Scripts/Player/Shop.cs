@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Shop : MonoBehaviour
 {
-	[SerializeField] private EnemySpawner spawner;
+	[SerializeField] public EnemySpawner spawner;
 
 	[SerializeField] private TMPro.TextMeshPro displayMoney;
 	[SerializeField] private int[] itemPrice;
@@ -17,7 +17,7 @@ public class Shop : MonoBehaviour
 	private bool isClicked = false;
 	private XRControllerManager controller;
 
-	[SerializeField] private SoundManager.SoundData systemRoundStart;
+	[SerializeField] public SoundManager.SoundData systemRoundStart;
 	[SerializeField] private SoundManager.SoundData systemRoundEnd;
 	[SerializeField] private SoundManager.SoundData systemShopBuy;
 
@@ -92,12 +92,6 @@ public class Shop : MonoBehaviour
 	private void OnEnable()
 	{
 		SoundManager.Instance.Play(systemRoundEnd);
-	}
-
-	private void OnDisable()
-	{
-		spawner.WaveStart();
-		SoundManager.Instance.Play(systemRoundStart);
 	}
 
 	public void BuyItem(XRControllerManager tempController)
